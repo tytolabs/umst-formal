@@ -1756,6 +1756,23 @@
       "module": "Constants.Bounds"
     },
     {
+      "path": "Constants/Evidence.lean",
+      "content_sha256": "a73952863c6ce0921241aae86d980d1ff24fd89d637779c13e195f00913cc21d",
+      "declarations": {
+        "structure": [
+          "ParityRowId",
+          "FollowUp",
+          "StampDigest"
+        ],
+        "inductive": [
+          "BoundedValue",
+          "Evidence"
+        ]
+      },
+      "import_lines": [],
+      "module": "Constants.Evidence"
+    },
+    {
       "path": "Constants/SI.lean",
       "content_sha256": "66ac26e2a811f9e1547caa4cb0188d88a925de20bff26d5c1afb7466d4a18df3",
       "declarations": {
@@ -10374,5 +10391,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "266cf69c3dcb973ead7da2e2f08aa42f81e5f667ee887ce414a9a24d864a0434"
+  "digest": "26a5d426176a1ab755abdc44f4e526eb8835573fd47708223adcfee8a2dd0ec6"
 }
