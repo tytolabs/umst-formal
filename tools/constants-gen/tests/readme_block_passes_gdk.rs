@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 // SPDX-License-Identifier: Apache-2.0
-//! The generated constants block of the README passes the house style of the document gate: the items that tie a
+//! The generated constants block of the README passes the house style of the document gate (GDK): the items that tie a
 //! constant to the second law open with the symbol in a code span, whatever its case, so the list is of one form and one
 //! capitalisation and a regeneration never reintroduces a list that mixes lower-case and capitalised openings. The gate
-//! itself runs on the README in the proof command of the cell.
+//! judges the hand-written lines of the README in the cell that edits them.
 
 use constants_gen::{readme_table, Repo, Table};
 use serde_json::{json, Value};
