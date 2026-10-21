@@ -6,7 +6,7 @@
 //! around its check.
 
 use umst_constants::evidence::{
-    BoundedValue, Evidence, EvidenceRefusal, FollowUp, ParityRowId, StampDigest, CONSTRUCTORS,
+    BoundedValue, Evidence, EvidenceRefusal, FollowUp, ParityRowId, StampDigest,
 };
 
 fn digest(byte: u8) -> StampDigest {
@@ -37,16 +37,24 @@ fn every_form() -> Result<[Evidence; 7], EvidenceRefusal> {
 #[test]
 fn a_form_is_named_by_its_constructor_in_the_order_the_sum_declares() {
     let forms = every_form().expect("the checks admit these ids");
-    for (form, listed) in forms.iter().zip(CONSTRUCTORS) {
+    let charter = [
+        "Derived",
+        "Bounded",
+        "Measured",
+        "Cited",
+        "Policy",
+        "Definition",
+        "Absent",
+    ];
+    for (form, name) in forms.iter().zip(charter) {
         let debug = format!("{form:?}");
-        assert!(
-            debug.starts_with(form.form_name()),
-            "{debug} is named {}",
-            form.form_name()
-        );
-        assert_eq!(form.form_name(), listed);
+        assert!(debug.starts_with(name), "{debug} is the {name} form");
     }
-    assert_eq!(forms.len(), CONSTRUCTORS.len());
+    for (i, form) in forms.iter().enumerate() {
+        for other in &forms[i + 1..] {
+            assert_ne!(form, other, "the seven forms are distinct values");
+        }
+    }
 }
 
 #[test]
@@ -98,5 +106,5 @@ fn a_bound_takes_a_cited_or_a_measured_value_and_the_two_differ() {
             }
         }
     );
-    assert_eq!(digest(3).as_bytes(), &[3u8; 32]);
+    assert_ne!(digest(3), digest(4));
 }

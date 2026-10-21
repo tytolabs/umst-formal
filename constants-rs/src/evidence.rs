@@ -27,7 +27,7 @@
 //! use umst_constants::evidence::{Evidence, EvidenceRefusal, ParityRowId};
 //! # fn main() -> Result<(), EvidenceRefusal> {
 //! let derived = Evidence::Derived { row: ParityRowId::new("process.feedback")? };
-//! assert_eq!(derived.form_name(), "Derived");
+//! assert!(matches!(derived, Evidence::Derived { .. }));
 //! assert_eq!(ParityRowId::new(""), Err(EvidenceRefusal::EmptyParityRowId));
 //! # Ok(())
 //! # }
@@ -91,11 +91,6 @@ impl StampDigest {
     pub const fn new(bytes: [u8; 32]) -> StampDigest {
         StampDigest(bytes)
     }
-
-    /// The digest bytes.
-    pub const fn as_bytes(&self) -> &[u8; 32] {
-        &self.0
-    }
 }
 
 /// The value a `Bounded` row takes: cited or measured, never derived, chosen or absent.
@@ -124,30 +119,4 @@ pub enum Evidence {
     Definition,
     /// A typed absence naming the follow-up cell that will supply one of the forms.
     Absent { follow_up: FollowUp },
-}
-
-/// The names of the seven constructors of [`Evidence`], in declaration order.
-pub const CONSTRUCTORS: [&str; 7] = [
-    "Derived",
-    "Bounded",
-    "Measured",
-    "Cited",
-    "Policy",
-    "Definition",
-    "Absent",
-];
-
-impl Evidence {
-    /// The name of the constructor.
-    pub const fn form_name(&self) -> &'static str {
-        match self {
-            Evidence::Derived { .. } => "Derived",
-            Evidence::Bounded { .. } => "Bounded",
-            Evidence::Measured { .. } => "Measured",
-            Evidence::Cited => "Cited",
-            Evidence::Policy => "Policy",
-            Evidence::Definition => "Definition",
-            Evidence::Absent { .. } => "Absent",
-        }
-    }
 }
