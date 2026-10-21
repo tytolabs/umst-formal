@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Superseded by formal-parity (FORMAL-PARITY-CHECK-IN-RUST)
 # SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 # SPDX-License-Identifier: MIT
 """Multi-repo Lean axiom gate with Tier 0/1/2 and U1_AXIOM_CENSUS.json."""

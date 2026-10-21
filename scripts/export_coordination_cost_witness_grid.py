@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Superseded by formal-parity (FORMAL-PARITY-CHECK-IN-RUST)
 # SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 # SPDX-License-Identifier: MIT
 """Export coordination-cost witness grid for Rust↔Lean differential fixture.

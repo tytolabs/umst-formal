@@ -1,0 +1,1990 @@
+// SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
+// SPDX-License-Identifier: Apache-2.0
+//! The checks over `formal_parity.json` and the Lean sources of the formal repositories, in Rust.
+//!
+//! This crate is the successor of `scripts/check_formal_parity.py`, `scripts/check_lean_axioms.py`,
+//! `scripts/export_coordination_cost_witness_grid.py`, `workspace/scripts/check_axiom_floor.py`,
+//! `workspace/scripts/check_formal_anchor_resolve.py` and the two inline workflow extracts of
+//! `workspace/bin/formal_preflight.sh`. The frozen scripts remain the differential oracle of
+//! `tests/parity_summary.rs` until the Rust bin matches them on live inputs.
+//!
+//! Composition of the crate:
+//!
+//! - Types. Every refusal is a variant of a sum ([`ParityFault`], [`AxiomFault`], [`FloorFault`],
+//!   [`AnchorFault`], [`JsonRefusal`], [`CommandRefusal`]). A language entry is the sum [`Entry`]
+//!   (named, absent with its reason, or missing), never an `Option` standing in for a state, and an axiom tier is the
+//!   sum [`AxiomTier`] from which its justification follows. Evidence form of the checks: Policy (the gates are
+//!   thresholds the repository states); the physics they police is typed elsewhere.
+//! - Category. Each check is a total function from its parsed inputs to a report, and the reports of several
+//!   statements concatenate (the free monoid of faults). A command is the morphism arguments to [`CommandOutput`];
+//!   [`run`] is the only place that reads files or the clock. The Lean scan is one functor from text to lines.
+//! - Graph. The crate depends on `regex` and `serde_json` only: no UMST crate, so a public repository never
+//!   depends on a private one, and umst-adk (which calls this crate) lies above it in the layer ranks.
+//! - Exact arithmetic. Counts are `usize` and `u64` compared exactly; the Boltzmann constant of the witness grid is
+//!   the exact rational 1380649 / 10^29 converted once at the render edge by a correctly rounded decimal parse, as the
+//!   oracle's integer division is; its product with T, ln 2 and the information is the oracle's IEEE-754 expression
+//!   (a fixture export, tier witnessed-not-proved, within one unit in the last place of the exact product).
+//! - Lambda calculus. The parsing and checking functions are pure; reading files, listing directories and the wall
+//!   clock appear only in [`run`] and the `load_*` functions it calls.
+
+use regex::Regex;
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet};
+use std::fmt;
+use std::fmt::Write as _;
+use std::path::{Path, PathBuf};
+
+/// The four proof languages of a statement, in the order the checker visits them.
+pub const LANGUAGES: [&str; 4] = ["lean", "coq", "agda", "haskell"];
+
+/// The root of the umst-formal repository this crate lives in (two levels above `tools/formal-parity`).
+#[must_use]
+pub fn formal_root() -> PathBuf {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    manifest
+        .parent()
+        .and_then(Path::parent)
+        .map_or_else(|| manifest.to_path_buf(), Path::to_path_buf)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// JSON text as the Python oracle writes it: key order kept, ASCII only, floats by repr.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// A JSON value with its key order kept, rendered as `json.dumps(…, indent=N)` renders it.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Json {
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(String),
+    Arr(Vec<Json>),
+    Obj(Vec<(String, Json)>),
+}
+
+/// Why a value cannot be written as JSON.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum JsonRefusal {
+    /// NaN and the infinities have no JSON text.
+    NonFinite,
+}
+
+impl fmt::Display for JsonRefusal {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::NonFinite => write!(f, "a non-finite float has no JSON text"),
+        }
+    }
+}
+
+impl Json {
+    #[must_use]
+    pub fn str(s: &str) -> Self {
+        Self::Str(s.to_string())
+    }
+
+    /// An object from key-value pairs, keeping their order.
+    #[must_use]
+    pub fn obj<const N: usize>(pairs: [(&str, Json); N]) -> Self {
+        Self::Obj(pairs.into_iter().map(|(k, v)| (k.to_string(), v)).collect())
+    }
+
+    /// The text of `json.dumps(self, indent=indent)`.
+    ///
+    /// # Errors
+    ///
+    /// [`JsonRefusal::NonFinite`] for a NaN or infinite float.
+    pub fn render(&self, indent: usize) -> Result<String, JsonRefusal> {
+        let mut out = String::new();
+        self.write(&mut out, indent, 0)?;
+        Ok(out)
+    }
+
+    fn write(&self, out: &mut String, indent: usize, depth: usize) -> Result<(), JsonRefusal> {
+        let pad = |out: &mut String, d: usize| {
+            out.push('\n');
+            out.push_str(&" ".repeat(indent * d));
+        };
+        match self {
+            Self::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+            Self::Int(i) => out.push_str(&i.to_string()),
+            Self::Float(x) => out.push_str(&py_float_repr(*x)?),
+            Self::Str(s) => write_ascii_string(out, s),
+            Self::Arr(items) if items.is_empty() => out.push_str("[]"),
+            Self::Arr(items) => {
+                out.push('[');
+                for (i, item) in items.iter().enumerate() {
+                    if i > 0 {
+                        out.push(',');
+                    }
+                    pad(out, depth + 1);
+                    item.write(out, indent, depth + 1)?;
+                }
+                pad(out, depth);
+                out.push(']');
+            }
+            Self::Obj(pairs) if pairs.is_empty() => out.push_str("{}"),
+            Self::Obj(pairs) => {
+                out.push('{');
+                for (i, (k, v)) in pairs.iter().enumerate() {
+                    if i > 0 {
+                        out.push(',');
+                    }
+                    pad(out, depth + 1);
+                    write_ascii_string(out, k);
+                    out.push_str(": ");
+                    v.write(out, indent, depth + 1)?;
+                }
+                pad(out, depth);
+                out.push('}');
+            }
+        }
+        Ok(())
+    }
+}
+
+/// A JSON string with every character outside space..`~` escaped, as `ensure_ascii` does.
+fn write_ascii_string(out: &mut String, s: &str) {
+    out.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\u{8}' => out.push_str("\\b"),
+            '\u{c}' => out.push_str("\\f"),
+            ' '..='~' => out.push(c),
+            _ => {
+                let mut units = [0u16; 2];
+                for u in c.encode_utf16(&mut units) {
+                    let _ = write!(out, "\\u{u:04x}");
+                }
+            }
+        }
+    }
+    out.push('"');
+}
+
+/// The shortest round-trip text of a float as Python's `repr` writes it: positional for decimal exponents -4 to 15,
+/// else `d.ddde±XX`.
+fn py_float_repr(x: f64) -> Result<String, JsonRefusal> {
+    if !x.is_finite() {
+        return Err(JsonRefusal::NonFinite);
+    }
+    if x == 0.0 {
+        return Ok(if x.is_sign_negative() { "-0.0" } else { "0.0" }.to_string());
+    }
+    let sci = format!("{x:e}");
+    let (mantissa, exp) = sci.split_once('e').ok_or(JsonRefusal::NonFinite)?;
+    let exp: i32 = exp.parse().map_err(|_| JsonRefusal::NonFinite)?;
+    let (sign, mantissa) = mantissa.strip_prefix('-').map_or(("", mantissa), |m| ("-", m));
+    let digits: String = mantissa.chars().filter(|c| *c != '.').collect();
+    let body = if (-4..16).contains(&exp) {
+        if exp >= 0 {
+            let int_len = exp as usize + 1;
+            if digits.len() <= int_len {
+                format!("{digits}{}.0", "0".repeat(int_len - digits.len()))
+            } else {
+                format!("{}.{}", &digits[..int_len], &digits[int_len..])
+            }
+        } else {
+            format!("0.{}{digits}", "0".repeat((-exp - 1) as usize))
+        }
+    } else {
+        let (first, rest) = digits.split_at(1);
+        let frac = if rest.is_empty() {
+            String::new()
+        } else {
+            format!(".{rest}")
+        };
+        format!("{first}{frac}e{}{:02}", if exp < 0 { '-' } else { '+' }, exp.abs())
+    };
+    Ok(format!("{sign}{body}"))
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The Lean scanner: block-comment aware line readers, once.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// The Lean scanner shared by the axiom gates (and by the census and docs checks that follow them): the lines of a
+/// source that begin outside a block comment, and the lines with their comments removed.
+pub mod lean_scan {
+    /// `(line number, line)` for each line that starts outside a Lean block comment `/- … -/` (block comments
+    /// nest; a `--` line comment ends the scan of its line). Prose inside a docstring that begins with the word
+    /// `axiom` is not a declaration.
+    #[must_use]
+    pub fn code_lines(text: &str) -> Vec<(usize, &str)> {
+        let mut depth = 0usize;
+        let mut out = Vec::new();
+        for (idx, line) in text.lines().enumerate() {
+            if depth == 0 {
+                out.push((idx + 1, line));
+            }
+            let chars: Vec<char> = line.chars().collect();
+            let mut i = 0;
+            while i < chars.len() {
+                let two = (chars[i], chars.get(i + 1).copied());
+                if depth == 0 && two == ('-', Some('-')) {
+                    break;
+                }
+                if two == ('/', Some('-')) {
+                    depth += 1;
+                    i += 2;
+                    continue;
+                }
+                if two == ('-', Some('/')) && depth > 0 {
+                    depth -= 1;
+                    i += 2;
+                    continue;
+                }
+                i += 1;
+            }
+        }
+        out
+    }
+
+    /// The source lines (split at `\n`) with block comments (a block opened inside a block does not nest) and
+    /// line comments removed, so a docstring reading "zero sorry" holds no `sorry` and a commented-out axiom is not
+    /// an axiom.
+    #[must_use]
+    pub fn comment_free_lines(text: &str) -> Vec<String> {
+        let mut depth = 0usize;
+        text.split('\n')
+            .map(|line| {
+                let chars: Vec<char> = line.chars().collect();
+                let starts = |i: usize, a: char, b: char| chars.get(i) == Some(&a) && chars.get(i + 1) == Some(&b);
+                let mut kept = String::new();
+                let mut i = 0;
+                while i < chars.len() {
+                    if depth == 0 && starts(i, '/', '-') {
+                        depth += 1;
+                        i += 2;
+                    } else if depth > 0 && starts(i, '-', '/') {
+                        depth -= 1;
+                        i += 2;
+                    } else if depth > 0 {
+                        i += 1;
+                    } else if starts(i, '-', '-') {
+                        break;
+                    } else {
+                        kept.push(chars[i]);
+                        i += 1;
+                    }
+                }
+                kept
+            })
+            .collect()
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Four-language parity of formal_parity.json.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// One language entry of a statement: a declaration in a file, the reason the language cannot state it, or no entry.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Entry {
+    Named { name: String, file: String },
+    Absent,
+    Missing,
+}
+
+/// A refusal of the parity check, each variant naming where.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ParityFault {
+    /// The statement has no entry for the language.
+    NoEntry { id: String, lang: &'static str },
+    /// The entry names a declaration its file does not declare.
+    NotDeclared {
+        id: String,
+        lang: &'static str,
+        name: String,
+        file: String,
+    },
+    /// A declaration of a contract module is in no statement.
+    OutsideContract { module: String, name: String },
+    /// More entries are absent than the ratchet allows.
+    AbsentOverBound { absent: usize, max_absent: u64 },
+    /// A file the check must read cannot be read (the oracle stops with a traceback here).
+    Unreadable { path: String, detail: String },
+    /// The parity document does not have the shape the check reads (the oracle stops with a traceback here).
+    Malformed { detail: String },
+}
+
+impl fmt::Display for ParityFault {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::NoEntry { id, lang } => {
+                write!(f, "{id}: no {lang} entry (name it, or give the reason it is absent)")
+            }
+            Self::NotDeclared { id, lang, name, file } => {
+                write!(f, "{id}: {lang} {name} is not declared in {file}")
+            }
+            Self::OutsideContract { module, name } => {
+                write!(f, "{module}: {name} is in no statement of formal_parity.json")
+            }
+            Self::AbsentOverBound { absent, max_absent } => {
+                write!(f, "{absent} absent entries exceed max_absent {max_absent}")
+            }
+            Self::Unreadable { path, detail } => write!(f, "{path} cannot be read: {detail}"),
+            Self::Malformed { detail } => write!(f, "formal_parity.json is malformed: {detail}"),
+        }
+    }
+}
+
+/// What the parity check measured: the statement count, the absent entries, the bound and the faults.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ParityReport {
+    pub statements: usize,
+    pub absent: usize,
+    pub max_absent: u64,
+    pub faults: Vec<ParityFault>,
+}
+
+impl ParityReport {
+    /// The summary line.
+    #[must_use]
+    pub fn summary(&self) -> String {
+        let total = 4 * self.statements;
+        format!(
+            "formal parity: {} statements, {} of {total} language entries present, {} absent (bound {})",
+            self.statements,
+            total - self.absent,
+            self.absent,
+            self.max_absent
+        )
+    }
+}
+
+const LEAN_DECL_HEAD: &str = r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+(?:[\w.]*\.)?";
+
+/// The pattern that finds a declaration of `short` in a source of `lang`; a name ends where a character outside
+/// `[\w']` (or the text) follows.
+fn declaration_pattern(lang: &str, short: &str) -> Option<Regex> {
+    let n = regex::escape(short);
+    let pattern = match lang {
+        "lean" => format!("{LEAN_DECL_HEAD}{n}(?:[^\\w']|\\z)"),
+        "coq" => format!(
+            r"(?m)^\s*(?:Theorem|Lemma|Corollary|Definition|Fixpoint|Record|Inductive|Class)\s+{n}(?:[^\w']|\z)"
+        ),
+        "agda" => format!(r"(?m)^[ \t]*(?:(?:record|data)\s+{n}(?:\s+[({{][^)}}]*[)}}])*|{n})\s+:"),
+        "haskell" => format!(r"(?m)^(?:{n}\s+::|(?:data|newtype|type)\s+{n}\b)"),
+        _ => return None,
+    };
+    Regex::new(&pattern).ok()
+}
+
+/// Whether `name` is declared in `text` for `lang`. A Haskell name in double quotes names an entry of a checked list
+/// (`("label", value)`).
+#[must_use]
+pub fn declared(lang: &str, name: &str, text: &str) -> bool {
+    if lang == "haskell" && name.starts_with('"') && name.ends_with('"') {
+        let inner = name.get(1..name.len().saturating_sub(1)).unwrap_or("");
+        return Regex::new(&format!(r#"\(\s*"{}"\s*,"#, regex::escape(inner))).is_ok_and(|r| r.is_match(text));
+    }
+    let short = name.rsplit('.').next().unwrap_or(name);
+    declaration_pattern(lang, short).is_some_and(|r| r.is_match(text))
+}
+
+fn entry_of(statement: &Value, lang: &str) -> Result<Entry, ParityFault> {
+    let malformed = |detail: String| ParityFault::Malformed { detail };
+    match statement.get(lang) {
+        None | Some(Value::Null) => Ok(Entry::Missing),
+        Some(e) if e.get("absent").is_some() => Ok(Entry::Absent),
+        Some(e) => {
+            let field = |k: &str| {
+                e.get(k)
+                    .and_then(Value::as_str)
+                    .map(str::to_string)
+                    .ok_or_else(|| malformed(format!("{lang} entry {e} has no string `{k}`")))
+            };
+            Ok(Entry::Named {
+                name: field("name")?,
+                file: field("file")?,
+            })
+        }
+    }
+}
+
+/// Check the four-language parity of a parity document. `read` gives the text of a file named relative to the
+/// repository root, or the reason it cannot be read.
+///
+/// # Errors
+///
+/// [`ParityFault::Malformed`] when the document lacks `statements`, `contract_modules` or `max_absent`.
+pub fn check_parity(doc: &Value, read: &dyn Fn(&str) -> Result<String, String>) -> Result<ParityReport, ParityFault> {
+    let malformed = |detail: &str| ParityFault::Malformed {
+        detail: detail.to_string(),
+    };
+    let statements = doc
+        .get("statements")
+        .and_then(Value::as_array)
+        .ok_or_else(|| malformed("no `statements` array"))?;
+    let modules = doc
+        .get("contract_modules")
+        .and_then(Value::as_array)
+        .ok_or_else(|| malformed("no `contract_modules` array"))?;
+    let max_absent = doc
+        .get("max_absent")
+        .and_then(Value::as_u64)
+        .ok_or_else(|| malformed("`max_absent` is not a non-negative integer"))?;
+    let mut faults = Vec::new();
+    let mut absent = 0usize;
+    let mut named: BTreeMap<(&'static str, String), BTreeSet<String>> = BTreeMap::new();
+    for st in statements {
+        let id = st
+            .get("id")
+            .and_then(Value::as_str)
+            .ok_or_else(|| malformed("a statement has no string `id`"))?;
+        for lang in LANGUAGES {
+            match entry_of(st, lang) {
+                Err(f) => faults.push(f),
+                Ok(Entry::Missing) => faults.push(ParityFault::NoEntry {
+                    id: id.to_string(),
+                    lang,
+                }),
+                Ok(Entry::Absent) => absent += 1,
+                Ok(Entry::Named { name, file }) => {
+                    if read(&file).is_ok_and(|text| declared(lang, &name, &text)) {
+                        named
+                            .entry((lang, file))
+                            .or_default()
+                            .insert(name.rsplit('.').next().unwrap_or(&name).to_string());
+                    } else {
+                        faults.push(ParityFault::NotDeclared {
+                            id: id.to_string(),
+                            lang,
+                            name,
+                            file,
+                        });
+                    }
+                }
+            }
+        }
+    }
+    let head = Regex::new(&format!("{LEAN_DECL_HEAD}([\\w']+)")).map_err(|e| ParityFault::Malformed {
+        detail: format!("the Lean scanner pattern does not compile: {e}"),
+    })?;
+    for module in modules.iter().filter_map(Value::as_str) {
+        match read(module) {
+            Err(detail) => faults.push(ParityFault::Unreadable {
+                path: module.to_string(),
+                detail,
+            }),
+            Ok(text) => {
+                let known = named.get(&("lean", module.to_string()));
+                for cap in head.captures_iter(&text) {
+                    if !known.is_some_and(|k| k.contains(&cap[1])) {
+                        faults.push(ParityFault::OutsideContract {
+                            module: module.to_string(),
+                            name: cap[1].to_string(),
+                        });
+                    }
+                }
+            }
+        }
+    }
+    if absent as u64 > max_absent {
+        faults.push(ParityFault::AbsentOverBound { absent, max_absent });
+    }
+    Ok(ParityReport {
+        statements: statements.len(),
+        absent,
+        max_absent,
+        faults,
+    })
+}
+
+/// A statement of the parity document is complete for `prefix` when its id starts with `prefix` and all four
+/// languages name a file. True when some statement is.
+#[must_use]
+pub fn statement_with_prefix_in_four_languages(doc: &Value, prefix: &str) -> bool {
+    doc.get("statements").and_then(Value::as_array).is_some_and(|all| {
+        all.iter().any(|s| {
+            s.get("id")
+                .and_then(Value::as_str)
+                .is_some_and(|id| id.starts_with(prefix))
+                && LANGUAGES.iter().all(|l| {
+                    s.get(*l)
+                        .and_then(|e| e.get("file"))
+                        .and_then(Value::as_str)
+                        .is_some_and(|f| !f.is_empty())
+                })
+        })
+    })
+}
+
+/// Python truthiness of a JSON value.
+fn truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|x| x != 0.0),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(o) => !o.is_empty(),
+    }
+}
+
+/// A line of a constants-cone export is a grounded theorem whose name ends with `suffix`.
+#[must_use]
+pub fn cone_has_grounded_theorem(rows: &[Value], suffix: &str) -> bool {
+    rows.iter().any(|r| {
+        r.get("kind").and_then(Value::as_str) == Some("theorem")
+            && r.get("grounded").is_some_and(truthy)
+            && r.get("name")
+                .and_then(Value::as_str)
+                .is_some_and(|n| n.ends_with(suffix))
+    })
+}
+
+/// `doc[key]` is a non-empty array whose every element is an object holding `field`.
+#[must_use]
+pub fn every_element_has_field(doc: &Value, key: &str, field: &str) -> bool {
+    doc.get(key)
+        .and_then(Value::as_array)
+        .is_some_and(|all| !all.is_empty() && all.iter().all(|e| e.as_object().is_some_and(|o| o.contains_key(field))))
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Directory walks (the file edge).
+// ---------------------------------------------------------------------------------------------------------------
+
+/// Every regular file under `root` (symbolic links to directories are not followed), skipping the directories whose
+/// name `prune` accepts, sorted by path.
+fn walk_files(root: &Path, prune: &dyn Fn(&str) -> bool) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let name = entry.file_name().to_string_lossy().into_owned();
+            let Ok(kind) = entry.file_type() else {
+                continue;
+            };
+            if kind.is_dir() {
+                if !prune(&name) {
+                    stack.push(path);
+                }
+            } else if kind.is_file() || (kind.is_symlink() && path.is_file()) {
+                out.push(path);
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+/// Every directory under `root` named `name` (not descending into directories `prune` accepts), sorted.
+fn find_dirs(root: &Path, name: &str, prune: &dyn Fn(&str) -> bool) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let Ok(kind) = entry.file_type() else {
+                continue;
+            };
+            let fname = entry.file_name().to_string_lossy().into_owned();
+            if kind.is_dir() && !prune(&fname) {
+                if fname == name {
+                    out.push(entry.path());
+                }
+                stack.push(entry.path());
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+fn read_lossy(path: &Path) -> Option<String> {
+    std::fs::read(path)
+        .ok()
+        .map(|b| String::from_utf8_lossy(&b).into_owned())
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The multi-repository Lean axiom gate with tiers and the census.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// The tier of an axiom declaration: the physical root, a cryptographic interface, or unexpected.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum AxiomTier {
+    Physical,
+    Crypto,
+    Unexpected,
+}
+
+impl AxiomTier {
+    #[must_use]
+    pub const fn number(self) -> u8 {
+        match self {
+            Self::Physical => 0,
+            Self::Crypto => 1,
+            Self::Unexpected => 2,
+        }
+    }
+
+    #[must_use]
+    pub const fn justification(self) -> &'static str {
+        match self {
+            Self::Physical => "physical root (Landauer / second law)",
+            Self::Crypto => "cryptographic hardness / opaque interface",
+            Self::Unexpected => "UNEXPECTED — must be theorem or operator-approved Tier-2",
+        }
+    }
+}
+
+/// One axiom declaration found in a Lean root.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AxiomRow {
+    pub lean_root: String,
+    pub file: String,
+    pub line: usize,
+    pub name: String,
+    pub tier: AxiomTier,
+    pub repo: String,
+}
+
+/// A refusal of the Lean axiom gate.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AxiomFault {
+    /// A Lean root that holds LandauerLaw.lean declares the physical axiom: the law is the SecondLaw predicate.
+    PhysicalAxiomDeclared { lean_root: String, count: usize },
+    /// More than one physical axiom in a root.
+    PhysicalAxiomNotUnique { lean_root: String, count: usize },
+    /// An axiom of the unexpected tier.
+    UnexpectedAxiom { file: String, line: usize, name: String },
+    /// The planted synthetic axiom was not detected, or prose was counted as a declaration.
+    SyntheticGateBroken { detail: String },
+}
+
+impl fmt::Display for AxiomFault {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::PhysicalAxiomDeclared { lean_root, count } => write!(
+                f,
+                "{lean_root}: Tier-0 expected 0 Lean axioms (physicalSecondLaw is SecondLaw predicate in LandauerLaw.lean), got {count}"
+            ),
+            Self::PhysicalAxiomNotUnique { lean_root, count } => {
+                write!(f, "{lean_root}: Tier-0 must be unique, got {count}")
+            }
+            Self::UnexpectedAxiom { file, line, name } => write!(f, "Tier-2 axiom {file}:{line} {name}"),
+            Self::SyntheticGateBroken { detail } => write!(f, "{detail}"),
+        }
+    }
+}
+
+/// The axiom declarations of the Lean files of one root. `files` pairs a path relative to the root with its text.
+#[must_use]
+pub fn find_axioms(lean_root: &str, files: &[(PathBuf, String)]) -> Vec<AxiomRow> {
+    let Ok(axiom) = Regex::new(r"^axiom\s+(\S+)") else {
+        return Vec::new();
+    };
+    let mut rows = Vec::new();
+    for (rel, text) in files {
+        let crypto = rel.components().any(|c| c.as_os_str() == "Crypto");
+        for (line, text_line) in lean_scan::code_lines(text) {
+            let Some(cap) = axiom.captures(text_line) else {
+                continue;
+            };
+            let name = cap[1].to_string();
+            let tier = if name == "physicalSecondLaw" {
+                AxiomTier::Physical
+            } else if crypto {
+                AxiomTier::Crypto
+            } else {
+                AxiomTier::Unexpected
+            };
+            rows.push(AxiomRow {
+                lean_root: lean_root.to_string(),
+                file: rel.to_string_lossy().into_owned(),
+                line,
+                name,
+                tier,
+                repo: String::new(),
+            });
+        }
+    }
+    rows
+}
+
+/// The refusals of one Lean root. `has_landauer` is whether the root holds `LandauerLaw.lean`.
+#[must_use]
+pub fn classify_repo(lean_root: &str, has_landauer: bool, axioms: &[AxiomRow]) -> Vec<AxiomFault> {
+    let mut faults = Vec::new();
+    let physics = axioms.iter().filter(|a| a.tier == AxiomTier::Physical).count();
+    if has_landauer && physics != 0 {
+        faults.push(AxiomFault::PhysicalAxiomDeclared {
+            lean_root: lean_root.to_string(),
+            count: physics,
+        });
+    }
+    if physics > 1 {
+        faults.push(AxiomFault::PhysicalAxiomNotUnique {
+            lean_root: lean_root.to_string(),
+            count: physics,
+        });
+    }
+    for a in axioms.iter().filter(|a| a.tier == AxiomTier::Unexpected) {
+        faults.push(AxiomFault::UnexpectedAxiom {
+            file: a.file.clone(),
+            line: a.line,
+            name: a.name.clone(),
+        });
+    }
+    faults
+}
+
+/// The gate applied to a planted unexpected axiom behind a docstring whose prose begins with the word `axiom`: the
+/// planted axiom must be found and the prose must not.
+#[must_use]
+pub fn synthetic_tier2_gate() -> Option<AxiomFault> {
+    let planted =
+        "/- Docstring prose:\naxiom / extra force is not a declaration.\n-/\naxiom synthetic_tier2_must_fail : True\n";
+    let files = [(PathBuf::from("SyntheticTier2.lean"), planted.to_string())];
+    let found = find_axioms("synthetic", &files);
+    let faults = classify_repo("synthetic", false, &found);
+    if !faults.iter().any(|f| matches!(f, AxiomFault::UnexpectedAxiom { .. })) {
+        return Some(AxiomFault::SyntheticGateBroken {
+            detail: "synthetic Tier-2 test FAILED to detect planted axiom".to_string(),
+        });
+    }
+    let names: Vec<&str> = found.iter().map(|r| r.name.as_str()).collect();
+    if names != ["synthetic_tier2_must_fail"] {
+        return Some(AxiomFault::SyntheticGateBroken {
+            detail: format!("synthetic test FAILED: docstring prose counted as axiom: {names:?}"),
+        });
+    }
+    None
+}
+
+const LEAN_SKIP_DIRS: [&str; 9] = [
+    ".lake",
+    "node_modules",
+    "old",
+    "archived",
+    "scratch",
+    "target",
+    ".git",
+    "fixtures",
+    "packages",
+];
+
+/// The Lean roots under `ws/umst` (the UMST fibres), or `ws/Lean` for a standalone checkout.
+#[must_use]
+pub fn discover_lean_roots(ws: &Path) -> Vec<PathBuf> {
+    let search = ws.join("umst");
+    if !search.is_dir() {
+        let own = ws.join("Lean");
+        return if own.is_dir() { vec![own] } else { Vec::new() };
+    }
+    let prune = |name: &str| LEAN_SKIP_DIRS.contains(&name);
+    let mut roots: Vec<PathBuf> = find_dirs(&search, "Lean", &prune)
+        .into_iter()
+        .filter(|dir| !lean_files(dir).is_empty())
+        .collect();
+    // ordered by the path text, as the oracle orders its roots (the hyphen sorts before the separator)
+    roots.sort_by_key(|r| r.to_string_lossy().into_owned());
+    roots
+}
+
+/// The `.lean` files of a root other than `lakefile.lean`, outside `.lake`, sorted.
+fn lean_files(lean_root: &Path) -> Vec<PathBuf> {
+    walk_files(lean_root, &|name| name == ".lake")
+        .into_iter()
+        .filter(|p| {
+            p.extension().and_then(|e| e.to_str()) == Some("lean") && p.file_name() != Some("lakefile.lean".as_ref())
+        })
+        .collect()
+}
+
+/// The monorepo root above `start` (the nearest ancestor holding `workspace/ops`), else `fallback`.
+#[must_use]
+pub fn workspace_root(start: &Path, fallback: &Path) -> PathBuf {
+    start
+        .ancestors()
+        .find(|c| c.join("workspace").join("ops").is_dir())
+        .map_or_else(|| fallback.to_path_buf(), Path::to_path_buf)
+}
+
+/// What the Lean axiom gate measured.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AxiomCensus {
+    pub roots: Vec<String>,
+    pub axioms: Vec<AxiomRow>,
+    pub faults: Vec<AxiomFault>,
+}
+
+/// Scan every root and classify it.
+#[must_use]
+pub fn census_of_roots(ws: &Path, roots: &[PathBuf]) -> AxiomCensus {
+    let mut axioms = Vec::new();
+    let mut faults = Vec::new();
+    for root in roots {
+        let files: Vec<(PathBuf, String)> = lean_files(root)
+            .into_iter()
+            .filter_map(|p| {
+                let rel = p.strip_prefix(root).ok()?.to_path_buf();
+                read_lossy(&p).map(|t| (rel, t))
+            })
+            .collect();
+        let shown = root.to_string_lossy().into_owned();
+        let mut found = find_axioms(&shown, &files);
+        let label = root
+            .strip_prefix(ws)
+            .map_or_else(|_| shown.clone(), |r| r.to_string_lossy().into_owned());
+        for a in &mut found {
+            a.repo.clone_from(&label);
+        }
+        let has_landauer = files
+            .iter()
+            .any(|(rel, _)| rel.file_name() == Some("LandauerLaw.lean".as_ref()));
+        faults.extend(classify_repo(&shown, has_landauer, &found));
+        axioms.extend(found);
+    }
+    AxiomCensus {
+        roots: roots.iter().map(|r| r.to_string_lossy().into_owned()).collect(),
+        axioms,
+        faults,
+    }
+}
+
+/// The census document `U1_AXIOM_CENSUS.json`, with the wall time given by the caller.
+#[must_use]
+pub fn census_document(ws: &Path, census: &AxiomCensus, observed_at_wall: &str) -> Json {
+    let count = |t: AxiomTier| census.axioms.iter().filter(|a| a.tier == t).count() as i64;
+    Json::obj([
+        ("schema", Json::str("u1_axiom_census_v1")),
+        ("observed_at_wall", Json::str(observed_at_wall)),
+        ("workspace_root", Json::Str(ws.to_string_lossy().into_owned())),
+        (
+            "lean_roots",
+            Json::Arr(census.roots.iter().map(|r| Json::Str(r.clone())).collect()),
+        ),
+        ("axiom_count", Json::Int(census.axioms.len() as i64)),
+        (
+            "tier_counts",
+            Json::obj([
+                ("0", Json::Int(count(AxiomTier::Physical))),
+                ("1", Json::Int(count(AxiomTier::Crypto))),
+                ("2", Json::Int(count(AxiomTier::Unexpected))),
+            ]),
+        ),
+        (
+            "axioms",
+            Json::Arr(
+                census
+                    .axioms
+                    .iter()
+                    .map(|a| {
+                        Json::obj([
+                            ("repo_lean_root", Json::Str(a.lean_root.clone())),
+                            ("file", Json::Str(a.file.clone())),
+                            ("line", Json::Int(a.line as i64)),
+                            ("name", Json::Str(a.name.clone())),
+                            ("tier", Json::Int(i64::from(a.tier.number()))),
+                            ("justification", Json::str(a.tier.justification())),
+                            ("repo", Json::Str(a.repo.clone())),
+                        ])
+                    })
+                    .collect(),
+            ),
+        ),
+    ])
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The axiom floor: exactly one `axiom` keyword across every repository.
+// ---------------------------------------------------------------------------------------------------------------
+
+const PHYSICAL_AXIOM: &str = "physicalSecondLaw";
+const CANONICAL_HOME: &str = "umst/umst-formal/Lean/LandauerLaw.lean";
+const FLOOR_SKIP_PARTS: [&str; 5] = [".lake", ".git", "target", "node_modules", "_build"];
+
+/// One axiom declaration found by the floor scan.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct FloorAxiom {
+    pub file: String,
+    pub line: usize,
+    pub name: String,
+}
+
+/// A breach of the axiom floor.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FloorFault {
+    CanonicalAbsent,
+    CanonicalRepeated(usize),
+    Duplicate(usize),
+    NonPhysical(usize),
+}
+
+/// The axiom declarations in the (path, text) pairs, comments removed.
+#[must_use]
+pub fn floor_scan(files: &[(String, String)]) -> Vec<FloorAxiom> {
+    let Ok(axiom) = Regex::new(r"^\s*axiom\s+([A-Za-z_][A-Za-z0-9_'!?]*)") else {
+        return Vec::new();
+    };
+    let mut found: Vec<FloorAxiom> = files
+        .iter()
+        .flat_map(|(rel, text)| {
+            lean_scan::comment_free_lines(text)
+                .into_iter()
+                .enumerate()
+                .filter_map(|(i, line)| {
+                    axiom.captures(&line).map(|c| FloorAxiom {
+                        file: rel.clone(),
+                        line: i + 1,
+                        name: c[1].to_string(),
+                    })
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    found.sort_by(|a, b| (&a.file, a.line).cmp(&(&b.file, b.line)));
+    found
+}
+
+/// The canonical declarations, duplicates of the physical axiom and the non-physical declarations.
+#[must_use]
+pub fn floor_classify(found: &[FloorAxiom]) -> (Vec<FloorAxiom>, Vec<FloorAxiom>, Vec<FloorAxiom>) {
+    let mut canonical = Vec::new();
+    let mut duplicates = Vec::new();
+    let mut offenders = Vec::new();
+    for a in found {
+        if a.name != PHYSICAL_AXIOM {
+            offenders.push(a.clone());
+        } else if a.file == CANONICAL_HOME {
+            canonical.push(a.clone());
+        } else {
+            duplicates.push(a.clone());
+        }
+    }
+    (canonical, duplicates, offenders)
+}
+
+/// The floor report text and the faults, in the oracle's wording.
+#[must_use]
+pub fn floor_report(root: &str, found: &[FloorAxiom], allow_vendored: bool) -> (String, Vec<FloorFault>) {
+    let (canonical, duplicates, offenders) = floor_classify(found);
+    let mut faults = Vec::new();
+    let mut text = String::new();
+    let _ = writeln!(text, "axiom floor — {} axiom declaration(s) across {root}", found.len());
+    let _ = writeln!(text, "  permitted   : {PHYSICAL_AXIOM} in {CANONICAL_HOME}");
+    match canonical.len() {
+        1 => text.push_str("  canonical   : present\n"),
+        0 => {
+            let _ = writeln!(text, "  FAIL        : {PHYSICAL_AXIOM} absent from {CANONICAL_HOME}");
+            faults.push(FloorFault::CanonicalAbsent);
+        }
+        n => {
+            let _ = writeln!(text, "  FAIL        : {n} declarations in the canonical file");
+            faults.push(FloorFault::CanonicalRepeated(n));
+        }
+    }
+    if !duplicates.is_empty() {
+        let verb = if allow_vendored { "warn" } else { "FAIL" };
+        let _ = writeln!(
+            text,
+            "  {verb}        : {} duplicate declaration(s) of {PHYSICAL_AXIOM}",
+            duplicates.len()
+        );
+        for a in &duplicates {
+            let _ = writeln!(text, "      {}:{}", a.file, a.line);
+        }
+        text.push_str("      import the canonical declaration; a vendored copy is a second axiom\n");
+        if !allow_vendored {
+            faults.push(FloorFault::Duplicate(duplicates.len()));
+        }
+    }
+    if !offenders.is_empty() {
+        let _ = writeln!(
+            text,
+            "  FAIL        : {} non-physical axiom declaration(s)",
+            offenders.len()
+        );
+        let mut by_file: BTreeMap<&str, Vec<&FloorAxiom>> = BTreeMap::new();
+        for a in &offenders {
+            by_file.entry(a.file.as_str()).or_default().push(a);
+        }
+        for (file, items) in &by_file {
+            let names: Vec<&str> = items.iter().map(|i| i.name.as_str()).collect();
+            let _ = writeln!(text, "      {:3}  {file}  [{}]", items.len(), names.join(", "));
+        }
+        text.push('\n');
+        text.push_str(
+            "      Each of these is an opaque carrier, a hardness assumption or a\n      constitutive law. None is derivable from the second law, so none\n      may use the axiom keyword. Make it a structure field and discharge\n      it where the instance is constructed.\n",
+        );
+        faults.push(FloorFault::NonPhysical(offenders.len()));
+    }
+    text.push('\n');
+    text.push_str(if faults.is_empty() {
+        "PASS: axiom floor holds — one physical axiom\n"
+    } else {
+        "FAIL: axiom floor breached\n"
+    });
+    (text, faults)
+}
+
+/// The JSON report of the floor scan.
+#[must_use]
+pub fn floor_json(found: &[FloorAxiom]) -> Json {
+    let (canonical, duplicates, offenders) = floor_classify(found);
+    let rows = |v: &[FloorAxiom]| {
+        Json::Arr(
+            v.iter()
+                .map(|a| {
+                    Json::obj([
+                        ("file", Json::Str(a.file.clone())),
+                        ("line", Json::Int(a.line as i64)),
+                        ("name", Json::Str(a.name.clone())),
+                    ])
+                })
+                .collect(),
+        )
+    };
+    Json::obj([
+        ("schema", Json::str("axiom_floor_v1")),
+        ("permitted_axiom", Json::str(PHYSICAL_AXIOM)),
+        ("canonical_home", Json::str(CANONICAL_HOME)),
+        ("total_axiom_declarations", Json::Int(found.len() as i64)),
+        ("canonical", rows(&canonical)),
+        ("duplicate_physical", rows(&duplicates)),
+        ("non_physical", rows(&offenders)),
+    ])
+}
+
+/// The Lean files under `root` (resolved against `base`) the floor scans, as (path relative to `root`, text). A
+/// directory is skipped when its path (as the walk spells it, `root` joined with the components) contains one of the
+/// skip parts.
+#[must_use]
+pub fn floor_files(root: &str, base: &Path) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    let mut stack = vec![root.to_string()];
+    while let Some(dirpath) = stack.pop() {
+        if FLOOR_SKIP_PARTS.iter().any(|p| dirpath.contains(p)) {
+            continue;
+        }
+        let Ok(entries) = std::fs::read_dir(base.join(&dirpath)) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            let Ok(kind) = entry.file_type() else {
+                continue;
+            };
+            let joined = if dirpath.ends_with('/') {
+                format!("{dirpath}{name}")
+            } else {
+                format!("{dirpath}/{name}")
+            };
+            if kind.is_dir() {
+                stack.push(joined);
+            } else if name.ends_with(".lean") {
+                let rel = Path::new(&joined)
+                    .strip_prefix(root)
+                    .map_or_else(|_| joined.clone(), |r| r.to_string_lossy().into_owned());
+                if let Some(text) = read_lossy(&base.join(&joined)) {
+                    out.push((rel, text));
+                }
+            }
+        }
+    }
+    out
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The coordination-cost witness grid.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// k_B of the 2019 SI as the exact rational 1380649 / 10^29 (numerator, denominator).
+pub const K_BOLTZMANN_SI_RATIONAL: (u64, u128) = (1_380_649, 100_000_000_000_000_000_000_000_000_000);
+
+/// The Boltzmann constant as the nearest `f64` to its exact rational: the decimal 1380649e-29 parsed with correct
+/// rounding, as the oracle's integer true division rounds.
+#[must_use]
+pub fn k_boltzmann_si_float() -> f64 {
+    format!("{}e-29", K_BOLTZMANN_SI_RATIONAL.0).parse().unwrap_or(f64::NAN)
+}
+
+/// (h_a, h_b, mi_bits, temperature_k): the first round of the physical-MI grid.
+const PHYSICAL_MI_FIXTURES_R1: [(f64, f64, f64, f64); 5] = [
+    (4.0, 4.0, 0.0, 300.0),
+    (4.0, 4.0, 0.5, 300.0),
+    (8.0, 6.0, 2.0, 300.0),
+    (1.0, 1.0, 1.0, 300.0),
+    (4.0, 4.0, 1.0, 400.0),
+];
+
+/// The second round: temperature scaling and intermediate mutual information.
+const PHYSICAL_MI_FIXTURES_R2: [(f64, f64, f64, f64); 5] = [
+    (2.0, 2.0, 0.25, 273.15),
+    (4.0, 4.0, 0.0, 500.0),
+    (6.0, 6.0, 1.5, 77.0),
+    (3.0, 3.0, 0.75, 300.0),
+    (2.0, 2.0, 2.0, 400.0),
+];
+
+/// `k_B · T · ln 2 · I` for the information `mi_bits` at `temperature_k`, in the oracle's evaluation order.
+#[must_use]
+pub fn coordination_saving_joules(mi_bits: f64, temperature_k: f64) -> f64 {
+    k_boltzmann_si_float() * temperature_k * std::f64::consts::LN_2 * mi_bits
+}
+
+fn soundness_row(pairs: [(&str, Json); 7]) -> Json {
+    Json::obj(pairs)
+}
+
+/// The witness grid document of the oracle.
+#[must_use]
+pub fn witness_grid_document() -> Json {
+    let rows: Vec<Json> = PHYSICAL_MI_FIXTURES_R1
+        .iter()
+        .chain(PHYSICAL_MI_FIXTURES_R2.iter())
+        .map(|&(h_a, h_b, mi_bits, temperature_k)| {
+            Json::obj([
+                ("h_a", Json::Float(h_a)),
+                ("h_b", Json::Float(h_b)),
+                ("mi_bits", Json::Float(mi_bits)),
+                ("temperature_k", Json::Float(temperature_k)),
+                (
+                    "coordination_saving_joules",
+                    Json::Float(coordination_saving_joules(mi_bits, temperature_k)),
+                ),
+            ])
+        })
+        .collect();
+    let total = rows.len() as i64;
+    Json::obj([
+        ("schema_version", Json::str("lean_bridge_coordination_cost_v1")),
+        ("round", Json::Int(2)),
+        ("tier", Json::str("witnessed-not-proved")),
+        ("expected_proved_count", Json::Int(0)),
+        (
+            "lean_anchor",
+            Json::str("UMST.CoordinationCost.coordinationSavingJoules"),
+        ),
+        ("rust_anchor", Json::str("umst_arcs::coordination_saving_joules")),
+        (
+            "fixture_rounds",
+            Json::obj([
+                ("r1_rows", Json::Int(PHYSICAL_MI_FIXTURES_R1.len() as i64)),
+                ("r2_rows", Json::Int(PHYSICAL_MI_FIXTURES_R2.len() as i64)),
+                ("total_rows", Json::Int(total)),
+            ]),
+        ),
+        (
+            "soundness_table",
+            Json::Arr(vec![
+                soundness_row([
+                    ("id", Json::str("n2_global_eq_pairwise")),
+                    ("n_agents", Json::Int(2)),
+                    ("verdict", Json::str("equivalent_at_n2")),
+                    (
+                        "lean_anchor",
+                        Json::str("UMST.CoordinationCost.coordinationSavingGlobal_eq_pairwise"),
+                    ),
+                    ("rust_anchor", Json::str("umst_arcs::coordination_saving_global_joules")),
+                    ("tier", Json::str("witnessed-not-proved")),
+                    (
+                        "note",
+                        Json::str("At n=2, global floor reduces to pairwise SSOT on declared MI scalar."),
+                    ),
+                ]),
+                soundness_row([
+                    ("id", Json::str("n_ary_not_pairwise_sum")),
+                    ("n_agents", Json::Int(3)),
+                    ("verdict", Json::str("non_equivalent")),
+                    ("lean_anchor", Json::str("UMST.CoordinationCost.multiInformationBits")),
+                    ("rust_anchor", Json::str("umst_arcs::multi_information_bits")),
+                    ("tier", Json::str("documented_only")),
+                    (
+                        "note",
+                        Json::str("Total correlation I_n ≠ sum of pairwise MI — floor projections differ."),
+                    ),
+                ]),
+            ]),
+        ),
+        (
+            "si_constants",
+            Json::obj([
+                ("k_boltzmann_si_rational", Json::str("1380649/10^29")),
+                ("k_boltzmann_si_float", Json::Float(k_boltzmann_si_float())),
+                ("ln_2_source", Json::str("math.log(2) — Lean Mathlib Real.log 2")),
+            ]),
+        ),
+        (
+            "non_claims",
+            Json::Arr(vec![
+                Json::str("42 Lean theorems ≠ runtime Proved"),
+                Json::str("fixture GREEN ≠ cert Proved"),
+                Json::str("Landauer floor ≠ wall-clock energy"),
+            ]),
+        ),
+        ("rows", Json::Arr(rows)),
+    ])
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Mechanised `lean://` anchors against the pinned catalogs.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// A `lean://` anchor found in a source: where, the repository, the module path and the declaration.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Anchor {
+    pub path: PathBuf,
+    pub repo: String,
+    pub module: String,
+    pub decl: String,
+}
+
+/// A refusal of the anchor resolver.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AnchorFault {
+    CatalogMissing {
+        path: PathBuf,
+        repo: String,
+    },
+    ModuleAbsent {
+        path: PathBuf,
+        module: String,
+        repo: String,
+    },
+    DeclarationAbsent {
+        path: PathBuf,
+        decl: String,
+        repo: String,
+    },
+    CatalogUnreadable {
+        path: PathBuf,
+        detail: String,
+    },
+}
+
+impl fmt::Display for AnchorFault {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::CatalogMissing { path, repo } => write!(f, "{}: catalog missing for repo {repo}", path.display()),
+            Self::ModuleAbsent { path, module, repo } => {
+                write!(f, "{}: module {module} not in {repo} catalog", path.display())
+            }
+            Self::DeclarationAbsent { path, decl, repo } => {
+                write!(f, "{}: decl {decl} not in {repo} catalog", path.display())
+            }
+            Self::CatalogUnreadable { path, detail } => write!(f, "{}: catalog unreadable: {detail}", path.display()),
+        }
+    }
+}
+
+/// The modules and declarations a catalog JSON indexes.
+#[must_use]
+pub fn catalog_index(doc: &Value) -> (BTreeSet<String>, BTreeSet<String>) {
+    let mut modules = BTreeSet::new();
+    let mut decls = BTreeSet::new();
+    let entries = doc
+        .get("modules")
+        .or_else(|| doc.get("entries"))
+        .and_then(Value::as_array);
+    for entry in entries.into_iter().flatten() {
+        let text = |k: &str| entry.get(k).and_then(Value::as_str).unwrap_or("");
+        let mod_path = text("path");
+        if !mod_path.is_empty() {
+            modules.insert(mod_path.to_string());
+            if let Some(stem) = Path::new(mod_path).file_stem().and_then(|s| s.to_str()) {
+                modules.insert(stem.to_string());
+            }
+        }
+        let module_name = text("module");
+        if !module_name.is_empty() {
+            modules.insert(format!("{module_name}.lean"));
+            modules.insert(module_name.to_string());
+        }
+        for names in entry
+            .get("declarations")
+            .and_then(Value::as_object)
+            .into_iter()
+            .flat_map(|o| o.values())
+        {
+            decls.extend(
+                names
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .map(str::to_string),
+            );
+        }
+    }
+    (modules, decls)
+}
+
+/// The mechanised anchors of a Rust source: a `/// formal_anchor: lean://repo/Lean/Module#Decl` line followed by a
+/// `/// formal_status: Mechanised` line.
+#[must_use]
+pub fn mechanised_anchors(path: &Path, text: &str) -> Vec<Anchor> {
+    let (Ok(uri), Ok(status)) = (
+        Regex::new(r"^///\s*formal_anchor:\s*lean://(?P<repo>[^/]+)/Lean/(?P<module>[^#]+)#(?P<decl>.+)$"),
+        Regex::new(r"^///\s*formal_status:\s*Mechanised\s*$"),
+    ) else {
+        return Vec::new();
+    };
+    let lines: Vec<&str> = text.lines().collect();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < lines.len() {
+        if let (Some(m), Some(next)) = (uri.captures(lines[i].trim()), lines.get(i + 1)) {
+            if status.is_match(next.trim()) {
+                out.push(Anchor {
+                    path: path.to_path_buf(),
+                    repo: m["repo"].to_string(),
+                    module: m["module"].to_string(),
+                    decl: m["decl"].to_string(),
+                });
+                i += 2;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    out
+}
+
+/// The `lean://` anchors of a TOML or JSON calibration bundle (machine-readable ones only).
+#[must_use]
+pub fn profile_anchors(path: &Path, text: &str) -> Vec<Anchor> {
+    let Ok(uri) = Regex::new(r#"lean://(?P<repo>[^/]+)/Lean/(?P<module>[A-Za-z0-9_./]+\.lean)#(?P<decl>[^"'\s`,]+)"#)
+    else {
+        return Vec::new();
+    };
+    text.lines()
+        .flat_map(|line| uri.captures_iter(line).collect::<Vec<_>>())
+        .filter_map(|m| {
+            let module = m["module"].to_string();
+            let decl = m["decl"].trim_end_matches('`').to_string();
+            if module.contains("...") || module.contains('<') || decl.contains('<') {
+                return None;
+            }
+            Some(Anchor {
+                path: path.to_path_buf(),
+                repo: m["repo"].to_string(),
+                module,
+                decl,
+            })
+        })
+        .collect()
+}
+
+/// The result of resolving anchors: the number checked, the faults and the warnings.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AnchorReport {
+    pub checked: usize,
+    pub faults: Vec<AnchorFault>,
+    pub warnings: Vec<String>,
+}
+
+/// Resolve anchors against the catalogs (`repo` to its modules and declarations; an empty index is a missing one).
+#[must_use]
+pub fn resolve_anchors(
+    anchors: &[Anchor],
+    catalogs: &BTreeMap<String, (BTreeSet<String>, BTreeSet<String>)>,
+) -> AnchorReport {
+    let mut seen = BTreeSet::new();
+    let mut report = AnchorReport {
+        checked: 0,
+        faults: Vec::new(),
+        warnings: Vec::new(),
+    };
+    for a in anchors {
+        if !seen.insert((a.repo.clone(), a.module.clone(), a.decl.clone())) {
+            continue;
+        }
+        let empty = (BTreeSet::new(), BTreeSet::new());
+        let (modules, decls) = catalogs.get(&a.repo).unwrap_or(&empty);
+        if modules.is_empty() && decls.is_empty() {
+            report.faults.push(AnchorFault::CatalogMissing {
+                path: a.path.clone(),
+                repo: a.repo.clone(),
+            });
+            continue;
+        }
+        report.checked += 1;
+        let module_ok = modules.contains(&a.module) || modules.contains(&format!("Lean/{}", a.module));
+        if !module_ok {
+            report.faults.push(AnchorFault::ModuleAbsent {
+                path: a.path.clone(),
+                module: a.module.clone(),
+                repo: a.repo.clone(),
+            });
+        }
+        if !decls.contains(&a.decl) {
+            if module_ok {
+                report.warnings.push(format!(
+                    "WARN: {}: decl `{}` not indexed in {} catalog (module present; export may omit def names)",
+                    a.path.display(),
+                    a.decl,
+                    a.repo
+                ));
+            } else {
+                report.faults.push(AnchorFault::DeclarationAbsent {
+                    path: a.path.clone(),
+                    decl: a.decl.clone(),
+                    repo: a.repo.clone(),
+                });
+            }
+        }
+    }
+    report
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The workflow step extracts of formal_preflight.sh.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// The `cargo` steps a workflow declares with their working directory: `(directory, command)` pairs, each pair once,
+/// in file and line order.
+#[must_use]
+pub fn cargo_steps(workflows: &[String]) -> Vec<(String, String)> {
+    let (Ok(wd_re), Ok(run_re), Ok(reset_re)) = (
+        Regex::new(r"^\s*-?\s*working-directory:\s*(\S+)"),
+        Regex::new(r"^\s*-?\s*run:\s*(cargo\s.*\S)\s*$"),
+        Regex::new(r"^\s*-\s*(name|uses):"),
+    ) else {
+        return Vec::new();
+    };
+    let mut seen = BTreeSet::new();
+    let mut out = Vec::new();
+    for text in workflows {
+        let mut wd: Option<String> = None;
+        for line in text.lines() {
+            if let Some(m) = wd_re.captures(line) {
+                wd = Some(m[1].to_string());
+                continue;
+            }
+            if let (Some(m), Some(dir)) = (run_re.captures(line), wd.as_ref()) {
+                let step = (dir.clone(), m[1].to_string());
+                if seen.insert(step.clone()) {
+                    out.push(step);
+                }
+            }
+            if reset_re.is_match(line) {
+                wd = None;
+            }
+        }
+    }
+    out
+}
+
+/// The `markdownlint` steps a workflow declares, each flattened to one line.
+#[must_use]
+pub fn docs_lint_steps(workflows: &[String]) -> Vec<String> {
+    let Ok(run_re) = Regex::new(r"^(\s*)-?\s*run:\s*(.*)$") else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for text in workflows {
+        let lines: Vec<&str> = text.lines().collect();
+        let mut i = 0;
+        while i < lines.len() {
+            let Some(m) = run_re.captures(lines[i]) else {
+                i += 1;
+                continue;
+            };
+            let indent = m[1].chars().count();
+            let head = m[2].trim();
+            let script;
+            if ["|", ">", "|-", ">-"].contains(&head) {
+                let mut body = Vec::new();
+                i += 1;
+                while i < lines.len()
+                    && (lines[i].trim().is_empty()
+                        || lines[i].chars().count() - lines[i].trim_start().chars().count() > indent)
+                {
+                    body.push(lines[i].trim());
+                    i += 1;
+                }
+                script = body
+                    .into_iter()
+                    .filter(|b| !b.is_empty())
+                    .collect::<Vec<_>>()
+                    .join("\n");
+            } else {
+                script = head.to_string();
+                i += 1;
+            }
+            if script.split_whitespace().next() == Some("markdownlint") {
+                out.push(script.replace("\\\n", " ").replace('\n', " "));
+            }
+        }
+    }
+    out
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The command line: arguments to output, the only place that reads files or the clock.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// What a command prints and its exit code.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CommandOutput {
+    pub code: i32,
+    pub stdout: String,
+    pub stderr: String,
+}
+
+/// A refusal to run a command.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CommandRefusal {
+    /// The arguments do not form a command.
+    Usage(String),
+    /// A file the command reads or writes failed.
+    Io { path: String, detail: String },
+    /// A document the command reads is not JSON.
+    NotJson { path: String, detail: String },
+}
+
+impl fmt::Display for CommandRefusal {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Usage(d) => write!(f, "usage: {d}"),
+            Self::Io { path, detail } => write!(f, "{path}: {detail}"),
+            Self::NotJson { path, detail } => write!(f, "{path}: not JSON: {detail}"),
+        }
+    }
+}
+
+impl CommandOutput {
+    fn ok(stdout: String) -> Self {
+        Self {
+            code: 0,
+            stdout,
+            stderr: String::new(),
+        }
+    }
+
+    fn refused(r: &CommandRefusal) -> Self {
+        Self {
+            code: 2,
+            stdout: String::new(),
+            stderr: format!("formal-parity: {r}\n"),
+        }
+    }
+}
+
+const USAGE: &str = "formal-parity [PATH] [--summary] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR]";
+
+fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
+    let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
+        path: path.display().to_string(),
+        detail: e.to_string(),
+    })?;
+    serde_json::from_str(&text).map_err(|e| CommandRefusal::NotJson {
+        path: path.display().to_string(),
+        detail: e.to_string(),
+    })
+}
+
+/// The value following `flag` in `args`, and `args` without the pair.
+fn take_flag(args: &[String], flag: &str) -> Result<(Option<String>, Vec<String>), CommandRefusal> {
+    let mut rest = Vec::new();
+    let mut value = None;
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        if a == flag {
+            value = Some(
+                it.next()
+                    .ok_or_else(|| CommandRefusal::Usage(format!("{flag} needs a value; {USAGE}")))?
+                    .clone(),
+            );
+        } else {
+            rest.push(a.clone());
+        }
+    }
+    Ok((value, rest))
+}
+
+fn take_switch(args: &[String], flag: &str) -> (bool, Vec<String>) {
+    (
+        args.iter().any(|a| a == flag),
+        args.iter().filter(|a| *a != flag).cloned().collect(),
+    )
+}
+
+fn parity_path(positional: &[String], cwd: &Path) -> PathBuf {
+    positional
+        .first()
+        .map_or_else(|| formal_root().join("formal_parity.json"), |p| cwd.join(p))
+}
+
+fn run_parity(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (summary, positional) = take_switch(args, "--summary");
+    let path = parity_path(&positional, cwd);
+    let doc = read_json(&path)?;
+    let root = path.parent().map_or_else(|| cwd.to_path_buf(), Path::to_path_buf);
+    let reader = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
+    match check_parity(&doc, &reader) {
+        Err(fault) => Ok(CommandOutput {
+            code: 1,
+            stdout: String::new(),
+            stderr: format!("FAIL: {fault}\n"),
+        }),
+        Ok(report) => {
+            let mut stdout = String::new();
+            if summary || report.faults.is_empty() {
+                stdout = format!("{}\n", report.summary());
+            }
+            let stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
+            Ok(CommandOutput {
+                code: i32::from(!report.faults.is_empty()),
+                stdout,
+                stderr,
+            })
+        }
+    }
+}
+
+fn run_statement_parity(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (prefix, positional) = take_flag(args, "--prefix")?;
+    let prefix = prefix.ok_or_else(|| CommandRefusal::Usage(format!("statement-parity needs --prefix P; {USAGE}")))?;
+    let doc = read_json(&parity_path(&positional, cwd))?;
+    let ok = statement_with_prefix_in_four_languages(&doc, &prefix);
+    Ok(CommandOutput {
+        code: i32::from(!ok),
+        stdout: String::new(),
+        stderr: if ok {
+            String::new()
+        } else {
+            format!("no statement with prefix {prefix} names a file in all four languages\n")
+        },
+    })
+}
+
+fn run_cone_grounded(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (suffix, positional) = take_flag(args, "--theorem-suffix")?;
+    let suffix =
+        suffix.ok_or_else(|| CommandRefusal::Usage(format!("cone-grounded needs --theorem-suffix S; {USAGE}")))?;
+    let file = positional
+        .first()
+        .ok_or_else(|| CommandRefusal::Usage(format!("cone-grounded needs FILE; {USAGE}")))?;
+    let path = cwd.join(file);
+    let text = std::fs::read_to_string(&path).map_err(|e| CommandRefusal::Io {
+        path: path.display().to_string(),
+        detail: e.to_string(),
+    })?;
+    let rows = text
+        .lines()
+        .filter(|l| !l.trim().is_empty())
+        .map(|l| {
+            serde_json::from_str::<Value>(l).map_err(|e| CommandRefusal::NotJson {
+                path: path.display().to_string(),
+                detail: e.to_string(),
+            })
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let ok = cone_has_grounded_theorem(&rows, &suffix);
+    Ok(CommandOutput {
+        code: i32::from(!ok),
+        stdout: String::new(),
+        stderr: if ok {
+            String::new()
+        } else {
+            format!("no grounded theorem ends with {suffix}\n")
+        },
+    })
+}
+
+fn run_json_field_all(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let [file, key, field] = args else {
+        return Err(CommandRefusal::Usage(format!("json-field-all FILE KEY FIELD; {USAGE}")));
+    };
+    let ok = every_element_has_field(&read_json(&cwd.join(file))?, key, field);
+    Ok(CommandOutput {
+        code: i32::from(!ok),
+        stdout: String::new(),
+        stderr: if ok {
+            String::new()
+        } else {
+            format!("{file}: {key} is empty or an element lacks {field}\n")
+        },
+    })
+}
+
+fn wall_now() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs());
+    let days = (secs / 86_400) as i64;
+    let rem = secs % 86_400;
+    // civil-from-days (proleptic Gregorian), exact integer arithmetic
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    format!(
+        "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+        rem / 3600,
+        (rem % 3600) / 60,
+        rem % 60
+    )
+}
+
+fn run_lean_axioms(args: &[String], _cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (census_dir, rest) = take_flag(args, "--census-dir")?;
+    let (skip_synthetic, _) = take_switch(&rest, "--skip-synthetic");
+    let repo = std::fs::canonicalize(formal_root()).unwrap_or_else(|_| formal_root());
+    let ws = workspace_root(&repo, &repo);
+    let roots = discover_lean_roots(&ws);
+    if roots.is_empty() {
+        return Ok(CommandOutput {
+            code: 2,
+            stdout: String::new(),
+            stderr: "check_lean_axioms: no Lean roots discovered\n".to_string(),
+        });
+    }
+    let census = census_of_roots(&ws, &roots);
+    let dir = census_dir.map_or_else(
+        || {
+            let ops = ws.join("workspace").join("ops");
+            if ops.is_dir() {
+                ops
+            } else {
+                ws.join("artifacts")
+            }
+        },
+        PathBuf::from,
+    );
+    let path = dir.join("U1_AXIOM_CENSUS.json");
+    let text = census_document(&ws, &census, &wall_now())
+        .render(2)
+        .map_err(|e| CommandRefusal::Io {
+            path: path.display().to_string(),
+            detail: e.to_string(),
+        })?;
+    std::fs::create_dir_all(&dir)
+        .and_then(|()| std::fs::write(&path, format!("{text}\n")))
+        .map_err(|e| CommandRefusal::Io {
+            path: path.display().to_string(),
+            detail: e.to_string(),
+        })?;
+    let count = |t: AxiomTier| census.axioms.iter().filter(|a| a.tier == t).count();
+    let mut stdout = format!(
+        "check_lean_axioms: census {} axioms={} tier0={} tier1={} tier2={} roots={}\n",
+        path.display(),
+        census.axioms.len(),
+        count(AxiomTier::Physical),
+        count(AxiomTier::Crypto),
+        count(AxiomTier::Unexpected),
+        roots.len()
+    );
+    if !skip_synthetic {
+        match synthetic_tier2_gate() {
+            None => stdout.push_str("check_lean_axioms: synthetic Tier-2 detection OK\n"),
+            Some(f) => {
+                return Ok(CommandOutput {
+                    code: 1,
+                    stdout,
+                    stderr: format!("{f}\n"),
+                });
+            }
+        }
+    }
+    if census.faults.is_empty() {
+        stdout.push_str("check_lean_axioms: OK — Tier-0/1/2 hygiene holds\n");
+        return Ok(CommandOutput::ok(stdout));
+    }
+    let mut stderr = String::from("check_lean_axioms: FAIL\n");
+    for f in &census.faults {
+        let _ = writeln!(stderr, "  {f}");
+    }
+    Ok(CommandOutput {
+        code: 1,
+        stdout,
+        stderr,
+    })
+}
+
+fn run_axiom_floor(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (root, rest) = take_flag(args, "--root")?;
+    let (json_out, rest) = take_flag(&rest, "--json")?;
+    let (allow_vendored, _) = take_switch(&rest, "--allow-vendored");
+    let root = root.unwrap_or_else(|| ".".to_string());
+    let found = floor_scan(&floor_files(&root, cwd));
+    if let Some(out) = json_out {
+        let text = floor_json(&found).render(1).map_err(|e| CommandRefusal::Io {
+            path: out.clone(),
+            detail: e.to_string(),
+        })?;
+        std::fs::write(cwd.join(&out), text).map_err(|e| CommandRefusal::Io {
+            path: out.clone(),
+            detail: e.to_string(),
+        })?;
+    }
+    let (text, faults) = floor_report(&root, &found, allow_vendored);
+    Ok(CommandOutput {
+        code: i32::from(!faults.is_empty()),
+        stdout: text,
+        stderr: String::new(),
+    })
+}
+
+fn run_witness_grid(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (write, _) = take_flag(args, "--write")?;
+    let doc = witness_grid_document();
+    let payload = format!(
+        "{}\n",
+        doc.render(2).map_err(|e| CommandRefusal::Io {
+            path: "witness grid".to_string(),
+            detail: e.to_string()
+        })?
+    );
+    match write {
+        None => Ok(CommandOutput::ok(payload)),
+        Some(p) => {
+            let path = cwd.join(&p);
+            let io = |e: std::io::Error| CommandRefusal::Io {
+                path: path.display().to_string(),
+                detail: e.to_string(),
+            };
+            if let Some(parent) = path.parent() {
+                std::fs::create_dir_all(parent).map_err(io)?;
+            }
+            std::fs::write(&path, &payload).map_err(io)?;
+            let rows = PHYSICAL_MI_FIXTURES_R1.len() + PHYSICAL_MI_FIXTURES_R2.len();
+            Ok(CommandOutput::ok(format!("Wrote {} ({rows} rows)\n", path.display())))
+        }
+    }
+}
+
+fn run_anchor_resolve(args: &[String], _cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (dir, _) = take_flag(args, "--workspace")?;
+    let repo = std::fs::canonicalize(formal_root()).unwrap_or_else(|_| formal_root());
+    let workspace = dir.map_or_else(|| workspace_root(&repo, &repo).join("workspace"), PathBuf::from);
+    let cartridge = workspace.join("umst-concrete-cartridge");
+    let src = cartridge.join("crates").join("umst-concrete-cartridge").join("src");
+    if !src.is_dir() {
+        return Ok(CommandOutput {
+            code: 0,
+            stdout: String::new(),
+            stderr: "SKIP: umst-concrete-cartridge src not present\n".to_string(),
+        });
+    }
+    let mut catalogs = BTreeMap::new();
+    for repo_name in ["umst-formal", "umst-formal-double-slit"] {
+        let path = workspace.join(repo_name).join("artifacts").join("catalog.json");
+        let index = if path.is_file() {
+            catalog_index(&read_json(&path)?)
+        } else {
+            (BTreeSet::new(), BTreeSet::new())
+        };
+        catalogs.insert(repo_name.to_string(), index);
+    }
+    let mut anchors = Vec::new();
+    for p in walk_files(&src, &|_| false)
+        .into_iter()
+        .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("rs"))
+    {
+        if let Some(text) = read_lossy(&p) {
+            anchors.extend(mechanised_anchors(&p, &text));
+        }
+    }
+    let calibration = cartridge.join("calibration");
+    if calibration.is_dir() {
+        for p in walk_files(&calibration, &|name| name == "target")
+            .into_iter()
+            .filter(|p| matches!(p.extension().and_then(|e| e.to_str()), Some("toml" | "json")))
+        {
+            if let Some(text) = read_lossy(&p) {
+                anchors.extend(profile_anchors(&p, &text));
+            }
+        }
+    }
+    let report = resolve_anchors(&anchors, &catalogs);
+    let mut stderr: String = report.warnings.iter().map(|w| format!("{w}\n")).collect();
+    if !report.faults.is_empty() {
+        for f in &report.faults {
+            let _ = writeln!(stderr, "FAIL: {f}");
+        }
+        return Ok(CommandOutput {
+            code: 1,
+            stdout: String::new(),
+            stderr,
+        });
+    }
+    Ok(CommandOutput {
+        code: 0,
+        stdout: format!(
+            "check_formal_anchor_resolve: OK ({} mechanised lean:// anchors)\n",
+            report.checked
+        ),
+        stderr,
+    })
+}
+
+fn workflow_texts(dir: &Path) -> Result<Vec<String>, CommandRefusal> {
+    let wf = dir.join(".github").join("workflows");
+    let mut files: Vec<PathBuf> = match std::fs::read_dir(&wf) {
+        Ok(entries) => entries
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("yml"))
+            .collect(),
+        Err(_) => Vec::new(),
+    };
+    files.sort();
+    files
+        .iter()
+        .map(|p| {
+            std::fs::read_to_string(p).map_err(|e| CommandRefusal::Io {
+                path: p.display().to_string(),
+                detail: e.to_string(),
+            })
+        })
+        .collect()
+}
+
+/// Dispatch a command line. `cwd` is the directory relative paths resolve against.
+#[must_use]
+pub fn run(args: &[String], cwd: &Path) -> CommandOutput {
+    let result = match args.first().map(String::as_str) {
+        Some("statement-parity") => run_statement_parity(&args[1..], cwd),
+        Some("cone-grounded") => run_cone_grounded(&args[1..], cwd),
+        Some("json-field-all") => run_json_field_all(&args[1..], cwd),
+        Some("lean-axioms") => run_lean_axioms(&args[1..], cwd),
+        Some("axiom-floor") => run_axiom_floor(&args[1..], cwd),
+        Some("witness-grid") => run_witness_grid(&args[1..], cwd),
+        Some("anchor-resolve") => run_anchor_resolve(&args[1..], cwd),
+        Some("cargo-steps") => {
+            let dir = args.get(1).map_or_else(|| cwd.to_path_buf(), |d| cwd.join(d));
+            workflow_texts(&dir).map(|t| {
+                CommandOutput::ok(
+                    cargo_steps(&t)
+                        .into_iter()
+                        .map(|(wd, cmd)| format!("{wd}\t{cmd}\n"))
+                        .collect(),
+                )
+            })
+        }
+        Some("docs-lint-steps") => {
+            let dir = args.get(1).map_or_else(|| cwd.to_path_buf(), |d| cwd.join(d));
+            workflow_texts(&dir)
+                .map(|t| CommandOutput::ok(docs_lint_steps(&t).into_iter().map(|l| format!("{l}\n")).collect()))
+        }
+        Some(flag) if flag.starts_with("--") && flag != "--summary" => {
+            Err(CommandRefusal::Usage(format!("unknown flag {flag}; {USAGE}")))
+        }
+        _ => run_parity(args, cwd),
+    };
+    result.unwrap_or_else(|r| CommandOutput::refused(&r))
+}

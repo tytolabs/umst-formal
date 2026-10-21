@@ -13,8 +13,8 @@ echo "== lake build UMST =="
 echo "== check_lean_sorry =="
 bash scripts/check_lean_sorry.sh
 
-echo "== check_lean_axioms =="
-python3 scripts/check_lean_axioms.py
+echo "== lean axioms (formal-parity) =="
+cargo run --offline --locked -q --manifest-path Cargo.toml -p formal-parity -- lean-axioms
 
 echo "== lean_declaration_stats snapshot =="
 python3 scripts/lean_declaration_stats.py --verify-snapshot scripts/expected_lean_declaration_snapshot.json
@@ -40,9 +40,9 @@ else
 fi
 
 WORKSPACE_ROOT="$(cd "$ROOT/.." && pwd)"
-if [[ -f "$WORKSPACE_ROOT/scripts/check_formal_anchor_resolve.py" ]]; then
-  echo "== check_formal_anchor_resolve (workspace) =="
-  (cd "$WORKSPACE_ROOT" && python3 scripts/check_formal_anchor_resolve.py)
+if [[ -d "$WORKSPACE_ROOT/umst-concrete-cartridge" ]]; then
+  echo "== formal anchor resolve (workspace) =="
+  cargo run --offline --locked -q --manifest-path Cargo.toml -p formal-parity -- anchor-resolve --workspace "$WORKSPACE_ROOT"
 fi
 if [[ -f "$WORKSPACE_ROOT/scripts/check_invariant_manifest.py" ]]; then
   echo "== check_invariant_manifest =="

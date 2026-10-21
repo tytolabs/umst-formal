@@ -167,7 +167,7 @@ jobs:
         run: bash scripts/check_lean_sorry.sh
 
       - name: Axiom hygiene (the law is the SecondLaw predicate; no project axiom)
-        run: python3 scripts/check_lean_axioms.py
+        run: cargo run --locked -q -p formal-parity -- lean-axioms
 
       - name: Lean declaration counts match committed snapshot
         run: python3 scripts/lean_declaration_stats.py --verify-snapshot scripts/expected_lean_declaration_snapshot.json
@@ -179,7 +179,7 @@ jobs:
         run: python3 scripts/test_gen_constants.py
 
       - name: Four-language parity of the contract (formal_parity.json)
-        run: python3 scripts/check_formal_parity.py --summary
+        run: cargo run --locked -q -p formal-parity -- --summary
 
       - name: Wording matches the formal state (no axiom; physicalSecondLaw is the erase instance)
         run: python3 scripts/check_stale_wording.py

@@ -5,6 +5,7 @@ resolver = "2"
 members = [
     "ffi-bridge",
     "constants-rs",
+    "tools/formal-parity",
 ]
 
 # Optimize release profile for verification
