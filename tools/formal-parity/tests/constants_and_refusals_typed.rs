@@ -144,11 +144,27 @@ fn the_double_slit_copy_of_the_parity_script_is_the_same_bytes_and_wording_match
         "check_shared_lean_drift compares the two copies byte for byte"
     );
     assert!(String::from_utf8_lossy(&sibling).contains("Superseded by formal-parity (FORMAL-PARITY-CHECK-IN-RUST)"));
+    // the wording gate's own patterns, read from the gate and applied to the checker's files (the gate itself lists
+    // files with git, which a committed layout does not have)
+    let probe = "import importlib.util,sys,pathlib\nspec=importlib.util.spec_from_file_location('g',sys.argv[1]);g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)\nbad=[f'{f}:{n}: {why}' for f in sys.argv[2:] for n,line in enumerate(pathlib.Path(f).read_text(encoding='utf-8').splitlines(),1) for rx,why in g.STALE if rx.search(line)]\nprint('\\n'.join(bad)); sys.exit(1 if bad else 0)";
+    let root = formal_root();
+    let checked: Vec<String> = [
+        "src/lib.rs",
+        "src/main.rs",
+        "src/require.rs",
+        "tests/parity_summary.rs",
+        "tests/require_rows.rs",
+        "tests/constants_and_refusals_typed.rs",
+    ]
+    .iter()
+    .map(|f| root.join("tools/formal-parity").join(f).display().to_string())
+    .collect();
     let wording = Command::new("python3")
         .arg("-I")
-        .arg("scripts/check_stale_wording.py")
-        .current_dir(formal_root())
+        .args(["-c", probe])
+        .arg(root.join("scripts/check_stale_wording.py"))
+        .args(&checked)
         .output()
-        .expect("check_stale_wording runs");
+        .expect("the wording probe runs");
     assert!(wording.status.success(), "{}", String::from_utf8_lossy(&wording.stdout));
 }
