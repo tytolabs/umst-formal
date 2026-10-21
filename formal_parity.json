@@ -4566,6 +4566,86 @@
     "name": "prop_pareto_front_exact_perm_invariant",
     "file": "Haskell/test/LearningLoopProps.hs"
    }
+  },
+  {
+   "id": "gset_fold.fold_order_free",
+   "statement": "any permutation of the rows of the append-only ledger folds to the same state, the set of its rows (Lean over finite sets, Coq and Agda over membership of lists, Haskell over sorted lists with duplicates removed)",
+   "lean": {
+    "name": "UMST.GSetFold.fold_order_free",
+    "file": "Lean/GSetFold.lean"
+   },
+   "coq": {
+    "name": "fold_order_free",
+    "file": "Coq/GSetFold.v"
+   },
+   "agda": {
+    "name": "fold-order-free",
+    "file": "Agda/GSetFold.agda"
+   },
+   "haskell": {
+    "name": "prop_fold_order_free",
+    "file": "Haskell/test/GSetFoldProps.hs"
+   }
+  },
+  {
+   "id": "gset_fold.fold_preserves_validity",
+   "statement": "a property that every appended row has is a property of every row of the folded state (the validity of a ledger is the validity of its rows)",
+   "lean": {
+    "name": "UMST.GSetFold.fold_preserves_validity",
+    "file": "Lean/GSetFold.lean"
+   },
+   "coq": {
+    "name": "fold_preserves_validity",
+    "file": "Coq/GSetFold.v"
+   },
+   "agda": {
+    "name": "fold-preserves-validity",
+    "file": "Agda/GSetFold.agda"
+   },
+   "haskell": {
+    "name": "prop_fold_preserves_validity",
+    "file": "Haskell/test/GSetFoldProps.hs"
+   }
+  },
+  {
+   "id": "gset_fold.pending_resolves_monotone",
+   "statement": "a reference is pending while its target is absent from the state; a target that arrives resolves it and no later append makes it pending again",
+   "lean": {
+    "name": "UMST.GSetFold.pending_resolves_monotone",
+    "file": "Lean/GSetFold.lean"
+   },
+   "coq": {
+    "name": "pending_resolves_monotone",
+    "file": "Coq/GSetFold.v"
+   },
+   "agda": {
+    "name": "pending-resolves-monotone",
+    "file": "Agda/GSetFold.agda"
+   },
+   "haskell": {
+    "name": "prop_pending_resolves_monotone",
+    "file": "Haskell/test/GSetFoldProps.hs"
+   }
+  },
+  {
+   "id": "gset_fold.fold_append_join",
+   "statement": "the fold of two ledgers laid end to end is the union of their folds, and the fold of the empty ledger is the empty state: the fold is a monoid homomorphism into a join-semilattice",
+   "lean": {
+    "name": "UMST.GSetFold.fold_append_join",
+    "file": "Lean/GSetFold.lean"
+   },
+   "coq": {
+    "name": "fold_append_join",
+    "file": "Coq/GSetFold.v"
+   },
+   "agda": {
+    "name": "fold-append-join",
+    "file": "Agda/GSetFold.agda"
+   },
+   "haskell": {
+    "name": "prop_fold_append_join",
+    "file": "Haskell/test/GSetFoldProps.hs"
+   }
   }
  ]
 }

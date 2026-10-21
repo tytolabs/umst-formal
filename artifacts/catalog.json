@@ -3406,6 +3406,37 @@
       "module": "FreeFall"
     },
     {
+      "path": "GSetFold.lean",
+      "content_sha256": "7f1d33e4b87d1ab1bb31876c058e68fda13724b8a2eb6f8314b6639b7a0cd4c4",
+      "declarations": {
+        "abbrev": [
+          "Row",
+          "State"
+        ],
+        "def": [
+          "insertRow",
+          "fold",
+          "ids",
+          "pending"
+        ],
+        "theorem": [
+          "foldl_insertRow",
+          "fold_eq_toFinset",
+          "mem_fold",
+          "fold_order_free",
+          "fold_preserves_validity",
+          "pending_resolves_monotone",
+          "fold_append_join"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Data.Finset.Image",
+        "Mathlib.Tactic"
+      ],
+      "module": "GSetFold"
+    },
+    {
       "path": "Generic/EntropyProduction.lean",
       "content_sha256": "9b140ce65ae444ae7bad76d858ce178bd21f917014313aa9b45ecaeea91cfc99",
       "declarations": {
@@ -7639,7 +7670,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "cee396a7876ee9302dba443e4223fcce5239630f30953aeed72efc5814c95b63",
+      "content_sha256": "a648e4aa68a315e0e86938f51faf65fc9588082e48cd96b5c6ebbbf324bbd7bf",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8842,6 +8873,21 @@
       "from": "FreeFall",
       "import": "OneInequalitySecondLaw",
       "to_approx": "OneInequalitySecondLaw"
+    },
+    {
+      "from": "GSetFold",
+      "import": "Mathlib.Data.Finset.Basic",
+      "to_approx": "Mathlib.Data.Finset.Basic"
+    },
+    {
+      "from": "GSetFold",
+      "import": "Mathlib.Data.Finset.Image",
+      "to_approx": "Mathlib.Data.Finset.Image"
+    },
+    {
+      "from": "GSetFold",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "Generic.EntropyProduction",
@@ -10394,5 +10440,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "3d3a2f68751169e9a9c71d78516fb58cef3fd2554fae914d6a16de4ac8bee8f5"
+  "digest": "16c4531ab073810e90d4788a781976f9cecb6c318527adc42e45eae2d63ea9b0"
 }

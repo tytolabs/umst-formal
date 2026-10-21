@@ -58,6 +58,7 @@ import FluctuationProps (fluctuationProps)
 import PassiveRouteProps (passiveRouteProps)
 import CoordinationProps (agentColimitProps)
 import LearningLoopProps (learningLoopProps)
+import GSetFoldProps (gsetFoldProps)
 import PredictionFeedbackProps (predictionFeedbackProps)
 import ClassicalDPIProps (classicalDPIProps)
 import FractureAT2Props (fractureAT2Props)
@@ -1275,6 +1276,8 @@ main = do
   mapM_ (\(name, p) -> check r (counterexample name p)) agentColimitProps
   putStrLn "-- The learning-loop laws (LearningLoopLaws)"
   mapM_ (\(name, p) -> check r (counterexample name p)) learningLoopProps
+  putStrLn "-- The append-only fold of the board's ledger rows is a grow-only set (GSetFold)"
+  mapM_ (\(name, p) -> check r (counterexample name p)) gsetFoldProps
   putStrLn "-- A prediction-then-observation turn as measureFeedback (PredictionFeedback)"
   mapM_ (\(name, p) -> check r (counterexample name p)) predictionFeedbackProps
   putStrLn "-- The classical data-processing inequality for a deterministic summary (ClassicalDPI)"

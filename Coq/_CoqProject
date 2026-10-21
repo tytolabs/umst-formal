@@ -43,6 +43,7 @@ CostOfInformation.v
 InfoTheory.v
 Coordination/AgentColimit.v
 LearningLoopLaws.v
+GSetFold.v
 PredictionFeedback.v
 ClassicalDPI.v
 FractureAT2.v

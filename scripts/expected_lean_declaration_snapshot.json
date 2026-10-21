@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 105,
+  "lake_roots_count": 106,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -80,6 +80,7 @@
     "Dignity",
     "EtaCog",
     "LearningLoopLaws",
+    "GSetFold",
     "PredictionFeedback",
     "ClassicalDPI",
     "Culture.CarryingCapacity",
@@ -109,14 +110,14 @@
     "Web.WebMat"
   ],
   "roots_only": {
-    "theorem": 800,
+    "theorem": 807,
     "lemma": 62,
-    "total": 862
+    "total": 869
   },
   "all_lean_glob": {
-    "theorem": 1657,
+    "theorem": 1664,
     "lemma": 62,
-    "total": 1719
+    "total": 1726
   },
   "per_root": {
     "Core.Scalar": {
@@ -429,6 +430,10 @@
     },
     "LearningLoopLaws": {
       "theorem": 42,
+      "lemma": 0
+    },
+    "GSetFold": {
+      "theorem": 7,
       "lemma": 0
     },
     "PredictionFeedback": {
