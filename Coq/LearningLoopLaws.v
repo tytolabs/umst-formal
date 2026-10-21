@@ -14,7 +14,12 @@
 (*  a distribution and moves each weight within the clip; the             *)
 (*  largest-remainder apportionment keeps the total and moves each unit   *)
 (*  count by less than one. (6) A verified evidence bit paid by an        *)
-(*  erasure obeying SecondLaw costs at least k_B T ln 2.                  *)
+(*  erasure obeying SecondLaw costs at least k_B T ln 2. (7) The board    *)
+(*  statistics: the verdict reducer keyed by the ucrs instant is order-   *)
+(*  free, the Wilson interval of a binomial share contains the share and  *)
+(*  an enclosure of its square root gives a containing interval, and      *)
+(*  pareto_front is exactly the non-dominated set, invariant under        *)
+(*  permutation of the pool.                                              *)
 (*  Counts are compared pointwise, so no extensionality axiom enters.     *)
 (* ===================================================================== *)
 
@@ -377,3 +382,211 @@ Proof.
   assert (h1 : 1 <= INR bits) by (change 1 with (INR 1); apply le_INR; exact hbits).
   nra.
 Qed.
+
+(* ---------------------------------------------------------------- *)
+(* 7. Board statistics: verdict reducer, binomial enclosure, Pareto front *)
+(* ---------------------------------------------------------------- *)
+
+Section VerdictReducer.
+
+Variable C : Type.
+Variable C_eq_dec : forall a b : C, {a = b} + {a <> b}.
+
+(** The ordering key of a verdict row: the ucrs sequence of its instant, then the verdict code (VERIFIED,
+    CORRECTED, REWORK as 0, 1, 2); the key 0 is the empty ledger. *)
+Definition verdictKey (seq code : nat) : nat := (3 * seq + code + 1)%nat.
+
+(** A later instant has a larger key whatever the verdict codes. *)
+Theorem verdictKey_lt_of_seq_lt (s s' a b : nat) :
+  (a < 3)%nat -> (s < s')%nat -> (verdictKey s a < verdictKey s' b)%nat.
+Proof. unfold verdictKey. lia. Qed.
+
+(** The key determines the instant and the verdict. *)
+Theorem verdictKey_inj (s s' a b : nat) :
+  (a < 3)%nat -> (b < 3)%nat -> verdictKey s a = verdictKey s' b -> s = s' /\ a = b.
+Proof. unfold verdictKey. lia. Qed.
+
+(** The last verdict key of a cell: the greatest key among its rows, 0 when it has none. *)
+Definition lastKey (c : C) (rows : list (C * nat)) : nat :=
+  fold_right (fun r acc => if C_eq_dec (fst r) c then Nat.max (snd r) acc else acc) 0%nat rows.
+
+(** Law 7a: any reordering of the verdict ledger gives the same last verdict per cell. *)
+Theorem verdict_reducer_order_free (c : C) (xs ys : list (C * nat)) :
+  Permutation xs ys -> lastKey c xs = lastKey c ys.
+Proof.
+  intro h. induction h as [| x l l' _ IH | x y l | l l' l'' _ IH1 _ IH2]; unfold lastKey in *; simpl in *.
+  - reflexivity.
+  - rewrite IH. reflexivity.
+  - destruct (C_eq_dec (fst y) c); destruct (C_eq_dec (fst x) c); lia.
+  - rewrite IH1, IH2. reflexivity.
+Qed.
+
+(** The reducer bounds every row of the cell from above. *)
+Theorem le_lastKey (c : C) (xs : list (C * nat)) (r : C * nat) :
+  In r xs -> fst r = c -> (snd r <= lastKey c xs)%nat.
+Proof.
+  induction xs as [| x xs IH]; intros hr hc; [contradiction |].
+  unfold lastKey in *; simpl.
+  destruct hr as [hr | hr].
+  - subst x. destruct (C_eq_dec (fst r) c) as [_ | hne]; [lia | contradiction].
+  - specialize (IH hr hc).
+    destruct (C_eq_dec (fst x) c); lia.
+Qed.
+
+End VerdictReducer.
+
+Section BinomialEnclosure.
+
+(** The squared half-width of the Wilson interval before scaling, for the share p, u = 1/n and the quantile z:
+    p(1 - p)u + z^2 u^2 / 4. *)
+Definition wilsonVar (p u z : R) : R := p * (1 - p) * u + z ^ 2 * u ^ 2 / 4.
+
+(** The Wilson centre (p + z^2 u / 2) / (1 + z^2 u) and the weight z / (1 + z^2 u). *)
+Definition wilsonCentre (p u z : R) : R := (p + z ^ 2 * u / 2) / (1 + z ^ 2 * u).
+Definition wilsonWeight (u z : R) : R := z / (1 + z ^ 2 * u).
+
+Lemma sq_le_bounds (x y : R) : 0 <= y -> x * x <= y * y -> -y <= x /\ x <= y.
+Proof. intros hy h. split; nra. Qed.
+
+(** Law 7b: for every share p in [0,1], every u = 1/n > 0 and quantile z >= 0, the exact Wilson interval
+    centre -+ weight s (s^2 = wilsonVar) contains the share, and any enclosure su >= s of the square root
+    (wilsonVar <= su^2) gives a computed interval containing the exact one. The coverage of the share at level
+    1 - alpha is not claimed here (Clopper and Pearson, Biometrika 26(4), 1934). *)
+Theorem binomial_enclosure_contains_bound (p u z s su : R) :
+  0 <= p -> p <= 1 -> 0 < u -> 0 <= z -> 0 <= s -> s * s = wilsonVar p u z -> 0 <= su ->
+  wilsonVar p u z <= su * su ->
+  s <= su /\
+  wilsonCentre p u z - wilsonWeight u z * su <= wilsonCentre p u z - wilsonWeight u z * s /\
+  wilsonCentre p u z - wilsonWeight u z * s <= p /\
+  p <= wilsonCentre p u z + wilsonWeight u z * s /\
+  wilsonCentre p u z + wilsonWeight u z * s <= wilsonCentre p u z + wilsonWeight u z * su.
+Proof.
+  intros hp0 hp1 hu hz hs hsq hsu hsuq.
+  set (A := 1 + z ^ 2 * u).
+  assert (hA : 0 < A) by (unfold A; nra).
+  set (c := wilsonCentre p u z). set (w := wilsonWeight u z).
+  assert (hA0 : 1 + z ^ 2 * u <> 0) by (unfold A in hA; lra).
+  assert (hc : A * c = p + z ^ 2 * u / 2) by (unfold c, wilsonCentre, A; field; exact hA0).
+  assert (hw : A * w = z) by (unfold w, wilsonWeight, A; field; exact hA0).
+  assert (hw0 : 0 <= w).
+  { destruct (Rle_or_lt 0 w) as [h | h]; [exact h |]. nra. }
+  assert (hss : s <= su).
+  { destruct (Rle_or_lt s su) as [h | h]; [exact h |]. nra. }
+  (* A (p - c) = z^2 u (p - 1/2) and A (w s) = z s *)
+  assert (hx : A * (p - c) = z ^ 2 * u * (p - 1 / 2)) by (unfold A in *; nra).
+  assert (hy : A * (w * s) = z * s) by (rewrite <- hw; ring).
+  assert (hnum : (z ^ 2 * u * (p - 1 / 2)) * (z ^ 2 * u * (p - 1 / 2)) <= (z * s) * (z * s)).
+  { assert (e1 : (z * s) * (z * s) = z ^ 2 * wilsonVar p u z) by (rewrite <- hsq; ring).
+    assert (e2 : z ^ 2 * wilsonVar p u z - (z ^ 2 * u * (p - 1 / 2)) * (z ^ 2 * u * (p - 1 / 2))
+                 = z ^ 2 * (p * (1 - p)) * u * (1 + z ^ 2 * u)) by (unfold wilsonVar; field).
+    assert (h0 : 0 <= z ^ 2 * (p * (1 - p)) * u * (1 + z ^ 2 * u)).
+    { assert (0 <= p * (1 - p)) by nra.
+      assert (0 <= z ^ 2) by nra.
+      repeat apply Rmult_le_pos; try lra; try nra. }
+    lra. }
+  assert (hsqle : (p - c) * (p - c) <= (w * s) * (w * s)).
+  { assert (h1 : (A * (p - c)) * (A * (p - c)) <= (A * (w * s)) * (A * (w * s))).
+    { rewrite hx, hy. exact hnum. }
+    assert (h2 : (A * A) * ((p - c) * (p - c)) <= (A * A) * ((w * s) * (w * s))) by nra.
+    apply Rmult_le_reg_l with (r := A * A); [nra | exact h2]. }
+  destruct (sq_le_bounds (p - c) (w * s) (Rmult_le_pos _ _ hw0 hs) hsqle) as [hb1 hb2].
+  assert (hm : w * s <= w * su) by (apply Rmult_le_compat_l; assumption).
+  repeat split; try lra.
+Qed.
+
+End BinomialEnclosure.
+
+Section ParetoFront.
+
+(** a is no worse than b on every objective (all minimised; vectors of different length are not comparable). *)
+Fixpoint leAll (a b : list nat) : bool :=
+  match a, b with
+  | [], [] => true
+  | x :: xs, y :: ys => Nat.leb x y && leAll xs ys
+  | _, _ => false
+  end.
+
+(** a is strictly better than b on at least one objective. *)
+Fixpoint anyLt (a b : list nat) : bool :=
+  match a, b with
+  | x :: xs, y :: ys => Nat.ltb x y || anyLt xs ys
+  | _, _ => false
+  end.
+
+(** a dominates b: no worse on every objective and strictly better on at least one. *)
+Definition dominates (a b : list nat) : bool := leAll a b && anyLt a b.
+
+Definition undominated (xs : list (list nat)) (x : list nat) : bool :=
+  forallb (fun y => negb (dominates y x)) xs.
+
+(** The Pareto front of a pool: its non-dominated members, in pool order. *)
+Definition paretoFront (xs : list (list nat)) : list (list nat) := filter (undominated xs) xs.
+
+Theorem dominates_irrefl (a : list nat) : dominates a a = false.
+Proof.
+  induction a as [| x xs IH]; [reflexivity |].
+  unfold dominates in *; simpl in *.
+  destruct (Nat.leb x x) eqn:e1; simpl.
+  - rewrite Nat.ltb_irrefl. simpl. destruct (leAll xs xs); [exact IH | reflexivity].
+  - exfalso. rewrite Nat.leb_refl in e1. discriminate.
+Qed.
+
+(** The front is exactly the non-dominated members of the pool. *)
+Theorem mem_paretoFront (xs : list (list nat)) (x : list nat) :
+  In x (paretoFront xs) <-> In x xs /\ forall y, In y xs -> dominates y x = false.
+Proof.
+  unfold paretoFront, undominated. rewrite filter_In, forallb_forall.
+  split; intros [h1 h2]; split; try exact h1; intros y hy; specialize (h2 y hy).
+  - apply Bool.negb_true_iff in h2. exact h2.
+  - rewrite h2. reflexivity.
+Qed.
+
+(** No member of the front dominates another. *)
+Theorem paretoFront_antichain (xs : list (list nat)) (x y : list nat) :
+  In x (paretoFront xs) -> In y (paretoFront xs) -> dominates y x = false.
+Proof.
+  intros hx hy. apply mem_paretoFront in hx as [_ hx]. apply mem_paretoFront in hy as [hy _].
+  exact (hx y hy).
+Qed.
+
+Lemma undominated_perm (xs ys : list (list nat)) :
+  Permutation xs ys -> forall x, undominated xs x = undominated ys x.
+Proof.
+  intros h x. unfold undominated.
+  apply Bool.eq_iff_eq_true. rewrite !forallb_forall.
+  split; intros H y hy; apply H.
+  - exact (Permutation_in y (Permutation_sym h) hy).
+  - exact (Permutation_in y h hy).
+Qed.
+
+Lemma permutation_filter (f : list nat -> bool) (l l' : list (list nat)) :
+  Permutation l l' -> Permutation (filter f l) (filter f l').
+Proof.
+  intro h. induction h as [| x l l' _ IH | x y l | l l' l'' _ IH1 _ IH2]; simpl.
+  - apply perm_nil.
+  - destruct (f x); [apply perm_skip; exact IH | exact IH].
+  - destruct (f y), (f x); [apply perm_swap | apply Permutation_refl | apply Permutation_refl | apply Permutation_refl].
+  - exact (perm_trans IH1 IH2).
+Qed.
+
+(** A reordering of the pool reorders the front. *)
+Theorem paretoFront_perm (xs ys : list (list nat)) :
+  Permutation xs ys -> Permutation (paretoFront xs) (paretoFront ys).
+Proof.
+  intro h. unfold paretoFront.
+  assert (e : filter (undominated xs) ys = filter (undominated ys) ys).
+  { apply filter_ext_in. intros x _. apply undominated_perm. exact h. }
+  rewrite <- e. apply permutation_filter. exact h.
+Qed.
+
+(** Law 7c: pareto_front returns exactly the non-dominated members, no member dominates another, and the front
+    is invariant under permutation of the pool. *)
+Theorem pareto_front_exact_perm_invariant :
+  (forall xs x, In x (paretoFront xs) <-> In x xs /\ forall y, In y xs -> dominates y x = false) /\
+  (forall xs x y, In x (paretoFront xs) -> In y (paretoFront xs) -> dominates y x = false) /\
+  (forall xs ys, Permutation xs ys -> Permutation (paretoFront xs) (paretoFront ys)).
+Proof.
+  split; [exact mem_paretoFront |]. split; [exact paretoFront_antichain | exact paretoFront_perm].
+Qed.
+
+End ParetoFront.

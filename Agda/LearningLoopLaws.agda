@@ -15,7 +15,11 @@
 --       scaled weights; the largest-remainder apportionment carries its floors as rationals and keeps each count
 --       within one of its scaled weight;
 --   (6) a verified evidence bit paid by an erasure obeying SecondLaw costs at least k_B T h, h the information of
---       one bit carried as data as in CostOfInformation.agda.
+--       one bit carried as data as in CostOfInformation.agda;
+--   (7) the board statistics: the reducer of the verdict ledger keyed by the ucrs instant is order-free; the Wilson
+--       interval of a binomial share contains the share and an enclosure of its square root gives a containing
+--       interval (denominators cleared: 2 A c = 2 p + z² u, A w = z, (2 s)² = 4 p (1 − p) u + z² u²); pareto_front
+--       is exactly the non-dominated set and invariant under permutation of the pool.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --safe #-}
@@ -535,3 +539,329 @@ verified-bit-costs-landauer g l m kT h bits er h1 hs =
   ≤-trans (≤-reflexive (sym (*-identityʳ (kT * h))))
     (≤-trans (mul-le-left (nonNegative⁻¹ (kT * h) {{nonNeg*nonNeg⇒nonNeg kT h}}) h1) hh)
   where hh = honest-spend-of-secondLaw kT h bits er hs
+
+------------------------------------------------------------------------
+-- 7. Board statistics: the verdict reducer, the binomial enclosure and the Pareto front
+
+module BoardStatistics where
+
+  open import Data.Bool using (_∧_; _∨_; not)
+  open import Data.Bool.Properties using (∧-comm; ∧-assoc)
+  open import Data.List.Membership.Propositional using (_∈_)
+  open import Data.List.Relation.Unary.Any using (here; there)
+  open import Data.List.Relation.Binary.Permutation.Propositional using (↭-reflexive)
+  open import Data.Rational.Properties
+    using (<-cmp; <-irrefl; *-monoˡ-<-pos; +-mono-<; *-cancelˡ-≤-pos)
+  open import Relation.Nullary using (Dec)
+  open import Relation.Binary using (tri<; tri≈; tri>)
+
+  ----------------------------------------------------------------------
+  -- 7a. The reducer of the verdict ledger, keyed by the ucrs instant
+
+  module VerdictReducer {C : Set} (_≟_ : (a b : C) → Dec (a ≡ b)) where
+
+    -- The ordering key of a verdict row: the ucrs sequence of its instant, then the verdict code
+    -- (VERIFIED, CORRECTED, REWORK as 0, 1, 2); the key 0 is the empty ledger.
+    verdictKey : ℕ → ℕ → ℕ
+    verdictKey s a = 3 ℕ.* s ℕ.+ a ℕ.+ 1
+
+    -- One row against the accumulated key.
+    pick : ∀ {P : Set} → Dec P → ℕ → ℕ → ℕ
+    pick (yes _) k acc = k ℕ.⊔ acc
+    pick (no _)  k acc = acc
+
+    -- The last verdict key of a cell: the greatest key among its rows, 0 when it has none.
+    lastKey : C → List (C × ℕ) → ℕ
+    lastKey c = foldr (λ r acc → pick (proj₁ r ≟ c) (proj₂ r) acc) 0
+
+    pick-swap : ∀ {P Q : Set} (dp : Dec P) (dq : Dec Q) k l a → pick dp k (pick dq l a) ≡ pick dq l (pick dp k a)
+    pick-swap (yes _) (yes _) k l a =
+      ≡-trans (sym (ℕP.⊔-assoc k l a)) (≡-trans (cong (ℕ._⊔ a) (ℕP.⊔-comm k l)) (ℕP.⊔-assoc l k a))
+    pick-swap (yes _) (no _)  k l a = refl
+    pick-swap (no _)  (yes _) k l a = refl
+    pick-swap (no _)  (no _)  k l a = refl
+
+    -- Law 7a: any reordering of the verdict ledger gives the same last verdict per cell.
+    verdict-reducer-order-free : ∀ c {xs ys} → xs ↭ ys → lastKey c xs ≡ lastKey c ys
+    verdict-reducer-order-free c ↭-refl = refl
+    verdict-reducer-order-free c (↭-prep x p) =
+      cong (λ a → pick (proj₁ x ≟ c) (proj₂ x) a) (verdict-reducer-order-free c p)
+    verdict-reducer-order-free c (↭-swap x y p) =
+      ≡-trans (cong (λ a → pick (proj₁ x ≟ c) (proj₂ x) (pick (proj₁ y ≟ c) (proj₂ y) a))
+                    (verdict-reducer-order-free c p))
+        (pick-swap (proj₁ x ≟ c) (proj₁ y ≟ c) (proj₂ x) (proj₂ y) _)
+    verdict-reducer-order-free c (↭-trans p q) =
+      ≡-trans (verdict-reducer-order-free c p) (verdict-reducer-order-free c q)
+
+  ----------------------------------------------------------------------
+  -- 7b. The Wilson enclosure of a binomial share (denominators cleared)
+
+  module BinomialEnclosure where
+
+    add-nonneg : ∀ {a b} → 0ℚ ≤ a → 0ℚ ≤ b → 0ℚ ≤ a + b
+    add-nonneg ha hb = +-mono-≤ ha hb
+
+    half-le : ∀ {x y} → x + x ≤ y + y → x ≤ y
+    half-le {x} {y} h with <-cmp x y
+    ... | tri< x<y _ _  = <⇒≤ x<y
+    ... | tri≈ _ refl _ = ≤-refl
+    ... | tri> _ _ y<x  = ⊥-elim (<-irrefl refl (<-≤-trans (+-mono-< y<x y<x) h))
+
+    -- a square bound gives both bounds
+    sq-bounds : ∀ {a b} → 0ℚ ≤ b → a * a ≤ b * b → (- b ≤ a) × (a ≤ b)
+    sq-bounds {a} {b} hb h = lo , upper h
+      where
+        upper : ∀ {a} → a * a ≤ b * b → a ≤ b
+        upper {a} h' with <-cmp a b
+        ... | tri< a<b _ _  = <⇒≤ a<b
+        ... | tri≈ _ refl _ = ≤-refl
+        ... | tri> _ _ b<a  =
+          ⊥-elim (<-irrefl refl
+            (<-≤-trans (≤-<-trans (mul-le-left hb (<⇒≤ b<a)) (*-monoˡ-<-pos a {{positive (≤-<-trans hb b<a)}} b<a)) h'))
+        lo : - b ≤ a
+        lo = ≤-trans (neg-antimono-≤ (upper {(- a)} (≤-trans (≤-reflexive (solve 1 (λ a → (:- a) :* (:- a) := a :* a) refl a)) h)))
+                     (≤-reflexive (solve 1 (λ a → :- (:- a) := a) refl a))
+
+    -- Law 7b: for a share p in [0,1], u = 1/n > 0 and a quantile z >= 0, with A = 1 + z² u, the exact Wilson
+    -- interval  c ∓ w s  (2 A c = 2 p + z² u, A w = z, s >= 0 and (2 s)² = 4 p (1 − p) u + z² u²) contains the
+    -- share, and any enclosure su >= 0 of the square root (4 p (1 − p) u + z² u² <= (2 su)²) gives a computed
+    -- interval containing the exact one. The coverage of the share at level 1 − α is not claimed here.
+    binomial-enclosure-contains-bound : ∀ {p u z s su c w} →
+      0ℚ ≤ p → p ≤ 1ℚ → 0ℚ < u → 0ℚ ≤ z → 0ℚ ≤ s → 0ℚ ≤ su →
+      (s + s) * (s + s) ≡ ((p * (1ℚ - p) * u + p * (1ℚ - p) * u) + (p * (1ℚ - p) * u + p * (1ℚ - p) * u)) + z * z * (u * u) →
+      ((p * (1ℚ - p) * u + p * (1ℚ - p) * u) + (p * (1ℚ - p) * u + p * (1ℚ - p) * u)) + z * z * (u * u)
+        ≤ (su + su) * (su + su) →
+      (1ℚ + z * z * u) * c + (1ℚ + z * z * u) * c ≡ p + p + z * z * u →
+      (1ℚ + z * z * u) * w ≡ z →
+      s ≤ su × c - w * su ≤ c - w * s × c - w * s ≤ p × p ≤ c + w * s × c + w * s ≤ c + w * su
+    binomial-enclosure-contains-bound {p} {u} {z} {s} {su} {c} {w} hp0 hp1 hu hz hs hsu hsq hsuq hc hw =
+      s≤su , neg-step , lower , upper , pos-step
+      where
+        Q = z * z * u
+        A = 1ℚ + Q
+        hQ : 0ℚ ≤ Q
+        hQ = mul-nonneg (mul-nonneg hz hz) (<⇒≤ hu)
+        hA : 0ℚ < A
+        hA = <-≤-trans 0<1 (≤-trans (≤-reflexive (sym (solve 1 (λ q → q :+ con 0ℚ := q) refl 1ℚ))) (+-monoʳ-≤ 1ℚ hQ))
+        hw0 : 0ℚ ≤ w
+        hw0 = *-cancelʳ-≤-pos A {{positive hA}}
+          (≤-trans (≤-reflexive (*-zeroˡ A)) (≤-trans hz (≤-reflexive (sym (≡-trans (*-comm w A) hw)))))
+        hs2 : 0ℚ ≤ s + s
+        hs2 = add-nonneg hs hs
+        hsu2 : 0ℚ ≤ su + su
+        hsu2 = add-nonneg hsu hsu
+        s≤su : s ≤ su
+        s≤su = half-le (proj₂ (sq-bounds hsu2 (≤-trans (≤-reflexive hsq) hsuq)))
+        hws : w * s ≤ w * su
+        hws = mul-le-left hw0 s≤su
+        neg-step : c - w * su ≤ c - w * s
+        neg-step = +-monoʳ-≤ c (neg-antimono-≤ hws)
+        pos-step : c + w * s ≤ c + w * su
+        pos-step = +-monoʳ-≤ c hws
+        -- A · 2(p − c) = Q (2p − 1) and A · 2(w s) = z · 2s
+        e1 : A * ((p - c) + (p - c)) ≡ Q * (p + p - 1ℚ)
+        e1 = ≡-trans (solve 3 (λ A p c → A :* ((p :- c) :+ (p :- c)) := A :* (p :+ p) :- (A :* c :+ A :* c)) refl A p c)
+               (≡-trans (cong (λ t → A * (p + p) - t) hc)
+                 (solve 2 (λ Q p → (con 1ℚ :+ Q) :* (p :+ p) :- (p :+ p :+ Q) := Q :* (p :+ p :- con 1ℚ)) refl Q p))
+        e2 : A * ((w * s) + (w * s)) ≡ z * (s + s)
+        e2 = ≡-trans (solve 3 (λ A w s → A :* (w :* s :+ w :* s) := (A :* w) :* (s :+ s)) refl A w s)
+               (cong (_* (s + s)) hw)
+        T = z * z * (p * (1ℚ - p)) * u * A
+        hT : 0ℚ ≤ T
+        hT = mul-nonneg (mul-nonneg (mul-nonneg (mul-nonneg hz hz) (mul-nonneg hp0 (sub-nonneg hp1))) (<⇒≤ hu)) (<⇒≤ hA)
+        4T≥0 : 0ℚ ≤ (T + T) + (T + T)
+        4T≥0 = add-nonneg (add-nonneg hT hT) (add-nonneg hT hT)
+        -- N2² = N1² + 4T, with N1 = Q (2p − 1) and N2 = z · 2s
+        e3 : (z * (s + s)) * (z * (s + s)) ≡ (Q * (p + p - 1ℚ)) * (Q * (p + p - 1ℚ)) + ((T + T) + (T + T))
+        e3 = ≡-trans (solve 2 (λ z s → (z :* (s :+ s)) :* (z :* (s :+ s)) := (z :* z) :* ((s :+ s) :* (s :+ s))) refl z s)
+               (≡-trans (cong (λ g → (z * z) * g) hsq)
+                 (solve 3 (λ z u p →
+                    (z :* z) :* (((p :* (con 1ℚ :- p) :* u :+ p :* (con 1ℚ :- p) :* u) :+ (p :* (con 1ℚ :- p) :* u :+ p :* (con 1ℚ :- p) :* u)) :+ z :* z :* (u :* u))
+                    := ((z :* z :* u) :* (p :+ p :- con 1ℚ)) :* ((z :* z :* u) :* (p :+ p :- con 1ℚ))
+                       :+ (((z :* z :* (p :* (con 1ℚ :- p)) :* u :* (con 1ℚ :+ z :* z :* u)) :+ (z :* z :* (p :* (con 1ℚ :- p)) :* u :* (con 1ℚ :+ z :* z :* u)))
+                          :+ ((z :* z :* (p :* (con 1ℚ :- p)) :* u :* (con 1ℚ :+ z :* z :* u)) :+ (z :* z :* (p :* (con 1ℚ :- p)) :* u :* (con 1ℚ :+ z :* z :* u)))))
+                    refl z u p))
+        hN : (Q * (p + p - 1ℚ)) * (Q * (p + p - 1ℚ)) ≤ (z * (s + s)) * (z * (s + s))
+        hN = ≤-trans (≤-trans (≤-reflexive (sym (+-identityʳ′ n1n1))) (+-monoʳ-≤ n1n1 4T≥0)) (≤-reflexive (sym e3))
+          where n1n1 = (Q * (p + p - 1ℚ)) * (Q * (p + p - 1ℚ))
+                +-identityʳ′ : ∀ q → q + 0ℚ ≡ q
+                +-identityʳ′ q = solve 1 (λ q → q :+ con 0ℚ := q) refl q
+        bounds = sq-bounds (mul-nonneg hz hs2) hN
+        hX : (p - c) + (p - c) ≤ (w * s) + (w * s)
+        hX = *-cancelˡ-≤-pos A {{positive hA}}
+               (≤-trans (≤-reflexive e1) (≤-trans (proj₂ bounds) (≤-reflexive (sym e2))))
+        hY : (- (w * s)) + (- (w * s)) ≤ (p - c) + (p - c)
+        hY = *-cancelˡ-≤-pos A {{positive hA}}
+               (≤-trans (≤-reflexive (≡-trans (solve 3 (λ A w s → A :* ((:- (w :* s)) :+ (:- (w :* s))) := :- (A :* (w :* s :+ w :* s))) refl A w s)
+                                                (cong -_ e2)))
+                 (≤-trans (proj₁ bounds) (≤-reflexive (sym e1))))
+        upper : p ≤ c + w * s
+        upper = ≤-trans (≤-reflexive (solve 2 (λ p c → p := c :+ (p :- c)) refl p c)) (+-monoʳ-≤ c (half-le hX))
+        lower : c - w * s ≤ p
+        lower = ≤-trans (+-monoʳ-≤ c (half-le hY)) (≤-reflexive (solve 2 (λ p c → c :+ (p :- c) := p) refl p c))
+
+  ----------------------------------------------------------------------
+  -- 7c. The Pareto front
+
+  module ParetoFront where
+
+    -- the order of the objective values
+    leN : ℕ → ℕ → Bool
+    leN zero    _       = true
+    leN (suc m) zero    = false
+    leN (suc m) (suc n) = leN m n
+
+    ltN : ℕ → ℕ → Bool
+    ltN _       zero    = false
+    ltN zero    (suc _) = true
+    ltN (suc m) (suc n) = ltN m n
+
+    -- a is no worse than b on every objective (all minimised; vectors of different length are not comparable)
+    leAll : List ℕ → List ℕ → Bool
+    leAll []       []       = true
+    leAll (x ∷ xs) (y ∷ ys) = leN x y ∧ leAll xs ys
+    leAll _        _        = false
+
+    -- a is strictly better than b on at least one objective
+    anyLt : List ℕ → List ℕ → Bool
+    anyLt (x ∷ xs) (y ∷ ys) = ltN x y ∨ anyLt xs ys
+    anyLt _        _        = false
+
+    -- a dominates b: no worse on every objective and strictly better on at least one
+    dominates : List ℕ → List ℕ → Bool
+    dominates a b = leAll a b ∧ anyLt a b
+
+    -- every member satisfies the test
+    allb : {A : Set} → (A → Bool) → List A → Bool
+    allb f []       = true
+    allb f (x ∷ xs) = f x ∧ allb f xs
+
+    undominated : List (List ℕ) → List ℕ → Bool
+    undominated xs x = allb (λ y → not (dominates y x)) xs
+
+    cons-if : {A : Set} → Bool → A → List A → List A
+    cons-if true  y r = y ∷ r
+    cons-if false y r = r
+
+    bfilter : {A : Set} → (A → Bool) → List A → List A
+    bfilter f []       = []
+    bfilter f (x ∷ xs) = cons-if (f x) x (bfilter f xs)
+
+    -- The Pareto front of a pool: its non-dominated members, in pool order.
+    paretoFront : List (List ℕ) → List (List ℕ)
+    paretoFront xs = bfilter (undominated xs) xs
+
+    leN-refl : ∀ n → leN n n ≡ true
+    leN-refl zero    = refl
+    leN-refl (suc n) = leN-refl n
+
+    ltN-irrefl : ∀ n → ltN n n ≡ false
+    ltN-irrefl zero    = refl
+    ltN-irrefl (suc n) = ltN-irrefl n
+
+    -- No vector dominates itself.
+    dominates-irrefl : ∀ a → dominates a a ≡ false
+    dominates-irrefl []       = refl
+    dominates-irrefl (x ∷ xs) rewrite leN-refl x | ltN-irrefl x = dominates-irrefl xs
+
+    cons-if-mem⁻ : ∀ {A : Set} {x : A} b y r → x ∈ cons-if b y r → (x ≡ y × b ≡ true) ⊎ x ∈ r
+    cons-if-mem⁻ true  y r (here p)  = inj₁ (p , refl)
+    cons-if-mem⁻ true  y r (there h) = inj₂ h
+    cons-if-mem⁻ false y r h         = inj₂ h
+
+    cons-if-here : ∀ {A : Set} {x : A} b y r → b ≡ true → x ≡ y → x ∈ cons-if b y r
+    cons-if-here true  y r _ p = here p
+    cons-if-here false y r ()
+
+    cons-if-there : ∀ {A : Set} {x : A} b y r → x ∈ r → x ∈ cons-if b y r
+    cons-if-there true  y r h = there h
+    cons-if-there false y r h = h
+
+    mem-bfilter⁻ : ∀ {A : Set} (f : A → Bool) {x} xs → x ∈ bfilter f xs → x ∈ xs × f x ≡ true
+    mem-bfilter⁻ f []       ()
+    mem-bfilter⁻ f (y ∷ ys) h with cons-if-mem⁻ (f y) y (bfilter f ys) h
+    ... | inj₁ (x≡y , fy) = here x≡y , ≡-trans (cong f x≡y) fy
+    ... | inj₂ h'         = let m , fx = mem-bfilter⁻ f ys h' in there m , fx
+
+    mem-bfilter⁺ : ∀ {A : Set} (f : A → Bool) {x} xs → x ∈ xs → f x ≡ true → x ∈ bfilter f xs
+    mem-bfilter⁺ f (y ∷ ys) (here x≡y) fx = cons-if-here (f y) y (bfilter f ys) (≡-trans (cong f (sym x≡y)) fx) x≡y
+    mem-bfilter⁺ f (y ∷ ys) (there m)  fx = cons-if-there (f y) y (bfilter f ys) (mem-bfilter⁺ f ys m fx)
+
+    and-true : ∀ a b → a ∧ b ≡ true → a ≡ true × b ≡ true
+    and-true true true _ = refl , refl
+
+    not-true : ∀ b → not b ≡ true → b ≡ false
+    not-true false _ = refl
+
+    not-false : ∀ b → b ≡ false → not b ≡ true
+    not-false false _ = refl
+
+    allb-true⇒ : ∀ {A : Set} (f : A → Bool) xs → allb f xs ≡ true → ∀ {y} → y ∈ xs → f y ≡ true
+    allb-true⇒ f (x ∷ xs) h (here y≡x) = ≡-trans (cong f y≡x) (proj₁ (and-true (f x) (allb f xs) h))
+    allb-true⇒ f (x ∷ xs) h (there m)  = allb-true⇒ f xs (proj₂ (and-true (f x) (allb f xs) h)) m
+
+    allb-true⇐ : ∀ {A : Set} (f : A → Bool) xs → (∀ {y} → y ∈ xs → f y ≡ true) → allb f xs ≡ true
+    allb-true⇐ f []       h = refl
+    allb-true⇐ f (x ∷ xs) h =
+      ≡-trans (cong (_∧ allb f xs) (h (here refl))) (allb-true⇐ f xs (λ m → h (there m)))
+
+    -- The front is exactly the non-dominated members of the pool.
+    mem-paretoFront⁻ : ∀ xs {x} → x ∈ paretoFront xs → x ∈ xs × (∀ {y} → y ∈ xs → dominates y x ≡ false)
+    mem-paretoFront⁻ xs {x} h =
+      let m , u = mem-bfilter⁻ (undominated xs) xs h
+      in m , λ {y} my → not-true (dominates y x) (allb-true⇒ (λ y → not (dominates y x)) xs u my)
+
+    mem-paretoFront⁺ : ∀ xs {x} → x ∈ xs → (∀ {y} → y ∈ xs → dominates y x ≡ false) → x ∈ paretoFront xs
+    mem-paretoFront⁺ xs {x} m h =
+      mem-bfilter⁺ (undominated xs) xs m
+        (allb-true⇐ (λ y → not (dominates y x)) xs (λ {y} my → not-false (dominates y x) (h my)))
+
+    -- No member of the front dominates another.
+    pareto-front-antichain : ∀ xs {x y} → x ∈ paretoFront xs → y ∈ paretoFront xs → dominates y x ≡ false
+    pareto-front-antichain xs hx hy = proj₂ (mem-paretoFront⁻ xs hx) (proj₁ (mem-paretoFront⁻ xs hy))
+
+    allb-perm : ∀ {A : Set} (f : A → Bool) {xs ys} → xs ↭ ys → allb f xs ≡ allb f ys
+    allb-perm f ↭-refl         = refl
+    allb-perm f (↭-prep x p)   = cong (f x ∧_) (allb-perm f p)
+    allb-perm f (↭-swap x y p) =
+      ≡-trans (cong (λ r → f x ∧ (f y ∧ r)) (allb-perm f p))
+        (≡-trans (sym (∧-assoc (f x) (f y) _))
+          (≡-trans (cong (_∧ _) (∧-comm (f x) (f y))) (∧-assoc (f y) (f x) _)))
+    allb-perm f (↭-trans p q)  = ≡-trans (allb-perm f p) (allb-perm f q)
+
+    bfilter-cong : ∀ {A : Set} {f g : A → Bool} → (∀ x → f x ≡ g x) → ∀ xs → bfilter f xs ≡ bfilter g xs
+    bfilter-cong h []       = refl
+    bfilter-cong {f = f} {g} h (x ∷ xs) = ≡-trans (cong (λ b → cons-if b x (bfilter f xs)) (h x)) (cong (cons-if (g x) x) (bfilter-cong h xs))
+
+    cons-if-swap : ∀ {A : Set} bx by (x y : A) r → cons-if bx x (cons-if by y r) ↭ cons-if by y (cons-if bx x r)
+    cons-if-swap true  true  x y r = ↭-swap x y ↭-refl
+    cons-if-swap true  false x y r = ↭-refl
+    cons-if-swap false true  x y r = ↭-refl
+    cons-if-swap false false x y r = ↭-refl
+
+    cons-if-prep : ∀ {A : Set} b (x : A) {r r'} → r ↭ r' → cons-if b x r ↭ cons-if b x r'
+    cons-if-prep true  x p = ↭-prep x p
+    cons-if-prep false x p = p
+
+    bfilter-perm : ∀ {A : Set} (f : A → Bool) {xs ys} → xs ↭ ys → bfilter f xs ↭ bfilter f ys
+    bfilter-perm f ↭-refl         = ↭-refl
+    bfilter-perm f (↭-prep x p)   = cons-if-prep (f x) x (bfilter-perm f p)
+    bfilter-perm f (↭-swap x y p) =
+      ↭-trans (cons-if-prep (f x) x (cons-if-prep (f y) y (bfilter-perm f p))) (cons-if-swap (f x) (f y) x y _)
+    bfilter-perm f (↭-trans p q)  = ↭-trans (bfilter-perm f p) (bfilter-perm f q)
+
+    -- A reordering of the pool reorders the front.
+    pareto-front-perm : ∀ {xs ys} → xs ↭ ys → paretoFront xs ↭ paretoFront ys
+    pareto-front-perm {xs} {ys} p =
+      ↭-trans (↭-reflexive (bfilter-cong (λ x → allb-perm (λ y → not (dominates y x)) p) xs))
+              (bfilter-perm (undominated ys) p)
+
+    -- Law 7c: pareto_front returns exactly the non-dominated members, no member dominates another, and the
+    -- front is invariant under permutation of the pool.
+    pareto-front-exact-perm-invariant :
+      (∀ xs {x} → (x ∈ paretoFront xs → x ∈ xs × (∀ {y} → y ∈ xs → dominates y x ≡ false)) ×
+                  (x ∈ xs → (∀ {y} → y ∈ xs → dominates y x ≡ false) → x ∈ paretoFront xs)) ×
+      (∀ xs {x y} → x ∈ paretoFront xs → y ∈ paretoFront xs → dominates y x ≡ false) ×
+      (∀ {xs ys} → xs ↭ ys → paretoFront xs ↭ paretoFront ys)
+    pareto-front-exact-perm-invariant =
+      (λ xs → mem-paretoFront⁻ xs , mem-paretoFront⁺ xs) , pareto-front-antichain , pareto-front-perm

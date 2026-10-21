@@ -4486,6 +4486,66 @@
     "name": "prop_erase_spend_ge_enclosure",
     "file": "Haskell/test/UnfoldTerminationProps.hs"
    }
+  },
+  {
+   "id": "learning_loop.verdict_reducer_order_free",
+   "statement": "the reducer of the verdict ledger keyed by the ucrs instant (the greatest key 3 seq + code + 1 of a cell's rows, 0 for none) gives the same last verdict per cell for every permutation of the rows (Lean, Coq and Agda over a decidable cell type; the Haskell property also compares the reducer with the maximum key of the cell)",
+   "lean": {
+    "name": "UMST.LearningLoop.verdict_reducer_order_free",
+    "file": "Lean/LearningLoopLaws.lean"
+   },
+   "coq": {
+    "name": "verdict_reducer_order_free",
+    "file": "Coq/LearningLoopLaws.v"
+   },
+   "agda": {
+    "name": "verdict-reducer-order-free",
+    "file": "Agda/LearningLoopLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_verdict_reducer_order_free",
+    "file": "Haskell/test/LearningLoopProps.hs"
+   }
+  },
+  {
+   "id": "learning_loop.binomial_enclosure_contains_bound",
+   "statement": "the exact Wilson interval of a binomial share p in [0,1] (u = 1/n, quantile z >= 0, centre (p + z^2 u/2)/(1 + z^2 u), weight z/(1 + z^2 u), s^2 = p(1-p)u + z^2 u^2/4) contains p, and a rational enclosure su of the square root (var <= su^2) gives a computed interval containing the exact one; coverage at 1 - alpha is Cited (Clopper and Pearson, Biometrika 26(4), 1934) and not claimed (Lean and Coq over a linear ordered field and the reals; Agda with denominators cleared and the centre and weight carried with their defining equations; Haskell over exact rationals with an integer-root enclosure)",
+   "lean": {
+    "name": "UMST.LearningLoop.binomial_enclosure_contains_bound",
+    "file": "Lean/LearningLoopLaws.lean"
+   },
+   "coq": {
+    "name": "binomial_enclosure_contains_bound",
+    "file": "Coq/LearningLoopLaws.v"
+   },
+   "agda": {
+    "name": "binomial-enclosure-contains-bound",
+    "file": "Agda/LearningLoopLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_binomial_enclosure_contains_bound",
+    "file": "Haskell/test/LearningLoopProps.hs"
+   }
+  },
+  {
+   "id": "learning_loop.pareto_front_exact_perm_invariant",
+   "statement": "pareto_front (all objectives minimised; a dominates b when no worse everywhere and strictly better somewhere) returns exactly the non-dominated members of the pool, no member of the front dominates another, and a permutation of the pool permutes the front (Haskell also checks that a non-empty pool has a front and that every excluded member is dominated by a front member)",
+   "lean": {
+    "name": "UMST.LearningLoop.pareto_front_exact_perm_invariant",
+    "file": "Lean/LearningLoopLaws.lean"
+   },
+   "coq": {
+    "name": "pareto_front_exact_perm_invariant",
+    "file": "Coq/LearningLoopLaws.v"
+   },
+   "agda": {
+    "name": "pareto-front-exact-perm-invariant",
+    "file": "Agda/LearningLoopLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_pareto_front_exact_perm_invariant",
+    "file": "Haskell/test/LearningLoopProps.hs"
+   }
   }
  ]
 }

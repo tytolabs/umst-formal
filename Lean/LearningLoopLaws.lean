@@ -30,7 +30,13 @@
      up, and bits paid by an erasure obeying the one predicate `SecondLaw` are an honest spend
      (`countedBits_cost`, `verified_bit_costs_landauer`, through `CostOfInformation.honest_spend_of_secondLaw`).
 
-  The numeric laws (3)–(5) are proved over any linear ordered field, so they hold over ℚ, the field the runtime's
+  7. The board statistics of the Live Board: the reducer of the verdict ledger keyed by the ucrs instant gives the
+     same last verdict per cell for every order of the rows (`verdict_reducer_order_free`); the Wilson interval of a
+     binomial share contains the share and a rational enclosure of its square root gives a computed interval
+     containing the exact one (`binomial_enclosure_contains_bound`); `pareto_front` returns exactly the
+     non-dominated members and is invariant under permutation of the pool (`pareto_front_exact_perm_invariant`).
+
+  The numeric laws (3)–(5) and the Wilson law of (7) are proved over any linear ordered field, so they hold over ℚ, the field the runtime's
   exact rationals denote. Zero `axiom`, zero `sorry`.
 -/
 
@@ -452,5 +458,180 @@ theorem verified_bit_costs_landauer (e : Evidence) (hv : e.verified = true) (b :
   have h1 : (1 : ℝ) ≤ c.delta_mi_bits := by rw [hb]; exact_mod_cast hbits
   unfold honest_spend at hh
   nlinarith
+
+
+-- ================================================================
+-- 7. Board statistics: the verdict reducer, the binomial enclosure and the Pareto front
+-- ================================================================
+
+section VerdictReducer
+
+variable {C : Type*} [DecidableEq C]
+
+/-- The ordering key of a verdict row: the ucrs sequence of its instant, then the verdict code
+    (VERIFIED, CORRECTED, REWORK as 0, 1, 2); the key `0` is the empty ledger. -/
+def verdictKey (seq code : ℕ) : ℕ := 3 * seq + code + 1
+
+/-- A later instant has a larger key whatever the verdict codes. -/
+theorem verdictKey_lt_of_seq_lt {s s' a b : ℕ} (ha : a < 3) (h : s < s') :
+    verdictKey s a < verdictKey s' b := by
+  unfold verdictKey; omega
+
+/-- The key determines the instant and the verdict. -/
+theorem verdictKey_inj {s s' a b : ℕ} (ha : a < 3) (hb : b < 3) (h : verdictKey s a = verdictKey s' b) :
+    s = s' ∧ a = b := by
+  unfold verdictKey at h; omega
+
+/-- The last verdict key of a cell: the greatest key among its rows, `0` when it has none
+    (the reducer of the verdict ledger). -/
+def lastKey (c : C) (rows : List (C × ℕ)) : ℕ :=
+  rows.foldr (fun r acc => if r.1 = c then max r.2 acc else acc) 0
+
+/-- **Law 7a**: any reordering of the verdict ledger gives the same last verdict per cell. -/
+theorem verdict_reducer_order_free (c : C) {xs ys : List (C × ℕ)} (h : xs.Perm ys) :
+    lastKey c xs = lastKey c ys := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => simp only [lastKey, List.foldr_cons] at ih ⊢; rw [ih]
+  | swap x y l =>
+    simp only [lastKey, List.foldr_cons]
+    by_cases hx : x.1 = c <;> by_cases hy : y.1 = c <;> simp [hx, hy, max_left_comm]
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+/-- The reducer is the greatest key of the cell: it bounds every row of the cell from above. -/
+theorem le_lastKey (c : C) (xs : List (C × ℕ)) (r : C × ℕ) (hr : r ∈ xs) (hc : r.1 = c) :
+    r.2 ≤ lastKey c xs := by
+  induction xs with
+  | nil => exact absurd hr (List.not_mem_nil _)
+  | cons x xs ih =>
+    simp only [lastKey, List.foldr_cons]
+    rcases List.mem_cons.mp hr with rfl | hr'
+    · simp [hc]
+    · have := ih hr'
+      unfold lastKey at this
+      split_ifs
+      · exact le_max_of_le_right this
+      · exact this
+
+end VerdictReducer
+
+section BinomialEnclosure
+
+variable {α : Type*} [LinearOrderedField α]
+
+/-- The squared half-width of the Wilson interval before scaling, for the share `p`, `u = 1/n` and the
+    quantile `z`: `p(1 − p)u + z²u²/4`. -/
+def wilsonVar (p u z : α) : α := p * (1 - p) * u + z ^ 2 * u ^ 2 / 4
+
+/-- The Wilson centre `(p + z²u/2)/(1 + z²u)`. -/
+def wilsonCentre (p u z : α) : α := (p + z ^ 2 * u / 2) / (1 + z ^ 2 * u)
+
+/-- The Wilson weight `z/(1 + z²u)` of the half-width `√(wilsonVar)`. -/
+def wilsonWeight (u z : α) : α := z / (1 + z ^ 2 * u)
+
+/-- **Law 7b**: for every share `p ∈ [0,1]`, every `u = 1/n > 0` and quantile `z ≥ 0`, the exact Wilson interval
+    `centre ± weight·s` (with `s² = wilsonVar`) contains the share, and any enclosure `su ≥ s` of the square root
+    (`wilsonVar ≤ su²`) gives a computed interval containing the exact one. The coverage of the share at level
+    `1 − α` is not claimed here (Clopper and Pearson, Biometrika 26(4), 1934). -/
+theorem binomial_enclosure_contains_bound {p u z s su : α} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hu : 0 < u)
+    (hz : 0 ≤ z) (hs : 0 ≤ s) (hsq : s * s = wilsonVar p u z) (hsu : 0 ≤ su)
+    (hsuq : wilsonVar p u z ≤ su * su) :
+    s ≤ su ∧
+      wilsonCentre p u z - wilsonWeight u z * su ≤ wilsonCentre p u z - wilsonWeight u z * s ∧
+      wilsonCentre p u z - wilsonWeight u z * s ≤ p ∧
+      p ≤ wilsonCentre p u z + wilsonWeight u z * s ∧
+      wilsonCentre p u z + wilsonWeight u z * s ≤ wilsonCentre p u z + wilsonWeight u z * su := by
+  have hA : 0 < 1 + z ^ 2 * u := by positivity
+  have hw : 0 ≤ wilsonWeight u z := div_nonneg hz hA.le
+  have hss : s ≤ su := by
+    by_contra hlt
+    push_neg at hlt
+    have := mul_self_lt_mul_self hsu hlt
+    linarith
+  have hx : p - wilsonCentre p u z = z ^ 2 * u * (p - 1 / 2) / (1 + z ^ 2 * u) := by
+    unfold wilsonCentre; field_simp; ring
+  have hy : wilsonWeight u z * s = z * s / (1 + z ^ 2 * u) := by
+    unfold wilsonWeight; ring
+  have hnum : (z ^ 2 * u * (p - 1 / 2)) ^ 2 ≤ (z * s) ^ 2 := by
+    have e1 : (z * s) ^ 2 = z ^ 2 * wilsonVar p u z := by rw [← hsq]; ring
+    have e2 : z ^ 2 * wilsonVar p u z - (z ^ 2 * u * (p - 1 / 2)) ^ 2
+        = z ^ 2 * (p * (1 - p)) * u * (1 + z ^ 2 * u) := by unfold wilsonVar; ring
+    have : 0 ≤ z ^ 2 * (p * (1 - p)) * u * (1 + z ^ 2 * u) := by
+      have : 0 ≤ p * (1 - p) := mul_nonneg hp0 (by linarith)
+      positivity
+    nlinarith
+  have hsqle : (p - wilsonCentre p u z) ^ 2 ≤ (wilsonWeight u z * s) ^ 2 := by
+    rw [hx, hy, div_pow, div_pow]
+    exact div_le_div_of_nonneg_right hnum (by positivity)
+  have hb := abs_le_of_sq_le_sq' hsqle (mul_nonneg hw hs)
+  refine ⟨hss, ?_, ?_, ?_, ?_⟩
+  · have := mul_le_mul_of_nonneg_left hss hw; linarith
+  · linarith [hb.2]
+  · linarith [hb.1]
+  · have := mul_le_mul_of_nonneg_left hss hw; linarith
+
+end BinomialEnclosure
+
+section ParetoFront
+
+/-- `a` is no worse than `b` on every objective (all minimised; vectors of different length are not comparable). -/
+def leAll : List ℕ → List ℕ → Bool
+  | [], [] => true
+  | x :: xs, y :: ys => decide (x ≤ y) && leAll xs ys
+  | _, _ => false
+
+/-- `a` is strictly better than `b` on at least one objective. -/
+def anyLt : List ℕ → List ℕ → Bool
+  | x :: xs, y :: ys => decide (x < y) || anyLt xs ys
+  | _, _ => false
+
+/-- `a` dominates `b`: no worse on every objective and strictly better on at least one
+    (umst-algebra `pareto.rs::dominates_keys`). -/
+def dominates (a b : List ℕ) : Bool := leAll a b && anyLt a b
+
+/-- The Pareto front of a pool: its non-dominated members, in pool order
+    (umst-algebra `pareto.rs::pareto_front`). -/
+def paretoFront (xs : List (List ℕ)) : List (List ℕ) :=
+  xs.filter fun x => xs.all fun y => !dominates y x
+
+/-- No vector dominates itself. -/
+theorem dominates_irrefl (a : List ℕ) : dominates a a = false := by
+  induction a with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [dominates, leAll, anyLt, Bool.and_eq_false_iff] at ih ⊢
+    simpa using ih
+
+/-- The front is exactly the non-dominated members of the pool. -/
+theorem mem_paretoFront (xs : List (List ℕ)) (x : List ℕ) :
+    x ∈ paretoFront xs ↔ x ∈ xs ∧ ∀ y ∈ xs, dominates y x = false := by
+  simp [paretoFront, List.mem_filter]
+
+/-- No member of the front dominates another. -/
+theorem paretoFront_antichain (xs : List (List ℕ)) {x y : List ℕ} (hx : x ∈ paretoFront xs)
+    (hy : y ∈ paretoFront xs) : dominates y x = false :=
+  ((mem_paretoFront xs x).mp hx).2 y ((mem_paretoFront xs y).mp hy).1
+
+/-- A reordering of the pool reorders the front. -/
+theorem paretoFront_perm {xs ys : List (List ℕ)} (h : xs.Perm ys) :
+    (paretoFront xs).Perm (paretoFront ys) := by
+  have hp : (fun x => xs.all fun y => !dominates y x) = (fun x => ys.all fun y => !dominates y x) := by
+    funext x
+    rw [Bool.eq_iff_iff]
+    simp only [List.all_eq_true]
+    exact ⟨fun H y hy => H y (h.mem_iff.mpr hy), fun H y hy => H y (h.mem_iff.mp hy)⟩
+  unfold paretoFront
+  rw [hp]
+  exact h.filter _
+
+/-- **Law 7c**: `pareto_front` returns exactly the non-dominated members, no member dominates another, and the
+    front is invariant under permutation of the pool. -/
+theorem pareto_front_exact_perm_invariant :
+    (∀ xs x, x ∈ paretoFront xs ↔ x ∈ xs ∧ ∀ y ∈ xs, dominates y x = false) ∧
+    (∀ xs x y, x ∈ paretoFront xs → y ∈ paretoFront xs → dominates y x = false) ∧
+    (∀ xs ys, xs.Perm ys → (paretoFront xs).Perm (paretoFront ys)) :=
+  ⟨mem_paretoFront, fun xs _ _ hx hy => paretoFront_antichain xs hx hy, fun _ _ h => paretoFront_perm h⟩
+
+end ParetoFront
 
 end UMST.LearningLoop

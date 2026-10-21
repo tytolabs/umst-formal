@@ -20,9 +20,14 @@ module LearningLoopProps
   , prop_apportion_missing_lt
   , prop_countedBits_cost
   , prop_verified_bit_costs_landauer
+  , prop_verdict_reducer_order_free
+  , prop_binomial_enclosure_contains_bound
+  , prop_pareto_front_exact_perm_invariant
   , learningLoopProps
   ) where
 
+import Data.List (sort)
+import Data.Ratio ((%))
 import Test.QuickCheck
 import LearningLoopLaws
 
@@ -188,6 +193,67 @@ prop_verified_bit_costs_landauer = forAll genEvidence $ \e0 -> forAll (choose (1
         energy = fromIntegral bits * landauerBitEnergy kT h + extra
     in countedBits Complete e bits == bits && landauerBitEnergy kT h <= energy
 
+-- | Verdict rows over four cells: the cell and the key of a ucrs instant with a verdict code.
+genVerdictRows :: Gen [(Int, Integer)]
+genVerdictRows = listOf ((,) <$> choose (0, 3) <*> (verdictKey <$> choose (0, 30) <*> choose (0, 2)))
+
+-- | Twin of verdict_reducer_order_free: every reordering of the ledger gives the same last verdict per cell, and
+-- that verdict is the greatest key of the cell (so the file order never decides it).
+prop_verdict_reducer_order_free :: Property
+prop_verdict_reducer_order_free = forAll genVerdictRows $ \rows -> forAll (shuffle rows) $ \ys ->
+  all
+    (\c -> lastKey c rows == lastKey c ys && lastKey c rows == maximum (0 : [k | (c', k) <- rows, c' == c]))
+    [0 .. 3]
+
+-- | The floor of the square root of a natural number.
+isqrt :: Integer -> Integer
+isqrt n = go 0 (n + 1)
+  where
+    go lo hi
+      | hi - lo <= 1 = lo
+      | otherwise = let m = (lo + hi) `div` 2 in if m * m <= n then go m hi else go lo m
+
+-- | Twin of binomial_enclosure_contains_bound: for the share k/n, u = 1/n and a rational quantile z, the square
+-- of the distance of the share from the centre is at most the squared weight times 'wilsonVar' (the share lies in
+-- the exact interval), a rational enclosure [sl, su] of the square root (sl^2 <= var <= su^2) gives a computed
+-- interval containing the share, and it contains the interval of the lower enclosure.
+prop_binomial_enclosure_contains_bound :: Property
+prop_binomial_enclosure_contains_bound =
+  forAll (choose (1, 60)) $ \n -> forAll (choose (0, n)) $ \k -> forAll (choose (0, 12)) $ \a ->
+    forAll (choose (1, 4)) $ \b ->
+      let p = k % n
+          u = 1 % n
+          z = a % b
+          var = wilsonVar p u z
+          c = wilsonCentre p u z
+          w = wilsonWeight u z
+          den = 1000 :: Integer
+          r = isqrt (floor (var * fromInteger (den * den)))
+          sl = r % den
+          su = (r + 1) % den
+          sq x = x * x
+      in sq sl <= var && var <= sq su
+           && sq (p - c) <= sq w * var
+           && c - w * su <= p && p <= c + w * su
+           && c - w * su <= c - w * sl && c + w * sl <= c + w * su
+
+-- | Pools of three-objective keys with many ties.
+genPool :: Gen [[Int]]
+genPool = listOf (vectorOf 3 (choose (0, 3)))
+
+-- | Twin of pareto_front_exact_perm_invariant: the front is exactly the non-dominated members (against dominance
+-- stated by zipWith), no member dominates another, a reordered pool gives the same front, a pool with a member has
+-- a front, and every member outside the front is dominated by a member of it.
+prop_pareto_front_exact_perm_invariant :: Property
+prop_pareto_front_exact_perm_invariant = forAll genPool $ \xs -> forAll (shuffle xs) $ \ys ->
+  let front = paretoFront xs
+      dom a b = and (zipWith (<=) a b) && or (zipWith (<) a b)
+  in front == [x | x <- xs, not (any (`dom` x) xs)]
+       && and [not (dom y x) | x <- front, y <- front]
+       && sort (paretoFront ys) == sort front
+       && (null xs || not (null front))
+       && all (\x -> x `elem` front || any (`dom` x) front) xs
+
 learningLoopProps :: [(String, Property)]
 learningLoopProps =
   [ ("prop_completeLevel_monotone", prop_completeLevel_monotone)
@@ -206,4 +272,7 @@ learningLoopProps =
   , ("prop_apportion_missing_lt", prop_apportion_missing_lt)
   , ("prop_countedBits_cost", prop_countedBits_cost)
   , ("prop_verified_bit_costs_landauer", prop_verified_bit_costs_landauer)
+  , ("prop_verdict_reducer_order_free", prop_verdict_reducer_order_free)
+  , ("prop_binomial_enclosure_contains_bound", prop_binomial_enclosure_contains_bound)
+  , ("prop_pareto_front_exact_perm_invariant", prop_pareto_front_exact_perm_invariant)
   ]

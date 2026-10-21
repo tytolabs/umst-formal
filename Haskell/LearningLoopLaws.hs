@@ -32,6 +32,15 @@ module LearningLoopLaws
   , bumpsPositive
   , countedBits
   , landauerBitEnergy
+  , verdictKey
+  , lastKey
+  , wilsonVar
+  , wilsonCentre
+  , wilsonWeight
+  , leAll
+  , anyLt
+  , dominates
+  , paretoFront
   ) where
 
 -- | A rung of the evidence lattice (outcome.rs OutcomeLevel).
@@ -153,3 +162,45 @@ countedBits s e bits = case levelOf s e of
 -- | The Landauer bit energy k_B T h, with h a rational stand-in for ln 2 (the Agda carriage).
 landauerBitEnergy :: Rational -> Rational -> Rational
 landauerBitEnergy kT h = kT * h
+
+-- | The ordering key of a verdict row: the ucrs sequence of its instant, then the verdict code (VERIFIED,
+-- CORRECTED, REWORK as 0, 1, 2); the key 0 is the empty ledger.
+verdictKey :: Integer -> Integer -> Integer
+verdictKey s a = 3 * s + a + 1
+
+-- | The last verdict key of a cell: the greatest key among its rows, 0 when it has none (the reducer of the
+-- verdict ledger).
+lastKey :: Eq c => c -> [(c, Integer)] -> Integer
+lastKey c = foldr (\(c', k) acc -> if c' == c then max k acc else acc) 0
+
+-- | The squared half-width of the Wilson interval before scaling, for the share p, u = 1/n and the quantile z:
+-- p (1 - p) u + z^2 u^2 / 4.
+wilsonVar :: Rational -> Rational -> Rational -> Rational
+wilsonVar p u z = p * (1 - p) * u + z ^ (2 :: Int) * u ^ (2 :: Int) / 4
+
+-- | The Wilson centre (p + z^2 u / 2) / (1 + z^2 u).
+wilsonCentre :: Rational -> Rational -> Rational -> Rational
+wilsonCentre p u z = (p + z ^ (2 :: Int) * u / 2) / (1 + z ^ (2 :: Int) * u)
+
+-- | The Wilson weight z / (1 + z^2 u) of the half-width, the square root of 'wilsonVar'.
+wilsonWeight :: Rational -> Rational -> Rational
+wilsonWeight u z = z / (1 + z ^ (2 :: Int) * u)
+
+-- | a is no worse than b on every objective (all minimised; vectors of different length are not comparable).
+leAll :: [Int] -> [Int] -> Bool
+leAll [] [] = True
+leAll (x : xs) (y : ys) = x <= y && leAll xs ys
+leAll _ _ = False
+
+-- | a is strictly better than b on at least one objective.
+anyLt :: [Int] -> [Int] -> Bool
+anyLt (x : xs) (y : ys) = x < y || anyLt xs ys
+anyLt _ _ = False
+
+-- | a dominates b: no worse on every objective and strictly better on at least one (umst-algebra pareto.rs).
+dominates :: [Int] -> [Int] -> Bool
+dominates a b = leAll a b && anyLt a b
+
+-- | The Pareto front of a pool: its non-dominated members, in pool order (umst-algebra pareto.rs pareto_front).
+paretoFront :: [[Int]] -> [[Int]]
+paretoFront xs = [x | x <- xs, all (\y -> not (dominates y x)) xs]
