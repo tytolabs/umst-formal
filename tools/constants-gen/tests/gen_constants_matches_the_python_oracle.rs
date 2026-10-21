@@ -31,7 +31,6 @@ struct Tree {
     parity: Option<String>,
     lakefile: Option<String>,
     readme: Option<String>,
-    dir: String,
 }
 
 impl Tree {
@@ -42,20 +41,16 @@ impl Tree {
             parity: read(root, "formal_parity.json"),
             lakefile: read(root, "Lean/lakefile.lean"),
             readme: read(root, "README.md"),
-            dir: root
-                .canonicalize()
-                .expect("root")
-                .file_name()
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default(),
         }
     }
     fn inputs(&self) -> Inputs<'_> {
         Inputs {
             constants_json: &self.constants,
             parity_json: self.parity.as_deref(),
-            lakefile: self.lakefile.as_deref(),
-            dir_name: &self.dir,
+            lakefile: self
+                .lakefile
+                .as_deref()
+                .expect("Lean/lakefile.lean is committed"),
             readme: self.readme.as_deref(),
         }
     }
@@ -435,10 +430,8 @@ fn parity() -> Parity {
         json!({"id": id, "statement": "s", "lean": {"name": format!("T.{id}"), "file": "Lean/T.lean"},
             "coq": lang("pos", "Coq/T.v"), "agda": lang("pos", "Agda/T.agda"), "haskell": lang("prop_pos", "Haskell/test/TProps.hs")})
     };
-    Parity::parse(Some(
-        &json!({"statements": [stmt("pos", false), stmt("leanOnly", true)]}).to_string(),
-    ))
-    .expect("parity parses")
+    Parity::parse(&json!({"statements": [stmt("pos", false), stmt("leanOnly", true)]}).to_string())
+        .expect("parity parses")
 }
 
 fn bound(patch: Value) -> Value {
@@ -709,49 +702,24 @@ fn the_readme_block_is_replaced_and_a_missing_block_is_reported() {
 
 #[test]
 fn the_repository_is_the_lake_package() {
-    assert_eq!(
-        Repo::from_lakefile(Some("import Lake\npackage «umst-formal» where\n"), "copy").name,
-        "umst-formal"
-    );
-    assert_eq!(
-        Repo::from_lakefile(Some("package umst-formal-double-slit\n"), "copy").name,
-        "umst-formal-double-slit"
-    );
-    assert_eq!(Repo::from_lakefile(None, "copy").name, "copy");
+    let cases = [
+        ("import Lake\npackage «umst-formal» where\n", "umst-formal"),
+        (
+            "package umst-formal-double-slit\n",
+            "umst-formal-double-slit",
+        ),
+    ];
+    for (lakefile, expected) in cases {
+        assert_eq!(
+            Repo::from_lakefile(lakefile).expect("a package").name,
+            expected
+        );
+    }
 }
 
 #[test]
 fn the_selftest_finds_a_generator_that_carries_every_stated_uncertainty() {
     assert_eq!(selftest(), Vec::<String>::new());
-}
-
-#[test]
-fn generation_depends_on_the_text_read_and_not_on_the_directory_it_was_read_from() {
-    let tree = Tree::read(&root());
-    let elsewhere = Tree {
-        dir: "a-checkout-under-another-name".into(),
-        constants: tree.constants.clone(),
-        parity: tree.parity.clone(),
-        lakefile: tree.lakefile.clone(),
-        readme: tree.readme.clone(),
-    };
-    assert_eq!(
-        elsewhere.generate(),
-        tree.generate(),
-        "the Lake package names the repository, not the directory"
-    );
-    let no_lakefile = Tree {
-        lakefile: None,
-        ..elsewhere
-    };
-    let renamed = no_lakefile
-        .generate()
-        .expect("a table without a lakefile generates for the directory's name");
-    assert_ne!(
-        Some(renamed.files.len()),
-        tree.generate().ok().map(|g| g.files.len()),
-        "the directory name decides the repository when no lakefile names one"
-    );
 }
 
 // ------------------------------------------------------------------------------------------------- the command

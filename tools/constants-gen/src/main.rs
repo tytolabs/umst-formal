@@ -71,16 +71,12 @@ fn run(mode: &Mode, root: &Path) -> Result<String, Vec<Refusal>> {
     })?;
     let constants = read_required(&root.join("constants/constants.json")).map_err(one)?;
     let parity = read_optional(&root.join("formal_parity.json")).map_err(one)?;
-    let lakefile = read_optional(&root.join("Lean/lakefile.lean")).map_err(one)?;
+    let lakefile = read_required(&root.join("Lean/lakefile.lean")).map_err(one)?;
     let readme = read_optional(&root.join("README.md")).map_err(one)?;
-    let dir_name = root
-        .file_name()
-        .map_or(String::new(), |n| n.to_string_lossy().into_owned());
     let g: Generated = generate(&Inputs {
         constants_json: &constants,
         parity_json: parity.as_deref(),
-        lakefile: lakefile.as_deref(),
-        dir_name: &dir_name,
+        lakefile: &lakefile,
         readme: readme.as_deref(),
     })?;
     let mut existing = HashMap::new();

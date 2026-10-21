@@ -45,17 +45,12 @@ fn generated(root: &Path) -> Result<Generated, Vec<Refusal>> {
     let parity = read(root, "formal_parity.json");
     let lakefile = read(root, "Lean/lakefile.lean");
     let readme = read(root, "README.md");
-    let dir = root
-        .canonicalize()
-        .expect("root")
-        .file_name()
-        .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_default();
     generate(&Inputs {
         constants_json: &constants,
         parity_json: parity.as_deref(),
-        lakefile: lakefile.as_deref(),
-        dir_name: &dir,
+        lakefile: lakefile
+            .as_deref()
+            .expect("Lean/lakefile.lean is committed"),
         readme: readme.as_deref(),
     })
 }

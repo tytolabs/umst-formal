@@ -693,9 +693,11 @@ pub fn scientific(v: &Q, digits: Option<u32>) -> String {
             }
         }
     };
-    let mut cs = text.chars();
-    let first = cs.next().map(String::from).unwrap_or_default();
-    let rest: String = cs.collect();
+    let Some(lead) = text.chars().next() else {
+        return "0".into();
+    };
+    let first = lead.to_string();
+    let rest: String = text.chars().skip(1).collect();
     let mant = if rest.is_empty() {
         first
     } else {
@@ -757,11 +759,12 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
         }
         while let Some(c) = chunks.last() {
             let l = len(c);
-            if cur_len + l <= width {
-                cur_len += l;
-                line.push(chunks.pop().unwrap_or_default());
-            } else {
+            if cur_len + l > width {
                 break;
+            }
+            cur_len += l;
+            if let Some(taken) = chunks.pop() {
+                line.push(taken);
             }
         }
         if chunks.last().is_some_and(|c| len(c) > width) {
@@ -1392,30 +1395,35 @@ pub struct Repo {
 }
 
 impl Repo {
-    /// The package name `package «name»` of `Lean/lakefile.lean`, or the directory name when no lakefile names one,
-    /// so a worktree or a copy under another directory name generates the same files.
-    pub fn from_lakefile(lakefile: Option<&str>, dir_name: &str) -> Repo {
-        let found = lakefile.and_then(|t| {
-            t.lines().find_map(|l| {
-                let rest = l.strip_prefix("package")?;
-                if !rest.starts_with(char::is_whitespace) {
-                    return None;
-                }
-                let rest = rest.trim_start().trim_start_matches('«');
-                let name: String = rest
-                    .chars()
-                    .take_while(|c| is_word(*c) || *c == '-')
-                    .collect();
-                if name.is_empty() {
-                    None
-                } else {
-                    Some(name)
-                }
-            })
+    /// The package name `package «name»` of `Lean/lakefile.lean`, so a worktree or a copy under another directory
+    /// name generates the same files. A lakefile that names no package is refused: the repository is never named
+    /// by the directory it was read from.
+    ///
+    /// # Errors
+    /// [`Refusal::MissingField`] when no line declares a package.
+    pub fn from_lakefile(lakefile: &str) -> Res<Repo> {
+        let found = lakefile.lines().find_map(|l| {
+            let rest = l.strip_prefix("package")?;
+            if !rest.starts_with(char::is_whitespace) {
+                return None;
+            }
+            let rest = rest.trim_start().trim_start_matches('«');
+            let name: String = rest
+                .chars()
+                .take_while(|c| is_word(*c) || *c == '-')
+                .collect();
+            if name.is_empty() {
+                None
+            } else {
+                Some(name)
+            }
         });
-        Repo {
-            name: found.unwrap_or_else(|| dir_name.to_string()),
-        }
+        found
+            .map(|name| Repo { name })
+            .ok_or_else(|| Refusal::MissingField {
+                owner: "Lean/lakefile.lean".into(),
+                field: "package".into(),
+            })
     }
     /// Whether the Lean module lives here.
     pub fn is_home(&self) -> bool {
@@ -1452,22 +1460,33 @@ pub struct Statement {
 pub struct Parity(pub BTreeMap<String, Statement>);
 
 impl Parity {
-    /// Parse `formal_parity.json`; no file is an empty index.
-    pub fn parse(source: Option<&str>) -> Res<Parity> {
-        let Some(source) = source else {
-            return Ok(Parity::default());
-        };
+    /// Parse `formal_parity.json`; a document without a `statements` array is refused.
+    ///
+    /// # Errors
+    /// [`Refusal::NotJson`], [`Refusal::MissingField`] or [`Refusal::WrongType`].
+    pub fn parse(source: &str) -> Res<Parity> {
         let doc: Value = serde_json::from_str(source).map_err(|e| Refusal::NotJson {
             source: "formal_parity.json".into(),
             detail: e.to_string(),
         })?;
         let mut out = BTreeMap::new();
-        let statements = doc
-            .get("statements")
-            .and_then(Value::as_array)
-            .cloned()
-            .unwrap_or_default();
-        for st in &statements {
+        let statements = match doc.get("statements") {
+            Some(Value::Array(a)) => a,
+            Some(_) => {
+                return Err(Refusal::WrongType {
+                    owner: "formal_parity.json".into(),
+                    field: "statements".into(),
+                    expected: "an array",
+                })
+            }
+            None => {
+                return Err(Refusal::MissingField {
+                    owner: "formal_parity.json".into(),
+                    field: "statements".into(),
+                })
+            }
+        };
+        for st in statements {
             let decl = |lang: &str| -> Option<Decl> {
                 let e = st.get(lang)?.as_object()?;
                 if e.is_empty() || e.contains_key("absent") {
@@ -1676,7 +1695,7 @@ fn authority_of(r: &Row) -> Option<&str> {
 }
 
 fn split_colon(s: &str) -> &str {
-    s.split(':').next().unwrap_or(s)
+    s.split_once(':').map_or(s, |(head, _)| head)
 }
 
 fn prod(xs: &[&str]) -> String {
@@ -1768,22 +1787,21 @@ fn lean(t: &Table) -> Res<String> {
     for r in &t.rows {
         let id = &r.id;
         let doc = format!("/-- {}: {} [{}]", r.symbol, r.name, r.unit);
-        let uncertainty_tail = |l: &mut Vec<String>| {
+        let uncertainty_tail = |l: &mut Vec<String>, auth: &str| {
             if let Some(u) = stated(r) {
                 l.pop();
-                let auth = authority_of(r).unwrap_or("");
                 push!(l; format!("/-- Standard uncertainty of {} ({auth}). -/", r.symbol), format!("def {id}Uncertainty : ℚ := {}", lean_q(u)), "");
             }
         };
         match &r.kind {
             Kind::Cited { authority, value } => {
                 push!(l; format!("{doc}; cited: {}. -/", split_colon(t.authority_text(authority))), format!("def {id} : ℚ := {}", lean_q(value)), "");
-                uncertainty_tail(&mut l);
+                uncertainty_tail(&mut l, authority);
             }
             Kind::Definition { authority, value } => {
                 push!(l; format!("{doc}; definition (convention): {}. -/", split_colon(t.authority_text(authority))),
                     format!("def {id} : ℚ := {}", lean_q(value)), "");
-                uncertainty_tail(&mut l);
+                uncertainty_tail(&mut l, authority);
             }
             Kind::Measured { authority, value } => {
                 let u = stated(r)
@@ -1809,7 +1827,10 @@ fn lean(t: &Table) -> Res<String> {
                 let mut deps: Vec<&str> = vec![];
                 let mut todo: Vec<&str> = vec![id.as_str()];
                 while let Some(x) = todo.pop() {
-                    for tok in scan(formulas.get(x).copied().unwrap_or(""), false, "") {
+                    let Some(text) = formulas.get(x).copied() else {
+                        continue;
+                    };
+                    for tok in scan(text, false, "") {
                         if let Tok::Ident(n) = tok {
                             if formulas.contains_key(n) && !deps.contains(&n) {
                                 deps.push(n);
@@ -2175,7 +2196,10 @@ fn rust(t: &Table, repo: &Repo, parity: &Parity) -> Res<String> {
                 format!("derived: {}", formula.text)
             }
             Kind::Policy { reason, .. } => format!("policy: {reason}"),
-            k => format!("{} ({})", k.status_label(), authority_of(r).unwrap_or("")),
+            k @ (Kind::Cited { authority, .. }
+            | Kind::Definition { authority, .. }
+            | Kind::Measured { authority, .. }) => format!("{} ({authority})", k.status_label()),
+            Kind::Derived { formula, .. } => format!("derived: {}", formula.text),
         };
         push!(l; format!("/// {}: {} [{}]; {how}.", r.symbol, r.name, r.unit),
             format!("pub const {}: f64 = {};", rust_name(&r.id), rust_f64(&r.id, v)?), "");
@@ -2672,10 +2696,11 @@ fn haskell_bound_props(t: &Table, repo: &Repo, parity: &Parity) -> Res<String> {
 
 /// Whether a row is exact by its authority: a convention or an authority whose text says exact by definition.
 fn exact_by_definition(t: &Table, r: &Row) -> bool {
-    let text = authority_of(r).map_or(String::new(), |a| t.authority_text(a).to_lowercase());
     matches!(r.kind, Kind::Definition { .. })
-        || text.contains("exact by definition")
-        || text.contains("exact by convention")
+        || authority_of(r).is_some_and(|a| {
+            let text = t.authority_text(a).to_lowercase();
+            text.contains("exact by definition") || text.contains("exact by convention")
+        })
 }
 
 /// The constants table of the README for one repository's fibre.
@@ -2733,15 +2758,16 @@ pub fn readme_table(t: &Table, repo: &Repo) -> Res<String> {
                 ),
                 format!("`{}_in_range`", r.id),
             ),
-            k => {
-                let a = authority_of(r).unwrap_or("").to_string();
-                used.insert(a.clone());
+            k @ (Kind::Cited { authority, .. }
+            | Kind::Definition { authority, .. }
+            | Kind::Measured { authority, .. }) => {
+                used.insert(authority.clone());
                 let proof = match k {
                     Kind::Cited { .. } => "a definition (cited)",
                     Kind::Definition { .. } => "a definition (convention)",
                     _ => "a definition with its uncertainty (cited)",
                 };
-                (a, proof.to_string())
+                (authority.clone(), proof.to_string())
             }
         };
         rows.push(format!(
@@ -2831,8 +2857,7 @@ pub fn readme_update(readme: &str, body: &str) -> ReadmeState {
 pub struct Inputs<'a> {
     pub constants_json: &'a str,
     pub parity_json: Option<&'a str>,
-    pub lakefile: Option<&'a str>,
-    pub dir_name: &'a str,
+    pub lakefile: &'a str,
     pub readme: Option<&'a str>,
 }
 
@@ -2904,11 +2929,17 @@ pub fn outputs(
 /// manifest and the lakefile: the oracle layer of the generator.
 pub fn generate_oracle_layer(i: &Inputs<'_>) -> Result<Generated, Vec<Refusal>> {
     let table = Table::parse(i.constants_json)?;
-    let repo = Repo::from_lakefile(i.lakefile, i.dir_name);
+    let repo = one(Repo::from_lakefile(i.lakefile))?;
     let parity = if table.bound_rows(&repo).is_empty() {
         Parity::default()
     } else {
-        one(Parity::parse(i.parity_json))?
+        let source = i.parity_json.ok_or_else(|| {
+            vec![Refusal::MissingField {
+                owner: "inputs".into(),
+                field: "formal_parity.json".into(),
+            }]
+        })?;
+        one(Parity::parse(source))?
     };
     let files = outputs(&table, &repo, &parity)?;
     let block = one(readme_table(&table, &repo))?;
@@ -2924,7 +2955,7 @@ pub fn generate_oracle_layer(i: &Inputs<'_>) -> Result<Generated, Vec<Refusal>> 
 /// the crate root of constants-rs).
 pub fn generate(i: &Inputs<'_>) -> Result<Generated, Vec<Refusal>> {
     let mut g = generate_oracle_layer(i)?;
-    if !Repo::from_lakefile(i.lakefile, i.dir_name).is_home() {
+    if !one(Repo::from_lakefile(i.lakefile))?.is_home() {
         return Ok(g);
     }
     let root = g
@@ -3294,20 +3325,16 @@ pub fn selftest() -> Vec<String> {
     }
     match readme_table(&parsed, &repo) {
         Ok(md) => {
-            let line = |sym: &str| {
-                md.lines()
-                    .find(|l| l.starts_with(&format!("| {sym} |")))
-                    .unwrap_or("")
-                    .to_string()
-            };
-            if !line("withSpread").contains('±') {
+            let line = |sym: &str| md.lines().find(|l| l.starts_with(&format!("| {sym} |")));
+            if !line("withSpread").is_some_and(|l| l.contains('±')) {
                 fails.push("README: withSpread prints no uncertainty".into());
             }
-            let without = line("withoutSpread");
-            if !without.contains("uncertainty not stated") || without.contains("(exact)") {
+            if !line("withoutSpread")
+                .is_some_and(|l| l.contains("uncertainty not stated") && !l.contains("(exact)"))
+            {
                 fails.push("README: withoutSpread is not 'uncertainty not stated'".into());
             }
-            if !line("definingValue").contains("(exact)") {
+            if !line("definingValue").is_some_and(|l| l.contains("(exact)")) {
                 fails.push("README: a defining constant lost (exact)".into());
             }
         }
