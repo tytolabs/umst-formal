@@ -593,6 +593,12 @@ fn an_endpoint_rounds_into_its_interval() {
 
 #[test]
 fn doubles_print_as_the_oracle_prints_them() {
+    for unprintable in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+        assert!(
+            matches!(f64_text(unprintable), Err(Refusal::NotRepresentable { .. })),
+            "{unprintable}"
+        );
+    }
     for (x, text) in [
         (6.62607015e-34, "6.62607015e-34"),
         (1.0, "1.0"),
@@ -605,7 +611,7 @@ fn doubles_print_as_the_oracle_prints_them() {
         (-2.5e-7, "-2.5e-7"),
         (0.0, "0.0"),
     ] {
-        assert_eq!(f64_text(x), text);
+        assert_eq!(f64_text(x).expect("finite"), text);
         assert_eq!(text.parse::<f64>().expect("parses"), x);
     }
 }

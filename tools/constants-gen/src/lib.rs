@@ -547,17 +547,20 @@ pub fn to_f64(owner: &str, v: &Q) -> Res<f64> {
 }
 
 /// Python's `repr(float)`, with the exponent written as Rust writes it (`e16`, `e-6`) and a `.0` after an integer.
-pub fn f64_text(x: f64) -> String {
+pub fn f64_text(x: f64) -> Res<String> {
+    let unprintable = || Refusal::NotRepresentable {
+        owner: "f64_text".to_string(),
+    };
     if x == 0.0 {
-        return if x.is_sign_negative() {
+        return Ok(if x.is_sign_negative() {
             "-0.0".into()
         } else {
             "0.0".into()
-        };
+        });
     }
     let s = format!("{x:e}");
-    let (mant, exp) = s.split_once('e').unwrap_or((&s, "0"));
-    let exp: i32 = exp.parse().unwrap_or(0);
+    let (mant, exp) = s.split_once('e').ok_or_else(unprintable)?;
+    let exp: i32 = exp.parse().map_err(|_| unprintable())?;
     let neg = mant.starts_with('-');
     let digits: String = mant.chars().filter(|c| c.is_ascii_digit()).collect();
     let decpt = exp + 1;
@@ -583,15 +586,11 @@ pub fn f64_text(x: f64) -> String {
             &digits[decpt as usize..]
         )
     };
-    if neg {
-        format!("-{body}")
-    } else {
-        body
-    }
+    Ok(if neg { format!("-{body}") } else { body })
 }
 
 fn rust_f64(owner: &str, v: &Q) -> Res<String> {
-    Ok(f64_text(to_f64(owner, v)?))
+    f64_text(to_f64(owner, v)?)
 }
 
 /// The endpoint's `f64` rounded into the interval: up for a lower endpoint, down for an upper one.
@@ -2076,10 +2075,10 @@ fn haskell(t: &Table) -> Res<String> {
 
 fn rust_bound_endpoint(owner: &str, e: Option<&Endpoint>, lower: bool) -> Res<String> {
     let Some(e) = e else { return Ok("None".into()) };
-    let x = rounded_into(owner, &e.at, lower)?;
+    let x = f64_text(rounded_into(owner, &e.at, lower)?)?;
     Ok(format!(
         "Some(Endpoint {{\n        at: {},\n        exact_num: \"{}\",\n        exact_den: \"{}\",\n        strict: {},\n    }})",
-        f64_text(x),
+        x,
         e.at.numer(),
         e.at.denom(),
         e.strict
