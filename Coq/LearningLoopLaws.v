@@ -433,6 +433,23 @@ Proof.
     destruct (C_eq_dec (fst x) c); lia.
 Qed.
 
+(** A fold from any starting key is the greater of that key and the reducer of the rows. *)
+Lemma lastKey_acc (c : C) (a : nat) (xs : list (C * nat)) :
+  fold_right (fun r acc => if C_eq_dec (fst r) c then Nat.max (snd r) acc else acc) a xs
+  = Nat.max a (lastKey c xs).
+Proof.
+  induction xs as [| x xs IH]; unfold lastKey in *; simpl in *.
+  - lia.
+  - rewrite IH. destruct (C_eq_dec (fst x) c); lia.
+Qed.
+
+(** Law 7c: reading the whole verdict ledger a second time leaves the last verdict of every cell unchanged. *)
+Theorem verdict_reducer_replay_idempotent (c : C) (xs : list (C * nat)) :
+  lastKey c (xs ++ xs) = lastKey c xs.
+Proof.
+  unfold lastKey at 1. rewrite fold_right_app. rewrite lastKey_acc. unfold lastKey. lia.
+Qed.
+
 End VerdictReducer.
 
 Section BinomialEnclosure.

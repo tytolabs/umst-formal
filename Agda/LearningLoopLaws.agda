@@ -29,7 +29,7 @@ module LearningLoopLaws where
 open import Data.Bool using (Bool; true; false)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.List using (List; []; _∷_; _++_; foldl; foldr)
-open import Data.List.Properties using (foldl-++)
+open import Data.List.Properties using (foldl-++; foldr-++)
 open import Data.List.Relation.Binary.Permutation.Propositional using (_↭_)
   renaming (refl to ↭-refl; prep to ↭-prep; swap to ↭-swap; trans to ↭-trans)
 open import Data.List.Relation.Unary.All using (All; []; _∷_)
@@ -592,6 +592,25 @@ module BoardStatistics where
         (pick-swap (proj₁ x ≟ c) (proj₁ y ≟ c) (proj₂ x) (proj₂ y) _)
     verdict-reducer-order-free c (↭-trans p q) =
       ≡-trans (verdict-reducer-order-free c p) (verdict-reducer-order-free c q)
+
+    -- Folding a decision into a bound with another key commutes with the greater of the two.
+    pick-max : ∀ {P : Set} (d : Dec P) k a l → pick d k (a ℕ.⊔ l) ≡ a ℕ.⊔ pick d k l
+    pick-max (yes _) k a l =
+      ≡-trans (sym (ℕP.⊔-assoc k a l)) (≡-trans (cong (ℕ._⊔ l) (ℕP.⊔-comm k a)) (ℕP.⊔-assoc a k l))
+    pick-max (no _)  k a l = refl
+
+    -- A fold from any starting key is the greater of that key and the reducer of the rows.
+    lastKey-acc : ∀ c a xs → foldr (λ r acc → pick (proj₁ r ≟ c) (proj₂ r) acc) a xs ≡ a ℕ.⊔ lastKey c xs
+    lastKey-acc c a [] = sym (ℕP.⊔-identityʳ a)
+    lastKey-acc c a (x ∷ xs) =
+      ≡-trans (cong (pick (proj₁ x ≟ c) (proj₂ x)) (lastKey-acc c a xs))
+              (pick-max (proj₁ x ≟ c) (proj₂ x) a (lastKey c xs))
+
+    -- Law 7c: reading the whole verdict ledger a second time leaves the last verdict of every cell unchanged.
+    verdict-reducer-replay-idempotent : ∀ c xs → lastKey c (xs ++ xs) ≡ lastKey c xs
+    verdict-reducer-replay-idempotent c xs =
+      ≡-trans (foldr-++ (λ r acc → pick (proj₁ r ≟ c) (proj₂ r) acc) 0 xs xs)
+        (≡-trans (lastKey-acc c (lastKey c xs) xs) (ℕP.⊔-idem (lastKey c xs)))
 
   ----------------------------------------------------------------------
   -- 7b. The Wilson enclosure of a binomial share (denominators cleared)

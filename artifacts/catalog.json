@@ -3649,7 +3649,7 @@
     },
     {
       "path": "LearningLoopLaws.lean",
-      "content_sha256": "b9c85bfaaff6600b40757c6c6e68e3e03dae167869c057eeeb1d996673a90b2e",
+      "content_sha256": "92b4a6548700a87829a42cc559f87eb1493a9d7d5eb076db899f0e68a8533ea6",
       "declarations": {
         "inductive": [
           "Level",
@@ -3725,6 +3725,9 @@
           "verdictKey_inj",
           "verdict_reducer_order_free",
           "le_lastKey",
+          "lastKey_acc",
+          "lastKey_append",
+          "verdict_reducer_replay_idempotent",
           "binomial_enclosure_contains_bound",
           "dominates_irrefl",
           "mem_paretoFront",
@@ -10391,5 +10394,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "26a5d426176a1ab755abdc44f4e526eb8835573fd47708223adcfee8a2dd0ec6"
+  "digest": "3d3a2f68751169e9a9c71d78516fb58cef3fd2554fae914d6a16de4ac8bee8f5"
 }

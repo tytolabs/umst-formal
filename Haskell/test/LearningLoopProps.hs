@@ -21,6 +21,7 @@ module LearningLoopProps
   , prop_countedBits_cost
   , prop_verified_bit_costs_landauer
   , prop_verdict_reducer_order_free
+  , prop_verdict_reducer_replay_idempotent
   , prop_binomial_enclosure_contains_bound
   , prop_pareto_front_exact_perm_invariant
   , learningLoopProps
@@ -211,6 +212,12 @@ prop_verdict_reducer_order_free = forAll genVerdictRows $ \rows -> forAll (shuff
     )
     [0 .. 3]
 
+-- | Twin of verdict_reducer_replay_idempotent: reading the whole ledger a second time, as after an appended file is
+-- re-read, leaves the last verdict of every cell unchanged.
+prop_verdict_reducer_replay_idempotent :: Property
+prop_verdict_reducer_replay_idempotent = forAll genVerdictRows $ \rows ->
+  all (\c -> lastKey c (rows ++ rows) == lastKey c rows) [0 .. 3]
+
 -- | The floor of the square root of a natural number.
 isqrt :: Integer -> Integer
 isqrt n = go 0 (n + 1)
@@ -279,6 +286,7 @@ learningLoopProps =
   , ("prop_countedBits_cost", prop_countedBits_cost)
   , ("prop_verified_bit_costs_landauer", prop_verified_bit_costs_landauer)
   , ("prop_verdict_reducer_order_free", prop_verdict_reducer_order_free)
+  , ("prop_verdict_reducer_replay_idempotent", prop_verdict_reducer_replay_idempotent)
   , ("prop_binomial_enclosure_contains_bound", prop_binomial_enclosure_contains_bound)
   , ("prop_pareto_front_exact_perm_invariant", prop_pareto_front_exact_perm_invariant)
   ]

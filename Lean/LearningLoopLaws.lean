@@ -513,6 +513,28 @@ theorem le_lastKey (c : C) (xs : List (C × ℕ)) (r : C × ℕ) (hr : r ∈ xs)
       · exact le_max_of_le_right this
       · exact this
 
+/-- A fold from any starting key is the greater of that key and the reducer of the rows. -/
+theorem lastKey_acc (c : C) (a : ℕ) (xs : List (C × ℕ)) :
+    xs.foldr (fun r acc => if r.1 = c then max r.2 acc else acc) a = max a (lastKey c xs) := by
+  induction xs with
+  | nil => simp [lastKey]
+  | cons x xs ih =>
+    simp only [lastKey, List.foldr_cons] at ih ⊢
+    rw [ih]
+    by_cases hx : x.1 = c <;> simp [hx, max_left_comm]
+
+/-- The reducer of two ledgers laid end to end is the greater of the two reducers. -/
+theorem lastKey_append (c : C) (xs ys : List (C × ℕ)) :
+    lastKey c (xs ++ ys) = max (lastKey c ys) (lastKey c xs) := by
+  unfold lastKey
+  rw [List.foldr_append]
+  exact lastKey_acc c _ xs
+
+/-- **Law 7c**: reading the whole verdict ledger a second time leaves the last verdict of every cell unchanged. -/
+theorem verdict_reducer_replay_idempotent (c : C) (xs : List (C × ℕ)) :
+    lastKey c (xs ++ xs) = lastKey c xs := by
+  rw [lastKey_append, max_self]
+
 end VerdictReducer
 
 section BinomialEnclosure

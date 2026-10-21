@@ -4508,6 +4508,26 @@
    }
   },
   {
+   "id": "learning_loop.verdict_reducer_replay_idempotent",
+   "statement": "the reducer of the verdict ledger keyed by the ucrs instant gives, for every cell, the same last verdict on a ledger read twice in succession as on the ledger read once (Lean, Coq and Agda over a decidable cell type; the Haskell property checks the four cells of its generator)",
+   "lean": {
+    "name": "UMST.LearningLoop.verdict_reducer_replay_idempotent",
+    "file": "Lean/LearningLoopLaws.lean"
+   },
+   "coq": {
+    "name": "verdict_reducer_replay_idempotent",
+    "file": "Coq/LearningLoopLaws.v"
+   },
+   "agda": {
+    "name": "verdict-reducer-replay-idempotent",
+    "file": "Agda/LearningLoopLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_verdict_reducer_replay_idempotent",
+    "file": "Haskell/test/LearningLoopProps.hs"
+   }
+  },
+  {
    "id": "learning_loop.binomial_enclosure_contains_bound",
    "statement": "the exact Wilson interval of a binomial share p in [0,1] (u = 1/n, quantile z >= 0, centre (p + z^2 u/2)/(1 + z^2 u), weight z/(1 + z^2 u), s^2 = p(1-p)u + z^2 u^2/4) contains p, and a rational enclosure su of the square root (var <= su^2) gives a computed interval containing the exact one; coverage at 1 - alpha is Cited (Clopper and Pearson, Biometrika 26(4), 1934) and not claimed (Lean and Coq over a linear ordered field and the reals; Agda with denominators cleared and the centre and weight carried with their defining equations; Haskell over exact rationals with an integer-root enclosure)",
    "lean": {
