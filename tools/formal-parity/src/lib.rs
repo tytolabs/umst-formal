@@ -34,6 +34,8 @@ use std::fmt;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+pub mod require;
+
 /// The four proof languages of a statement, in the order the checker visits them.
 pub const LANGUAGES: [&str; 4] = ["lean", "coq", "agda", "haskell"];
 
@@ -388,7 +390,7 @@ pub fn declared(lang: &str, name: &str, text: &str) -> bool {
     declaration_pattern(lang, short).is_some_and(|r| r.is_match(text))
 }
 
-fn entry_of(statement: &Value, lang: &str) -> Result<Entry, ParityFault> {
+pub(crate) fn entry_of(statement: &Value, lang: &str) -> Result<Entry, ParityFault> {
     let malformed = |detail: String| ParityFault::Malformed { detail };
     match statement.get(lang) {
         None | Some(Value::Null) => Ok(Entry::Missing),
@@ -1578,7 +1580,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -1610,6 +1612,30 @@ fn take_flag(args: &[String], flag: &str) -> Result<(Option<String>, Vec<String>
     Ok((value, rest))
 }
 
+/// The ids following `flag` up to the next flag, and `args` without the flag and its ids. `Err` when the flag has
+/// no id.
+fn take_list(args: &[String], flag: &str) -> Result<(Option<Vec<String>>, Vec<String>), CommandRefusal> {
+    let Some(at) = args.iter().position(|a| a == flag) else {
+        return Ok((None, args.to_vec()));
+    };
+    let ids: Vec<String> = args[at + 1..]
+        .iter()
+        .take_while(|a| !a.starts_with("--"))
+        .cloned()
+        .collect();
+    if ids.is_empty() {
+        return Err(CommandRefusal::Usage(format!(
+            "{flag} needs at least one row id; {USAGE}"
+        )));
+    }
+    let rest = args[..at]
+        .iter()
+        .chain(args[at + 1 + ids.len()..].iter())
+        .cloned()
+        .collect();
+    Ok((Some(ids), rest))
+}
+
 fn take_switch(args: &[String], flag: &str) -> (bool, Vec<String>) {
     (
         args.iter().any(|a| a == flag),
@@ -1624,7 +1650,8 @@ fn parity_path(positional: &[String], cwd: &Path) -> PathBuf {
 }
 
 fn run_parity(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
-    let (summary, positional) = take_switch(args, "--summary");
+    let (required, args) = take_list(args, "--require")?;
+    let (summary, positional) = take_switch(&args, "--summary");
     let path = parity_path(&positional, cwd);
     let doc = read_json(&path)?;
     let root = path.parent().map_or_else(|| cwd.to_path_buf(), Path::to_path_buf);
@@ -1640,9 +1667,11 @@ fn run_parity(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefus
             if summary || report.faults.is_empty() {
                 stdout = format!("{}\n", report.summary());
             }
-            let stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
+            let missing = required.map_or_else(Vec::new, |ids| require::require_rows(&doc, &ids));
+            let mut stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
+            stderr.extend(missing.iter().map(|f| format!("FAIL: {f}\n")));
             Ok(CommandOutput {
-                code: i32::from(!report.faults.is_empty()),
+                code: i32::from(!(report.faults.is_empty() && missing.is_empty())),
                 stdout,
                 stderr,
             })
@@ -1981,7 +2010,7 @@ pub fn run(args: &[String], cwd: &Path) -> CommandOutput {
             workflow_texts(&dir)
                 .map(|t| CommandOutput::ok(docs_lint_steps(&t).into_iter().map(|l| format!("{l}\n")).collect()))
         }
-        Some(flag) if flag.starts_with("--") && flag != "--summary" => {
+        Some(flag) if flag.starts_with("--") && flag != "--summary" && flag != "--require" => {
             Err(CommandRefusal::Usage(format!("unknown flag {flag}; {USAGE}")))
         }
         _ => run_parity(args, cwd),
