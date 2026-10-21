@@ -108,11 +108,18 @@ fn the_rust_sum_has_exactly_the_charter_forms_and_the_value_of_a_bound_is_cited_
         .expect("the Evidence enum");
     let variants: Vec<&str> = body
         .lines()
-        .filter(|l| l.starts_with("    ") && !l.trim_start().starts_with("///"))
+        .filter(|l| {
+            l.starts_with("    ")
+                && !l.starts_with("     ")
+                && !l.trim_start().starts_with("///")
+                && l.trim() != "},"
+        })
         .map(|l| l.trim().split([' ', ',', '{']).next().unwrap_or(""))
         .collect();
     assert_eq!(variants, CHARTER_FORMS.to_vec());
-    assert!(rs.contains("Bounded { row: ParityRowId, value: BoundedValue }"));
+    assert!(
+        rs.contains("Bounded {\n        row: ParityRowId,\n        value: BoundedValue,\n    },")
+    );
     assert!(rs.contains("Measured { stamp_digest: StampDigest }"));
     assert!(rs.contains("Absent { follow_up: FollowUp }"));
     assert!(rs.contains("Derived { row: ParityRowId }"));
@@ -199,6 +206,33 @@ fn the_generated_rust_sum_compiles() {
     assert!(
         out.status.success(),
         "the generated evidence.rs does not compile: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+#[test]
+fn the_generated_rust_files_pass_rustfmt_check() {
+    let g = generated(&root()).expect("generates");
+    let src = Path::new(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("evidence-fmt-{}", std::process::id()))
+        .join("src");
+    std::fs::create_dir_all(&src).expect("scratch dir");
+    for (path, name) in [
+        ("constants-rs/src/evidence.rs", "evidence.rs"),
+        ("constants-rs/src/lib.rs", "lib.rs"),
+    ] {
+        std::fs::write(src.join(name), file(&g, path)).expect("write");
+    }
+    // the crate root declares the module, so rustfmt reads both files
+    let out = Command::new(std::env::var("RUSTFMT").unwrap_or_else(|_| "rustfmt".into()))
+        .args(["--check", "--edition", "2021"])
+        .arg(src.join("lib.rs"))
+        .output()
+        .expect("rustfmt runs");
+    assert!(
+        out.status.success(),
+        "the generated crate is not rustfmt-clean:\n{}{}",
+        String::from_utf8_lossy(&out.stdout),
         String::from_utf8_lossy(&out.stderr)
     );
 }

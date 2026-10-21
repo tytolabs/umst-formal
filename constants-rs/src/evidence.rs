@@ -108,7 +108,10 @@ pub enum Evidence {
     /// A theorem whose statement carries a SecondLaw case fixes the value.
     Derived { row: ParityRowId },
     /// A SecondLaw theorem bounds the value; the value itself is cited or measured.
-    Bounded { row: ParityRowId, value: BoundedValue },
+    Bounded {
+        row: ParityRowId,
+        value: BoundedValue,
+    },
     /// A receipt measured inside the ecosystem.
     Measured { stamp_digest: StampDigest },
     /// A fact from a named source.
