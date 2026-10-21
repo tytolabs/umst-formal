@@ -427,10 +427,6 @@ pub struct Table {
 }
 
 impl Table {
-    /// The exact value of a row.
-    pub fn value(&self, id: &str) -> Option<&Q> {
-        self.values.get(id)
-    }
     fn exact(&self, r: &Row) -> Res<&Q> {
         self.values
             .get(&r.id)
