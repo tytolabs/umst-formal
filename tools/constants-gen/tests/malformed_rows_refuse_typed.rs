@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 // SPDX-License-Identifier: Apache-2.0
-//! A missing or malformed input of the constants generator is a typed refusal that names it, never a default: a
-//! lakefile that names no package, a bounds table without `formal_parity.json`, a parity document without its
-//! `statements`.
+//! Malformed rows refuse typed: a missing or malformed input of the constants generator is a typed refusal that names
+//! it, never a default. The inputs here are a lakefile that names no package, a bounds table without
+//! `formal_parity.json`, and a parity document without its `statements`.
 
 use constants_gen::{generate, Inputs, Parity, Refusal, Repo};
 use std::path::{Path, PathBuf};
