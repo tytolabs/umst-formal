@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 # SPDX-License-Identifier: MIT
+# Superseded by CONSTANTS-GENERATOR-IN-RUST: tools/constants-gen of umst-formal emits these files; this script stays a frozen differential oracle for the files both emit.
 """Generate the constants modules and README tables from constants/constants.json (one source, four languages).
 
 Byte-identical in umst-formal and umst-formal-double-slit, and so is constants/constants.json

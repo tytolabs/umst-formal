@@ -41,6 +41,24 @@ if ! cmp -s "$STATS_A" "$STATS_B"; then
   exit 1
 fi
 
+# The generated constants (Lean, Coq, Agda, Haskell and Rust forms, the evidence sum and the README table) are current
+# against constants/constants.json: the Rust generator of umst-formal checks this repository's tree (CONSTANTS-
+# GENERATOR-IN-RUST); the frozen gen_constants.py stays an oracle only for the files both emit.
+FORMAL_DIR="$ROOT"
+if [[ "$(basename "$ROOT")" == umst-formal-double-slit ]]; then FORMAL_DIR="$SIBLING"; fi
+if [[ ! -f "$FORMAL_DIR/tools/constants-gen/Cargo.toml" ]]; then
+  echo "FAIL: tools/constants-gen not found in $FORMAL_DIR" >&2
+  exit 1
+fi
+if ! command -v cargo >/dev/null 2>&1; then
+  echo "FAIL: cargo not found; constants-gen --check cannot run" >&2
+  exit 1
+fi
+if ! cargo run --offline --locked -q --manifest-path "$FORMAL_DIR/Cargo.toml" -p constants-gen -- --check --root "$ROOT"; then
+  echo "FAIL: generated constants differ from constants/constants.json (run constants-gen --write --root $ROOT)" >&2
+  exit 1
+fi
+
 for f in "${SHARED_FILES[@]}"; do
   if ! cmp -s "$ROOT/$f" "$SIBLING/$f"; then
     echo "FAIL: $f differs from the sibling's copy (shared single source)" >&2
