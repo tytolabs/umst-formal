@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 // SPDX-License-Identifier: Apache-2.0
-//! The generator emits the evidence sum of the charter's six forms, with the Definition split, in Rust, Lean, Coq,
+//! The sum emitted by the generator is the evidence sum of the charter's six forms, with the Definition split, in Rust, Lean, Coq,
 //! Agda and Haskell: seven constructors in each, the compile-fail doctest for a derived form without its row, and the
 //! module declaration in the crate root of constants-rs. The sibling repository, which holds no Lean module, gets none.
 
-use constants_gen::{generate, Generated, Inputs, Refusal, EVIDENCE_CONSTRUCTORS, EVIDENCE_PATHS};
+use constants_gen::{generate, Generated, Inputs, Refusal};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -14,6 +14,26 @@ fn root() -> PathBuf {
         Err(_) => Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."),
     }
 }
+
+/// The charter's six forms with the Definition split from Cited (section 3), in the order the sum declares them.
+const CHARTER_FORMS: [&str; 7] = [
+    "Derived",
+    "Bounded",
+    "Measured",
+    "Cited",
+    "Policy",
+    "Definition",
+    "Absent",
+];
+
+/// Where the sum is written, by language.
+const EVIDENCE_FILES: [&str; 5] = [
+    "constants-rs/src/evidence.rs",
+    "Lean/Constants/Evidence.lean",
+    "Coq/Constants/Evidence.v",
+    "Agda/Constants/Evidence.agda",
+    "Haskell/UMST/Constants/Evidence.hs",
+];
 
 fn read(root: &Path, rel: &str) -> Option<String> {
     std::fs::read_to_string(root.join(rel)).ok()
@@ -68,10 +88,10 @@ fn every_language_names_the_seven_constructors() {
     let g = generated(&root()).expect("the committed table generates");
     for (language, path) in ["rust", "lean", "coq", "agda", "haskell"]
         .iter()
-        .zip(EVIDENCE_PATHS)
+        .zip(EVIDENCE_FILES)
     {
         let text = file(&g, path);
-        for name in EVIDENCE_CONSTRUCTORS {
+        for name in CHARTER_FORMS {
             assert!(text.contains(&opens(language, name)), "{path} names {name}");
         }
     }
@@ -91,7 +111,7 @@ fn the_rust_sum_has_exactly_the_charter_forms_and_the_value_of_a_bound_is_cited_
         .filter(|l| l.starts_with("    ") && !l.trim_start().starts_with("///"))
         .map(|l| l.trim().split([' ', ',', '{']).next().unwrap_or(""))
         .collect();
-    assert_eq!(variants, EVIDENCE_CONSTRUCTORS.to_vec());
+    assert_eq!(variants, CHARTER_FORMS.to_vec());
     assert!(rs.contains("Bounded { row: ParityRowId, value: BoundedValue }"));
     assert!(rs.contains("Measured { stamp_digest: StampDigest }"));
     assert!(rs.contains("Absent { follow_up: FollowUp }"));
@@ -125,7 +145,7 @@ fn the_crate_root_declares_the_module_and_the_sibling_repository_gets_none() {
         assert!(
             s.files
                 .iter()
-                .all(|(p, _)| !EVIDENCE_PATHS.contains(&p.as_str())),
+                .all(|(p, _)| !EVIDENCE_FILES.contains(&p.as_str())),
             "no evidence file in the sibling"
         );
     }
