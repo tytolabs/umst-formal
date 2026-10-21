@@ -5,13 +5,12 @@
 //! writes, and a malformed table or bound is refused by name.
 
 use constants_gen::{
-    admitted, big, f64_text, generate, interval, outputs, readme_update, rounded_into, scientific,
-    selftest, stale, to_f64, wrap, Bound, BoundRefusal, Endpoint, Generated, Inputs, Parity,
-    ReadmeState, Refusal, Repo, Table, Q,
+    admitted, big, declare_evidence_module, f64_text, generate, generate_oracle_layer, interval,
+    outputs, readme_update, rounded_into, scientific, selftest, to_f64, wrap, Bound, BoundRefusal,
+    Endpoint, Generated, Inputs, Parity, ReadmeState, Refusal, Repo, Table, Q,
 };
 use num_bigint::BigInt;
 use serde_json::{json, Value};
-use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -51,14 +50,22 @@ impl Tree {
                 .unwrap_or_default(),
         }
     }
-    fn generate(&self) -> Result<Generated, Vec<Refusal>> {
-        generate(&Inputs {
+    fn inputs(&self) -> Inputs<'_> {
+        Inputs {
             constants_json: &self.constants,
             parity_json: self.parity.as_deref(),
             lakefile: self.lakefile.as_deref(),
             dir_name: &self.dir,
             readme: self.readme.as_deref(),
-        })
+        }
+    }
+    /// Everything the generator emits, the evidence sum included.
+    fn generate(&self) -> Result<Generated, Vec<Refusal>> {
+        generate(&self.inputs())
+    }
+    /// What the frozen Python generator writes.
+    fn generate_oracle(&self) -> Result<Generated, Vec<Refusal>> {
+        generate_oracle_layer(&self.inputs())
     }
 }
 
@@ -93,7 +100,7 @@ fn python(args: &[&str], cwd: &Path) -> std::process::Output {
 fn rendering_equals_every_committed_file_byte_for_byte() {
     let root = root();
     let g = Tree::read(&root)
-        .generate()
+        .generate_oracle()
         .expect("the committed table generates");
     assert!(
         g.files.len() >= 4,
@@ -103,7 +110,13 @@ fn rendering_equals_every_committed_file_byte_for_byte() {
     for (path, text) in &g.files {
         let committed = read(&root, path).unwrap_or_else(|| panic!("{path} is committed"));
         assert!(!text.is_empty(), "{path} is not empty");
-        assert_eq!(&committed, text, "{path} differs from the Rust rendering");
+        // the one difference the evidence sum makes to the oracle's files: the crate root declares the module
+        let declared = (path == "constants-rs/src/lib.rs")
+            .then(|| declare_evidence_module(text).expect("the crate root has inner attributes"));
+        assert!(
+            &committed == text || declared.as_ref() == Some(&committed),
+            "{path} differs from the Rust rendering"
+        );
     }
     assert_eq!(
         g.readme,
@@ -115,21 +128,38 @@ fn rendering_equals_every_committed_file_byte_for_byte() {
 #[test]
 fn frozen_oracle_admits_the_same_files() {
     let root = root();
-    let out = python(&["scripts/gen_constants.py", "--check"], &root);
+    let tree = Tree::read(&root);
+    let g = tree.generate_oracle().expect("generates");
+    // a tree holding exactly the Rust rendering of the oracle layer, with the oracle beside it
+    let dir = scratch("oracle-admits");
+    put(
+        &dir,
+        "scripts/gen_constants.py",
+        &read(&root, "scripts/gen_constants.py").expect("oracle"),
+    );
+    put(&dir, "constants/constants.json", &tree.constants);
+    for (rel, text) in [
+        ("formal_parity.json", &tree.parity),
+        ("Lean/lakefile.lean", &tree.lakefile),
+    ] {
+        put(&dir, rel, text.as_deref().expect("input committed"));
+    }
+    put(
+        &dir,
+        "README.md",
+        &match &g.readme {
+            ReadmeState::Updated(md) => md.clone(),
+            _ => tree.readme.clone().expect("README committed"),
+        },
+    );
+    for (path, text) in &g.files {
+        put(&dir, path, text);
+    }
+    let out = python(&["scripts/gen_constants.py", "--check"], &dir);
     assert!(
         out.status.success(),
-        "the oracle refuses the committed files: {}",
+        "the oracle refuses the Rust rendering: {}",
         String::from_utf8_lossy(&out.stderr)
-    );
-    let g = Tree::read(&root).generate().expect("generates");
-    let existing: HashMap<String, String> = g
-        .files
-        .iter()
-        .filter_map(|(p, _)| read(&root, p).map(|t| (p.clone(), t)))
-        .collect();
-    assert!(
-        stale(&g, &existing, true).is_empty(),
-        "the Rust rendering and the oracle admit one set of files"
     );
 }
 
@@ -166,7 +196,7 @@ fn differential(name: &str, mutate: impl Fn(&mut Value)) {
         constants: mutated,
         ..tree
     }
-    .generate()
+    .generate_oracle()
     .unwrap_or_else(|e| panic!("{name}: Rust refuses: {e:?}"));
     let mut compared = 0;
     for (path, text) in &rust.files {
