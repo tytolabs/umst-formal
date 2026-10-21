@@ -95,8 +95,7 @@ Top-level map
 - [§4 Layout](#4-layout)
   - [Layer relationships](#layer-relationships)
   - [Categorical backbone](#categorical-backbone-sketch)
-- [§5 Surfaces & build](#5-surfaces--build)
-  - [Prerequisites](#prerequisites)
+- [§5 Surfaces & build](#5-surfaces--build) ([Prerequisites](#prerequisites))
 - [§6 Usage](#6-usage)
 - [§7 Cross-language verification](#7-cross-language-verification)
 - [§8 Documentation hub](#8-documentation-hub)
@@ -170,7 +169,7 @@ High-level view of the meso-scale features.
 Read this section before citing the work externally.
 
 - This framework **measures dissipation-style costs** and **biases reasoning toward lower-dissipation paths** under the model — it does **not** define **moral truth**, **legal compliance**, or **factual correctness** of natural-language claims.
-- **Truth and values** remain human, cultural, and goal-dependent. The Lean code says what follows **from explicit axioms and hypotheses**, not what society ought to do.
+- Truth and values **remain human**, cultural, and goal-dependent. The Lean code says what follows **from explicit axioms and hypotheses**, not what society ought to do.
 - Economic and “AI safety” **names are not certifications**. For observation-cost formalizations, see sibling ``umst-formal-double-slit`` (public DOI kept on that artifact). Deployment / surrogate claims: [`Docs/FALSIFIABILITY_DASHBOARD.md`](Docs/FALSIFIABILITY_DASHBOARD.md).
 - Soften **none** of the above. Prefer under-claiming.
 
@@ -258,7 +257,7 @@ This is a **proof tree**, not a runtime solver and not an MCP host. Matter runs 
 
 - **Composition / Pipeline:** `State₀ --[f admissible]--> State₁ --[g admissible]--> State₂`. N-step folds use `kleisliFoldWellTypedN` ([`KleisliAdmissibilityComposition.lean`](Lean/Economic/KleisliAdmissibilityComposition.lean)).
 
-- **Computational Outcome:** Multi-step agent plans are well-typed only when **every** step is `CoreAdmissible` — a rejected middle step cannot be papered over by a later “success.”
+- **Computational Outcome:** Multi-step agent plans are well-typed only when **every** step is `CoreAdmissible` — a rejected middle step cannot be papered over by a later “success”.
 
 - **Honest limit:** Physics runtime = manifold/concrete. This tree proves the admissibility _vocabulary_, not DEC solvers or MCP stdio.
 
@@ -713,7 +712,7 @@ against the previous all-files count.
 - **0** tactic `sorry` in the default rooted closure (`bash scripts/check_lean_sorry.sh`).
 - **0** project `axiom` declarations. The second law is the predicate `SecondLaw` ([`Lean/Process.lean`](Lean/Process.lean)), a hypothesis of every physical result; `physicalSecondLaw` in [`Lean/LandauerLaw.lean`](Lean/LandauerLaw.lean) names its erase instance.
 - `Lean/Crypto/` formerly carried 28 (Tier-1 hardness and statement stubs, never Second-Law physics); each is now a field of a `structure`, discharged where a scheme is instantiated. `python3 ../../workspace/scripts/check_axiom_floor.py` enforces the floor across every repository.
-- After `lake build`, CI runs **`scripts/check_print_axioms.sh`** (Mathlib axiom baseline on headline cartridge-anchor theorems). Paste (same SHA):
+- `lake build` is followed in CI by **`scripts/check_print_axioms.sh`** (Mathlib axiom baseline on headline cartridge-anchor theorems). Paste (same SHA):
 
 ```text
 check_print_axioms: OK (all closures ⊆ Mathlib baseline + optional physicalSecondLaw)
@@ -792,7 +791,7 @@ We welcome corrections, proof refactors that **preserve** the layer graph, and d
 ### New material class
 
 1. **Agda:** extend `MaterialClass` / `ActivatedUMST` in `Activation.agda`.
-2. **Coq:** mirror in `Gate.v`.
+2. **Coq:** extend the mirrored class in `Gate.v`.
 3. **Haskell:** `MaterialType` in `UMST.hs` and activation in `KleisliDIB.hs`.
 4. **FFI:** unchanged if naturality still holds.
 
