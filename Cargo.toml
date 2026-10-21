@@ -6,6 +6,7 @@ members = [
     "ffi-bridge",
     "constants-rs",
     "tools/formal-parity",
+    "tools/constants-gen",
 ]
 
 # Optimize release profile for verification
