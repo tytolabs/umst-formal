@@ -24,6 +24,7 @@ library
     UMST.Chem
     UMST.Chem.Kleisli
     UMST.Constants.SI
+    UMST.Constants.Evidence
     UMST.Constants.Bounds
     UMST.GsmMonoid
     UMST.PassiveRoute
