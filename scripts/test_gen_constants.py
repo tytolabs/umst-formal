@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 # SPDX-License-Identifier: MIT
+# Superseded by CONSTANTS-GENERATOR-IN-RUST: the tests of tools/constants-gen (tests/gen_constants_matches_the_python_oracle.rs, tests/malformed_rows_refuse_typed.rs) prove these properties of the Rust generator; this script stays a frozen differential oracle for scripts/gen_constants.py and runs in no workflow.
 """Tests of scripts/gen_constants.py: the bounds table is refused when malformed, endpoints round into their interval,
 and the bounds modules are generated from the table. Run: python3 scripts/test_gen_constants.py"""
 from __future__ import annotations

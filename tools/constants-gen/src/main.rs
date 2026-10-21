@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 // SPDX-License-Identifier: Apache-2.0
-//! `constants-gen (--check | --write) [--root DIR]`: the edge of the constants generator. It reads the table and the
-//! generated files, hands their text to the pure `constants_gen::generate`, and writes or compares the result.
+//! `constants-gen (--check | --write) --root DIR`: the edge of the constants generator. It reads the table and the
+//! generated files, hands their text to the pure `constants_gen::generate`, and writes or compares the result. The
+//! repository root is a required argument: a binary built in a shared target directory carries the path of the
+//! worktree that compiled it, so no root is ever taken from the build.
 
 use constants_gen::{generate, selftest, stale, Generated, Inputs, ReadmeState, Refusal};
 use std::collections::HashMap;
@@ -18,19 +20,25 @@ fn parse_args(args: &[String]) -> Result<(Mode, PathBuf), Refusal> {
         detail: detail.to_string(),
     };
     let mut mode = None;
-    let mut root = PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."));
+    let mut root: Option<PathBuf> = None;
     let mut it = args.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
             "--check" if mode.is_none() => mode = Some(Mode::Check),
             "--write" if mode.is_none() => mode = Some(Mode::Write),
-            "--root" => {
-                root = PathBuf::from(it.next().ok_or_else(|| usage("--root needs a directory"))?)
+            "--root" if root.is_none() => {
+                root = Some(PathBuf::from(
+                    it.next().ok_or_else(|| usage("--root needs a directory"))?,
+                ))
             }
+            "--root" => return Err(usage("--root given twice")),
             other => return Err(usage(&format!("unexpected argument {other}"))),
         }
     }
-    Ok((mode.ok_or_else(|| usage("no mode given"))?, root))
+    let mode = mode.ok_or_else(|| usage("no mode given"))?;
+    let root =
+        root.ok_or_else(|| usage("--root DIR is required: the repository to read and write"))?;
+    Ok((mode, root))
 }
 
 fn read_required(path: &Path) -> Result<String, Refusal> {
