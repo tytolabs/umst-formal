@@ -3632,7 +3632,7 @@
     },
     {
       "path": "LearningLoopLaws.lean",
-      "content_sha256": "f14d90c725cc890ca9500a1ec7444faf985db645df191bc97cbedf8bdfe427ca",
+      "content_sha256": "b9c85bfaaff6600b40757c6c6e68e3e03dae167869c057eeeb1d996673a90b2e",
       "declarations": {
         "inductive": [
           "Level",
@@ -3660,7 +3660,16 @@
           "apportioned",
           "FloorsOk",
           "BumpsPositive",
-          "countedBits"
+          "countedBits",
+          "verdictKey",
+          "lastKey",
+          "wilsonVar",
+          "wilsonCentre",
+          "wilsonWeight",
+          "leAll",
+          "anyLt",
+          "dominates",
+          "paretoFront"
         ],
         "structure": [
           "Evidence"
@@ -3694,7 +3703,17 @@
           "apportion_missing_lt",
           "countedBits_le",
           "countedBits_cost",
-          "verified_bit_costs_landauer"
+          "verified_bit_costs_landauer",
+          "verdictKey_lt_of_seq_lt",
+          "verdictKey_inj",
+          "verdict_reducer_order_free",
+          "le_lastKey",
+          "binomial_enclosure_contains_bound",
+          "dominates_irrefl",
+          "mem_paretoFront",
+          "paretoFront_antichain",
+          "paretoFront_perm",
+          "pareto_front_exact_perm_invariant"
         ],
         "abbrev": [
           "Counts",
@@ -10355,5 +10374,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "9f965ff241a62f81e110d79cb647009a718cb6d8f729a2e5791521f7c497b91e"
+  "digest": "266cf69c3dcb973ead7da2e2f08aa42f81e5f667ee887ce414a9a24d864a0434"
 }

@@ -109,14 +109,14 @@
     "Web.WebMat"
   ],
   "roots_only": {
-    "theorem": 787,
+    "theorem": 797,
     "lemma": 62,
-    "total": 849
+    "total": 859
   },
   "all_lean_glob": {
-    "theorem": 1644,
+    "theorem": 1654,
     "lemma": 62,
-    "total": 1706
+    "total": 1716
   },
   "per_root": {
     "Core.Scalar": {
@@ -428,7 +428,7 @@
       "lemma": 1
     },
     "LearningLoopLaws": {
-      "theorem": 29,
+      "theorem": 39,
       "lemma": 0
     },
     "PredictionFeedback": {
