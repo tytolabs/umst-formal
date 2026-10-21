@@ -22,6 +22,30 @@ fn root() -> PathBuf {
     }
 }
 
+/// The README the frozen oracle writes for a README of the Rust generator: the one departure of the Rust template is
+/// that a second-law item opens with its symbol in a code span (CONSTANTS-README-BLOCK-PASSES-GDK), so the span is
+/// removed from the items that follow the second-law heading and the texts then compare byte for byte.
+fn in_oracle_form(readme: &str) -> String {
+    let mut in_list = false;
+    let mut out = Vec::new();
+    for line in readme.split('\n') {
+        if line == "Where these constants enter the second law:" {
+            in_list = true;
+        } else if in_list && !line.is_empty() && !line.starts_with("- ") {
+            in_list = false;
+        }
+        let item = line
+            .strip_prefix("- `")
+            .and_then(|rest| rest.split_once("`: "))
+            .filter(|_| in_list);
+        out.push(match item {
+            Some((symbol, rest)) => format!("- {symbol}: {rest}"),
+            None => line.to_string(),
+        });
+    }
+    out.join("\n")
+}
+
 fn read(root: &Path, rel: &str) -> Option<String> {
     std::fs::read_to_string(root.join(rel)).ok()
 }
@@ -143,8 +167,8 @@ fn frozen_oracle_admits_the_same_files() {
         &dir,
         "README.md",
         &match &g.readme {
-            ReadmeState::Updated(md) => md.clone(),
-            _ => tree.readme.clone().expect("README committed"),
+            ReadmeState::Updated(md) => in_oracle_form(md),
+            _ => in_oracle_form(&tree.readme.clone().expect("README committed")),
         },
     );
     for (path, text) in &g.files {
@@ -178,7 +202,16 @@ fn differential(name: &str, mutate: impl Fn(&mut Value)) {
         ("Lean/lakefile.lean", &tree.lakefile),
         ("README.md", &tree.readme),
     ] {
-        put(&dir, rel, text.as_deref().expect("input committed"));
+        let text = text.as_deref().expect("input committed");
+        put(
+            &dir,
+            rel,
+            &if rel == "README.md" {
+                in_oracle_form(text)
+            } else {
+                text.to_string()
+            },
+        );
     }
     let out = python(&["scripts/gen_constants.py", "--write"], &dir);
     assert!(
@@ -207,7 +240,7 @@ fn differential(name: &str, mutate: impl Fn(&mut Value)) {
     };
     assert_eq!(
         read(&dir, "README.md").expect("readme"),
-        expected_readme,
+        in_oracle_form(&expected_readme),
         "{name}: README differs from the oracle"
     );
 }

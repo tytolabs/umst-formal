@@ -2778,7 +2778,7 @@ pub fn readme_table(t: &Table, repo: &Repo) -> Res<String> {
             r.unit
         ));
         if let Some(s) = &r.second_law {
-            links.push(format!("- {}: {s}.", r.symbol));
+            links.push(format!("- `{}`: {s}.", r.symbol));
         }
     }
     let mut out: Vec<String> = rows.clone();
