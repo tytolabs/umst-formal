@@ -10,6 +10,8 @@
 
 pub mod evidence;
 
+pub use evidence::{BoundedValue, Evidence, EvidenceRefusal, FollowUp, ParityRowId, StampDigest};
+
 /// Provenance of a row: cited (a defining constant or cited value), definition (a convention, counted apart from
 /// physics), measured (with standard uncertainty),
 /// derived (a theorem in Lean, Coq and Agda from other rows) or policy (a model choice in a proved range).

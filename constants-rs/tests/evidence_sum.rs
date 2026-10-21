@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 //! The evidence sum of the charter's six forms with the Definition split: each constructor is built through its
 //! checks, an empty row id or follow-up cell is a typed refusal, and the name of a form is the name of its constructor.
 //! The doctests of `src/evidence.rs` hold the compile-fail cases: a derived form without its row, and a row id built

@@ -2987,7 +2987,7 @@ pub const EVIDENCE_PATHS: [&str; 5] = [
 
 fn evidence_rust() -> String {
     let mut l: Vec<String> = vec![];
-    push!(l; format!("// {SPDX}"), "// SPDX-License-Identifier: MIT", format!("// {EVIDENCE_HEADER}"),
+    push!(l; format!("// {SPDX}"), "// SPDX-License-Identifier: Apache-2.0", format!("// {EVIDENCE_HEADER}"),
         "//! The evidence a constant carries (charter section 3): one sum of the six forms, with the Definition split from",
         "//! Cited. A `Derived` row names the `formal_parity.json` row of the theorem that fixes it. A `Bounded` row names",
         "//! the row of the theorem that bounds it, and its value is `Cited` or `Measured`. A `Measured` row carries the",
@@ -3136,7 +3136,7 @@ fn evidence_rust() -> String {
 
 fn evidence_lean() -> String {
     let mut l: Vec<String> = vec![];
-    push!(l; format!("-- {SPDX}"), "-- SPDX-License-Identifier: MIT", "/-", format!("  {EVIDENCE_HEADER}"), "",
+    push!(l; format!("-- {SPDX}"), "-- SPDX-License-Identifier: Apache-2.0", "/-", format!("  {EVIDENCE_HEADER}"), "",
         "  The evidence a constant carries (charter section 3): one sum of the six forms, with the Definition split from",
         "  Cited. A derived row names the formal_parity.json row of its theorem, a bounded row the row of the theorem that",
         "  bounds it with a cited or measured value, a measured row the digest of its stamp, and an absent row the",
@@ -3159,7 +3159,7 @@ fn evidence_lean() -> String {
 
 fn evidence_coq() -> String {
     let mut l: Vec<String> = vec![];
-    push!(l; format!("(* {SPDX} *)"), "(* SPDX-License-Identifier: MIT *)", format!("(* {EVIDENCE_HEADER} *)"),
+    push!(l; format!("(* {SPDX} *)"), "(* SPDX-License-Identifier: Apache-2.0 *)", format!("(* {EVIDENCE_HEADER} *)"),
         "(* The evidence a constant carries (twin of Lean/Constants/Evidence.lean): one sum of the six forms with the   *)",
         "(* Definition split from Cited. Zero Axiom, Parameter or Admitted.                                          *)", "",
         "From Stdlib Require Import String List.", "Open Scope string_scope.", "",
@@ -3181,7 +3181,7 @@ fn evidence_coq() -> String {
 
 fn evidence_agda() -> String {
     let mut l: Vec<String> = vec![];
-    push!(l; format!("-- {SPDX}"), "-- SPDX-License-Identifier: MIT", format!("-- {EVIDENCE_HEADER}"),
+    push!(l; format!("-- {SPDX}"), "-- SPDX-License-Identifier: Apache-2.0", format!("-- {EVIDENCE_HEADER}"),
         "-- The evidence a constant carries (twin of Lean/Constants/Evidence.lean): one sum of the six forms with the",
         "-- Definition split from Cited.", "", "{-# OPTIONS --without-K --safe #-}", "", "module Constants.Evidence where", "",
         "open import Data.String.Base using (String)", "open import Data.List.Base using (List; length)",
@@ -3204,7 +3204,7 @@ fn evidence_agda() -> String {
 
 fn evidence_haskell() -> String {
     let mut l: Vec<String> = vec![];
-    push!(l; format!("-- {SPDX}"), "-- SPDX-License-Identifier: MIT", format!("-- {EVIDENCE_HEADER}"), "-- |",
+    push!(l; format!("-- {SPDX}"), "-- SPDX-License-Identifier: Apache-2.0", format!("-- {EVIDENCE_HEADER}"), "-- |",
         "-- The evidence a constant carries (twin of Lean/Constants/Evidence.lean): one sum of the six forms with the",
         "-- Definition split from Cited. A row id, a follow-up cell and a digest are built through their checks.",
         "module UMST.Constants.Evidence",
@@ -3245,6 +3245,9 @@ pub fn evidence_files() -> Vec<(String, String)> {
 
 const FORBID_UNSAFE: &str = "#![forbid(unsafe_code)]\n\n";
 
+/// The evidence module and its types at the crate root, so a consumer writes `umst_constants::Evidence`.
+const EVIDENCE_DECLARATION: &str = "pub mod evidence;\n\npub use evidence::{BoundedValue, Evidence, EvidenceRefusal, FollowUp, ParityRowId, StampDigest};\n\n";
+
 /// The crate root of constants-rs with the evidence module declared after its inner attributes.
 pub fn declare_evidence_module(lib_rs: &str) -> Res<String> {
     let at = lib_rs
@@ -3255,7 +3258,7 @@ pub fn declare_evidence_module(lib_rs: &str) -> Res<String> {
         })?;
     let after = at + FORBID_UNSAFE.len();
     Ok(format!(
-        "{}pub mod evidence;\n\n{}",
+        "{}{EVIDENCE_DECLARATION}{}",
         &lib_rs[..after],
         &lib_rs[after..]
     ))

@@ -119,6 +119,21 @@ fn the_rust_sum_has_exactly_the_charter_forms_and_the_value_of_a_bound_is_cited_
 }
 
 #[test]
+fn every_evidence_file_carries_the_proof_licence() {
+    let g = generated(&root()).expect("generates");
+    for path in EVIDENCE_FILES {
+        assert!(
+            file(&g, path).contains("SPDX-License-Identifier: Apache-2.0"),
+            "{path} carries Apache-2.0"
+        );
+        assert!(
+            !file(&g, path).contains("SPDX-License-Identifier: MIT"),
+            "{path} carries no MIT line"
+        );
+    }
+}
+
+#[test]
 fn the_rust_file_carries_the_compile_fail_doctests() {
     let g = generated(&root()).expect("generates");
     let rs = file(&g, "constants-rs/src/evidence.rs");
@@ -139,6 +154,10 @@ fn the_crate_root_declares_the_module_and_the_sibling_repository_gets_none() {
         "declared after the inner attributes"
     );
     assert_eq!(lib.matches("pub mod evidence;").count(), 1);
+    assert!(
+        lib.contains("pub use evidence::{BoundedValue, Evidence, EvidenceRefusal, FollowUp, ParityRowId, StampDigest};"),
+        "the types are re-exported from the crate root"
+    );
     let sibling = root().join("../umst-formal-double-slit");
     if sibling.join("constants/constants.json").is_file() {
         let s = generated(&sibling).expect("the sibling generates");
