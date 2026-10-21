@@ -35,6 +35,7 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 pub mod require;
+pub use require::{require_rows, RequireFault};
 
 /// The four proof languages of a statement, in the order the checker visits them.
 pub const LANGUAGES: [&str; 4] = ["lean", "coq", "agda", "haskell"];
