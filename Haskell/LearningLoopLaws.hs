@@ -33,6 +33,8 @@ module LearningLoopLaws
   , countedBits
   , landauerBitEnergy
   , verdictKey
+  , verdictSeq
+  , verdictCode
   , lastKey
   , wilsonVar
   , wilsonCentre
@@ -167,6 +169,14 @@ landauerBitEnergy kT h = kT * h
 -- CORRECTED, REWORK as 0, 1, 2); the key 0 is the empty ledger.
 verdictKey :: Integer -> Integer -> Integer
 verdictKey s a = 3 * s + a + 1
+
+-- | The ucrs sequence of the instant a key was made at (the inverse of 'verdictKey' on its first argument).
+verdictSeq :: Integer -> Integer
+verdictSeq k = (k - 1) `div` 3
+
+-- | The verdict code a key carries (the inverse of 'verdictKey' on its second argument).
+verdictCode :: Integer -> Integer
+verdictCode k = (k - 1) `mod` 3
 
 -- | The last verdict key of a cell: the greatest key among its rows, 0 when it has none (the reducer of the
 -- verdict ledger).

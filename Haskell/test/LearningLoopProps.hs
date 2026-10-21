@@ -202,7 +202,13 @@ genVerdictRows = listOf ((,) <$> choose (0, 3) <*> (verdictKey <$> choose (0, 30
 prop_verdict_reducer_order_free :: Property
 prop_verdict_reducer_order_free = forAll genVerdictRows $ \rows -> forAll (shuffle rows) $ \ys ->
   all
-    (\c -> lastKey c rows == lastKey c ys && lastKey c rows == maximum (0 : [k | (c', k) <- rows, c' == c]))
+    ( \c ->
+        let ks = [k | (c', k) <- rows, c' == c]
+            last' = lastKey c rows
+        in lastKey c rows == lastKey c ys
+             && last' == maximum (0 : ks)
+             && (null ks || verdictSeq last' == maximum (map verdictSeq ks))
+    )
     [0 .. 3]
 
 -- | The floor of the square root of a natural number.
