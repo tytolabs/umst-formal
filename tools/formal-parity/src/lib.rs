@@ -383,11 +383,11 @@ fn declaration_pattern(lang: &str, short: &str) -> Option<Regex> {
 /// (`("label", value)`).
 #[must_use]
 pub fn declared(lang: &str, name: &str, text: &str) -> bool {
-    if lang == "haskell" && name.starts_with('"') && name.ends_with('"') {
-        let inner = name.get(1..name.len().saturating_sub(1)).unwrap_or("");
+    let quoted = name.strip_prefix('"').and_then(|rest| rest.strip_suffix('"'));
+    if let (true, Some(inner)) = (lang == "haskell", quoted) {
         return Regex::new(&format!(r#"\(\s*"{}"\s*,"#, regex::escape(inner))).is_ok_and(|r| r.is_match(text));
     }
-    let short = name.rsplit('.').next().unwrap_or(name);
+    let short = name.rsplit_once('.').map_or(name, |(_, short)| short);
     declaration_pattern(lang, short).is_some_and(|r| r.is_match(text))
 }
 
@@ -451,10 +451,11 @@ pub fn check_parity(doc: &Value, read: &dyn Fn(&str) -> Result<String, String>) 
                 Ok(Entry::Absent) => absent += 1,
                 Ok(Entry::Named { name, file }) => {
                     if read(&file).is_ok_and(|text| declared(lang, &name, &text)) {
-                        named
-                            .entry((lang, file))
-                            .or_default()
-                            .insert(name.rsplit('.').next().unwrap_or(&name).to_string());
+                        named.entry((lang, file)).or_default().insert(
+                            name.rsplit_once('.')
+                                .map_or(name.as_str(), |(_, short)| short)
+                                .to_string(),
+                        );
                     } else {
                         faults.push(ParityFault::NotDeclared {
                             id: id.to_string(),
@@ -662,7 +663,7 @@ pub struct AxiomRow {
 pub enum AxiomFault {
     /// A Lean root that holds LandauerLaw.lean declares the physical axiom: the law is the SecondLaw predicate.
     PhysicalAxiomDeclared { lean_root: String, count: usize },
-    /// More than one physical axiom in a root.
+    /// More than one declaration of the physical root in a Lean root.
     PhysicalAxiomNotUnique { lean_root: String, count: usize },
     /// An axiom of the unexpected tier.
     UnexpectedAxiom { file: String, line: usize, name: String },
@@ -1030,7 +1031,7 @@ pub fn floor_report(root: &str, found: &[FloorAxiom], allow_vendored: bool) -> (
     }
     text.push('\n');
     text.push_str(if faults.is_empty() {
-        "PASS: axiom floor holds — one physical axiom\n"
+        "PASS: axiom floor holds — the canonical home declares physicalSecondLaw once and no other file declares it or any other axiom\n"
     } else {
         "FAIL: axiom floor breached\n"
     });
@@ -1108,14 +1109,97 @@ pub fn floor_files(root: &str, base: &Path) -> Vec<(String, String)> {
 // The coordination-cost witness grid.
 // ---------------------------------------------------------------------------------------------------------------
 
-/// k_B of the 2019 SI as the exact rational 1380649 / 10^29 (numerator, denominator).
-pub const K_BOLTZMANN_SI_RATIONAL: (u64, u128) = (1_380_649, 100_000_000_000_000_000_000_000_000_000);
+/// Why the Boltzmann constant cannot be formed from the constants table.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ConstantRefusal {
+    /// The table has no row with the id.
+    RowAbsent { id: String },
+    /// The exact numerator or denominator of the row is not a decimal integer of the expected shape.
+    ExactValueMalformed {
+        id: String,
+        field: &'static str,
+        text: String,
+    },
+    /// The row's float is not the nearest `f64` to its exact rational.
+    FloatDisagrees { id: String },
+}
 
-/// The Boltzmann constant as the nearest `f64` to its exact rational: the decimal 1380649e-29 parsed with correct
-/// rounding, as the oracle's integer true division rounds.
-#[must_use]
-pub fn k_boltzmann_si_float() -> f64 {
-    format!("{}e-29", K_BOLTZMANN_SI_RATIONAL.0).parse().unwrap_or(f64::NAN)
+impl fmt::Display for ConstantRefusal {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::RowAbsent { id } => write!(f, "the constants table has no row {id}"),
+            Self::ExactValueMalformed { id, field, text } => {
+                write!(f, "the constants row {id} has a malformed exact {field}: {text:?}")
+            }
+            Self::FloatDisagrees { id } => {
+                write!(
+                    f,
+                    "the constants row {id} holds a float that is not the nearest to its exact value"
+                )
+            }
+        }
+    }
+}
+
+/// k_B of the 2019 SI from the umst-constants table (the proof-to-runtime chain): the exact rational
+/// `numerator / 10^decimal_exponent` and the nearest `f64`, which the row states and this type checks.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BoltzmannConstant {
+    pub numerator: u128,
+    pub decimal_exponent: u32,
+    pub float: f64,
+}
+
+/// The id of the Boltzmann row of the constants table.
+const BOLTZMANN_ROW_ID: &str = "boltzmann";
+
+/// Form k_B from the rows of a constants table.
+///
+/// # Errors
+///
+/// A [`ConstantRefusal`] naming the row when it is absent, when its exact value is not a decimal integer over a
+/// power of ten, or when its float is not the nearest `f64` to that exact value.
+pub fn boltzmann_from_rows(rows: &[umst_constants::Row]) -> Result<BoltzmannConstant, ConstantRefusal> {
+    let id = BOLTZMANN_ROW_ID.to_string();
+    let row = rows
+        .iter()
+        .find(|r| r.id == BOLTZMANN_ROW_ID)
+        .ok_or_else(|| ConstantRefusal::RowAbsent { id: id.clone() })?;
+    let malformed = |field: &'static str, text: &str| ConstantRefusal::ExactValueMalformed {
+        id: id.clone(),
+        field,
+        text: text.to_string(),
+    };
+    let numerator: u128 = row
+        .exact_num
+        .parse()
+        .map_err(|_| malformed("numerator", row.exact_num))?;
+    let zeros = row
+        .exact_den
+        .strip_prefix('1')
+        .filter(|z| z.bytes().all(|b| b == b'0'))
+        .ok_or_else(|| malformed("denominator", row.exact_den))?;
+    let decimal_exponent = u32::try_from(zeros.len()).map_err(|_| malformed("denominator", row.exact_den))?;
+    let nearest: f64 = format!("{numerator}e-{decimal_exponent}")
+        .parse()
+        .map_err(|_| malformed("numerator", row.exact_num))?;
+    if nearest != row.value {
+        return Err(ConstantRefusal::FloatDisagrees { id });
+    }
+    Ok(BoltzmannConstant {
+        numerator,
+        decimal_exponent,
+        float: row.value,
+    })
+}
+
+/// k_B from the umst-constants table.
+///
+/// # Errors
+///
+/// As [`boltzmann_from_rows`].
+pub fn boltzmann() -> Result<BoltzmannConstant, ConstantRefusal> {
+    boltzmann_from_rows(umst_constants::ROWS)
 }
 
 /// (h_a, h_b, mi_bits, temperature_k): the first round of the physical-MI grid.
@@ -1137,9 +1221,12 @@ const PHYSICAL_MI_FIXTURES_R2: [(f64, f64, f64, f64); 5] = [
 ];
 
 /// `k_B · T · ln 2 · I` for the information `mi_bits` at `temperature_k`, in the oracle's evaluation order.
-#[must_use]
-pub fn coordination_saving_joules(mi_bits: f64, temperature_k: f64) -> f64 {
-    k_boltzmann_si_float() * temperature_k * std::f64::consts::LN_2 * mi_bits
+///
+/// # Errors
+///
+/// [`ConstantRefusal`] when k_B cannot be formed from the constants table.
+pub fn coordination_saving_joules(mi_bits: f64, temperature_k: f64) -> Result<f64, ConstantRefusal> {
+    Ok(boltzmann()?.float * temperature_k * std::f64::consts::LN_2 * mi_bits)
 }
 
 fn soundness_row(pairs: [(&str, Json); 7]) -> Json {
@@ -1147,26 +1234,30 @@ fn soundness_row(pairs: [(&str, Json); 7]) -> Json {
 }
 
 /// The witness grid document of the oracle.
-#[must_use]
-pub fn witness_grid_document() -> Json {
+///
+/// # Errors
+///
+/// [`ConstantRefusal`] when k_B cannot be formed from the constants table.
+pub fn witness_grid_document() -> Result<Json, ConstantRefusal> {
+    let k_b = boltzmann()?;
     let rows: Vec<Json> = PHYSICAL_MI_FIXTURES_R1
         .iter()
         .chain(PHYSICAL_MI_FIXTURES_R2.iter())
         .map(|&(h_a, h_b, mi_bits, temperature_k)| {
-            Json::obj([
+            Ok(Json::obj([
                 ("h_a", Json::Float(h_a)),
                 ("h_b", Json::Float(h_b)),
                 ("mi_bits", Json::Float(mi_bits)),
                 ("temperature_k", Json::Float(temperature_k)),
                 (
                     "coordination_saving_joules",
-                    Json::Float(coordination_saving_joules(mi_bits, temperature_k)),
+                    Json::Float(coordination_saving_joules(mi_bits, temperature_k)?),
                 ),
-            ])
+            ]))
         })
-        .collect();
+        .collect::<Result<_, ConstantRefusal>>()?;
     let total = rows.len() as i64;
-    Json::obj([
+    Ok(Json::obj([
         ("schema_version", Json::str("lean_bridge_coordination_cost_v1")),
         ("round", Json::Int(2)),
         ("tier", Json::str("witnessed-not-proved")),
@@ -1219,8 +1310,11 @@ pub fn witness_grid_document() -> Json {
         (
             "si_constants",
             Json::obj([
-                ("k_boltzmann_si_rational", Json::str("1380649/10^29")),
-                ("k_boltzmann_si_float", Json::Float(k_boltzmann_si_float())),
+                (
+                    "k_boltzmann_si_rational",
+                    Json::Str(format!("{}/10^{}", k_b.numerator, k_b.decimal_exponent)),
+                ),
+                ("k_boltzmann_si_float", Json::Float(k_b.float)),
                 ("ln_2_source", Json::str("math.log(2) — Lean Mathlib Real.log 2")),
             ]),
         ),
@@ -1233,7 +1327,7 @@ pub fn witness_grid_document() -> Json {
             ]),
         ),
         ("rows", Json::Arr(rows)),
-    ])
+    ]))
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1270,6 +1364,15 @@ pub enum AnchorFault {
         path: PathBuf,
         detail: String,
     },
+    /// A catalog entry that names neither a path nor a module.
+    CatalogEntryUnnamed {
+        entry: usize,
+    },
+    /// A catalog entry key that is present and is not text.
+    CatalogKeyNotText {
+        entry: usize,
+        key: &'static str,
+    },
 }
 
 impl fmt::Display for AnchorFault {
@@ -1283,30 +1386,47 @@ impl fmt::Display for AnchorFault {
                 write!(f, "{}: decl {decl} not in {repo} catalog", path.display())
             }
             Self::CatalogUnreadable { path, detail } => write!(f, "{}: catalog unreadable: {detail}", path.display()),
+            Self::CatalogEntryUnnamed { entry } => write!(f, "catalog entry {entry} names neither a path nor a module"),
+            Self::CatalogKeyNotText { entry, key } => write!(f, "catalog entry {entry}: `{key}` is not text"),
         }
     }
 }
 
+/// The text value of a catalog entry key: absent is `None`, text is `Some`, anything else is a typed refusal.
+fn entry_text<'a>(entry: &'a Value, index: usize, key: &'static str) -> Result<Option<&'a str>, AnchorFault> {
+    match entry.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(text)) => Ok(Some(text.as_str())),
+        Some(_) => Err(AnchorFault::CatalogKeyNotText { entry: index, key }),
+    }
+}
+
 /// The modules and declarations a catalog JSON indexes.
-#[must_use]
-pub fn catalog_index(doc: &Value) -> (BTreeSet<String>, BTreeSet<String>) {
+///
+/// # Errors
+///
+/// [`AnchorFault::CatalogKeyNotText`] for a path or module that is not text and [`AnchorFault::CatalogEntryUnnamed`]
+/// for an entry that names neither (the oracle reads both as the empty string and skips the entry).
+pub fn catalog_index(doc: &Value) -> Result<(BTreeSet<String>, BTreeSet<String>), AnchorFault> {
     let mut modules = BTreeSet::new();
     let mut decls = BTreeSet::new();
     let entries = doc
         .get("modules")
         .or_else(|| doc.get("entries"))
         .and_then(Value::as_array);
-    for entry in entries.into_iter().flatten() {
-        let text = |k: &str| entry.get(k).and_then(Value::as_str).unwrap_or("");
-        let mod_path = text("path");
-        if !mod_path.is_empty() {
+    for (index, entry) in entries.into_iter().flatten().enumerate() {
+        let path = entry_text(entry, index, "path")?.filter(|p| !p.is_empty());
+        let module = entry_text(entry, index, "module")?.filter(|m| !m.is_empty());
+        if path.is_none() && module.is_none() {
+            return Err(AnchorFault::CatalogEntryUnnamed { entry: index });
+        }
+        if let Some(mod_path) = path {
             modules.insert(mod_path.to_string());
             if let Some(stem) = Path::new(mod_path).file_stem().and_then(|s| s.to_str()) {
                 modules.insert(stem.to_string());
             }
         }
-        let module_name = text("module");
-        if !module_name.is_empty() {
+        if let Some(module_name) = module {
             modules.insert(format!("{module_name}.lean"));
             modules.insert(module_name.to_string());
         }
@@ -1326,7 +1446,7 @@ pub fn catalog_index(doc: &Value) -> (BTreeSet<String>, BTreeSet<String>) {
             );
         }
     }
-    (modules, decls)
+    Ok((modules, decls))
 }
 
 /// The mechanised anchors of a Rust source: a `/// formal_anchor: lean://repo/Lean/Module#Decl` line followed by a
@@ -1409,15 +1529,13 @@ pub fn resolve_anchors(
         if !seen.insert((a.repo.clone(), a.module.clone(), a.decl.clone())) {
             continue;
         }
-        let empty = (BTreeSet::new(), BTreeSet::new());
-        let (modules, decls) = catalogs.get(&a.repo).unwrap_or(&empty);
-        if modules.is_empty() && decls.is_empty() {
+        let Some((modules, decls)) = catalogs.get(&a.repo).filter(|(m, d)| !m.is_empty() || !d.is_empty()) else {
             report.faults.push(AnchorFault::CatalogMissing {
                 path: a.path.clone(),
                 repo: a.repo.clone(),
             });
             continue;
-        }
+        };
         report.checked += 1;
         let module_ok = modules.contains(&a.module) || modules.contains(&format!("Lean/{}", a.module));
         if !module_ok {
@@ -1551,6 +1669,10 @@ pub enum CommandRefusal {
     Io { path: String, detail: String },
     /// A document the command reads is not JSON.
     NotJson { path: String, detail: String },
+    /// A catalog the command reads has an entry the resolver cannot index.
+    Catalog { path: String, detail: String },
+    /// A constant the command needs cannot be formed from the constants table.
+    Constant(String),
 }
 
 impl fmt::Display for CommandRefusal {
@@ -1559,6 +1681,8 @@ impl fmt::Display for CommandRefusal {
             Self::Usage(d) => write!(f, "usage: {d}"),
             Self::Io { path, detail } => write!(f, "{path}: {detail}"),
             Self::NotJson { path, detail } => write!(f, "{path}: not JSON: {detail}"),
+            Self::Catalog { path, detail } => write!(f, "{path}: catalog entry refused: {detail}"),
+            Self::Constant(detail) => write!(f, "{detail}"),
         }
     }
 }
@@ -1770,10 +1894,22 @@ fn wall_now() -> String {
     )
 }
 
+/// The repository root the axiom floor scans when `--root` is not given: the working directory, as the oracle does.
+const DEFAULT_FLOOR_ROOT: &str = ".";
+
+/// The umst-formal root with symbolic links resolved.
+fn canonical_formal_root() -> Result<PathBuf, CommandRefusal> {
+    let root = formal_root();
+    std::fs::canonicalize(&root).map_err(|e| CommandRefusal::Io {
+        path: root.display().to_string(),
+        detail: e.to_string(),
+    })
+}
+
 fn run_lean_axioms(args: &[String], _cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
     let (census_dir, rest) = take_flag(args, "--census-dir")?;
     let (skip_synthetic, _) = take_switch(&rest, "--skip-synthetic");
-    let repo = std::fs::canonicalize(formal_root()).unwrap_or_else(|_| formal_root());
+    let repo = canonical_formal_root()?;
     let ws = workspace_root(&repo, &repo);
     let roots = discover_lean_roots(&ws);
     if roots.is_empty() {
@@ -1849,7 +1985,7 @@ fn run_axiom_floor(args: &[String], cwd: &Path) -> Result<CommandOutput, Command
     let (root, rest) = take_flag(args, "--root")?;
     let (json_out, rest) = take_flag(&rest, "--json")?;
     let (allow_vendored, _) = take_switch(&rest, "--allow-vendored");
-    let root = root.unwrap_or_else(|| ".".to_string());
+    let root = root.unwrap_or_else(|| DEFAULT_FLOOR_ROOT.to_string());
     let found = floor_scan(&floor_files(&root, cwd));
     if let Some(out) = json_out {
         let text = floor_json(&found).render(1).map_err(|e| CommandRefusal::Io {
@@ -1871,7 +2007,7 @@ fn run_axiom_floor(args: &[String], cwd: &Path) -> Result<CommandOutput, Command
 
 fn run_witness_grid(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
     let (write, _) = take_flag(args, "--write")?;
-    let doc = witness_grid_document();
+    let doc = witness_grid_document().map_err(|e| CommandRefusal::Constant(e.to_string()))?;
     let payload = format!(
         "{}\n",
         doc.render(2).map_err(|e| CommandRefusal::Io {
@@ -1899,7 +2035,7 @@ fn run_witness_grid(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
 
 fn run_anchor_resolve(args: &[String], _cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
     let (dir, _) = take_flag(args, "--workspace")?;
-    let repo = std::fs::canonicalize(formal_root()).unwrap_or_else(|_| formal_root());
+    let repo = canonical_formal_root()?;
     let workspace = dir.map_or_else(|| workspace_root(&repo, &repo).join("workspace"), PathBuf::from);
     let cartridge = workspace.join("umst-concrete-cartridge");
     let src = cartridge.join("crates").join("umst-concrete-cartridge").join("src");
@@ -1914,7 +2050,10 @@ fn run_anchor_resolve(args: &[String], _cwd: &Path) -> Result<CommandOutput, Com
     for repo_name in ["umst-formal", "umst-formal-double-slit"] {
         let path = workspace.join(repo_name).join("artifacts").join("catalog.json");
         let index = if path.is_file() {
-            catalog_index(&read_json(&path)?)
+            catalog_index(&read_json(&path)?).map_err(|fault| CommandRefusal::Catalog {
+                path: path.display().to_string(),
+                detail: fault.to_string(),
+            })?
         } else {
             (BTreeSet::new(), BTreeSet::new())
         };
@@ -2016,5 +2155,8 @@ pub fn run(args: &[String], cwd: &Path) -> CommandOutput {
         }
         _ => run_parity(args, cwd),
     };
-    result.unwrap_or_else(|r| CommandOutput::refused(&r))
+    match result {
+        Ok(output) => output,
+        Err(refusal) => CommandOutput::refused(&refusal),
+    }
 }

@@ -78,6 +78,24 @@ fn without_private_precedent(report: &str) -> String {
     }
 }
 
+/// The pass line of the floor report, cut back to its fixed opening. The oracle ends a passing report with a sentence
+/// that the wording gate of the formal repositories (check_stale_wording) forbids, because the law is the predicate
+/// SecondLaw; the Rust report states the same fact in other words, and this normalisation, applied to both reports,
+/// is the one expected difference of that line.
+fn with_pass_line_cut(report: &str) -> String {
+    report
+        .lines()
+        .map(|l| {
+            if l.starts_with("PASS: axiom floor holds") {
+                "PASS: axiom floor holds"
+            } else {
+                l
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
 fn fail_lines(stderr: &str) -> Vec<String> {
     stderr
         .lines()
@@ -463,8 +481,11 @@ fn the_axiom_floor_matches_the_frozen_script_on_a_planted_tree() {
         let oracle = python(&root, &args_py);
         let ours = rust(&root, &args_rs);
         assert_eq!(
-            (ours.code, ours.stdout.clone()),
-            (oracle.code, without_private_precedent(&oracle.stdout)),
+            (ours.code, with_pass_line_cut(&ours.stdout)),
+            (
+                oracle.code,
+                with_pass_line_cut(&without_private_precedent(&oracle.stdout))
+            ),
             "allow_vendored={allow}"
         );
         assert_eq!(ours.code, 1, "the non-physical axioms breach the floor");
@@ -487,8 +508,11 @@ fn the_axiom_floor_matches_the_frozen_script_on_a_planted_tree() {
         let oracle = python(&vendored, &[&[script, "--root", "."], flag].concat());
         let ours = rust(&vendored, &[&["axiom-floor", "--root", "."], flag].concat());
         assert_eq!(
-            (ours.code, ours.stdout.clone()),
-            (oracle.code, without_private_precedent(&oracle.stdout)),
+            (ours.code, with_pass_line_cut(&ours.stdout)),
+            (
+                oracle.code,
+                with_pass_line_cut(&without_private_precedent(&oracle.stdout))
+            ),
             "allow_vendored={allow}"
         );
         assert_eq!(ours.code, want, "{}", ours.stdout);
