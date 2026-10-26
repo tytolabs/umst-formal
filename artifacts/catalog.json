@@ -4237,6 +4237,33 @@
       "module": "RhoEstimator"
     },
     {
+      "path": "SelfHealingLaws.lean",
+      "content_sha256": "55adf0e06d7e70dd85ea97e1c55e4f95bcf4cb57e58da2b8181cd41185a4eaf5",
+      "declarations": {
+        "def": [
+          "refusesClass",
+          "composedAdmit",
+          "defects"
+        ],
+        "theorem": [
+          "composedAdmit_iff",
+          "defects_snoc",
+          "admitted_is_no_instance",
+          "gated_class_stays_gated",
+          "recurrence_refutes_gate",
+          "recurrence_in_history_refutes_gate",
+          "repair_spend_ge_enclosure",
+          "repairs_compose_spend"
+        ]
+      },
+      "import_lines": [
+        "LearningLoopLaws",
+        "Mathlib.Tactic",
+        "UnfoldTermination"
+      ],
+      "module": "SelfHealingLaws"
+    },
+    {
       "path": "SemanticEconomicModules.lean",
       "content_sha256": "011f8bc533a6b6b9a3eec32a62e2dac282c43285ad0a747755b8c3668e54a374",
       "declarations": {
@@ -7670,7 +7697,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "a648e4aa68a315e0e86938f51faf65fc9588082e48cd96b5c6ebbbf324bbd7bf",
+      "content_sha256": "c1899ae91aa93b26dd8c6af1a7c71bec8fd8aa12f6cb0d4ed46f3eb3b46b6791",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -9210,6 +9237,21 @@
       "to_approx": "Mathlib.Tactic"
     },
     {
+      "from": "SelfHealingLaws",
+      "import": "LearningLoopLaws",
+      "to_approx": "LearningLoopLaws"
+    },
+    {
+      "from": "SelfHealingLaws",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "SelfHealingLaws",
+      "import": "UnfoldTermination",
+      "to_approx": "UnfoldTermination"
+    },
+    {
       "from": "SemanticEconomicModules",
       "import": "Economic.CreativityBudget",
       "to_approx": "Economic.CreativityBudget"
@@ -10440,5 +10482,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "16c4531ab073810e90d4788a781976f9cecb6c318527adc42e45eae2d63ea9b0"
+  "digest": "f60eac2342c6095d347603d2165bf9680b6d59624b9be700d60b67c326bc1c01"
 }

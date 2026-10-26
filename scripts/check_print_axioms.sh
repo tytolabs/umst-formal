@@ -42,6 +42,11 @@ THEOREMS=(
   "LearningLoop.barrier_floor_tendsto_zero LearningLoopLaws"
   "LearningLoop.ppoStep_simplex LearningLoopLaws"
   "LearningLoop.verified_bit_costs_landauer LearningLoopLaws"
+  # Self-healing (FORMAL-DEFECT-CLASS-STAYS-GATED): a gated defect class stays gated; a repair spends the enclosed floor.
+  "SelfHealing.gated_class_stays_gated SelfHealingLaws"
+  "SelfHealing.recurrence_refutes_gate SelfHealingLaws"
+  "SelfHealing.repair_spend_ge_enclosure SelfHealingLaws"
+  "SelfHealing.repairs_compose_spend SelfHealingLaws"
   # A prediction-then-observation turn as measureFeedback (FORMAL-PREDICTION-AS-MEASURE-FEEDBACK).
   "PredictionFeedback.turn_pair_work_le PredictionFeedback"
   "PredictionFeedback.summary_admitted_receipts PredictionFeedback"
