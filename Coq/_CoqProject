@@ -52,6 +52,7 @@ UnfoldKleisli.v
 UnfoldProxStepLaws.v
 AdaptiveSeamLensLaws.v
 UnfoldTermination.v
+SelfHealingLaws.v
 MeasurementCost.v
 PrimeSpectralGuidance.v
 Extraction.v

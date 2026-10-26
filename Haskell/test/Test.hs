@@ -67,6 +67,7 @@ import UnfoldKleisliProps (unfoldKleisliProps)
 import UnfoldProxStepLawsProps (unfoldProxStepLawsProps)
 import AdaptiveSeamLensLawsProps (adaptiveSeamLensLawsProps)
 import UnfoldTerminationProps (unfoldTerminationProps)
+import SelfHealingProps (selfHealingProps)
 
 ------------------------------------------------------------------------
 -- Generators
@@ -1294,6 +1295,7 @@ main = do
   mapM_ (\(name, p) -> check r (counterexample name p)) adaptiveSeamLensLawsProps
   putStrLn "-- Law L-E: the plain unfold terminates within the enclosed Landauer bound (UnfoldTermination)"
   mapM_ (\(name, p) -> check r (counterexample name p)) unfoldTerminationProps
+  mapM_ (\(name, p) -> check r (counterexample name p)) selfHealingProps
   check r prop_process_binary_is_transformation
   check r prop_process_transformation_id
   check r prop_process_transformation_comp

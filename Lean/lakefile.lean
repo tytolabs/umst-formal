@@ -107,6 +107,8 @@ lean_lib «UMST» where
     `EtaCog,
     -- The laws the learning-loop kernel of umst-adk relies on (FORMAL-LEARNING-LOOP-LAWS).
     `LearningLoopLaws,
+    -- A gated defect class stays gated, and a repair spends the enclosed Landauer floor (FORMAL-DEFECT-CLASS-STAYS-GATED).
+    `SelfHealingLaws,
     -- The append-only fold of the board's ledger rows is a grow-only set (FORMAL-GSET-FOLD-AND-VALIDITY).
     `GSetFold,
     -- A prediction-then-observation turn as a measureFeedback instance (FORMAL-PREDICTION-AS-MEASURE-FEEDBACK).

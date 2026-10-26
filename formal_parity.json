@@ -4646,6 +4646,106 @@
     "name": "prop_fold_append_join",
     "file": "Haskell/test/GSetFoldProps.hs"
    }
+  },
+ {
+   "id": "selfHealing.gated_class_stays_gated",
+   "statement": "once a gate that refuses every instance of a defect class is composed into the admit gate (an event is admitted when the base gate and the class gate both admit it), a history that grows by admitted events from a history without an instance carries no instance at any later step: the safe set h = 0, h the count of instances, is forward invariant (Lean, Coq and Agda from barrier_forward_invariant at gamma = 0 applied to the negated count; Agda carries the count as a rational; Haskell decides it on random gates and streams)",
+   "lean": {
+    "name": "UMST.SelfHealing.gated_class_stays_gated",
+    "file": "Lean/SelfHealingLaws.lean"
+   },
+   "coq": {
+    "name": "gated_class_stays_gated",
+    "file": "Coq/SelfHealingLaws.v"
+   },
+   "agda": {
+    "name": "gated-class-stays-gated",
+    "file": "Agda/SelfHealingLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_gated_class_stays_gated",
+    "file": "Haskell/test/SelfHealingProps.hs"
+   }
+  },
+ {
+   "id": "selfHealing.recurrence_refutes_gate",
+   "statement": "an instance of the class admitted by the composed gate refutes the soundness of the class gate: the gate does not refuse every instance",
+   "lean": {
+    "name": "UMST.SelfHealing.recurrence_refutes_gate",
+    "file": "Lean/SelfHealingLaws.lean"
+   },
+   "coq": {
+    "name": "recurrence_refutes_gate",
+    "file": "Coq/SelfHealingLaws.v"
+   },
+   "agda": {
+    "name": "recurrence-refutes-gate",
+    "file": "Agda/SelfHealingLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_recurrence_refutes_gate",
+    "file": "Haskell/test/SelfHealingProps.hs"
+   }
+  },
+ {
+   "id": "selfHealing.recurrence_in_history_refutes_gate",
+   "statement": "a history that grows by admitted events from a clean history and later carries an instance of the class refutes the soundness of the class gate",
+   "lean": {
+    "name": "UMST.SelfHealing.recurrence_in_history_refutes_gate",
+    "file": "Lean/SelfHealingLaws.lean"
+   },
+   "coq": {
+    "name": "recurrence_in_history_refutes_gate",
+    "file": "Coq/SelfHealingLaws.v"
+   },
+   "agda": {
+    "name": "recurrence-in-history-refutes-gate",
+    "file": "Agda/SelfHealingLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_recurrence_in_history_refutes_gate",
+    "file": "Haskell/test/SelfHealingProps.hs"
+   }
+  },
+ {
+   "id": "selfHealing.repair_spend_ge_enclosure",
+   "statement": "a repair that erases b bits of defective state spends at least b k_B T ln2_lo, ln2_lo = 6931471803/10^10 < ln 2 the rational lower enclosure (Lean from the erase case of SecondLaw via UnfoldTermination.erase_spend_ge_enclosure; Coq and Agda with ln 2 a parameter l >= ln2_lo, Agda counts bits as rationals)",
+   "lean": {
+    "name": "UMST.SelfHealing.repair_spend_ge_enclosure",
+    "file": "Lean/SelfHealingLaws.lean"
+   },
+   "coq": {
+    "name": "repair_spend_ge_enclosure",
+    "file": "Coq/SelfHealingLaws.v"
+   },
+   "agda": {
+    "name": "repair-spend-ge-enclosure",
+    "file": "Agda/SelfHealingLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_repair_spend_ge_enclosure",
+    "file": "Haskell/test/SelfHealingProps.hs"
+   }
+  },
+ {
+   "id": "selfHealing.repairs_compose_spend",
+   "statement": "two repairs in sequence at one bath spend at least the sum of their enclosed floors, (b1 + b2) k_B T ln2_lo <= W1 + W2",
+   "lean": {
+    "name": "UMST.SelfHealing.repairs_compose_spend",
+    "file": "Lean/SelfHealingLaws.lean"
+   },
+   "coq": {
+    "name": "repairs_compose_spend",
+    "file": "Coq/SelfHealingLaws.v"
+   },
+   "agda": {
+    "name": "repairs-compose-spend",
+    "file": "Agda/SelfHealingLaws.agda"
+   },
+   "haskell": {
+    "name": "prop_repairs_compose_spend",
+    "file": "Haskell/test/SelfHealingProps.hs"
+   }
   }
  ]
 }
