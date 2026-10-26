@@ -12,8 +12,8 @@
 --      c alpha = 1 the crossing probability is at most alpha; the likelihood-ratio factors averaging to one at the
 --      tolerance eps with g0 <= g1 satisfy the hypothesis at every p <= eps.
 --
--- The test-suite gate-soundness-bounds of umst-formal.cabal runs this module.
-module Main
+-- The test-suite gate-soundness-bounds of umst-formal.cabal runs this module (-main-is GateSoundnessBounds).
+module GateSoundnessBounds
   ( main
   , cross
   , prop_zero_recurrence_bound

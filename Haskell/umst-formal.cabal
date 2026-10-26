@@ -107,7 +107,7 @@ test-suite gate-soundness-bounds
   build-depends:
     base       >= 4.18 && < 5,
     QuickCheck >= 2.14 && < 2.16
-  ghc-options:      -Wall
+  ghc-options:      -Wall -main-is GateSoundnessBounds
   default-language: Haskell2010
 
 -- Rational arithmetic consistency with Lean @LandauerEinsteinBridge.lean@ tight bracket
