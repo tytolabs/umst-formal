@@ -47,6 +47,12 @@ THEOREMS=(
   "SelfHealing.recurrence_refutes_gate SelfHealingLaws"
   "SelfHealing.repair_spend_ge_enclosure SelfHealingLaws"
   "SelfHealing.repairs_compose_spend SelfHealingLaws"
+  # The bounds of the gate-soundness monitor (FORMAL-GATE-SOUNDNESS-BOUNDS).
+  "GateSoundness.zero_recurrence_bound UMST.GateSoundnessBounds"
+  "GateSoundness.concordance_bound UMST.GateSoundnessBounds"
+  "GateSoundness.ville_finite_horizon UMST.GateSoundnessBounds"
+  "GateSoundness.ville_level UMST.GateSoundnessBounds"
+  "GateSoundness.likelihood_ratio_supermartingale UMST.GateSoundnessBounds"
   # A prediction-then-observation turn as measureFeedback (FORMAL-PREDICTION-AS-MEASURE-FEEDBACK).
   "PredictionFeedback.turn_pair_work_le PredictionFeedback"
   "PredictionFeedback.summary_admitted_receipts PredictionFeedback"
