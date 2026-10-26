@@ -4746,6 +4746,106 @@
     "name": "prop_repairs_compose_spend",
     "file": "Haskell/test/SelfHealingProps.hs"
    }
+  },
+  {
+   "id": "gateSoundness.zero_recurrence_bound",
+   "statement": "every recurrence rate at or above the upper rational enclosure u of the zero-recurrence bound 1 - alpha^(1/n) is rejected at level alpha: (1 - u)^n <= alpha and u <= p <= 1 give (1 - p)^n <= alpha, so a gate with no recurrence over n admitted closes has every rate the data leave standing below u (the exact form of the rule of three; Lean over Q from pow_le_pow_left0, Coq over R from pow_incr, Agda over Q by induction on n, Haskell decides it on random grid rationals)",
+   "lean": {
+    "name": "UMST.GateSoundness.zero_recurrence_bound",
+    "file": "Lean/UMST/GateSoundnessBounds.lean"
+   },
+   "coq": {
+    "name": "zero_recurrence_bound",
+    "file": "Coq/GateSoundnessBounds.v"
+   },
+   "agda": {
+    "name": "zero-recurrence-bound",
+    "file": "Agda/GateSoundnessBounds.agda"
+   },
+   "haskell": {
+    "name": "prop_zero_recurrence_bound",
+    "file": "Haskell/src/GateSoundnessBounds.hs"
+   }
+  },
+  {
+   "id": "gateSoundness.concordance_bound",
+   "statement": "two independent labels false with probabilities a <= f1 and b <= f2 are both false with probability j = a b <= f1 f2, the bound that makes a concordant label of two verifier families count",
+   "lean": {
+    "name": "UMST.GateSoundness.concordance_bound",
+    "file": "Lean/UMST/GateSoundnessBounds.lean"
+   },
+   "coq": {
+    "name": "concordance_bound",
+    "file": "Coq/GateSoundnessBounds.v"
+   },
+   "agda": {
+    "name": "concordance-bound",
+    "file": "Agda/GateSoundnessBounds.agda"
+   },
+   "haskell": {
+    "name": "prop_concordance_bound",
+    "file": "Haskell/src/GateSoundnessBounds.hs"
+   }
+  },
+  {
+   "id": "gateSoundness.ville_finite_horizon",
+   "statement": "Ville's inequality over a finite horizon for the gate monitor's e-process, multiplied by g1 >= 0 at a recurrence of probability p in [0, 1] and by g0 >= 0 otherwise with p g1 + (1 - p) g0 <= 1: the probability cross c p g0 g1 T m that the process started at m >= 0 reaches c within T closes satisfies c * cross <= m",
+   "lean": {
+    "name": "UMST.GateSoundness.ville_finite_horizon",
+    "file": "Lean/UMST/GateSoundnessBounds.lean"
+   },
+   "coq": {
+    "name": "ville_finite_horizon",
+    "file": "Coq/GateSoundnessBounds.v"
+   },
+   "agda": {
+    "name": "ville-finite-horizon",
+    "file": "Agda/GateSoundnessBounds.agda"
+   },
+   "haskell": {
+    "name": "prop_ville_finite_horizon",
+    "file": "Haskell/src/GateSoundnessBounds.hs"
+   }
+  },
+  {
+   "id": "gateSoundness.ville_level",
+   "statement": "at the monitor's level, with c alpha = 1 and alpha >= 0, the e-process started at 1 reaches c = 1/alpha within any horizon T with probability at most alpha, so a crossing refutes the tolerance at level alpha at whatever close it is read",
+   "lean": {
+    "name": "UMST.GateSoundness.ville_level",
+    "file": "Lean/UMST/GateSoundnessBounds.lean"
+   },
+   "coq": {
+    "name": "ville_level",
+    "file": "Coq/GateSoundnessBounds.v"
+   },
+   "agda": {
+    "name": "ville-level",
+    "file": "Agda/GateSoundnessBounds.agda"
+   },
+   "haskell": {
+    "name": "prop_ville_level",
+    "file": "Haskell/src/GateSoundnessBounds.hs"
+   }
+  },
+  {
+   "id": "gateSoundness.likelihood_ratio_supermartingale",
+   "statement": "the monitor's likelihood-ratio factors, averaging to one at the tolerance eps (eps g1 + (1 - eps) g0 = 1) with g0 <= g1, satisfy the supermartingale hypothesis p g1 + (1 - p) g0 <= 1 at every recurrence probability p <= eps",
+   "lean": {
+    "name": "UMST.GateSoundness.likelihood_ratio_supermartingale",
+    "file": "Lean/UMST/GateSoundnessBounds.lean"
+   },
+   "coq": {
+    "name": "likelihood_ratio_supermartingale",
+    "file": "Coq/GateSoundnessBounds.v"
+   },
+   "agda": {
+    "name": "likelihood-ratio-supermartingale",
+    "file": "Agda/GateSoundnessBounds.agda"
+   },
+   "haskell": {
+    "name": "prop_likelihood_ratio_supermartingale",
+    "file": "Haskell/src/GateSoundnessBounds.hs"
+   }
   }
  ]
 }

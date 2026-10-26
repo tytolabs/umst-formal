@@ -53,6 +53,7 @@ UnfoldProxStepLaws.v
 AdaptiveSeamLensLaws.v
 UnfoldTermination.v
 SelfHealingLaws.v
+GateSoundnessBounds.v
 MeasurementCost.v
 PrimeSpectralGuidance.v
 Extraction.v
