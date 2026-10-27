@@ -1706,6 +1706,35 @@
       "module": "Concrete.StiffnessTransition"
     },
     {
+      "path": "ConditionalInformation.lean",
+      "content_sha256": "1fbb7a992287890398695b515f304083cd25dd6424b6d46009a98f24386c25bf",
+      "declarations": {
+        "theorem": [
+          "mutualInformation_congr",
+          "mutualInformation_nonneg",
+          "chain_rule",
+          "conditionalMutualInformation_nonneg",
+          "earlier_withReadout",
+          "earlierJoint_readout_mass",
+          "readout_conditional_zero",
+          "mutualInformation_le_entropy",
+          "turn_product_cyclic_work_nonpos"
+        ],
+        "def": [
+          "earlier",
+          "earlierJoint",
+          "conditionalMutualInformation",
+          "withReadout"
+        ]
+      },
+      "import_lines": [
+        "ClassicalDPI",
+        "ClassicalMeasurementCost",
+        "PredictionFeedback"
+      ],
+      "module": "ConditionalInformation"
+    },
+    {
       "path": "Constants/Bounds.lean",
       "content_sha256": "54750af955e09d96961f7f3b05dbadd8793f6b557bac1598eb26cb0220900e65",
       "declarations": {
@@ -7717,7 +7746,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "f4aeb6838211fe1b72bed3efdb4638f34bd648b10fa641b77d67d6db29264751",
+      "content_sha256": "02d0c99108182b0327d282d90b5a853e639d0bc2a58150c8d0cbbe66831d33c5",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8285,6 +8314,21 @@
       "from": "Concrete.StiffnessTransition",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "ConditionalInformation",
+      "import": "ClassicalDPI",
+      "to_approx": "ClassicalDPI"
+    },
+    {
+      "from": "ConditionalInformation",
+      "import": "ClassicalMeasurementCost",
+      "to_approx": "ClassicalMeasurementCost"
+    },
+    {
+      "from": "ConditionalInformation",
+      "import": "PredictionFeedback",
+      "to_approx": "PredictionFeedback"
     },
     {
       "from": "Constants.Bounds",
@@ -10507,5 +10551,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "ccc10a70635b1336947de961ad07958f1b838977b99fa1ad1177f72e248f7840"
+  "digest": "930db0152320db0432042e61087653b77b9567bad42c5d65c666d752cf9a42aa"
 }

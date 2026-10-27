@@ -4008,6 +4008,146 @@
    }
   },
   {
+   "id": "conditionalInformation.mutualInformation_nonneg",
+   "statement": "the mutual information of a finite joint is non-negative, 0 <= I(X; Y); Lean composes it from the data-processing inequality (the summary of Y to one point carries no information); Coq proves the Gibbs term j - r <= j ln(j / r) from ln x <= x - 1, whose sum over the joint with r = p(x)q(y) is I(X; Y) >= 0; Agda proves the summed step over rationals (gibbs-sum-nonneg); Haskell tests it on random joints in Double within 1e-9",
+   "lean": {
+    "name": "UMST.ConditionalInformation.mutualInformation_nonneg",
+    "file": "Lean/ConditionalInformation.lean"
+   },
+   "coq": {
+    "name": "gibbs_term",
+    "file": "Coq/ConditionalInformation.v"
+   },
+   "agda": {
+    "name": "gibbs-sum-nonneg",
+    "file": "Agda/ConditionalInformation.agda"
+   },
+   "haskell": {
+    "name": "prop_mutualInformation_nonneg",
+    "file": "Haskell/test/ConditionalInformationProps.hs"
+   }
+  },
+  {
+   "id": "conditionalInformation.chain_rule",
+   "statement": "the chain rule I(X; Y1, Y2) = I(X; Y1) + I(X; Y2 | Y1) with I(X; Y2 | Y1) = H(X, Y1) + H(Y1, Y2) - H(Y1) - H(X, Y1, Y2), the history (Y1, Y2) one finite alphabet (Lean over the joint, Coq and Agda over the entropies as data, Haskell on random joints)",
+   "lean": {
+    "name": "UMST.ConditionalInformation.chain_rule",
+    "file": "Lean/ConditionalInformation.lean"
+   },
+   "coq": {
+    "name": "chain_rule",
+    "file": "Coq/ConditionalInformation.v"
+   },
+   "agda": {
+    "name": "chain-rule",
+    "file": "Agda/ConditionalInformation.agda"
+   },
+   "haskell": {
+    "name": "prop_chain_rule",
+    "file": "Haskell/test/ConditionalInformationProps.hs"
+   }
+  },
+  {
+   "id": "conditionalInformation.conditional_nonneg",
+   "statement": "I(X; Y2 | Y1) >= 0: by the chain rule it is I(X; Y1, Y2) - I(X; Y1), and Y1 is a deterministic summary of the history (Lean from ClassicalDPI.mutualInformation_summary_le; Coq and Agda take that order as a hypothesis on the carried informations)",
+   "lean": {
+    "name": "UMST.ConditionalInformation.conditionalMutualInformation_nonneg",
+    "file": "Lean/ConditionalInformation.lean"
+   },
+   "coq": {
+    "name": "conditional_nonneg",
+    "file": "Coq/ConditionalInformation.v"
+   },
+   "agda": {
+    "name": "conditional-nonneg",
+    "file": "Agda/ConditionalInformation.agda"
+   },
+   "haskell": {
+    "name": "prop_conditional_nonneg",
+    "file": "Haskell/test/ConditionalInformationProps.hs"
+   }
+  },
+  {
+   "id": "conditionalInformation.readout_conditional_zero",
+   "statement": "a readout Y2 = g(Y1) of an earlier record carries I(X; Y2 | Y1) = 0: the history is a summary of Y1 and Y1 a summary of the history, so a re-read of known state adds no information while a per-readout charge prices it in full (Lean proves the earlier joint of a readout history is the joint of X and Y1; Coq and Agda take the order both ways)",
+   "lean": {
+    "name": "UMST.ConditionalInformation.readout_conditional_zero",
+    "file": "Lean/ConditionalInformation.lean"
+   },
+   "coq": {
+    "name": "readout_conditional_zero",
+    "file": "Coq/ConditionalInformation.v"
+   },
+   "agda": {
+    "name": "readout-conditional-zero",
+    "file": "Agda/ConditionalInformation.agda"
+   },
+   "haskell": {
+    "name": "prop_readout_conditional_zero",
+    "file": "Haskell/test/ConditionalInformationProps.hs"
+   }
+  },
+  {
+   "id": "conditionalInformation.mutualInformation_le_entropy",
+   "statement": "the information a history carries about X is at most H(X): H(Y) <= H(X, Y), each joint mass being at most its column's mass, however many readouts the history holds (Coq proves the entropy term j ln j <= j ln q for 0 <= j <= q; Agda the step from H(Y) <= H(X, Y))",
+   "lean": {
+    "name": "UMST.ConditionalInformation.mutualInformation_le_entropy",
+    "file": "Lean/ConditionalInformation.lean"
+   },
+   "coq": {
+    "name": "entropy_term_le",
+    "file": "Coq/ConditionalInformation.v"
+   },
+   "agda": {
+    "name": "mi-le-entropy",
+    "file": "Agda/ConditionalInformation.agda"
+   },
+   "haskell": {
+    "name": "prop_mutualInformation_le_entropy",
+    "file": "Haskell/test/ConditionalInformationProps.hs"
+   }
+  },
+  {
+   "id": "conditionalInformation.turn_product_cyclic_work_nonpos",
+   "statement": "a cyclic admissible turn of the learning loop whose prediction is independent of the outcome (a product joint, so I = 0) extracts at most 0, composing PredictionFeedback.turn_cyclic_work_le, InfoTheory.mutualInformation_product_zero and ClassicalMeasurementCost.zero_info_zero_energy (Coq, Agda and Haskell carry the information as data, zero)",
+   "lean": {
+    "name": "UMST.ConditionalInformation.turn_product_cyclic_work_nonpos",
+    "file": "Lean/ConditionalInformation.lean"
+   },
+   "coq": {
+    "name": "turn_product_cyclic_work_nonpos",
+    "file": "Coq/ConditionalInformation.v"
+   },
+   "agda": {
+    "name": "turn-product-cyclic-work-nonpos",
+    "file": "Agda/ConditionalInformation.agda"
+   },
+   "haskell": {
+    "name": "prop_turn_product_cyclic_work_nonpos",
+    "file": "Haskell/test/ConditionalInformationProps.hs"
+   }
+  },
+  {
+   "id": "classicalMeasurementCost.zero_info_zero_energy",
+   "statement": "the measurement-energy lower bound I(X; Y) k_B T of a product joint is zero: correlating a probe that carries no information costs no Landauer energy (Lean over the product joint; Coq, Agda and Haskell at information zero)",
+   "lean": {
+    "name": "UMST.ClassicalMeasurementCost.zero_info_zero_energy",
+    "file": "Lean/ClassicalMeasurementCost.lean"
+   },
+   "coq": {
+    "name": "zero_info_zero_energy",
+    "file": "Coq/ConditionalInformation.v"
+   },
+   "agda": {
+    "name": "zero-info-zero-energy",
+    "file": "Agda/ConditionalInformation.agda"
+   },
+   "haskell": {
+    "name": "prop_zero_info_zero_energy",
+    "file": "Haskell/test/ConditionalInformationProps.hs"
+   }
+  },
+  {
    "id": "dpi.merge_le",
    "statement": "merging a family of non-negative columns does not raise the summed column functional G(v) = sum v_i log v_i - (sum v_i) log(sum v_i) (Lean for the concrete G; Coq and Agda for any G zero on the zero column and subadditive on non-negative columns, the property the log-sum inequality gives)",
    "lean": {

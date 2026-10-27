@@ -60,6 +60,13 @@ THEOREMS=(
   # The classical data-processing inequality (FORMAL-CLASSICAL-DPI-DETERMINISTIC-SUMMARY).
   "ClassicalDPI.mutualInformation_summary_le ClassicalDPI"
   "PredictionFeedback.summary_admitted_receipts_of_summary PredictionFeedback"
+  # Conditional mutual information and the zero information of a re-read (TOKEN-REREAD-ZERO-CONDITIONAL-INFORMATION).
+  "ConditionalInformation.mutualInformation_nonneg ConditionalInformation"
+  "ConditionalInformation.chain_rule ConditionalInformation"
+  "ConditionalInformation.conditionalMutualInformation_nonneg ConditionalInformation"
+  "ConditionalInformation.readout_conditional_zero ConditionalInformation"
+  "ConditionalInformation.mutualInformation_le_entropy ConditionalInformation"
+  "ConditionalInformation.turn_product_cyclic_work_nonpos ConditionalInformation"
   # AT2 fracture as SecondLaw instances (FRACTURE-AT2-FORMAL).
   "Concrete.FractureAT2.at2_damage_step_secondLaw Concrete.FractureAT2"
   "Concrete.FractureAT2.at2_loading_refused Concrete.FractureAT2"
