@@ -117,6 +117,8 @@ lean_lib «UMST» where
     `PredictionFeedback,
     -- The classical data-processing inequality for a deterministic summary (FORMAL-CLASSICAL-DPI-DETERMINISTIC-SUMMARY).
     `ClassicalDPI,
+    -- Conditional mutual information, its chain rule and the zero information of a re-read (TOKEN-REREAD-ZERO-CONDITIONAL-INFORMATION).
+    `ConditionalInformation,
     -- The culture carrying-capacity bound (FORMAL-CULTURE-CARRYING-CAPACITY).
     `Culture.CarryingCapacity,
     -- The laws nested-solve composition relies on: Kleisli, the spend monoid, interval error propagation (FORMAL-UNFOLD-KLEISLI-LAWS).
