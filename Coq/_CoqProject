@@ -46,6 +46,7 @@ LearningLoopLaws.v
 GSetFold.v
 PredictionFeedback.v
 ClassicalDPI.v
+ConditionalInformation.v
 FractureAT2.v
 Culture/CarryingCapacity.v
 UnfoldKleisli.v
