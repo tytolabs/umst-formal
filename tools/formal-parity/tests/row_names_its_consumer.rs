@@ -210,6 +210,25 @@ fn a_table_entry_whose_row_does_not_name_it_is_refused() {
 }
 
 #[test]
+fn a_table_row_naming_another_entrys_key_is_refused() {
+    let mut c = Case::base();
+    c.rows[0] = row("laws.a", "law_a", Some(table_consumer("elsewhere.c")));
+    assert_eq!(
+        c.faults(),
+        vec![
+            RowFault::TableEntryUnnamed {
+                id: "laws.a".to_string(),
+                table: "fixture-kernel::laws::FIXTURE_LAWS".to_string()
+            },
+            RowFault::ConsumerNamesNoTableEntry {
+                id: "laws.a".to_string(),
+                table: "fixture-kernel::laws::FIXTURE_LAWS".to_string()
+            }
+        ]
+    );
+}
+
+#[test]
 fn a_consumer_naming_the_table_without_an_entry_is_refused() {
     let mut c = Case::base();
     c.rows[1] = row("laws.b", "law_b", Some(table_consumer("laws.b")));
