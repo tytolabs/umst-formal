@@ -2239,7 +2239,9 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     let builddir = std::env::temp_dir().join(format!("formal-parity-liquid-{}-{nanos}", std::process::id()));
     let out = std::process::Command::new("cabal")
         .current_dir(&hdir)
-        .args(["build", "-f", liquid::LIQUID_FLAG, "--builddir"])
+        // Offline: the check never fetches a package or a source repository; a source the cabal store and caches do
+        // not hold fails the build, typed as LiquidBuildFailed, and its download waits on the operator.
+        .args(["build", "--offline", "-f", liquid::LIQUID_FLAG, "--builddir"])
         .arg(&builddir)
         .arg(format!("lib:{}", liquid::LIQUID_COMPONENT))
         .output()
