@@ -28,8 +28,10 @@ module UMST.BacklogRatchet
   , chainEnd
   , chainDiss
   , stepNonincreasing
+  , stepLE
   , chainDissipation
   , chainNonincreasing
+  , chainLE
   , admitsCompose
   , conservationCompose
   ) where
@@ -103,11 +105,17 @@ interchange a b c d =
     `trans` congL a (plusAssoc c b d)
     `trans` sym (plusAssoc a c (splus b d))
 
--- | (1) An admitted step never raises the open count.
-stepNonincreasing :: SNat o -> SNat o' -> SNat f -> SNat r -> SNat c -> Admits f r c -> Conserves o o' f r c -> LE o' o
-stepNonincreasing o o' f r c (LE d fd) hc =
-  LE d (cancelR (splus o' d) o f (plusAssoc o' d f `trans` congL o' (plusComm d f) `trans` congL o' fd
-                                    `trans` sym (plusAssoc o' r c) `trans` hc))
+-- | (1) An admitted step never raises the open count: with the admission's difference @d@ (@f + d :~: r + c@), the
+-- open count after plus @d@ is the open count before, so @o' <= o@ with witness @d@.
+stepNonincreasing :: SNat o -> SNat o' -> SNat f -> SNat r -> SNat c -> SNat d
+                  -> (f + d) :~: (r + c) -> (o' + r + c) :~: (o + f) -> (o' + d) :~: o
+stepNonincreasing o o' f r c d fd hc =
+  cancelR (splus o' d) o f (plusAssoc o' d f `trans` congL o' (plusComm d f) `trans` congL o' fd
+                              `trans` sym (plusAssoc o' r c) `trans` hc)
+
+-- | (1) The same as an inequality: an admitted step gives @o' <= o@.
+stepLE :: SNat o -> SNat o' -> SNat f -> SNat r -> SNat c -> Admits f r c -> Conserves o o' f r c -> LE o' o
+stepLE o o' f r c (LE d fd) hc = LE d (stepNonincreasing o o' f r c d fd hc)
 
 -- | A chain of admitted, conserving steps from open count @o@ to open count @o'@ with summed dissipation @d@.
 data Chain (o :: Nat) (o' :: Nat) (d :: Nat) where
@@ -133,22 +141,28 @@ chainDissipation (ChainStep o o1 f r c k fk hc ch) =
               (plusAssoc o1 k f `trans` congL o1 (plusComm k f) `trans` congL o1 fk
                  `trans` sym (plusAssoc o1 r c) `trans` hc)
 
--- | (2) Over a chain of admitted steps the final open count is at most the starting one.
-chainNonincreasing :: Chain o o' d -> LE o' o
-chainNonincreasing ch = LE (chainDiss ch) (chainDissipation ch)
+-- | (2) Over a chain of admitted steps the final open count is at most the starting one: the final count plus the
+-- chain's summed dissipation is the starting count.
+chainNonincreasing :: Chain o o' d -> (o' + d) :~: o
+chainNonincreasing = chainDissipation
 
--- | (3) Admission is closed under composition: the counts of two admitted steps sum to an admitted step.
-admitsCompose :: SNat f1 -> SNat r1 -> SNat c1 -> SNat f2 -> SNat r2 -> SNat c2
-              -> Admits f1 r1 c1 -> Admits f2 r2 c2 -> Admits (f1 + f2) (r1 + r2) (c1 + c2)
-admitsCompose f1 r1 c1 f2 r2 c2 (LE k1 p1) (LE k2 p2) =
-  LE (splus k1 k2)
-     (interchange f1 f2 k1 k2 `trans` congR (splus f2 k2) p1 `trans` congL (splus r1 c1) p2
-        `trans` interchange r1 c1 r2 c2)
+-- | (2) The same as an inequality.
+chainLE :: Chain o o' d -> LE o' o
+chainLE ch = LE (chainDiss ch) (chainDissipation ch)
+
+-- | (3) Admission is closed under composition: the differences of two admitted steps sum to the difference of the
+-- step whose counts are the sums.
+admitsCompose :: SNat f1 -> SNat r1 -> SNat c1 -> SNat k1 -> SNat f2 -> SNat r2 -> SNat c2 -> SNat k2
+              -> (f1 + k1) :~: (r1 + c1) -> (f2 + k2) :~: (r2 + c2)
+              -> (f1 + f2 + (k1 + k2)) :~: (r1 + r2 + (c1 + c2))
+admitsCompose f1 r1 c1 k1 f2 r2 c2 k2 p1 p2 =
+  interchange f1 f2 k1 k2 `trans` congR (splus f2 k2) p1 `trans` congL (splus r1 c1) p2
+    `trans` interchange r1 c1 r2 c2
 
 -- | (3) Conservation composes: two conserving steps in turn are one conserving step whose counts are the sums.
 conservationCompose :: SNat o0 -> SNat o1 -> SNat o2 -> SNat f1 -> SNat r1 -> SNat c1 -> SNat f2 -> SNat r2 -> SNat c2
-                    -> Conserves o0 o1 f1 r1 c1 -> Conserves o1 o2 f2 r2 c2
-                    -> Conserves o0 o2 (f1 + f2) (r1 + r2) (c1 + c2)
+                    -> (o1 + r1 + c1) :~: (o0 + f1) -> (o2 + r2 + c2) :~: (o1 + f2)
+                    -> (o2 + (r1 + r2) + (c1 + c2)) :~: (o0 + (f1 + f2))
 conservationCompose o0 o1 o2 f1 r1 c1 f2 r2 c2 h1 h2 =
   plusAssoc o2 (splus r1 r2) (splus c1 c2)
     `trans` congL o2 (interchange r1 r2 c1 c2)
