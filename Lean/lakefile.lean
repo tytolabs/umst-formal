@@ -113,6 +113,8 @@ lean_lib «UMST» where
     `UMST.GateSoundnessBounds,
     -- The append-only fold of the board's ledger rows is a grow-only set (FORMAL-GSET-FOLD-AND-VALIDITY).
     `GSetFold,
+    -- The backlog ratchet of worklist apply: an admitted step never raises the open count (WORKLIST-APPLY-ADMISSION-GATE).
+    `BacklogRatchet,
     -- A prediction-then-observation turn as a measureFeedback instance (FORMAL-PREDICTION-AS-MEASURE-FEEDBACK).
     `PredictionFeedback,
     -- The classical data-processing inequality for a deterministic summary (FORMAL-CLASSICAL-DPI-DETERMINISTIC-SUMMARY).
