@@ -6,6 +6,8 @@ target/
 # ── Haskell build artifacts ───────────────────────────────────────────────────
 dist/
 dist-newstyle/
+# LiquidHaskell artefacts beside each checked source (formal-parity liquid-check)
+.liquid/
 *.hi
 *.o
 *.dyn_hi
