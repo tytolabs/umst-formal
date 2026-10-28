@@ -2255,12 +2255,22 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     let verdicts = liquid::module_verdicts(&text).map_err(CommandRefusal::Liquid)?;
     let mut files = BTreeMap::new();
     for module in &component.modules {
-        let found = component.source_dirs.iter().find_map(|d| {
+        let mut unread = Vec::new();
+        for d in &component.source_dirs {
             let rel = liquid::module_path(haskell, d, module);
-            std::fs::read_to_string(root.join(&rel)).ok().map(|t| (rel, t))
-        });
-        if let Some(f) = found {
-            files.insert(module.clone(), f);
+            match std::fs::read_to_string(root.join(&rel)) {
+                Ok(text) => {
+                    files.insert(module.clone(), (rel, text));
+                    break;
+                }
+                Err(e) => unread.push(format!("{rel}: {e}")),
+            }
+        }
+        if !files.contains_key(module) {
+            return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::ModuleNotSafe {
+                module: module.clone(),
+                verdict: format!("its source file is unread under every source directory ({})", unread.join("; ")),
+            }));
         }
     }
     let entries = liquid::ledger_entries(&component, &verdicts, &files).map_err(CommandRefusal::Liquid)?;
