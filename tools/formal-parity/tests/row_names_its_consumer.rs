@@ -1,0 +1,307 @@
+// SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
+// SPDX-License-Identifier: Apache-2.0
+//! Each parity row names its consumer, each language entry its twin kind, and a law table's rows name its entries:
+//! a row added with no consumer, a malformed consumer, a grown unwired or twin-debt list, a consumer row listed as
+//! unwired, a stale twin kind and a law-table entry its row does not name are each refused.
+
+use formal_parity::consumer::{law_table_entries, row_faults, Consumer, LawTable, RowFault, RowInput};
+use formal_parity::coverage::{twin_kind, TwinKind};
+use formal_parity::{formal_root, run};
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+const LEAN: &str = "theorem law_a : True := trivial\ntheorem law_b : True := trivial\n";
+const COQ: &str = "Theorem law_a : True.\nProof. exact I. Qed.\nTheorem law_b : True.\nProof. exact I. Qed.\n";
+const COQ_AXIOM: &str =
+    "Axiom ax : True.\nTheorem law_a : True.\nProof. exact ax. Qed.\nTheorem law_b : True.\nProof. exact I. Qed.\n";
+const AGDA: &str = "module L where\nopen import Agda.Builtin.Unit\n\nlaw-a : ⊤\nlaw-a = tt\n\nlaw-b : ⊤\nlaw-b = tt\n";
+const HASKELL: &str = "module L where\nimport Data.Type.Equality\n\nlaw_a :: Int :~: Int\nlaw_a = Refl\n\nlaw_b :: Int :~: Int\nlaw_b = Refl\n";
+
+const TABLE: &str = r#"
+pub const FIXTURE_LAWS: [FormalLaw; 2] = [
+    law("umst-formal", "laws.a", "UMST.law_a"),
+    law("umst-formal-double-slit", "elsewhere.c", "UMST.law_c"),
+];
+"#;
+
+fn files() -> BTreeMap<&'static str, &'static str> {
+    BTreeMap::from([
+        ("Lean/L.lean", LEAN),
+        ("Coq/L.v", COQ),
+        ("Agda/L.agda", AGDA),
+        ("Haskell/L.hs", HASKELL),
+    ])
+}
+
+fn row(id: &str, short: &str, consumer: Option<Value>) -> Value {
+    let agda = short.replace('_', "-");
+    let mut r = json!({
+        "id": id, "statement": "True",
+        "lean": {"name": format!("UMST.{short}"), "file": "Lean/L.lean", "twin_kind": "Proved"},
+        "coq": {"name": short, "file": "Coq/L.v", "twin_kind": "Proved"},
+        "agda": {"name": format!("L.{agda}"), "file": "Agda/L.agda", "twin_kind": "Proved"},
+        "haskell": {"name": short, "file": "Haskell/L.hs", "twin_kind": "Proved"}
+    });
+    if let Some(c) = consumer {
+        r["consumer"] = c;
+    }
+    r
+}
+
+fn table_consumer(id: &str) -> Value {
+    json!({"crate": "fixture-kernel", "item": "laws::FIXTURE_LAWS", "key": id})
+}
+
+fn table() -> LawTable {
+    LawTable {
+        krate: "fixture-kernel".to_string(),
+        item: "laws::FIXTURE_LAWS".to_string(),
+        entries: law_table_entries(TABLE, "laws::FIXTURE_LAWS").expect("the fixture table has entries"),
+    }
+}
+
+fn set(ids: &[&str]) -> BTreeSet<String> {
+    ids.iter().map(|s| (*s).to_string()).collect()
+}
+
+struct Case {
+    rows: Vec<Value>,
+    unwired: Option<BTreeSet<String>>,
+    base_unwired: Option<BTreeSet<String>>,
+    twin_debt: Option<BTreeSet<String>>,
+    base_twin_debt: Option<BTreeSet<String>>,
+    sources: BTreeMap<&'static str, &'static str>,
+}
+
+impl Case {
+    /// The base: law_a is the table's row and names its entry; law_b is unwired at the base.
+    fn base() -> Self {
+        Self {
+            rows: vec![
+                row("laws.a", "law_a", Some(table_consumer("laws.a"))),
+                row("laws.b", "law_b", None),
+            ],
+            unwired: Some(set(&["laws.b"])),
+            base_unwired: Some(set(&["laws.b"])),
+            twin_debt: Some(BTreeSet::new()),
+            base_twin_debt: Some(BTreeSet::new()),
+            sources: files(),
+        }
+    }
+
+    fn faults(&self) -> Vec<RowFault> {
+        let doc = json!({"statements": self.rows});
+        let sources = self.sources.clone();
+        let read = move |rel: &str| {
+            sources
+                .get(rel)
+                .map(|s| (*s).to_string())
+                .ok_or_else(|| format!("{rel} absent"))
+        };
+        row_faults(&RowInput {
+            repo: "umst-formal",
+            doc: &doc,
+            unwired: self.unwired.as_ref(),
+            base_unwired: self.base_unwired.as_ref(),
+            twin_debt: self.twin_debt.as_ref(),
+            base_twin_debt: self.base_twin_debt.as_ref(),
+            tables: &[table()],
+            read: &read,
+        })
+        .expect("the fixture document has statements")
+        .faults
+    }
+}
+
+#[test]
+fn the_base_passes_with_a_table_row_naming_its_entry() {
+    assert_eq!(Case::base().faults(), vec![]);
+}
+
+#[test]
+fn an_added_row_without_a_consumer_is_refused() {
+    let mut c = Case::base();
+    c.rows.push(row("laws.added", "law_b", None));
+    assert_eq!(
+        c.faults(),
+        vec![RowFault::RowWithoutConsumer {
+            id: "laws.added".to_string()
+        }]
+    );
+}
+
+#[test]
+fn an_absent_consumer_naming_its_cell_passes() {
+    let mut c = Case::base();
+    c.rows.push(row(
+        "laws.added",
+        "law_b",
+        Some(json!({"absent": {"cell": "FIXTURE-WIRING"}})),
+    ));
+    assert_eq!(c.faults(), vec![]);
+    assert_eq!(
+        Consumer::parse(&json!({"absent": {"cell": "FIXTURE-WIRING"}})),
+        Ok(Consumer::Absent {
+            cell: "FIXTURE-WIRING".to_string()
+        })
+    );
+}
+
+#[test]
+fn a_consumer_naming_neither_an_item_nor_a_cell_is_malformed() {
+    let mut c = Case::base();
+    c.rows
+        .push(row("laws.added", "law_b", Some(json!({"note": "wired somewhere"}))));
+    assert!(
+        matches!(c.faults().as_slice(), [RowFault::ConsumerMalformed { id, .. }] if id == "laws.added"),
+        "{:?}",
+        c.faults()
+    );
+}
+
+#[test]
+fn a_row_appended_to_the_unwired_list_is_refused() {
+    let mut c = Case::base();
+    c.rows.push(row("laws.added", "law_b", None));
+    c.unwired = Some(set(&["laws.b", "laws.added"]));
+    assert_eq!(
+        c.faults(),
+        vec![RowFault::UnwiredDebtGrew {
+            id: "laws.added".to_string()
+        }]
+    );
+}
+
+#[test]
+fn a_law_table_row_moved_into_the_unwired_list_is_refused() {
+    let mut c = Case::base();
+    c.unwired = Some(set(&["laws.b", "laws.a"]));
+    let faults = c.faults();
+    assert!(
+        faults.contains(&RowFault::ConsumerRowListedUnwired {
+            id: "laws.a".to_string()
+        }),
+        "{faults:?}"
+    );
+    assert!(
+        faults.contains(&RowFault::UnwiredDebtGrew {
+            id: "laws.a".to_string()
+        }),
+        "{faults:?}"
+    );
+}
+
+#[test]
+fn a_table_entry_whose_row_does_not_name_it_is_refused() {
+    let mut c = Case::base();
+    c.rows[0] = row(
+        "laws.a",
+        "law_a",
+        Some(json!({"crate": "fixture-kernel", "item": "other::ITEM"})),
+    );
+    assert_eq!(
+        c.faults(),
+        vec![RowFault::TableEntryUnnamed {
+            id: "laws.a".to_string(),
+            table: "fixture-kernel::laws::FIXTURE_LAWS".to_string()
+        }]
+    );
+}
+
+#[test]
+fn a_consumer_naming_the_table_without_an_entry_is_refused() {
+    let mut c = Case::base();
+    c.rows[1] = row("laws.b", "law_b", Some(table_consumer("laws.b")));
+    c.unwired = Some(BTreeSet::new());
+    assert_eq!(
+        c.faults(),
+        vec![RowFault::ConsumerNamesNoTableEntry {
+            id: "laws.b".to_string(),
+            table: "fixture-kernel::laws::FIXTURE_LAWS".to_string()
+        }]
+    );
+}
+
+#[test]
+fn a_coq_twin_on_an_axiom_is_axiom_backed_and_its_row_is_twin_debt() {
+    assert_eq!(
+        twin_kind("coq", "law_a", COQ_AXIOM).expect("the scanner compiles"),
+        Some(TwinKind::AxiomBacked {
+            axioms: vec!["ax".to_string()]
+        })
+    );
+    let mut c = Case::base();
+    c.sources.insert("Coq/L.v", COQ_AXIOM);
+    let faults = c.faults();
+    assert!(
+        faults
+            .iter()
+            .any(|f| matches!(f, RowFault::TwinKindStale { id, language: "coq", .. } if id == "laws.a")),
+        "the written kind is stale: {faults:?}"
+    );
+    assert!(
+        faults
+            .iter()
+            .any(|f| matches!(f, RowFault::RowTwinsShort { id, .. } if id == "laws.a")),
+        "the row is not twin debt yet: {faults:?}"
+    );
+    c.rows[0]["coq"]["twin_kind"] = json!({"AxiomBacked": ["ax"]});
+    c.twin_debt = Some(set(&["laws.a"]));
+    assert_eq!(
+        c.faults(),
+        vec![RowFault::TwinDebtGrew {
+            id: "laws.a".to_string()
+        }]
+    );
+    c.base_twin_debt = Some(set(&["laws.a"]));
+    assert_eq!(c.faults(), vec![]);
+}
+
+#[test]
+fn a_quickcheck_property_twin_makes_its_row_twin_debt() {
+    let mut c = Case::base();
+    c.rows[0]["haskell"] = json!({"name": "prop_law_a", "file": "Haskell/P.hs", "twin_kind": "Property"});
+    c.sources
+        .insert("Haskell/P.hs", "prop_law_a :: Int -> Bool\nprop_law_a n = n == n\n");
+    let faults = c.faults();
+    assert!(
+        faults
+            .iter()
+            .any(|f| matches!(f, RowFault::RowTwinsShort { id, .. } if id == "laws.a")),
+        "{faults:?}"
+    );
+}
+
+#[test]
+fn the_law_table_reader_takes_each_entry() {
+    let entries = law_table_entries(TABLE, "laws::FIXTURE_LAWS").expect("the fixture table has entries");
+    assert_eq!(
+        entries,
+        BTreeSet::from([
+            ("umst-formal".to_string(), "laws.a".to_string()),
+            ("umst-formal-double-slit".to_string(), "elsewhere.c".to_string())
+        ])
+    );
+    assert!(law_table_entries(TABLE, "OTHER").is_err());
+}
+
+#[test]
+fn both_formal_repositories_hold_their_row_lists() {
+    let formal = formal_root();
+    let siblings = formal.parent().expect("umst-formal has a parent");
+    for repo in [formal.clone(), siblings.join("umst-formal-double-slit")] {
+        let args: Vec<String> = ["coverage", "--root"]
+            .iter()
+            .map(|s| (*s).to_string())
+            .chain([repo.display().to_string()])
+            .collect();
+        let out = run(&args, Path::new("/"));
+        assert_eq!(out.code, 0, "{}: {}{}", repo.display(), out.stdout, out.stderr);
+        assert!(
+            out.stdout.contains("parity rows: ") && out.stdout.contains("refused 0"),
+            "{}",
+            out.stdout
+        );
+    }
+}

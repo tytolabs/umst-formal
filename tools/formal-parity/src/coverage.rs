@@ -1049,8 +1049,13 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
                     Some(faults.iter().map(ToString::to_string).collect::<Vec<_>>().join("; "))
                 }
                 Standing::Admitted { row: id } => row
-                    .filter(|r| r.get("consumer").is_none_or(Value::is_null))
-                    .map(|_| format!("row {id} names no consumer")),
+                    .filter(|r| {
+                        !matches!(
+                            r.get("consumer").map(crate::consumer::Consumer::parse),
+                            Some(Ok(crate::consumer::Consumer::Item { .. }))
+                        )
+                    })
+                    .map(|_| format!("row {id} names no consumer item")),
             };
             if let Some(detail) = detail {
                 report.faults.push(CoverageFault::NotClean {

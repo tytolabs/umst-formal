@@ -1,0 +1,656 @@
+{
+ "schema": "umst_unwired_debt_v1",
+ "rule": "The formal_parity.json rows of the base commit that name no consumer. Every other row names its consumer: {crate, item} (with key when the item is a law table) or {absent: {cell}}. The list may only shrink: formal-parity coverage refuses an entry the base list does not hold (UnwiredDebtGrew).",
+ "generated_from": "6459890999d3fa17b41b1c4c472b719edcdab00f",
+ "count": 216,
+ "entries": [
+  {
+   "id": "adaptive.generic_energy_rate"
+  },
+  {
+   "id": "adaptive.generic_entropy_rate_nonneg"
+  },
+  {
+   "id": "adaptive.lens_getPut"
+  },
+  {
+   "id": "adaptive.lens_putGet"
+  },
+  {
+   "id": "adaptive.seam_creates_no_energy"
+  },
+  {
+   "id": "chem.PhysicalChemBridge"
+  },
+  {
+   "id": "chem.bridge_secondLaw_iff"
+  },
+  {
+   "id": "chem.chemSecondLaw_from_physical"
+  },
+  {
+   "id": "chem.chem_entropy_bound_from_physical"
+  },
+  {
+   "id": "chem.coherent"
+  },
+  {
+   "id": "chem.coherentP0Transition"
+  },
+  {
+   "id": "chem.coherentP0_chemSecondLaw"
+  },
+  {
+   "id": "chem.coherentP0_reversible"
+  },
+  {
+   "id": "chem.coherentP0_secondLaw_iff_work_nonneg"
+  },
+  {
+   "id": "chem.coherentP0_structurallyCoherent"
+  },
+  {
+   "id": "chem.coherentP0_zero_entropy_drop"
+  },
+  {
+   "id": "chem.entropy_drop"
+  },
+  {
+   "id": "chem.erasure"
+  },
+  {
+   "id": "chem.identity_work_nonneg"
+  },
+  {
+   "id": "chem.refinementLandauerBound"
+  },
+  {
+   "id": "chem.refinementWorkAccounted"
+  },
+  {
+   "id": "chem.refinementWorkAccounted_iff"
+  },
+  {
+   "id": "chem.refinementWorkFloor"
+  },
+  {
+   "id": "chem.secondLaw_idAt"
+  },
+  {
+   "id": "chem.secondLaw_iff_accounted"
+  },
+  {
+   "id": "chem.secondLaw_iff_entropyDrop"
+  },
+  {
+   "id": "chem.secondLaw_iff_process"
+  },
+  {
+   "id": "chem.secondLaw_iff_workFloor"
+  },
+  {
+   "id": "chem.secondLaw_seq"
+  },
+  {
+   "id": "chem.second_law"
+  },
+  {
+   "id": "chem.second_law_comp"
+  },
+  {
+   "id": "chem.second_law_iff"
+  },
+  {
+   "id": "chem.transition"
+  },
+  {
+   "id": "chem.zeroWork_reversible_iff"
+  },
+  {
+   "id": "coarse.conditions_id"
+  },
+  {
+   "id": "coarse.from_fine"
+  },
+  {
+   "id": "coarse.lump_pair"
+  },
+  {
+   "id": "coarse.refusal_sound"
+  },
+  {
+   "id": "coarse.satisfiable"
+  },
+  {
+   "id": "concrete.admissible_iff_second_law"
+  },
+  {
+   "id": "concrete.cand_second_law"
+  },
+  {
+   "id": "concrete.gate_second_law"
+  },
+  {
+   "id": "concrete.hydration_irreversible"
+  },
+  {
+   "id": "convex_phi_grammar.capped_unrepresentable"
+  },
+  {
+   "id": "convex_phi_grammar.convex"
+  },
+  {
+   "id": "convex_phi_grammar.nonneg"
+  },
+  {
+   "id": "convex_phi_grammar.passive_second_law"
+  },
+  {
+   "id": "convex_phi_grammar.subgradient_dissipation_nonneg"
+  },
+  {
+   "id": "convex_phi_grammar.zero"
+  },
+  {
+   "id": "coordination.glue_join"
+  },
+  {
+   "id": "coordination.glue_knows_parts"
+  },
+  {
+   "id": "coordination.ker_glue"
+  },
+  {
+   "id": "coordination.knows_trans"
+  },
+  {
+   "id": "cost.bit_erasure"
+  },
+  {
+   "id": "cost.entropy_drop_joules"
+  },
+  {
+   "id": "cost.eta_cog_le_of_honest"
+  },
+  {
+   "id": "cost.eta_cog_le_of_secondLaw"
+  },
+  {
+   "id": "cost.honest_spend_of_secondLaw"
+  },
+  {
+   "id": "cost.info_per_joule"
+  },
+  {
+   "id": "culture.deathCost_le"
+  },
+  {
+   "id": "culture.liveTicks_le"
+  },
+  {
+   "id": "culture.meanLive_le"
+  },
+  {
+   "id": "culture.meanLive_le_of_enclosure"
+  },
+  {
+   "id": "dignity.d_max"
+  },
+  {
+   "id": "dignity.monotone_under_mi_gain"
+  },
+  {
+   "id": "dpi.merge_le"
+  },
+  {
+   "id": "dpi.mutualInformation_summary_le"
+  },
+  {
+   "id": "excitement.select"
+  },
+  {
+   "id": "excitement.select_descent"
+  },
+  {
+   "id": "excitement.select_empty"
+  },
+  {
+   "id": "excitement.select_minimal"
+  },
+  {
+   "id": "excitement.select_perm_invariant"
+  },
+  {
+   "id": "fluctuation.gibbs_tilt_stage"
+  },
+  {
+   "id": "fluctuation.jarzynski"
+  },
+  {
+   "id": "fluctuation.jensen_bridge"
+  },
+  {
+   "id": "fluctuation.secondLaw_feedback"
+  },
+  {
+   "id": "fluctuation.tilted_forward_eq"
+  },
+  {
+   "id": "fracture.at2_balance_eq_total"
+  },
+  {
+   "id": "fracture.at2_damage_step_secondLaw"
+  },
+  {
+   "id": "fracture.at2_damage_update"
+  },
+  {
+   "id": "fracture.at2_energy_nonincreasing"
+  },
+  {
+   "id": "fracture.at2_griffith_iff"
+  },
+  {
+   "id": "fracture.at2_loading_refused"
+  },
+  {
+   "id": "free_fall.gravity_lower_bound"
+  },
+  {
+   "id": "generic.energy_rate_zero"
+  },
+  {
+   "id": "generic.entropy_rate_nonneg"
+  },
+  {
+   "id": "generic.second_law"
+  },
+  {
+   "id": "gset_fold.fold_append_join"
+  },
+  {
+   "id": "gset_fold.fold_order_free"
+  },
+  {
+   "id": "gset_fold.fold_preserves_validity"
+  },
+  {
+   "id": "gset_fold.pending_resolves_monotone"
+  },
+  {
+   "id": "gsm_composition.admissible_cone"
+  },
+  {
+   "id": "gsm_composition.arbitrary_glue_refused"
+  },
+  {
+   "id": "gsm_composition.cartridge_monoid"
+  },
+  {
+   "id": "gsm_composition.combination_secondLaw"
+  },
+  {
+   "id": "gsm_composition.convex_glue"
+  },
+  {
+   "id": "gsm_composition.dissipation_homomorphism"
+  },
+  {
+   "id": "gsm_composition.glue_fraction_gt_one"
+  },
+  {
+   "id": "gsm_composition.glue_fraction_unit"
+  },
+  {
+   "id": "landauer.uniform_binary_entropy"
+  },
+  {
+   "id": "learning.apportion_close"
+  },
+  {
+   "id": "learning.apportion_missing_lt"
+  },
+  {
+   "id": "learning.countedBits_cost"
+  },
+  {
+   "id": "learning.scaled_move"
+  },
+  {
+   "id": "learning_loop.binomial_enclosure_contains_bound"
+  },
+  {
+   "id": "learning_loop.pareto_front_exact_perm_invariant"
+  },
+  {
+   "id": "learning_loop.verdict_reducer_order_free"
+  },
+  {
+   "id": "learning_loop.verdict_reducer_replay_idempotent"
+  },
+  {
+   "id": "median.sqrt_window_warmup"
+  },
+  {
+   "id": "one_inequality.chain"
+  },
+  {
+   "id": "one_inequality.erase_iff"
+  },
+  {
+   "id": "one_inequality.feedback_iff"
+  },
+  {
+   "id": "one_inequality.one_inequality"
+  },
+  {
+   "id": "one_inequality.secondlaw_implies"
+  },
+  {
+   "id": "one_inequality.szilard_chain"
+  },
+  {
+   "id": "one_inequality.transition_erase_chain"
+  },
+  {
+   "id": "one_inequality.transition_iff"
+  },
+  {
+   "id": "passive_route.convex_phi_dissipation_nonneg"
+  },
+  {
+   "id": "passive_route.dissipation_nonneg_of_secondLaw"
+  },
+  {
+   "id": "passive_route.gsm_cartridge_passive_secondLaw"
+  },
+  {
+   "id": "passive_route.inequality_secondLaw"
+  },
+  {
+   "id": "passive_route.refused_of_neg"
+  },
+  {
+   "id": "passive_route.relaxation_stored_nonneg"
+  },
+  {
+   "id": "passive_route.secondLaw_iff"
+  },
+  {
+   "id": "powers.coefficient_balance"
+  },
+  {
+   "id": "powers.sealed_threshold"
+  },
+  {
+   "id": "powers.space_threshold"
+  },
+  {
+   "id": "powers.volume_balance"
+  },
+  {
+   "id": "powers_capillary.cement_volume_coeff"
+  },
+  {
+   "id": "powers_capillary.paste_offset_coeff"
+  },
+  {
+   "id": "powers_capillary.paste_offset_coeff_err"
+  },
+  {
+   "id": "powers_capillary.porosity_closed_form"
+  },
+  {
+   "id": "powers_capillary.water_coeff"
+  },
+  {
+   "id": "powers_capillary.water_coeff_err"
+  },
+  {
+   "id": "prediction.gated_error_sum_le"
+  },
+  {
+   "id": "prediction.summary_admitted_receipts"
+  },
+  {
+   "id": "prediction.turn_cyclic_work_le"
+  },
+  {
+   "id": "prediction.turn_pair_work_le"
+  },
+  {
+   "id": "process.family"
+  },
+  {
+   "id": "process.feedback"
+  },
+  {
+   "id": "process.prior"
+  },
+  {
+   "id": "prox.prox_step_le"
+  },
+  {
+   "id": "prox.prox_step_refused"
+  },
+  {
+   "id": "prox.prox_step_stationary_le"
+  },
+  {
+   "id": "rho_estimator.mi_formula"
+  },
+  {
+   "id": "second_law.erasure_additive"
+  },
+  {
+   "id": "second_law.erasure_is_transformation"
+  },
+  {
+   "id": "second_law.landauer_bound"
+  },
+  {
+   "id": "second_law.landauer_bound_si"
+  },
+  {
+   "id": "second_law.landauer_tight"
+  },
+  {
+   "id": "second_law.satisfiable"
+  },
+  {
+   "id": "second_law.si_form"
+  },
+  {
+   "id": "second_law.szilard.SecondLaw_szilardEngine"
+  },
+  {
+   "id": "second_law.szilard.szilardEngine"
+  },
+  {
+   "id": "second_law.szilard.szilardJoint"
+  },
+  {
+   "id": "second_law.szilard.szilardJoint_entropy"
+  },
+  {
+   "id": "second_law.szilard.szilardJoint_marginalX"
+  },
+  {
+   "id": "second_law.szilard.szilardJoint_marginalY"
+  },
+  {
+   "id": "second_law.szilard.szilardJoint_mutualInformation"
+  },
+  {
+   "id": "second_law.transformation_comp"
+  },
+  {
+   "id": "second_law.transformation_id"
+  },
+  {
+   "id": "second_law.transition_refl"
+  },
+  {
+   "id": "second_law.units_bridge"
+  },
+  {
+   "id": "second_law.wrong_prior_refused"
+  },
+  {
+   "id": "second_law_bound.biot_coefficient"
+  },
+  {
+   "id": "second_law_bound.biot_storage"
+  },
+  {
+   "id": "second_law_bound.conductance_dissipation"
+  },
+  {
+   "id": "second_law_bound.conductance_quantum"
+  },
+  {
+   "id": "second_law_bound.coupled_well"
+  },
+  {
+   "id": "second_law_bound.darcy_permeability"
+  },
+  {
+   "id": "second_law_bound.dissipation_coefficient"
+  },
+  {
+   "id": "second_law_bound.double_well"
+  },
+  {
+   "id": "second_law_bound.electric_relaxation"
+  },
+  {
+   "id": "second_law_bound.fick_diffusivity"
+  },
+  {
+   "id": "second_law_bound.frictional_bond"
+  },
+  {
+   "id": "second_law_bound.griffith_energy"
+  },
+  {
+   "id": "second_law_bound.griffith_toughness"
+  },
+  {
+   "id": "second_law_bound.isotropic_moduli_pos"
+  },
+  {
+   "id": "second_law_bound.isotropic_young"
+  },
+  {
+   "id": "second_law_bound.loss_modulus"
+  },
+  {
+   "id": "second_law_bound.magnetic_relaxation"
+  },
+  {
+   "id": "second_law_bound.norton"
+  },
+  {
+   "id": "second_law_bound.orthotropic_poisson"
+  },
+  {
+   "id": "second_law_bound.parabolic_rate"
+  },
+  {
+   "id": "second_law_bound.reaction_rate"
+  },
+  {
+   "id": "second_law_bound.resistance_dissipation"
+  },
+  {
+   "id": "second_law_bound.restitution"
+  },
+  {
+   "id": "second_law_bound.restitution_energy_loss"
+  },
+  {
+   "id": "second_law_bound.stiffness_nonneg"
+  },
+  {
+   "id": "second_law_bound.two_mode_nonneg"
+  },
+  {
+   "id": "second_law_bound.vacuum_permeability"
+  },
+  {
+   "id": "second_law_bound.vacuum_permittivity"
+  },
+  {
+   "id": "second_law_bound.viscosity"
+  },
+  {
+   "id": "second_law_bound.von_klitzing"
+  },
+  {
+   "id": "second_law_fixes.landauer_factor"
+  },
+  {
+   "id": "second_law_fixes.uniform_bit_iff"
+  },
+  {
+   "id": "selfHealing.recurrence_in_history_refutes_gate"
+  },
+  {
+   "id": "semantic.entropy_from_physical"
+  },
+  {
+   "id": "semantic.from_physical_bridge"
+  },
+  {
+   "id": "semantic.iff"
+  },
+  {
+   "id": "semantic.p0_zero_drop"
+  },
+  {
+   "id": "semantic.product_mi_zero"
+  },
+  {
+   "id": "semantic.second_law"
+  },
+  {
+   "id": "termination.erase_spend_ge_enclosure"
+  },
+  {
+   "id": "termination.steps_mul_le"
+  },
+  {
+   "id": "uncertainty.tur_biased_walk"
+  },
+  {
+   "id": "unfold.bind_assoc"
+  },
+  {
+   "id": "unfold.bind_honest"
+  },
+  {
+   "id": "unfold.error_chain"
+  },
+  {
+   "id": "urge.admit_kleisli.admissibleHistoryTransition_iff"
+  },
+  {
+   "id": "urge.admit_kleisli.kleisliComposeAssocAt"
+  },
+  {
+   "id": "urge.admit_kleisli.kleisliLeftUnitAt"
+  },
+  {
+   "id": "urge.admit_kleisli.kleisliRightUnitAt"
+  },
+  {
+   "id": "urge.provenance_preserve.postProvenance_preserves"
+  },
+  {
+   "id": "urge.provenance_preserve.preserves_chain_append"
+  },
+  {
+   "id": "urge.provenance_preserve.preserves_witness_retained"
+  }
+ ]
+}

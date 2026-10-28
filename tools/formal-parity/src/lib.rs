@@ -34,6 +34,7 @@ use std::fmt;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+pub mod consumer;
 pub mod coverage;
 pub mod require;
 pub use coverage::{coverage, CoverageFault, CoverageRefusal, DeclKind, LeanDecl, TwinKind};
@@ -1707,7 +1708,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt] [--law-table CRATE::ITEM=FILE]... [--consumers-from CENSUS] [--write-rows]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -2149,11 +2150,15 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         Ok(v) => v,
         Err(_) => return Err(CommandRefusal::Usage(format!("--require-clean needs at least one path; {USAGE}"))),
     };
-    let (write_debt, rest) = take_switch(&args, "--write-debt");
+    let (write_debt, args) = take_switch(&args, "--write-debt");
+    let (write_rows, args) = take_switch(&args, "--write-rows");
+    let (census, args) = take_flag(&args, "--consumers-from")?;
+    let (table_specs, rest) = take_all(&args, "--law-table")?;
     if let Some(extra) = rest.first() {
         return Err(CommandRefusal::Usage(format!("coverage takes no argument {extra}; {USAGE}")));
     }
     let root = root.map_or_else(formal_root, |r| cwd.join(r));
+    let tables = load_law_tables(&table_specs, cwd)?;
     let repo = root
         .file_name()
         .map_or_else(|| root.display().to_string(), |n| n.to_string_lossy().into_owned());
@@ -2223,6 +2228,8 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     })
     .map_err(refuse)?;
     let mut stdout = format!("{}\n", report.summary(&repo));
+    let rows = run_rows(&root, &repo, &base_rev, &tables, census.as_deref().map(|c| cwd.join(c)), write_rows)?;
+    stdout.push_str(&rows.0);
     let _ = writeln!(
         stdout,
         "base debt list: {}",
@@ -2248,17 +2255,240 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         })?;
         let _ = writeln!(stdout, "wrote {} with {} entries", debt_path.display(), next.len());
     }
-    let stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
+    let mut stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
+    stderr.extend(rows.1.faults.iter().map(|f| format!("FAIL: {f}\n")));
     let written_initial = write_debt && existing.is_none();
     let failing = report
         .faults
         .iter()
         .any(|f| !(written_initial && matches!(f, CoverageFault::LeanOnlyAdded { .. } | CoverageFault::TwinMissing { .. } | CoverageFault::TwinNotProving { .. })));
     Ok(CommandOutput {
-        code: i32::from(failing),
+        code: i32::from(failing || !rows.1.faults.is_empty()),
         stdout,
         stderr,
     })
+}
+
+/// Every value following `flag` (the flag may repeat), and `args` without the pairs.
+fn take_all(args: &[String], flag: &str) -> Result<(Vec<String>, Vec<String>), CommandRefusal> {
+    let mut values = Vec::new();
+    let mut rest = Vec::new();
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        if a == flag {
+            values.push(
+                it.next()
+                    .ok_or_else(|| CommandRefusal::Usage(format!("{flag} needs a value; {USAGE}")))?
+                    .clone(),
+            );
+        } else {
+            rest.push(a.clone());
+        }
+    }
+    Ok((values, rest))
+}
+
+/// The law tables of `--law-table CRATE::ITEM=FILE` specifications (the item's path may hold `::`).
+fn load_law_tables(specs: &[String], cwd: &Path) -> Result<Vec<consumer::LawTable>, CommandRefusal> {
+    specs
+        .iter()
+        .map(|spec| {
+            let usage = || CommandRefusal::Usage(format!("--law-table takes CRATE::ITEM=FILE, got {spec}; {USAGE}"));
+            let (path_item, file) = spec.split_once('=').ok_or_else(usage)?;
+            let (krate, item) = path_item.split_once("::").ok_or_else(usage)?;
+            let path = cwd.join(file);
+            let text = std::fs::read_to_string(&path).map_err(|e| CommandRefusal::Io {
+                path: path.display().to_string(),
+                detail: e.to_string(),
+            })?;
+            let entries = consumer::law_table_entries(&text, item).map_err(|detail| CommandRefusal::Catalog {
+                path: path.display().to_string(),
+                detail,
+            })?;
+            Ok(consumer::LawTable {
+                krate: krate.to_string(),
+                item: item.to_string(),
+                entries,
+            })
+        })
+        .collect()
+}
+
+/// The consumed rows of a proved-consumer census for `repo`: row id to (crate, item), the crate read from the
+/// manifest of the row's first pin and the item its name.
+fn census_consumers(census: &Path, repo: &str) -> Result<BTreeMap<String, (String, String)>, CommandRefusal> {
+    let doc = read_json(census)?;
+    let source = match repo {
+        "umst-formal" => "Formal",
+        "umst-formal-double-slit" => "DoubleSlit",
+        other => {
+            return Err(CommandRefusal::Usage(format!(
+                "--consumers-from reads the census of umst-formal or umst-formal-double-slit, not {other}"
+            )))
+        }
+    };
+    let ws = workspace_root(census.parent().unwrap_or(census), census);
+    let bad = |detail: String| CommandRefusal::Catalog {
+        path: census.display().to_string(),
+        detail,
+    };
+    let package = Regex::new(r#"(?m)^name\s*=\s*"([^"]+)""#)
+        .map_err(|e| bad(format!("the package pattern does not compile: {e}")))?;
+    let mut out = BTreeMap::new();
+    for row in doc.get("rows").and_then(Value::as_array).ok_or_else(|| bad("no `rows` array".to_string()))? {
+        let consumption = row.get("consumption");
+        let class = consumption.and_then(|c| c.get("class")).and_then(Value::as_str);
+        let row_source = row.get("row").and_then(|r| r.get("source")).and_then(Value::as_str);
+        if class != Some("Consumed") || row_source != Some(source) {
+            continue;
+        }
+        let id = row
+            .get("row")
+            .and_then(|r| r.get("id"))
+            .and_then(Value::as_str)
+            .ok_or_else(|| bad(format!("a consumed row has no id: {row}")))?;
+        let item = consumption
+            .and_then(|c| c.get("pins"))
+            .and_then(Value::as_array)
+            .and_then(|p| p.first())
+            .and_then(|p| p.get("carrier"))
+            .and_then(|c| c.get("Item"))
+            .ok_or_else(|| bad(format!("consumed row {id} has no item pin")))?;
+        let name = item.get("name").and_then(Value::as_str).ok_or_else(|| bad(format!("{id}: pin item has no name")))?;
+        let manifest = item
+            .get("crate_root")
+            .and_then(|c| c.get("Manifest"))
+            .and_then(Value::as_str)
+            .ok_or_else(|| bad(format!("{id}: pin item has no manifest")))?;
+        let cargo = ws.join(manifest).join("Cargo.toml");
+        let text = std::fs::read_to_string(&cargo).map_err(|e| CommandRefusal::Io {
+            path: cargo.display().to_string(),
+            detail: e.to_string(),
+        })?;
+        let krate = package
+            .captures(&text)
+            .map(|c| c[1].to_string())
+            .ok_or_else(|| bad(format!("{} names no package", cargo.display())))?;
+        out.insert(id.to_string(), (krate, name.to_string()));
+    }
+    Ok(out)
+}
+
+fn id_list_at(root: &Path, rev: &str, file: &str, schema: &str) -> Result<Option<BTreeSet<String>>, CommandRefusal> {
+    match git_out(root, &["show", &format!("{rev}:{file}")]) {
+        Err(_) => Ok(None),
+        Ok(text) => {
+            let v: Value = serde_json::from_str(&text).map_err(|e| CommandRefusal::NotJson {
+                path: format!("{rev}:{file}"),
+                detail: e.to_string(),
+            })?;
+            consumer::parse_id_list(&v, schema)
+                .map(Some)
+                .map_err(|detail| CommandRefusal::Catalog { path: format!("{rev}:{file}"), detail })
+        }
+    }
+}
+
+fn id_list_file(path: &Path, schema: &str) -> Result<Option<BTreeSet<String>>, CommandRefusal> {
+    if !path.exists() {
+        return Ok(None);
+    }
+    consumer::parse_id_list(&read_json(path)?, schema)
+        .map(Some)
+        .map_err(|detail| CommandRefusal::Catalog { path: path.display().to_string(), detail })
+}
+
+fn write_text(path: &Path, text: &str) -> Result<(), CommandRefusal> {
+    std::fs::write(path, text).map_err(|e| CommandRefusal::Io {
+        path: path.display().to_string(),
+        detail: e.to_string(),
+    })
+}
+
+/// The consumer and twin-kind check of the rows, after the `--write-rows` rewrite when asked: the printed lines and
+/// the report.
+fn run_rows(
+    root: &Path,
+    repo: &str,
+    base_rev: &str,
+    tables: &[consumer::LawTable],
+    census: Option<PathBuf>,
+    write_rows: bool,
+) -> Result<(String, consumer::RowReport), CommandRefusal> {
+    let parity = root.join("formal_parity.json");
+    let unwired_path = root.join(consumer::UNWIRED_FILE);
+    let twin_path = root.join(consumer::TWIN_DEBT_FILE);
+    let reader = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
+    let mut out = String::new();
+    if write_rows {
+        let text = std::fs::read_to_string(&parity).map_err(|e| CommandRefusal::Io {
+            path: parity.display().to_string(),
+            detail: e.to_string(),
+        })?;
+        let mut doc = consumer::ojson::parse(&text).map_err(|detail| CommandRefusal::NotJson {
+            path: parity.display().to_string(),
+            detail,
+        })?;
+        let census_rows = match &census {
+            Some(c) => census_consumers(c, repo)?,
+            None => BTreeMap::new(),
+        };
+        let consumers = consumer::consumers_to_write(repo, tables, &census_rows);
+        let (unwired, short) = consumer::write_rows(&mut doc, &consumers, &reader).map_err(|detail| {
+            CommandRefusal::Catalog {
+                path: parity.display().to_string(),
+                detail,
+            }
+        })?;
+        write_text(&parity, &doc.render())?;
+        let head = git_out(root, &["rev-parse", "HEAD"])
+            .map(|h| h.trim().to_string())
+            .unwrap_or_else(|e| format!("absent: {e}"));
+        let unwired = consumer::shrink(id_list_file(&unwired_path, consumer::UNWIRED_SCHEMA)?.as_ref(), &unwired);
+        let short = consumer::shrink(id_list_file(&twin_path, consumer::TWIN_DEBT_SCHEMA)?.as_ref(), &short);
+        write_text(
+            &unwired_path,
+            &consumer::id_list_document(
+                consumer::UNWIRED_SCHEMA,
+                "The formal_parity.json rows of the base commit that name no consumer. Every other row names its consumer: {crate, item} (with key when the item is a law table) or {absent: {cell}}. The list may only shrink: formal-parity coverage refuses an entry the base list does not hold (UnwiredDebtGrew).",
+                &head,
+                &unwired,
+            )
+            .render(),
+        )?;
+        write_text(
+            &twin_path,
+            &consumer::id_list_document(
+                consumer::TWIN_DEBT_SCHEMA,
+                "The formal_parity.json rows whose Coq, Agda or Haskell twin does not carry the Lean statement (an axiom-backed proof, a QuickCheck property, or a definition standing for a proof), by the twin_kind each entry carries. The list may only shrink: formal-parity coverage refuses an entry the base list does not hold (TwinDebtGrew).",
+                &head,
+                &short,
+            )
+            .render(),
+        )?;
+        let _ = writeln!(out, "wrote {}, {} ({} rows) and {} ({} rows)", parity.display(), unwired_path.display(), unwired.len(), twin_path.display(), short.len());
+    }
+    let doc = read_json(&parity)?;
+    let unwired = id_list_file(&unwired_path, consumer::UNWIRED_SCHEMA)?;
+    let twin_debt = id_list_file(&twin_path, consumer::TWIN_DEBT_SCHEMA)?;
+    let base_unwired = id_list_at(root, base_rev, consumer::UNWIRED_FILE, consumer::UNWIRED_SCHEMA)?;
+    let base_twin = id_list_at(root, base_rev, consumer::TWIN_DEBT_FILE, consumer::TWIN_DEBT_SCHEMA)?;
+    let report = consumer::row_faults(&consumer::RowInput {
+        repo,
+        doc: &doc,
+        unwired: unwired.as_ref(),
+        base_unwired: base_unwired.as_ref(),
+        twin_debt: twin_debt.as_ref(),
+        base_twin_debt: base_twin.as_ref(),
+        tables,
+        read: &reader,
+    })
+    .map_err(|detail| CommandRefusal::Catalog {
+        path: parity.display().to_string(),
+        detail,
+    })?;
+    let _ = writeln!(out, "{}", report.summary(repo));
+    Ok((out, report))
 }
 
 fn workflow_texts(dir: &Path) -> Result<Vec<String>, CommandRefusal> {
