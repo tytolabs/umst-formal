@@ -32,7 +32,6 @@
     "LandauerLaw",
     "Process",
     "OneInequalitySecondLaw",
-    "FreeEnergyLandscape",
     "Convex.PassiveRoute",
     "FluctuationTheorem",
     "UncertaintyRelation",
@@ -40,6 +39,7 @@
     "ConvexPhiChannels",
     "FreeFall",
     "Convex.PhiGrammar",
+    "FreeEnergyLandscape",
     "Generic.EntropyProduction",
     "Composition.GsmMonoid",
     "CostOfInformation",
@@ -245,10 +245,6 @@
       "theorem": 14,
       "lemma": 1
     },
-    "FreeEnergyLandscape": {
-      "theorem": 14,
-      "lemma": 0
-    },
     "Convex.PassiveRoute": {
       "theorem": 7,
       "lemma": 0
@@ -275,6 +271,10 @@
     },
     "Convex.PhiGrammar": {
       "theorem": 12,
+      "lemma": 0
+    },
+    "FreeEnergyLandscape": {
+      "theorem": 14,
       "lemma": 0
     },
     "Generic.EntropyProduction": {

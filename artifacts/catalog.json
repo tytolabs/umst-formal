@@ -7813,7 +7813,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "04d08d774013fed18c951783db72e1133879efb7202e625ce18ed5383c667dd7",
+      "content_sha256": "57c07000bedc3744184e3bcb2eed1bef5eb9343f776e6e12beb00e4e8129cdac",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -10623,5 +10623,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "798cd6fdedd5b654d7e8585f1424bfe5742f95c4b49ec137371875cda570ccdc"
+  "digest": "957415f09657c4888e69162b263eff1667ab40f028801990ea948cdbc3888d20"
 }
