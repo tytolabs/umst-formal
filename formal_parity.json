@@ -6703,7 +6703,7 @@
    }
   },
   {
-   "id": "web.web_kleisli_compose_well_typed",
+   "id": "web.web_kleisli_compose_well_typed_graded",
    "statement": "the graded re-export of Kleisli composition of well-typed web arrows is well-typed",
    "lean": {
     "name": "UMST.Web.web_kleisliComposeWellTyped",
