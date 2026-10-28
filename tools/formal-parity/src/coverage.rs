@@ -1,0 +1,1096 @@
+// SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
+// SPDX-License-Identifier: Apache-2.0
+//! Lean coverage ratchet: every declaration of a formal repository that can state a proposition is admitted only
+//! when a parity row names it with a proving twin in Coq, Agda and Haskell, or when the repository's
+//! `lean_only_debt.json` lists it; the debt list may only shrink.
+//!
+//! Composition. Types: a declaration is a [`LeanDecl`] of a [`DeclKind`]; a twin's kind is the sum [`TwinKind`]
+//! read from its source (a Coq `Admitted`, an Agda `postulate` or a Haskell QuickCheck property is a twin that does
+//! not prove); each way a declaration falls short is a variant of [`CoverageFault`], and an input the check cannot
+//! read is a [`CoverageRefusal`], never a skipped file. Category: [`coverage`] is a total function from the
+//! declarations, the parity document, the debt lists and the twin sources to a [`CoverageReport`]; the faults of
+//! two disjoint declaration sets concatenate (the free monoid). Graph: the declarations are the import closure of
+//! the roots and globs of every `@[default_target]` library of the lakefile ([`default_target_files`]), so the
+//! scan generalises `check_parity`'s `contract_modules` from its listed files to every built Lean file. Exact
+//! arithmetic: counts only. Lambda: every function here is pure; reading files and git sit in the command edge
+//! of the crate root.
+
+use crate::lean_scan::comment_free_lines;
+use crate::{declared, entry_of, Entry};
+use regex::Regex;
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::fmt;
+
+/// The file name of a repository's Lean-only debt list.
+pub const DEBT_FILE: &str = "lean_only_debt.json";
+
+/// The schema tag of the debt list.
+pub const DEBT_SCHEMA: &str = "umst_lean_only_debt_v1";
+
+/// The three twin languages of a Lean statement, in the order the check visits them.
+pub const TWIN_LANGUAGES: [&str; 3] = ["coq", "agda", "haskell"];
+
+/// The kind of a Lean declaration that can state a proposition.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum DeclKind {
+    Theorem,
+    Lemma,
+    Axiom,
+    Instance,
+    /// A `def` whose type is `Prop`.
+    DefProp,
+    /// An `abbrev` whose type is `Prop`.
+    AbbrevProp,
+    Example,
+}
+
+impl DeclKind {
+    /// Every kind, in the order the report counts them.
+    pub const ALL: [Self; 7] = [
+        Self::Theorem,
+        Self::Lemma,
+        Self::Axiom,
+        Self::Instance,
+        Self::DefProp,
+        Self::AbbrevProp,
+        Self::Example,
+    ];
+
+    /// The name of the kind in the debt list and the report.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Theorem => "theorem",
+            Self::Lemma => "lemma",
+            Self::Axiom => "axiom",
+            Self::Instance => "instance",
+            Self::DefProp => "def_prop",
+            Self::AbbrevProp => "abbrev_prop",
+            Self::Example => "example",
+        }
+    }
+
+    /// The kind named `s` in a debt list.
+    #[must_use]
+    pub fn parse(s: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|k| k.as_str() == s)
+    }
+
+    /// A definition of a proposition: its twin is a definition, never a proof.
+    #[must_use]
+    pub const fn is_definition(self) -> bool {
+        matches!(self, Self::DefProp | Self::AbbrevProp)
+    }
+}
+
+/// A Lean declaration that can state a proposition. `name` is the short name (the last component of the
+/// declared name), or, for an `example` and an unnamed `instance`, the kind followed by its statement, so the
+/// identity changes when the statement does.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct LeanDecl {
+    pub file: String,
+    pub name: String,
+    pub kind: DeclKind,
+    /// The statement: the text from the declared name to `:=`, `|` or `where`, whitespace collapsed.
+    pub statement: String,
+}
+
+impl LeanDecl {
+    /// The key a debt list stores.
+    #[must_use]
+    pub fn key(&self) -> DebtKey {
+        DebtKey {
+            file: self.file.clone(),
+            name: self.name.clone(),
+            kind: self.kind,
+        }
+    }
+}
+
+/// A debt-list entry: a Lean declaration by file, name and kind, so a statement moved to another kind leaves the
+/// list.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct DebtKey {
+    pub file: String,
+    pub name: String,
+    pub kind: DeclKind,
+}
+
+/// What a twin's source proves.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum TwinKind {
+    /// A closed proof (Coq `Qed`/`Defined`, an Agda definition, a Haskell term of a propositional equality type).
+    Proved,
+    /// A proof resting on the named axioms (Coq `Axiom`, `Parameter`, `Admitted`; Agda `postulate`).
+    AxiomBacked { axioms: Vec<String> },
+    /// A definition (Coq `Definition`, an Agda `record` or `data`, a Haskell function or type).
+    Spec,
+    /// A QuickCheck property (a Haskell `prop_` or a labelled entry of a checked list).
+    Property,
+}
+
+impl fmt::Display for TwinKind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Proved => write!(f, "Proved"),
+            Self::AxiomBacked { axioms } => write!(f, "AxiomBacked{{{}}}", axioms.join(", ")),
+            Self::Spec => write!(f, "Spec"),
+            Self::Property => write!(f, "Property"),
+        }
+    }
+}
+
+impl TwinKind {
+    /// Whether this twin carries the Lean declaration of `kind`: a proof proves a statement, and a definition is
+    /// the twin of a definition of a proposition.
+    #[must_use]
+    pub fn carries(&self, kind: DeclKind) -> bool {
+        match self {
+            Self::Proved => true,
+            Self::Spec => kind.is_definition(),
+            Self::AxiomBacked { .. } | Self::Property => false,
+        }
+    }
+}
+
+/// A way a declaration falls short of the ratchet.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CoverageFault {
+    /// A declaration no row names and the debt list does not list.
+    LeanOnlyAdded { file: String, name: String, kind: DeclKind },
+    /// A debt entry the base debt list does not hold.
+    DebtGrew { file: String, name: String, kind: DeclKind },
+    /// A changed or named statement whose twin in `language` is absent from the row, undeclared, or not in the diff.
+    TwinMissing {
+        file: String,
+        name: String,
+        language: &'static str,
+    },
+    /// A row names a twin of a kind that does not prove the statement.
+    TwinNotProving {
+        file: String,
+        name: String,
+        language: &'static str,
+        twin: TwinKind,
+    },
+    /// A declaration under a `--require-clean` path is not fully twinned with a consumer.
+    NotClean { file: String, name: String, detail: String },
+    /// A `--require-clean` path holds no declaration of a default target.
+    RequireCleanEmpty { path: String },
+}
+
+impl fmt::Display for CoverageFault {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::LeanOnlyAdded { file, name, kind } => write!(
+                f,
+                "LeanOnlyAdded: {file}: {} {name} has no four-language row and is not in {DEBT_FILE}",
+                kind.as_str()
+            ),
+            Self::DebtGrew { file, name, kind } => write!(
+                f,
+                "DebtGrew: {file}: {} {name} was added to {DEBT_FILE}, which may only shrink",
+                kind.as_str()
+            ),
+            Self::TwinMissing { file, name, language } => {
+                write!(
+                    f,
+                    "TwinMissing: {file}: {name} has no {language} twin in the row and the diff"
+                )
+            }
+            Self::TwinNotProving {
+                file,
+                name,
+                language,
+                twin,
+            } => write!(f, "TwinNotProving: {file}: {name}: the {language} twin is {twin}"),
+            Self::NotClean { file, name, detail } => write!(f, "NotClean: {file}: {name}: {detail}"),
+            Self::RequireCleanEmpty { path } => {
+                write!(
+                    f,
+                    "RequireCleanEmpty: {path} holds no declaration of a default lake target"
+                )
+            }
+        }
+    }
+}
+
+/// An input the coverage check cannot read.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CoverageRefusal {
+    /// The lakefile names no `@[default_target]` library.
+    NoDefaultTarget,
+    /// A root or glob of a default target names no Lean file.
+    ModuleAbsent { module: String },
+    /// The debt list does not have the shape the check reads.
+    DebtMalformed { detail: String },
+    /// The parity document does not have the shape the check reads.
+    ParityMalformed { detail: String },
+    /// A scanner pattern does not compile.
+    Pattern { detail: String },
+}
+
+impl fmt::Display for CoverageRefusal {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::NoDefaultTarget => write!(f, "the lakefile names no @[default_target] lean_lib"),
+            Self::ModuleAbsent { module } => {
+                write!(f, "the default-target module {module} has no Lean file")
+            }
+            Self::DebtMalformed { detail } => write!(f, "{DEBT_FILE} is malformed: {detail}"),
+            Self::ParityMalformed { detail } => write!(f, "formal_parity.json is malformed: {detail}"),
+            Self::Pattern { detail } => write!(f, "a scanner pattern does not compile: {detail}"),
+        }
+    }
+}
+
+fn pattern(p: &str) -> Result<Regex, CoverageRefusal> {
+    Regex::new(p).map_err(|e| CoverageRefusal::Pattern { detail: e.to_string() })
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Default lake targets.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// A module selector of a library: one module, or a module with all its submodules (Lake's `Foo.*` and `Foo.+`
+/// are both read as the module and its submodules, a superset of either, so the scan never misses a built file).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ModuleGlob {
+    One(String),
+    Tree(String),
+}
+
+/// A `@[default_target]` library of a lakefile: its source directory (relative to the lakefile) and its globs
+/// (the roots and the globs together; a library with neither builds the module of its own name).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LibTarget {
+    pub name: String,
+    pub src_dir: String,
+    pub globs: Vec<ModuleGlob>,
+}
+
+/// The `@[default_target]` `lean_lib` declarations of a `lakefile.lean`.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::NoDefaultTarget`] when there is none.
+pub fn default_targets(lakefile: &str) -> Result<Vec<LibTarget>, CoverageRefusal> {
+    let lines = comment_free_lines(lakefile);
+    let lib_head = pattern(r"^lean_lib\s+(\S+)")?;
+    let list = |key: &str| pattern(&format!(r"(?s)\b{key}\s*:=\s*#\[([^\]]*)\]"));
+    let (roots_re, globs_re) = (list("roots")?, list("globs")?);
+    let src_re = pattern(r#"\bsrcDir\s*:=\s*"([^"]*)""#)?;
+    let name_re = pattern(r"`([^\s,`\]]+)")?;
+    let mut out = Vec::new();
+    let mut pending_default = false;
+    let mut i = 0;
+    while i < lines.len() {
+        let line = lines[i].trim_end();
+        if line.trim_start().starts_with("@[") && line.contains("default_target") {
+            pending_default = true;
+            i += 1;
+            continue;
+        }
+        let Some(cap) = lib_head.captures(line) else {
+            if !line.trim().is_empty() && !line.starts_with(char::is_whitespace) {
+                pending_default = false;
+            }
+            i += 1;
+            continue;
+        };
+        let name = cap[1].trim_matches(|c| c == '«' || c == '»').to_string();
+        let mut block = String::new();
+        i += 1;
+        while i < lines.len() && (lines[i].trim().is_empty() || lines[i].starts_with(char::is_whitespace)) {
+            block.push_str(&lines[i]);
+            block.push('\n');
+            i += 1;
+        }
+        if !std::mem::take(&mut pending_default) {
+            continue;
+        }
+        let mut globs: Vec<ModuleGlob> = [&roots_re, &globs_re]
+            .iter()
+            .filter_map(|re| re.captures(&block))
+            .flat_map(|c| {
+                name_re
+                    .captures_iter(&c[1])
+                    .map(|n| {
+                        let m = n[1].trim_matches(|c| c == '«' || c == '»').to_string();
+                        match m.strip_suffix(".+").or_else(|| m.strip_suffix(".*")) {
+                            Some(stem) => ModuleGlob::Tree(stem.to_string()),
+                            None => ModuleGlob::One(m),
+                        }
+                    })
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        if globs.is_empty() {
+            globs.push(ModuleGlob::One(name.clone()));
+        }
+        globs.sort();
+        globs.dedup();
+        let src_dir = src_re
+            .captures(&block)
+            .map_or_else(|| ".".to_string(), |c| c[1].to_string());
+        out.push(LibTarget { name, src_dir, globs });
+    }
+    if out.is_empty() {
+        return Err(CoverageRefusal::NoDefaultTarget);
+    }
+    Ok(out)
+}
+
+fn join_rel(dir: &str, rest: &str) -> String {
+    let dir = dir.trim_end_matches('/');
+    let dir = dir.strip_prefix("./").unwrap_or(dir);
+    let rest = rest.strip_prefix("./").unwrap_or(rest);
+    if rest.is_empty() || rest == "." {
+        return dir.to_string();
+    }
+    if dir.is_empty() || dir == "." {
+        rest.to_string()
+    } else {
+        format!("{dir}/{rest}")
+    }
+}
+
+/// The repository-relative path of `module` under the source directory `src` of a lakefile in `lake_dir`.
+#[must_use]
+pub fn module_path(lake_dir: &str, src: &str, module: &str) -> String {
+    join_rel(&join_rel(lake_dir, src), &format!("{}.lean", module.replace('.', "/")))
+}
+
+/// The modules a Lean source imports (`import A.B C`, with an optional `public`, `private` or `meta`).
+#[must_use]
+pub fn imports(text: &str) -> Vec<String> {
+    comment_free_lines(text)
+        .iter()
+        .filter_map(|l| {
+            let t = l.trim_start();
+            let t = ["public ", "private ", "meta "]
+                .iter()
+                .fold(t, |acc, p| acc.strip_prefix(p).unwrap_or(acc));
+            t.strip_prefix("import ")
+                .map(|rest| rest.split_whitespace().map(str::to_string).collect::<Vec<_>>())
+        })
+        .flatten()
+        .collect()
+}
+
+/// The repository-relative Lean files of the default targets: the files their globs select and, closed under
+/// import, every file of the package that those import. `files` lists every Lean file of the repository (relative
+/// paths); `read` gives a file's text. A file outside the package (Mathlib, a sibling repository) is not followed.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::ModuleAbsent`] when a root names no file.
+pub fn default_target_files(
+    lake_dir: &str,
+    targets: &[LibTarget],
+    files: &BTreeSet<String>,
+    read: &dyn Fn(&str) -> Option<String>,
+) -> Result<BTreeMap<String, String>, CoverageRefusal> {
+    let src_dirs: BTreeSet<&str> = targets.iter().map(|t| t.src_dir.as_str()).collect();
+    let mut queue: VecDeque<String> = VecDeque::new();
+    for t in targets {
+        for g in &t.globs {
+            match g {
+                ModuleGlob::One(m) => {
+                    let p = module_path(lake_dir, &t.src_dir, m);
+                    if !files.contains(&p) {
+                        return Err(CoverageRefusal::ModuleAbsent { module: m.clone() });
+                    }
+                    queue.push_back(p);
+                }
+                ModuleGlob::Tree(m) => {
+                    let own = module_path(lake_dir, &t.src_dir, m);
+                    let dir = own.trim_end_matches(".lean").to_string() + "/";
+                    let selected: Vec<&String> = files.iter().filter(|f| **f == own || f.starts_with(&dir)).collect();
+                    if selected.is_empty() {
+                        return Err(CoverageRefusal::ModuleAbsent { module: m.clone() });
+                    }
+                    queue.extend(selected.into_iter().cloned());
+                }
+            }
+        }
+    }
+    let mut seen: BTreeMap<String, String> = BTreeMap::new();
+    while let Some(p) = queue.pop_front() {
+        if seen.contains_key(&p) {
+            continue;
+        }
+        let Some(text) = read(&p) else { continue };
+        for m in imports(&text) {
+            queue.extend(
+                src_dirs
+                    .iter()
+                    .map(|s| module_path(lake_dir, s, &m))
+                    .filter(|q| files.contains(q) && !seen.contains_key(q)),
+            );
+        }
+        seen.insert(p, text);
+    }
+    Ok(seen)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Declarations.
+// ---------------------------------------------------------------------------------------------------------------
+
+const MODIFIERS: &str = r"(?:(?:private|protected|noncomputable|nonrec|unsafe|partial|scoped|local)\s+)*";
+
+/// The declarations of `text` (the file `file`) that can state a proposition: every `theorem`, `lemma`, `axiom`,
+/// `instance` and `example`, and each `def` or `abbrev` whose type is `Prop`. Comments are removed first, so a
+/// commented-out theorem is not a declaration.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::Pattern`] when a scanner pattern does not compile.
+pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, CoverageRefusal> {
+    let head = pattern(&format!(
+        r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(theorem|lemma|axiom|instance|def|abbrev|example)(?:\s+|$)(.*)$"
+    ))?;
+    let any_head = pattern(&format!(
+        r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(?:theorem|lemma|axiom|instance|def|abbrev|example|structure|inductive|class|namespace|section|end|open|variable|universe|mutual|attribute|set_option|deriving|#\w+)\b"
+    ))?;
+    let priority = pattern(r"^\(\s*priority\s*:=[^)]*\)\s*")?;
+    let name_re = pattern(r"^([^\s:(){}\[\]⦃⦄]+)")?;
+    let prop_type = pattern(r"(?::|→|->)\s*Prop$")?;
+    let lines = comment_free_lines(text);
+    let mut out = Vec::new();
+    for (i, line) in lines.iter().enumerate() {
+        let Some(cap) = head.captures(line) else { continue };
+        let keyword = cap.get(1).map_or("", |m| m.as_str());
+        let mut statement = cap.get(2).map_or("", |m| m.as_str()).to_string();
+        for next in lines.iter().skip(i + 1) {
+            if statement.contains(":=") || any_head.is_match(next) || next.trim_start().starts_with('|') {
+                break;
+            }
+            statement.push(' ');
+            statement.push_str(next);
+        }
+        let cut = [":=", " where ", "\n|"]
+            .iter()
+            .filter_map(|m| statement.find(m))
+            .min()
+            .unwrap_or(statement.len());
+        let mut statement = statement[..cut].split_whitespace().collect::<Vec<_>>().join(" ");
+        if keyword == "instance" {
+            statement = priority.replace(&statement, "").to_string();
+        }
+        if statement.ends_with(" where") {
+            statement.truncate(statement.len() - " where".len());
+        }
+        let kind = match keyword {
+            "theorem" => DeclKind::Theorem,
+            "lemma" => DeclKind::Lemma,
+            "axiom" => DeclKind::Axiom,
+            "instance" => DeclKind::Instance,
+            "example" => DeclKind::Example,
+            "def" | "abbrev" if prop_type.is_match(&statement) => {
+                if keyword == "def" {
+                    DeclKind::DefProp
+                } else {
+                    DeclKind::AbbrevProp
+                }
+            }
+            _ => continue,
+        };
+        let named = (kind != DeclKind::Example)
+            .then(|| name_re.captures(&statement).map(|c| c[1].to_string()))
+            .flatten();
+        let name = match named {
+            Some(full) => full.rsplit_once('.').map_or(full.clone(), |(_, s)| s.to_string()),
+            None => format!("{} {}", kind.as_str(), statement),
+        };
+        out.push(LeanDecl {
+            file: file.to_string(),
+            name,
+            kind,
+            statement,
+        });
+    }
+    Ok(out)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Twin kinds.
+// ---------------------------------------------------------------------------------------------------------------
+
+fn words_in(text: &str, names: &BTreeSet<String>) -> Vec<String> {
+    names
+        .iter()
+        .filter(|n| {
+            Regex::new(&format!(r"(?:^|[^\w'.-]){}(?:[^\w'-]|$)", regex::escape(n))).is_ok_and(|r| r.is_match(text))
+        })
+        .cloned()
+        .collect()
+}
+
+fn coq_twin(short: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefusal> {
+    let lines = comment_free_coq(text);
+    let axiom_re = pattern(r"^\s*(?:Axiom|Parameter|Conjecture|Axioms|Parameters)\s+([\w']+)")?;
+    let axioms: BTreeSet<String> = lines
+        .iter()
+        .filter_map(|l| axiom_re.captures(l).map(|c| c[1].to_string()))
+        .collect();
+    let decl = pattern(&format!(
+        r"^\s*(?:(?:Local|Global|Program|#\[[^\]]*\])\s+)*(Theorem|Lemma|Corollary|Proposition|Fact|Remark|Example|Definition|Fixpoint|CoFixpoint|Record|Structure|Inductive|CoInductive|Class|Instance|Let|Axiom|Parameter|Conjecture)\s+{}(?:[^\w']|$)",
+        regex::escape(short)
+    ))?;
+    let end_re = pattern(r"\b(Qed|Defined|Admitted|Abort|Save)\s*\.")?;
+    let Some((at, keyword)) = lines
+        .iter()
+        .enumerate()
+        .find_map(|(i, l)| decl.captures(l).map(|c| (i, c[1].to_string())))
+    else {
+        return Ok(None);
+    };
+    let kind = match keyword.as_str() {
+        "Axiom" | "Parameter" | "Conjecture" => TwinKind::AxiomBacked {
+            axioms: vec![short.to_string()],
+        },
+        "Theorem" | "Lemma" | "Corollary" | "Proposition" | "Fact" | "Remark" | "Example" => {
+            let body: Vec<&String> = lines.iter().skip(at).collect();
+            let mut text_body = String::new();
+            let mut ending = None;
+            for l in body {
+                text_body.push_str(l);
+                text_body.push('\n');
+                if let Some(c) = end_re.captures(l) {
+                    ending = Some(c[1].to_string());
+                    break;
+                }
+            }
+            match ending.as_deref() {
+                Some("Admitted" | "Abort") | None => TwinKind::AxiomBacked {
+                    axioms: vec!["Admitted".to_string()],
+                },
+                Some(_) => {
+                    let used = words_in(&text_body, &axioms);
+                    if used.is_empty() {
+                        TwinKind::Proved
+                    } else {
+                        TwinKind::AxiomBacked { axioms: used }
+                    }
+                }
+            }
+        }
+        _ => TwinKind::Spec,
+    };
+    Ok(Some(kind))
+}
+
+/// Coq source lines with `(* … *)` comments removed (comments nest).
+fn comment_free_coq(text: &str) -> Vec<String> {
+    let mut depth = 0usize;
+    text.split('\n')
+        .map(|line| {
+            let chars: Vec<char> = line.chars().collect();
+            let mut kept = String::new();
+            let mut i = 0;
+            while i < chars.len() {
+                let two = (chars[i], chars.get(i + 1).copied());
+                if two == ('(', Some('*')) {
+                    depth += 1;
+                    i += 2;
+                } else if two == ('*', Some(')')) && depth > 0 {
+                    depth -= 1;
+                    i += 2;
+                } else {
+                    if depth == 0 {
+                        kept.push(chars[i]);
+                    }
+                    i += 1;
+                }
+            }
+            kept
+        })
+        .collect()
+}
+
+/// Agda source lines with `{- … -}` block and `--` line comments removed.
+fn comment_free_agda(text: &str) -> Vec<String> {
+    let mut depth = 0usize;
+    text.split('\n')
+        .map(|line| {
+            let chars: Vec<char> = line.chars().collect();
+            let mut kept = String::new();
+            let mut i = 0;
+            while i < chars.len() {
+                let two = (chars[i], chars.get(i + 1).copied());
+                if two == ('{', Some('-')) {
+                    depth += 1;
+                    i += 2;
+                } else if two == ('-', Some('}')) && depth > 0 {
+                    depth -= 1;
+                    i += 2;
+                } else if depth == 0 && two == ('-', Some('-')) {
+                    break;
+                } else {
+                    if depth == 0 {
+                        kept.push(chars[i]);
+                    }
+                    i += 1;
+                }
+            }
+            kept
+        })
+        .collect()
+}
+
+fn indent(l: &str) -> usize {
+    l.len() - l.trim_start().len()
+}
+
+fn agda_twin(name: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefusal> {
+    let lines = comment_free_agda(text);
+    let sig = pattern(r"^(\s*)([^\s:]+(?:\s+[^\s:]+)*)\s+:(?:\s|$)")?;
+    let mut postulated: BTreeSet<String> = BTreeSet::new();
+    let mut in_postulate: Option<usize> = None;
+    for l in &lines {
+        if l.trim().is_empty() {
+            continue;
+        }
+        if let Some(base) = in_postulate {
+            if indent(l) > base {
+                if let Some(c) = sig.captures(l) {
+                    postulated.extend(c[2].split_whitespace().map(str::to_string));
+                }
+                continue;
+            }
+            in_postulate = None;
+        }
+        if l.trim() == "postulate" || l.trim_start().starts_with("postulate ") {
+            in_postulate = Some(indent(l));
+        }
+    }
+    if postulated.contains(name) {
+        return Ok(Some(TwinKind::AxiomBacked {
+            axioms: vec![name.to_string()],
+        }));
+    }
+    let data = pattern(&format!(r"^\s*(?:record|data)\s+{}(?:\s|$)", regex::escape(name)))?;
+    if lines.iter().any(|l| data.is_match(l)) {
+        return Ok(Some(TwinKind::Spec));
+    }
+    let Some((at, base)) = lines.iter().enumerate().find_map(|(i, l)| {
+        sig.captures(l)
+            .filter(|c| c[2].split_whitespace().any(|n| n == name))
+            .map(|c| (i, c[1].len()))
+    }) else {
+        return Ok(None);
+    };
+    let mut body = String::new();
+    let mut defined = false;
+    for l in lines.iter().skip(at + 1) {
+        if l.trim().is_empty() {
+            continue;
+        }
+        if indent(l) < base || (indent(l) == base && sig.is_match(l) && !l.trim_start().starts_with(name)) {
+            break;
+        }
+        if indent(l) == base && l.trim_start().starts_with(name) {
+            defined = true;
+        }
+        body.push_str(l);
+        body.push('\n');
+    }
+    if !defined {
+        return Ok(None);
+    }
+    let used = words_in(&body, &postulated);
+    Ok(Some(if used.is_empty() {
+        TwinKind::Proved
+    } else {
+        TwinKind::AxiomBacked { axioms: used }
+    }))
+}
+
+fn haskell_twin(name: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefusal> {
+    if !declared("haskell", name, text) {
+        return Ok(None);
+    }
+    if name.starts_with('"') || name.starts_with("prop_") {
+        return Ok(Some(TwinKind::Property));
+    }
+    let sig = pattern(&format!(r"(?m)^{}\s*::((?:.|\n[ \t]+.)*)", regex::escape(name)))?;
+    let proves = sig.captures(text).is_some_and(|c| c[1].contains(":~:"));
+    Ok(Some(if proves { TwinKind::Proved } else { TwinKind::Spec }))
+}
+
+/// The kind of the twin `name` of `language` in its source `text`, or `None` when the source does not declare it.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::Pattern`] when a scanner pattern does not compile.
+pub fn twin_kind(language: &str, name: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefusal> {
+    let short = name.rsplit_once('.').map_or(name, |(_, s)| s);
+    match language {
+        "coq" => coq_twin(short, text),
+        "agda" => agda_twin(short, text),
+        "haskell" => haskell_twin(name, text),
+        _ => Ok(None),
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The debt list.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// The entries of a debt-list document.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::DebtMalformed`] when the document is not a debt list.
+pub fn parse_debt(doc: &Value) -> Result<BTreeSet<DebtKey>, CoverageRefusal> {
+    let bad = |detail: String| CoverageRefusal::DebtMalformed { detail };
+    if doc.get("schema").and_then(Value::as_str) != Some(DEBT_SCHEMA) {
+        return Err(bad(format!("schema is not {DEBT_SCHEMA}")));
+    }
+    let entries = doc
+        .get("entries")
+        .and_then(Value::as_array)
+        .ok_or_else(|| bad("no `entries` array".to_string()))?;
+    entries
+        .iter()
+        .map(|e| {
+            let field = |k: &str| {
+                e.get(k)
+                    .and_then(Value::as_str)
+                    .map(str::to_string)
+                    .ok_or_else(|| bad(format!("entry {e} has no string `{k}`")))
+            };
+            let kind = field("kind")?;
+            Ok(DebtKey {
+                file: field("file")?,
+                name: field("name")?,
+                kind: DeclKind::parse(&kind).ok_or_else(|| bad(format!("entry {e} has an unknown kind {kind}")))?,
+            })
+        })
+        .collect()
+}
+
+/// The debt-list document of `entries`, generated from the commit `generated_from`.
+#[must_use]
+pub fn debt_document(entries: &BTreeSet<DebtKey>, generated_from: &str) -> Value {
+    serde_json::json!({
+        "schema": DEBT_SCHEMA,
+        "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
+        "generated_from": generated_from,
+        "count": entries.len(),
+        "entries": entries.iter().map(|k| serde_json::json!({
+            "file": k.file, "name": k.name, "kind": k.kind.as_str()
+        })).collect::<Vec<_>>(),
+    })
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The coverage check.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// How one declaration stands.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Standing {
+    /// A row names it and its three twins carry it.
+    Admitted { row: String },
+    /// No row names it.
+    NoRow,
+    /// A row names it and these twins fall short.
+    TwinsShort { row: String, faults: Vec<CoverageFault> },
+}
+
+/// The changed side of a diff: the declarations of the changed Lean files at the base, and every changed path.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct DiffInput {
+    pub base_decls: Vec<LeanDecl>,
+    pub changed: BTreeSet<String>,
+}
+
+/// Everything the coverage check reads.
+pub struct CoverageInput<'a> {
+    pub decls: &'a [LeanDecl],
+    pub doc: &'a Value,
+    pub debt: &'a BTreeSet<DebtKey>,
+    /// The debt list at the base (`--diff BASE`, else HEAD); `None` when the base has none.
+    pub base_debt: Option<&'a BTreeSet<DebtKey>>,
+    pub diff: Option<&'a DiffInput>,
+    /// Paths (files or directories) whose every declaration must be fully twinned with a consumer.
+    pub require_clean: &'a [String],
+    /// The text of a repository-relative file, or the reason it cannot be read.
+    pub read: &'a dyn Fn(&str) -> Result<String, String>,
+}
+
+/// What the coverage check measured.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct CoverageReport {
+    pub declarations: usize,
+    pub by_kind: BTreeMap<&'static str, usize>,
+    pub admitted: usize,
+    /// Debt declarations with no row.
+    pub debt_no_row: usize,
+    /// Debt declarations whose row has a twin that does not carry them.
+    pub debt_twin_short: usize,
+    /// Debt entries that name no current declaration or an admitted one (paid; `--write-debt` removes them).
+    pub debt_paid: usize,
+    /// The declarations neither admitted nor listed.
+    pub unlisted: BTreeSet<DebtKey>,
+    /// The declarations a proving four-language row admits.
+    pub admitted_keys: BTreeSet<DebtKey>,
+    pub faults: Vec<CoverageFault>,
+}
+
+impl CoverageReport {
+    /// The summary line.
+    #[must_use]
+    pub fn summary(&self, repo: &str) -> String {
+        let kinds: Vec<String> = DeclKind::ALL
+            .iter()
+            .map(|k| {
+                format!(
+                    "{} {}",
+                    k.as_str(),
+                    self.by_kind.get(k.as_str()).copied().unwrap_or_default()
+                )
+            })
+            .collect();
+        format!(
+            "lean coverage: {repo}: {} declarations ({}); admitted by a proving four-language row {}; Lean-only debt {} (no row {}, twin not proving {}); paid debt entries {}; refused {}",
+            self.declarations,
+            kinds.join(", "),
+            self.admitted,
+            self.debt_no_row + self.debt_twin_short,
+            self.debt_no_row,
+            self.debt_twin_short,
+            self.debt_paid,
+            self.faults.len()
+        )
+    }
+}
+
+fn row_index(doc: &Value) -> Result<BTreeMap<(String, String), &Value>, CoverageRefusal> {
+    let statements =
+        doc.get("statements")
+            .and_then(Value::as_array)
+            .ok_or_else(|| CoverageRefusal::ParityMalformed {
+                detail: "no `statements` array".to_string(),
+            })?;
+    let mut index = BTreeMap::new();
+    for st in statements {
+        if let Ok(Entry::Named { name, file }) = entry_of(st, "lean") {
+            let short = name.rsplit_once('.').map_or(name.clone(), |(_, s)| s.to_string());
+            index.insert((file.clone(), name), st);
+            index.entry((file, short)).or_insert(st);
+        }
+    }
+    Ok(index)
+}
+
+/// How `decl` stands against its row (if any).
+///
+/// # Errors
+///
+/// [`CoverageRefusal`] when a twin's scanner pattern does not compile.
+pub fn standing(
+    decl: &LeanDecl,
+    row: Option<&Value>,
+    read: &dyn Fn(&str) -> Result<String, String>,
+) -> Result<Standing, CoverageRefusal> {
+    let Some(row) = row else { return Ok(Standing::NoRow) };
+    let id = row
+        .get("id")
+        .and_then(Value::as_str)
+        .ok_or_else(|| CoverageRefusal::ParityMalformed {
+            detail: format!("a statement naming {}:{} has no string `id`", decl.file, decl.name),
+        })?
+        .to_string();
+    let mut faults = Vec::new();
+    for language in TWIN_LANGUAGES {
+        let missing = CoverageFault::TwinMissing {
+            file: decl.file.clone(),
+            name: decl.name.clone(),
+            language,
+        };
+        let Ok(Entry::Named { name, file }) = entry_of(row, language) else {
+            faults.push(missing);
+            continue;
+        };
+        let kind = match read(&file) {
+            Ok(text) => twin_kind(language, &name, &text)?,
+            Err(_) => None,
+        };
+        match kind {
+            None => faults.push(missing),
+            Some(k) if k.carries(decl.kind) => {}
+            Some(twin) => faults.push(CoverageFault::TwinNotProving {
+                file: decl.file.clone(),
+                name: decl.name.clone(),
+                language,
+                twin,
+            }),
+        }
+    }
+    Ok(if faults.is_empty() {
+        Standing::Admitted { row: id }
+    } else {
+        Standing::TwinsShort { row: id, faults }
+    })
+}
+
+fn under(file: &str, path: &str) -> bool {
+    let p = path.trim_end_matches('/');
+    file == p || file.starts_with(&format!("{p}/"))
+}
+
+/// The coverage check of a repository.
+///
+/// # Errors
+///
+/// [`CoverageRefusal`] when the parity document is malformed or a scanner pattern does not compile.
+pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRefusal> {
+    let rows = row_index(input.doc)?;
+    let mut report = CoverageReport {
+        declarations: input.decls.len(),
+        ..CoverageReport::default()
+    };
+    let mut standings: BTreeMap<DebtKey, (Standing, Option<&Value>)> = BTreeMap::new();
+    for d in input.decls {
+        *report.by_kind.entry(d.kind.as_str()).or_default() += 1;
+        let row = rows.get(&(d.file.clone(), d.name.clone())).copied();
+        let s = standing(d, row, input.read)?;
+        let key = d.key();
+        let listed = input.debt.contains(&key);
+        match (&s, listed) {
+            (Standing::Admitted { .. }, _) => {
+                report.admitted += 1;
+                report.admitted_keys.insert(key.clone());
+            }
+            (Standing::NoRow, true) => report.debt_no_row += 1,
+            (Standing::TwinsShort { .. }, true) => report.debt_twin_short += 1,
+            (Standing::NoRow, false) => {
+                report.unlisted.insert(key.clone());
+                report.faults.push(CoverageFault::LeanOnlyAdded {
+                    file: d.file.clone(),
+                    name: d.name.clone(),
+                    kind: d.kind,
+                });
+            }
+            (Standing::TwinsShort { faults, .. }, false) => {
+                report.unlisted.insert(key.clone());
+                report.faults.extend(faults.iter().cloned());
+            }
+        }
+        standings.insert(key, (s, row));
+    }
+    let current: BTreeSet<DebtKey> = input.decls.iter().map(LeanDecl::key).collect();
+    report.debt_paid = input
+        .debt
+        .iter()
+        .filter(|k| !current.contains(k) || report.admitted_keys.contains(k))
+        .count();
+    if let Some(base) = input.base_debt {
+        report
+            .faults
+            .extend(input.debt.difference(base).map(|k| CoverageFault::DebtGrew {
+                file: k.file.clone(),
+                name: k.name.clone(),
+                kind: k.kind,
+            }));
+    }
+    if let Some(diff) = input.diff {
+        let base: BTreeMap<DebtKey, &str> = diff
+            .base_decls
+            .iter()
+            .map(|d| (d.key(), d.statement.as_str()))
+            .collect();
+        for d in input.decls.iter().filter(|d| diff.changed.contains(&d.file)) {
+            let key = d.key();
+            if base.get(&key) == Some(&d.statement.as_str()) {
+                continue;
+            }
+            let Some((s, row)) = standings.get(&key) else { continue };
+            if matches!(s, Standing::NoRow) && !input.debt.contains(&key) {
+                continue;
+            }
+            for language in TWIN_LANGUAGES {
+                let in_diff = row
+                    .and_then(|r| match entry_of(r, language) {
+                        Ok(Entry::Named { file, .. }) => Some(file),
+                        _ => None,
+                    })
+                    .is_some_and(|f| diff.changed.contains(&f));
+                if !in_diff {
+                    report.faults.push(CoverageFault::TwinMissing {
+                        file: d.file.clone(),
+                        name: d.name.clone(),
+                        language,
+                    });
+                }
+            }
+        }
+    }
+    for path in input.require_clean {
+        let selected: Vec<&LeanDecl> = input.decls.iter().filter(|d| under(&d.file, path)).collect();
+        if selected.is_empty() {
+            report
+                .faults
+                .push(CoverageFault::RequireCleanEmpty { path: path.clone() });
+        }
+        for d in selected {
+            let Some((s, row)) = standings.get(&d.key()) else {
+                continue;
+            };
+            let detail = match s {
+                Standing::NoRow => Some("no four-language row".to_string()),
+                Standing::TwinsShort { faults, .. } => {
+                    Some(faults.iter().map(ToString::to_string).collect::<Vec<_>>().join("; "))
+                }
+                Standing::Admitted { row: id } => row
+                    .filter(|r| r.get("consumer").is_none_or(Value::is_null))
+                    .map(|_| format!("row {id} names no consumer")),
+            };
+            if let Some(detail) = detail {
+                report.faults.push(CoverageFault::NotClean {
+                    file: d.file.clone(),
+                    name: d.name.clone(),
+                    detail,
+                });
+            }
+        }
+    }
+    Ok(report)
+}
+
+/// The debt list `--write-debt` writes: with no existing list, every declaration not admitted; with one, the
+/// existing entries that are still declared and not admitted (the list only shrinks).
+#[must_use]
+pub fn next_debt(
+    report: &CoverageReport,
+    existing: Option<&BTreeSet<DebtKey>>,
+    decls: &[LeanDecl],
+) -> BTreeSet<DebtKey> {
+    let current: BTreeSet<DebtKey> = decls.iter().map(LeanDecl::key).collect();
+    match existing {
+        None => report.unlisted.clone(),
+        Some(old) => old
+            .iter()
+            .filter(|k| current.contains(k) && !report.admitted_keys.contains(k))
+            .cloned()
+            .collect(),
+    }
+}
+
+/// The declarations of the default-target Lean files.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::Pattern`] when a scanner pattern does not compile.
+pub fn declarations_of(files: &BTreeMap<String, String>) -> Result<Vec<LeanDecl>, CoverageRefusal> {
+    let mut out = Vec::new();
+    for (file, text) in files {
+        out.extend(lean_declarations(file, text)?);
+    }
+    Ok(out)
+}

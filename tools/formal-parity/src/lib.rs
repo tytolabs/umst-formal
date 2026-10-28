@@ -34,7 +34,9 @@ use std::fmt;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+pub mod coverage;
 pub mod require;
+pub use coverage::{coverage, CoverageFault, CoverageRefusal, DeclKind, LeanDecl, TwinKind};
 pub use require::{require_rows, RequireFault};
 
 /// The four proof languages of a statement, in the order the checker visits them.
@@ -1705,7 +1707,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -2101,6 +2103,166 @@ fn run_anchor_resolve(args: &[String], _cwd: &Path) -> Result<CommandOutput, Com
     })
 }
 
+/// `git -C root ARGS`: its standard output, or the reason it failed.
+fn git_out(root: &Path, args: &[&str]) -> Result<String, String> {
+    let out = std::process::Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args(args)
+        .output()
+        .map_err(|e| e.to_string())?;
+    if out.status.success() {
+        Ok(String::from_utf8_lossy(&out.stdout).into_owned())
+    } else {
+        Err(String::from_utf8_lossy(&out.stderr).trim().to_string())
+    }
+}
+
+const LEAN_WALK_PRUNE: [&str; 6] = [".lake", ".git", "target", "node_modules", "_build", "dist-newstyle"];
+
+/// The Lean declarations of the default targets of the repository at `root`, read by `read`, over the Lean
+/// files `files`; the lakefile is `Lean/lakefile.lean`, else `lakefile.lean`.
+fn coverage_decls(
+    files: &BTreeSet<String>,
+    read: &dyn Fn(&str) -> Option<String>,
+) -> Result<Vec<coverage::LeanDecl>, CommandRefusal> {
+    let refuse = |r: coverage::CoverageRefusal| CommandRefusal::Usage(r.to_string());
+    let (lake_dir, lakefile) = ["Lean", ""]
+        .iter()
+        .find_map(|d| {
+            let p = if d.is_empty() { "lakefile.lean".to_string() } else { format!("{d}/lakefile.lean") };
+            read(&p).map(|t| ((*d).to_string(), t))
+        })
+        .ok_or_else(|| CommandRefusal::Io {
+            path: "Lean/lakefile.lean".to_string(),
+            detail: "no lakefile.lean at Lean/ or the root".to_string(),
+        })?;
+    let targets = coverage::default_targets(&lakefile).map_err(refuse)?;
+    let texts = coverage::default_target_files(&lake_dir, &targets, files, read).map_err(refuse)?;
+    coverage::declarations_of(&texts).map_err(refuse)
+}
+
+fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (root, args) = take_flag(args, "--root")?;
+    let (base, args) = take_flag(&args, "--diff")?;
+    let (clean, args) = match take_list(&args, "--require-clean") {
+        Ok(v) => v,
+        Err(_) => return Err(CommandRefusal::Usage(format!("--require-clean needs at least one path; {USAGE}"))),
+    };
+    let (write_debt, rest) = take_switch(&args, "--write-debt");
+    if let Some(extra) = rest.first() {
+        return Err(CommandRefusal::Usage(format!("coverage takes no argument {extra}; {USAGE}")));
+    }
+    let root = root.map_or_else(formal_root, |r| cwd.join(r));
+    let repo = root
+        .file_name()
+        .map_or_else(|| root.display().to_string(), |n| n.to_string_lossy().into_owned());
+    let refuse = |r: coverage::CoverageRefusal| CommandRefusal::Usage(r.to_string());
+    let files: BTreeSet<String> = walk_files(&root, &|n| LEAN_WALK_PRUNE.contains(&n))
+        .into_iter()
+        .filter(|p| p.extension().is_some_and(|e| e == "lean"))
+        .filter_map(|p| p.strip_prefix(&root).ok().map(|r| r.to_string_lossy().replace('\\', "/")))
+        .collect();
+    let read_opt = |rel: &str| read_lossy(&root.join(rel));
+    let decls = coverage_decls(&files, &read_opt)?;
+    let doc = read_json(&root.join("formal_parity.json"))?;
+    let debt_path = root.join(coverage::DEBT_FILE);
+    let existing = if debt_path.exists() {
+        Some(coverage::parse_debt(&read_json(&debt_path)?).map_err(refuse)?)
+    } else {
+        None
+    };
+    let debt = existing.clone().unwrap_or_default();
+    let base_rev = base.clone().unwrap_or_else(|| "HEAD".to_string());
+    let base_debt = match git_out(&root, &["show", &format!("{base_rev}:{}", coverage::DEBT_FILE)]) {
+        Ok(text) => Some(
+            serde_json::from_str::<Value>(&text)
+                .map_err(|e| CommandRefusal::NotJson {
+                    path: format!("{base_rev}:{}", coverage::DEBT_FILE),
+                    detail: e.to_string(),
+                })
+                .and_then(|v| coverage::parse_debt(&v).map_err(refuse))?,
+        ),
+        Err(_) => None,
+    };
+    let diff = match &base {
+        None => None,
+        Some(b) => {
+            let io = |detail: String| CommandRefusal::Io {
+                path: root.display().to_string(),
+                detail: format!("git diff against {b}: {detail}"),
+            };
+            let mut changed: BTreeSet<String> = git_out(&root, &["diff", "--name-only", "--relative", b])
+                .map_err(io)?
+                .lines()
+                .map(str::to_string)
+                .collect();
+            changed.extend(
+                git_out(&root, &["ls-files", "--others", "--exclude-standard"])
+                    .map_err(io)?
+                    .lines()
+                    .map(str::to_string),
+            );
+            let mut base_decls = Vec::new();
+            for f in changed.iter().filter(|f| f.ends_with(".lean")) {
+                if let Ok(text) = git_out(&root, &["show", &format!("{b}:{f}")]) {
+                    base_decls.extend(coverage::lean_declarations(f, &text).map_err(refuse)?);
+                }
+            }
+            Some(coverage::DiffInput { base_decls, changed })
+        }
+    };
+    let reader = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
+    let clean = clean.unwrap_or_default();
+    let report = coverage::coverage(&coverage::CoverageInput {
+        decls: &decls,
+        doc: &doc,
+        debt: &debt,
+        base_debt: base_debt.as_ref(),
+        diff: diff.as_ref(),
+        require_clean: &clean,
+        read: &reader,
+    })
+    .map_err(refuse)?;
+    let mut stdout = format!("{}\n", report.summary(&repo));
+    let _ = writeln!(
+        stdout,
+        "base debt list: {}",
+        base_debt.as_ref().map_or_else(
+            || format!("absent at {base_rev} (no DebtGrew check)"),
+            |b| format!("{} entries at {base_rev}", b.len())
+        )
+    );
+    if write_debt {
+        let next = coverage::next_debt(&report, existing.as_ref(), &decls);
+        let head = git_out(&root, &["rev-parse", "HEAD"])
+            .map(|h| h.trim().to_string())
+            .unwrap_or_else(|e| format!("absent: {e}"));
+        let text = serde_json::to_string_pretty(&coverage::debt_document(&next, &head)).map_err(|e| {
+            CommandRefusal::NotJson {
+                path: debt_path.display().to_string(),
+                detail: e.to_string(),
+            }
+        })? + "\n";
+        std::fs::write(&debt_path, text).map_err(|e| CommandRefusal::Io {
+            path: debt_path.display().to_string(),
+            detail: e.to_string(),
+        })?;
+        let _ = writeln!(stdout, "wrote {} with {} entries", debt_path.display(), next.len());
+    }
+    let stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
+    let written_initial = write_debt && existing.is_none();
+    let failing = report
+        .faults
+        .iter()
+        .any(|f| !(written_initial && matches!(f, CoverageFault::LeanOnlyAdded { .. } | CoverageFault::TwinMissing { .. } | CoverageFault::TwinNotProving { .. })));
+    Ok(CommandOutput {
+        code: i32::from(failing),
+        stdout,
+        stderr,
+    })
+}
+
 fn workflow_texts(dir: &Path) -> Result<Vec<String>, CommandRefusal> {
     let wf = dir.join(".github").join("workflows");
     let mut files: Vec<PathBuf> = match std::fs::read_dir(&wf) {
@@ -2134,6 +2296,7 @@ pub fn run(args: &[String], cwd: &Path) -> CommandOutput {
         Some("axiom-floor") => run_axiom_floor(&args[1..], cwd),
         Some("witness-grid") => run_witness_grid(&args[1..], cwd),
         Some("anchor-resolve") => run_anchor_resolve(&args[1..], cwd),
+        Some("coverage") => run_coverage(&args[1..], cwd),
         Some("cargo-steps") => {
             let dir = args.get(1).map_or_else(|| cwd.to_path_buf(), |d| cwd.join(d));
             workflow_texts(&dir).map(|t| {
