@@ -1,5 +1,5 @@
 {
-  "count": 1963,
+  "count": 1958,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -7782,31 +7782,6 @@
       "name": "entityRemoteUpstreamRefusedPositive"
     },
     {
-      "file": "Lean/Urge/ExcitementImport.lean",
-      "kind": "theorem",
-      "name": "urgeRecoverySelect_eq_select"
-    },
-    {
-      "file": "Lean/Urge/ExcitementImport.lean",
-      "kind": "theorem",
-      "name": "urgeRecovery_admissible"
-    },
-    {
-      "file": "Lean/Urge/ExcitementImport.lean",
-      "kind": "theorem",
-      "name": "urgeRecovery_empty"
-    },
-    {
-      "file": "Lean/Urge/ExcitementImport.lean",
-      "kind": "theorem",
-      "name": "urgeRecovery_eq_select"
-    },
-    {
-      "file": "Lean/Urge/ExcitementImport.lean",
-      "kind": "theorem",
-      "name": "urgeRecovery_eq_urgeRecoverySelect"
-    },
-    {
       "file": "Lean/Urge/FabricNodes.lean",
       "kind": "def_prop",
       "name": "admissibleFabricHistoryMove"
@@ -9817,7 +9792,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "be10b1d4389608e6a740c8008abb09ae35328ac9",
+  "generated_from": "840eb9bf1bd6ce0d8381a3a20dbd8a3fe47d0d89",
   "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
   "schema": "umst_lean_only_debt_v1"
 }

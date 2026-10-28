@@ -10729,6 +10729,146 @@
     "crate": "umst-urge",
     "item": "occupancy_not_forge::tag"
    }
+  },
+  {
+   "id": "urge.excitement_import.urge_recovery_eq_select",
+   "statement": "Urge history recovery on a context is the Excitement selection over its prior head and successors",
+   "lean": {
+    "name": "UMST.Urge.ExcitementImport.urgeRecovery_eq_select",
+    "file": "Lean/Urge/ExcitementImport.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "urgeRecovery_eq_select",
+    "file": "Coq/UrgeExcitementImport.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "urgeRecovery-eq-select",
+    "file": "Agda/UrgeExcitementImport.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "urgeRecovery_eq_select",
+    "file": "Haskell/UMST/UrgeExcitementImport.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "excitement_import::urge_select"
+   }
+  },
+  {
+   "id": "urge.excitement_import.urge_recovery_select_eq_select",
+   "statement": "bare Urge recovery over a prior head and successors is the Excitement selection",
+   "lean": {
+    "name": "UMST.Urge.ExcitementImport.urgeRecoverySelect_eq_select",
+    "file": "Lean/Urge/ExcitementImport.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "urgeRecoverySelect_eq_select",
+    "file": "Coq/UrgeExcitementImport.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "urgeRecoverySelect-eq-select",
+    "file": "Agda/UrgeExcitementImport.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "urgeRecoverySelect_eq_select",
+    "file": "Haskell/UMST/UrgeExcitementImport.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "excitement_import::urge_select"
+   }
+  },
+  {
+   "id": "urge.excitement_import.urge_recovery_eq_urge_recovery_select",
+   "statement": "recovery on a context agrees with bare recovery on its prior head and successors",
+   "lean": {
+    "name": "UMST.Urge.ExcitementImport.urgeRecovery_eq_urgeRecoverySelect",
+    "file": "Lean/Urge/ExcitementImport.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "urgeRecovery_eq_urgeRecoverySelect",
+    "file": "Coq/UrgeExcitementImport.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "urgeRecovery-eq-urgeRecoverySelect",
+    "file": "Agda/UrgeExcitementImport.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "urgeRecovery_eq_urgeRecoverySelect",
+    "file": "Haskell/UMST/UrgeExcitementImport.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "excitement_import::urge_select"
+   }
+  },
+  {
+   "id": "urge.excitement_import.urge_recovery_empty",
+   "statement": "recovery over no successors gives the residue noCandidates",
+   "lean": {
+    "name": "UMST.Urge.ExcitementImport.urgeRecovery_empty",
+    "file": "Lean/Urge/ExcitementImport.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "urgeRecovery_empty",
+    "file": "Coq/UrgeExcitementImport.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "urgeRecovery-empty",
+    "file": "Agda/UrgeExcitementImport.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "urgeRecovery_empty",
+    "file": "Haskell/UMST/UrgeExcitementImport.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "excitement_import::urge_select"
+   }
+  },
+  {
+   "id": "urge.excitement_import.urge_recovery_admissible",
+   "statement": "a recovered successor is an admissible step from the prior head",
+   "lean": {
+    "name": "UMST.Urge.ExcitementImport.urgeRecovery_admissible",
+    "file": "Lean/Urge/ExcitementImport.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "urgeRecovery_admissible",
+    "file": "Coq/UrgeExcitementImport.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "urgeRecovery-admissible",
+    "file": "Agda/UrgeExcitementImport.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "urgeRecovery_admissible",
+    "file": "Haskell/UMST/UrgeExcitementImport.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "excitement_import::urge_select"
+   }
   }
  ]
 }

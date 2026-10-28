@@ -15,6 +15,8 @@ module UMST.Excitement
   , taggedOf
   , anyUntagged
   , foldPick
+  , Selection (..)
+  , selectSel
   , select
   ) where
 
@@ -72,12 +74,22 @@ foldPick :: (s -> Rational) -> Maybe (Cand s) -> [Cand s] -> Maybe (Cand s)
 foldPick _ acc [] = acc
 foldPick energy acc (c : cs) = foldPick energy (pickMin energy acc c) cs
 
--- | 'Left' is the selected candidate (Lean's @Sum.inl@), 'Right' the residue.
-{-@ reflect select @-}
-select :: (s -> Rational) -> s -> [Cand s] -> Either (Cand s) Residue
-select _ _ [] = Right NoCandidates
-select energy src cands = case taggedOf cands of
-  [] -> Right (if anyUntagged cands then AllInadmissible else UntaggedConstant)
+-- | The result of selection with one type parameter: the selected candidate (Lean's @Sum.inl@) or the residue. The
+-- refinement proofs over selection read this form; 'select' gives the same result as 'Either'.
+data Selection s = Selected (Cand s) | Refused Residue
+  deriving (Show)
+
+{-@ reflect selectSel @-}
+selectSel :: (s -> Rational) -> s -> [Cand s] -> Selection s
+selectSel _ _ [] = Refused NoCandidates
+selectSel energy src cands = case taggedOf cands of
+  [] -> Refused (if anyUntagged cands then AllInadmissible else UntaggedConstant)
   tagged -> case foldPick energy Nothing tagged of
-    Nothing -> Right AllInadmissible
-    Just c -> if candEnergy energy c < energy src then Left c else Right NoStrictImprovement
+    Nothing -> Refused AllInadmissible
+    Just c -> if candEnergy energy c < energy src then Selected c else Refused NoStrictImprovement
+
+-- | 'Left' is the selected candidate (Lean's @Sum.inl@), 'Right' the residue.
+select :: (s -> Rational) -> s -> [Cand s] -> Either (Cand s) Residue
+select energy src cands = case selectSel energy src cands of
+  Selected c -> Left c
+  Refused r -> Right r
