@@ -580,6 +580,12 @@ pub enum RowFault {
     TableEntryUnnamed { id: String, table: String },
     /// A consumer names a law table that holds no entry for the row.
     ConsumerNamesNoTableEntry { id: String, table: String },
+    /// A consumer names a crate the workspace does not hold.
+    ConsumerCrateAbsent { id: String, krate: String },
+    /// A consumer names an item its crate does not declare public.
+    ConsumerItemAbsent { id: String, krate: String, item: String },
+    /// A consumer's key names a law table its crate holds no readable entry list for.
+    LawTableUnreadable { id: String, table: String, detail: String },
 }
 
 impl fmt::Display for RowFault {
@@ -633,6 +639,21 @@ impl fmt::Display for RowFault {
                     f,
                     "ConsumerNamesNoTableEntry: {id} names {table}, which holds no entry for it"
                 )
+            }
+            Self::ConsumerCrateAbsent { id, krate } => {
+                write!(
+                    f,
+                    "ConsumerCrateAbsent: {id} names crate {krate}, which the workspace does not hold"
+                )
+            }
+            Self::ConsumerItemAbsent { id, krate, item } => {
+                write!(
+                    f,
+                    "ConsumerItemAbsent: {id} names {krate}::{item}, which its crate does not declare public"
+                )
+            }
+            Self::LawTableUnreadable { id, table, detail } => {
+                write!(f, "LawTableUnreadable: {id} names a key of {table}: {detail}")
             }
         }
     }
@@ -939,4 +960,89 @@ pub fn shrink(existing: Option<&BTreeSet<String>>, computed: &BTreeSet<String>) 
         None => computed.clone(),
         Some(old) => old.intersection(computed).cloned().collect(),
     }
+}
+
+/// The Rust sources of a crate: each `.rs` file under its `src/`, by path relative to the crate.
+pub type CrateSources = Vec<(String, String)>;
+
+/// The module a source path declares: its file stem, or its directory for a `mod.rs`.
+fn module_of(path: &str) -> &str {
+    let stem = path.trim_end_matches(".rs");
+    match stem.rsplit_once('/') {
+        Some((dir, "mod")) => dir.rsplit_once('/').map_or(dir, |(_, m)| m),
+        Some((_, file)) => file,
+        None => stem,
+    }
+}
+
+/// The source of `sources` that declares `item` public: the last path component is declared with `pub` (a `const`,
+/// `static`, `fn`, `struct`, `enum`, `type` or `trait`), in the module the preceding component names when there is
+/// one.
+///
+/// # Errors
+///
+/// When a scanner pattern does not compile.
+pub fn public_declaration<'a>(sources: &'a CrateSources, item: &str) -> Result<Option<&'a (String, String)>, String> {
+    let (module, name) = match item.rsplit_once("::") {
+        Some((path, name)) => (Some(path.rsplit_once("::").map_or(path, |(_, m)| m)), name),
+        None => (None, item),
+    };
+    let re = regex::Regex::new(&format!(
+        r"(?m)^\s*pub\s+(?:(?:const|async|unsafe|extern)\s+)*(?:const|static|fn|struct|enum|type|trait)\s+{}\b",
+        regex::escape(name)
+    ))
+    .map_err(|e| e.to_string())?;
+    Ok(sources
+        .iter()
+        .filter(|(path, _)| module.is_none_or(|m| module_of(path) == m))
+        .find(|(_, text)| re.is_match(text)))
+}
+
+/// Resolve every consumer item of the document against its crate's public items, and read the law table each keyed
+/// consumer names from its crate: the refusals, and the tables read.
+///
+/// # Errors
+///
+/// When the document has no statements or a scanner pattern does not compile.
+pub fn resolve_consumers(
+    doc: &serde_json::Value,
+    sources_of: &dyn Fn(&str) -> Option<CrateSources>,
+) -> Result<(Vec<RowFault>, Vec<LawTable>), String> {
+    let mut faults = Vec::new();
+    let mut tables: BTreeMap<(String, String), LawTable> = BTreeMap::new();
+    let mut cache: BTreeMap<String, Option<CrateSources>> = BTreeMap::new();
+    for (id, row) in ids(doc)? {
+        let Some(Ok(Consumer::Item { krate, item, key })) = row.get("consumer").map(Consumer::parse) else {
+            continue;
+        };
+        let sources = cache.entry(krate.clone()).or_insert_with(|| sources_of(&krate));
+        let Some(sources) = sources.as_ref() else {
+            faults.push(RowFault::ConsumerCrateAbsent { id, krate });
+            continue;
+        };
+        let Some((_, text)) = public_declaration(sources, &item)? else {
+            faults.push(RowFault::ConsumerItemAbsent { id, krate, item });
+            continue;
+        };
+        if key.is_some() && !tables.contains_key(&(krate.clone(), item.clone())) {
+            match law_table_entries(text, &item) {
+                Ok(entries) => {
+                    tables.insert(
+                        (krate.clone(), item.clone()),
+                        LawTable {
+                            krate: krate.clone(),
+                            item: item.clone(),
+                            entries,
+                        },
+                    );
+                }
+                Err(detail) => faults.push(RowFault::LawTableUnreadable {
+                    id,
+                    table: format!("{krate}::{item}"),
+                    detail,
+                }),
+            }
+        }
+    }
+    Ok((faults, tables.into_values().collect()))
 }

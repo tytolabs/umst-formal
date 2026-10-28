@@ -4,7 +4,9 @@
 //! a row added with no consumer, a malformed consumer, a grown unwired or twin-debt list, a consumer row listed as
 //! unwired, a stale twin kind and a law-table entry its row does not name are each refused.
 
-use formal_parity::consumer::{law_table_entries, row_faults, Consumer, LawTable, RowFault, RowInput};
+use formal_parity::consumer::{
+    law_table_entries, resolve_consumers, row_faults, Consumer, CrateSources, LawTable, RowFault, RowInput,
+};
 use formal_parity::coverage::{twin_kind, TwinKind};
 use formal_parity::{formal_root, run};
 use serde_json::{json, Value};
@@ -323,4 +325,134 @@ fn both_formal_repositories_hold_their_row_lists() {
             out.stdout
         );
     }
+}
+
+/// The fixture kernel crate's sources: the law table and one public constant.
+fn kernel_sources() -> CrateSources {
+    vec![
+        ("src/laws.rs".to_string(), TABLE.to_string()),
+        (
+            "src/lib.rs".to_string(),
+            "pub mod laws;\npub const LAW_B_BOUND: u8 = 1;\nconst PRIVATE_BOUND: u8 = 2;\n".to_string(),
+        ),
+    ]
+}
+
+fn resolve(rows: Vec<Value>) -> (Vec<RowFault>, Vec<LawTable>) {
+    let doc = json!({ "statements": rows });
+    let sources_of = |krate: &str| (krate == "fixture-kernel").then(kernel_sources);
+    resolve_consumers(&doc, &sources_of).expect("the fixture document has statements")
+}
+
+#[test]
+fn a_consumer_naming_a_gone_item_or_crate_is_refused() {
+    let named = |item: &str| Some(json!({"crate": "fixture-kernel", "item": item}));
+    let (faults, _) = resolve(vec![
+        row("laws.b", "law_b", named("LAW_B_BOUND")),
+        row("laws.gone", "law_b", named("GONE_BOUND")),
+        row("laws.private", "law_b", named("PRIVATE_BOUND")),
+        row("laws.crate", "law_b", Some(json!({"crate": "gone-crate", "item": "X"}))),
+    ]);
+    assert_eq!(
+        faults,
+        vec![
+            RowFault::ConsumerItemAbsent {
+                id: "laws.gone".to_string(),
+                krate: "fixture-kernel".to_string(),
+                item: "GONE_BOUND".to_string()
+            },
+            RowFault::ConsumerItemAbsent {
+                id: "laws.private".to_string(),
+                krate: "fixture-kernel".to_string(),
+                item: "PRIVATE_BOUND".to_string()
+            },
+            RowFault::ConsumerCrateAbsent {
+                id: "laws.crate".to_string(),
+                krate: "gone-crate".to_string()
+            },
+        ]
+    );
+}
+
+#[test]
+fn the_law_table_is_read_by_default_and_a_gone_key_is_refused() {
+    let (faults, tables) = resolve(vec![row("laws.a", "law_a", Some(table_consumer("laws.a")))]);
+    assert_eq!(faults, vec![]);
+    assert_eq!(
+        tables,
+        vec![table()],
+        "the table a keyed consumer names is read from its crate"
+    );
+    let mut c = Case::base();
+    c.rows[0] = row("laws.a", "law_a", Some(table_consumer("laws.gone")));
+    assert!(
+        c.faults().contains(&RowFault::ConsumerNamesNoTableEntry {
+            id: "laws.a".to_string(),
+            table: "fixture-kernel::laws::FIXTURE_LAWS".to_string()
+        }),
+        "{:?}",
+        c.faults()
+    );
+}
+
+/// A fixture workspace: `workspace/ops`, a kernel crate under `umst/`, and a formal repository whose one row names a
+/// consumer item of the kernel; the coverage command runs with no flag.
+fn fixture_workspace(tag: &str, item: &str) -> std::path::PathBuf {
+    let ws = std::env::temp_dir().join(format!("row-consumer-{tag}-{}", std::process::id()));
+    let put = |rel: &str, text: &str| {
+        let p = ws.join(rel);
+        std::fs::create_dir_all(p.parent().expect("a fixture path has a parent")).expect("fixture directory");
+        std::fs::write(p, text).expect("fixture file");
+    };
+    put("workspace/ops/README", "fixture workspace\n");
+    put(
+        "umst/kernel/Cargo.toml",
+        "[package]\nname = \"fixture-kernel\"\nversion = \"0.0.0\"\n",
+    );
+    for (path, text) in kernel_sources() {
+        put(&format!("umst/kernel/{path}"), &text);
+    }
+    let repo = "umst/umst-formal";
+    put(
+        &format!("{repo}/Lean/lakefile.lean"),
+        "@[default_target]\nlean_lib Fix where\n  roots := #[`L]\n  srcDir := \".\"\n",
+    );
+    for (rel, text) in files() {
+        put(&format!("{repo}/{rel}"), text);
+    }
+    let doc = json!({"schema": "umst_formal_parity_v1", "contract_modules": [], "max_absent": 0,
+        "statements": [row("laws.b", "law_b", Some(json!({"crate": "fixture-kernel", "item": item})))]});
+    put(
+        &format!("{repo}/formal_parity.json"),
+        &serde_json::to_string_pretty(&doc).expect("JSON renders"),
+    );
+    put(
+        &format!("{repo}/lean_only_debt.json"),
+        r#"{"schema": "umst_lean_only_debt_v1", "entries": [{"file": "Lean/L.lean", "name": "law_a", "kind": "theorem"}]}"#,
+    );
+    ws.join(repo)
+}
+
+fn coverage(root: &std::path::Path) -> formal_parity::CommandOutput {
+    let args: Vec<String> = ["coverage", "--root"]
+        .iter()
+        .map(|s| (*s).to_string())
+        .chain([root.display().to_string()])
+        .collect();
+    run(&args, Path::new("/"))
+}
+
+#[test]
+fn the_command_refuses_a_consumer_naming_a_gone_item_with_no_flag() {
+    let good = coverage(&fixture_workspace("good", "LAW_B_BOUND"));
+    assert_eq!(good.code, 0, "{}{}", good.stdout, good.stderr);
+    assert!(good.stdout.contains("consumers resolved against"), "{}", good.stdout);
+    let gone = coverage(&fixture_workspace("gone", "GONE_BOUND"));
+    assert_eq!(gone.code, 1, "{}{}", gone.stdout, gone.stderr);
+    assert!(
+        gone.stderr
+            .contains("ConsumerItemAbsent: laws.b names fixture-kernel::GONE_BOUND"),
+        "{}",
+        gone.stderr
+    );
 }

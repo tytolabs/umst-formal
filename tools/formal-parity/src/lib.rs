@@ -1708,7 +1708,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt] [--law-table CRATE::ITEM=FILE]... [--consumers-from CENSUS] [--write-rows]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt] [--consumers-from CENSUS] [--write-rows]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -2153,12 +2153,11 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     let (write_debt, args) = take_switch(&args, "--write-debt");
     let (write_rows, args) = take_switch(&args, "--write-rows");
     let (census, args) = take_flag(&args, "--consumers-from")?;
-    let (table_specs, rest) = take_all(&args, "--law-table")?;
+    let rest = args;
     if let Some(extra) = rest.first() {
         return Err(CommandRefusal::Usage(format!("coverage takes no argument {extra}; {USAGE}")));
     }
     let root = root.map_or_else(formal_root, |r| cwd.join(r));
-    let tables = load_law_tables(&table_specs, cwd)?;
     let repo = root
         .file_name()
         .map_or_else(|| root.display().to_string(), |n| n.to_string_lossy().into_owned());
@@ -2228,7 +2227,7 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     })
     .map_err(refuse)?;
     let mut stdout = format!("{}\n", report.summary(&repo));
-    let rows = run_rows(&root, &repo, &base_rev, &tables, census.as_deref().map(|c| cwd.join(c)), write_rows)?;
+    let rows = run_rows(&root, &repo, &base_rev, census.as_deref().map(|c| cwd.join(c)), write_rows)?;
     stdout.push_str(&rows.0);
     let _ = writeln!(
         stdout,
@@ -2269,47 +2268,51 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     })
 }
 
-/// Every value following `flag` (the flag may repeat), and `args` without the pairs.
-fn take_all(args: &[String], flag: &str) -> Result<(Vec<String>, Vec<String>), CommandRefusal> {
-    let mut values = Vec::new();
-    let mut rest = Vec::new();
-    let mut it = args.iter();
-    while let Some(a) = it.next() {
-        if a == flag {
-            values.push(
-                it.next()
-                    .ok_or_else(|| CommandRefusal::Usage(format!("{flag} needs a value; {USAGE}")))?
-                    .clone(),
-            );
-        } else {
-            rest.push(a.clone());
+const CRATE_WALK_PRUNE: [&str; 8] = [".lake", ".git", "target", "node_modules", "_build", "dist-newstyle", ".venv", "_superseded"];
+
+/// The crates of the workspace above `root` (the ancestor holding `workspace/ops`), by package name: the directory
+/// of each `Cargo.toml` under its `umst/` with a `[package]` name, the shortest path first when two declare one name
+/// (a worktree copy of a repository lies deeper than or beside it); `None` when no workspace holds `root`.
+fn workspace_crates(root: &Path) -> Result<Option<BTreeMap<String, PathBuf>>, CommandRefusal> {
+    let Some(ws) = root.ancestors().find(|c| c.join("workspace").join("ops").is_dir()) else {
+        return Ok(None);
+    };
+    let name = Regex::new(r#"(?ms)^\[package\][^\[]*?^name\s*=\s*"([^"]+)""#)
+        .map_err(|e| CommandRefusal::Usage(format!("the package pattern does not compile: {e}")))?;
+    let mut manifests: Vec<PathBuf> = Vec::new();
+    let mut stack = vec![ws.join("umst")];
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else { continue };
+        for e in entries.flatten() {
+            let fname = e.file_name().to_string_lossy().into_owned();
+            let Ok(kind) = e.file_type() else { continue };
+            if kind.is_dir() && !CRATE_WALK_PRUNE.contains(&fname.as_str()) {
+                stack.push(e.path());
+            } else if kind.is_file() && fname == "Cargo.toml" {
+                manifests.push(e.path());
+            }
         }
     }
-    Ok((values, rest))
+    manifests.sort_by_key(|p| (p.components().count(), p.clone()));
+    let mut out = BTreeMap::new();
+    for m in manifests {
+        if let Some(text) = read_lossy(&m) {
+            if let (Some(c), Some(dir)) = (name.captures(&text), m.parent()) {
+                out.entry(c[1].to_string()).or_insert_with(|| dir.to_path_buf());
+            }
+        }
+    }
+    Ok(Some(out))
 }
 
-/// The law tables of `--law-table CRATE::ITEM=FILE` specifications (the item's path may hold `::`).
-fn load_law_tables(specs: &[String], cwd: &Path) -> Result<Vec<consumer::LawTable>, CommandRefusal> {
-    specs
-        .iter()
-        .map(|spec| {
-            let usage = || CommandRefusal::Usage(format!("--law-table takes CRATE::ITEM=FILE, got {spec}; {USAGE}"));
-            let (path_item, file) = spec.split_once('=').ok_or_else(usage)?;
-            let (krate, item) = path_item.split_once("::").ok_or_else(usage)?;
-            let path = cwd.join(file);
-            let text = std::fs::read_to_string(&path).map_err(|e| CommandRefusal::Io {
-                path: path.display().to_string(),
-                detail: e.to_string(),
-            })?;
-            let entries = consumer::law_table_entries(&text, item).map_err(|detail| CommandRefusal::Catalog {
-                path: path.display().to_string(),
-                detail,
-            })?;
-            Ok(consumer::LawTable {
-                krate: krate.to_string(),
-                item: item.to_string(),
-                entries,
-            })
+/// The `.rs` sources under a crate's `src/`, by path relative to the crate.
+fn crate_sources(dir: &Path) -> consumer::CrateSources {
+    walk_files(&dir.join("src"), &|n| CRATE_WALK_PRUNE.contains(&n))
+        .into_iter()
+        .filter(|p| p.extension().is_some_and(|e| e == "rs"))
+        .filter_map(|p| {
+            let rel = p.strip_prefix(dir).ok()?.to_string_lossy().replace('\\', "/");
+            read_lossy(&p).map(|t| (rel, t))
         })
         .collect()
 }
@@ -2411,7 +2414,6 @@ fn run_rows(
     root: &Path,
     repo: &str,
     base_rev: &str,
-    tables: &[consumer::LawTable],
     census: Option<PathBuf>,
     write_rows: bool,
 ) -> Result<(String, consumer::RowReport), CommandRefusal> {
@@ -2420,6 +2422,14 @@ fn run_rows(
     let twin_path = root.join(consumer::TWIN_DEBT_FILE);
     let reader = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
     let mut out = String::new();
+    let crates = workspace_crates(root)?;
+    let sources_of = |krate: &str| crates.as_ref().and_then(|c| c.get(krate)).map(|d| crate_sources(d));
+    let resolve = |doc: &Value| {
+        consumer::resolve_consumers(doc, &sources_of).map_err(|detail| CommandRefusal::Catalog {
+            path: parity.display().to_string(),
+            detail,
+        })
+    };
     if write_rows {
         let text = std::fs::read_to_string(&parity).map_err(|e| CommandRefusal::Io {
             path: parity.display().to_string(),
@@ -2433,7 +2443,8 @@ fn run_rows(
             Some(c) => census_consumers(c, repo)?,
             None => BTreeMap::new(),
         };
-        let consumers = consumer::consumers_to_write(repo, tables, &census_rows);
+        let (_, tables) = resolve(&read_json(&parity)?)?;
+        let consumers = consumer::consumers_to_write(repo, &tables, &census_rows);
         let (unwired, short) = consumer::write_rows(&mut doc, &consumers, &reader).map_err(|detail| {
             CommandRefusal::Catalog {
                 path: parity.display().to_string(),
@@ -2469,6 +2480,10 @@ fn run_rows(
         let _ = writeln!(out, "wrote {}, {} ({} rows) and {} ({} rows)", parity.display(), unwired_path.display(), unwired.len(), twin_path.display(), short.len());
     }
     let doc = read_json(&parity)?;
+    let (resolution_faults, tables) = match &crates {
+        Some(_) => resolve(&doc)?,
+        None => (Vec::new(), Vec::new()),
+    };
     let unwired = id_list_file(&unwired_path, consumer::UNWIRED_SCHEMA)?;
     let twin_debt = id_list_file(&twin_path, consumer::TWIN_DEBT_SCHEMA)?;
     let base_unwired = id_list_at(root, base_rev, consumer::UNWIRED_FILE, consumer::UNWIRED_SCHEMA)?;
@@ -2480,14 +2495,24 @@ fn run_rows(
         base_unwired: base_unwired.as_ref(),
         twin_debt: twin_debt.as_ref(),
         base_twin_debt: base_twin.as_ref(),
-        tables,
+        tables: &tables,
         read: &reader,
     })
     .map_err(|detail| CommandRefusal::Catalog {
         path: parity.display().to_string(),
         detail,
     })?;
-    let _ = writeln!(out, "{}", report.summary(repo));
+    let mut report = report;
+    report.faults.extend(resolution_faults);
+    let _ = writeln!(
+        out,
+        "{}; consumers resolved against {}",
+        report.summary(repo),
+        crates.as_ref().map_or_else(
+            || "nothing: Absent, no workspace holds the repository".to_string(),
+            |c| format!("{} workspace crates, {} law tables read", c.len(), tables.len())
+        )
+    );
     Ok((out, report))
 }
 
