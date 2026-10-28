@@ -6141,6 +6141,233 @@
     "item": "learning_laws::LEARNING_LAWS",
     "key": "gateSoundness.likelihood_ratio_supermartingale"
    }
+  },
+  {
+   "id": "web.is_admissible",
+   "statement": "a web transition is admissible at tolerance eps exactly when its integrated discrepancy D_web_int = intent fidelity - lambda complexity - mu Landauer rendering is at least -eps",
+   "lean": {
+    "name": "UMST.Web.isAdmissible",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "isAdmissible",
+    "file": "Coq/Web.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "is-admissible",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "isAdmissible",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::admissible"
+   }
+  },
+  {
+   "id": "web.informational_second_law",
+   "statement": "the informational second law of a web state at tolerance eps is its admissibility",
+   "lean": {
+    "name": "UMST.Web.informationalSecondLaw",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "informationalSecondLaw",
+    "file": "Coq/Web.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "informational-second-law",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "informationalSecondLaw",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::admissible"
+   }
+  },
+  {
+   "id": "web.well_typed",
+   "statement": "a web Kleisli arrow is well typed at eps when every state it returns is admissible at eps",
+   "lean": {
+    "name": "UMST.Web.WebWellTyped",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "WebWellTyped",
+    "file": "Coq/Web.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "web-well-typed",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "webWellTyped",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-FACE-FUNCTOR-LAWS"
+    }
+   }
+  },
+  {
+   "id": "web.monotone_hooks_in_bounds",
+   "statement": "the accessibility coverage and the consumed performance budget of a hook pair each lie in [0, 1]",
+   "lean": {
+    "name": "UMST.Web.monotoneHooksInBounds",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "monotoneHooksInBounds",
+    "file": "Coq/Web.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "monotone-hooks-in-bounds",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "monotoneHooksInBounds",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::in_bounds"
+   }
+  },
+  {
+   "id": "web.monotone_transition_respects",
+   "statement": "a hook transition respects monotonicity when both ends are in bounds, the accessibility coverage does not fall and the consumed performance budget does not shrink",
+   "lean": {
+    "name": "UMST.Web.monotoneTransitionRespects",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "monotoneTransitionRespects",
+    "file": "Coq/Web.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "monotone-transition-respects",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "monotoneTransitionRespects",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects"
+   }
+  },
+  {
+   "id": "web.transition_respects_monotone",
+   "statement": "a web state transition respects the monotone hooks when both ends carry hooks whose transition respects monotonicity, and holds when either end carries none",
+   "lean": {
+    "name": "UMST.Web.transitionRespectsMonotone",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "transitionRespectsMonotone",
+    "file": "Coq/Web.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "transition-respects-monotone",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "transitionRespectsMonotone",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects_monotone"
+   }
+  },
+  {
+   "id": "web.monotone_well_typed",
+   "statement": "a web Kleisli arrow is monotone well typed when every transition it makes respects the monotone hooks",
+   "lean": {
+    "name": "UMST.Web.WebMonotoneWellTyped",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "WebMonotoneWellTyped",
+    "file": "Coq/Web.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "web-monotone-well-typed",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "webMonotoneWellTyped",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-FACE-FUNCTOR-LAWS"
+    }
+   }
+  },
+  {
+   "id": "web.webmat.proposal_preserves",
+   "statement": "a proposal map preserves admissibility at eps when it sends every admissible web state to an admissible one",
+   "lean": {
+    "name": "UMST.Web.WebMat.ProposalPreserves",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "ProposalPreserves",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "proposal-preserves",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposalPreserves",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-FACE-FUNCTOR-LAWS"
+    }
+   }
   }
  ]
 }

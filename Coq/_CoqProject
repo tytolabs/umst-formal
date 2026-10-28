@@ -12,6 +12,8 @@ CoordinationContract.v
 Constants/SI.v
 Constants/Evidence.v
 Process.v
+Web.v
+Web/WebMat.v
 Convex/PassiveRoute.v
 Constants/SecondLawElastic.v
 Constants/SecondLawDissipation.v
