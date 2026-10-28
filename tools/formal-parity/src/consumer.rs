@@ -565,6 +565,9 @@ pub fn row_carried(kinds: &BTreeMap<&'static str, Option<TwinKind>>) -> bool {
 pub enum RowFault {
     /// A row with no consumer that the unwired list does not hold.
     RowWithoutConsumer { id: String },
+    /// Two or more rows share one id, so every reader that indexes rows by id (the census, the learn cycle, the
+    /// consumer map) keeps one and drops the others.
+    RowIdDuplicate { id: String, count: usize },
     /// A consumer of neither form.
     ConsumerMalformed { id: String, detail: String },
     /// An unwired entry the base list does not hold.
@@ -597,6 +600,9 @@ pub enum RowFault {
 impl fmt::Display for RowFault {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::RowIdDuplicate { id, count } => {
+                write!(f, "RowIdDuplicate: {count} rows carry the id {id}; each row needs its own id")
+            }
             Self::RowWithoutConsumer { id } => {
                 write!(
                     f,
@@ -762,6 +768,14 @@ pub fn row_faults(input: &RowInput<'_>) -> Result<RowReport, String> {
         rows: rows.len(),
         ..RowReport::default()
     };
+    let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
+    for (id, _) in &rows {
+        *counts.entry(id.as_str()).or_insert(0) += 1;
+    }
+    r.faults.extend(counts.into_iter().filter(|(_, n)| *n > 1).map(|(id, count)| RowFault::RowIdDuplicate {
+        id: id.to_string(),
+        count,
+    }));
     let mut consumers: BTreeMap<String, Consumer> = BTreeMap::new();
     for (id, row) in &rows {
         match row.get("consumer") {
