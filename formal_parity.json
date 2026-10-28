@@ -8374,6 +8374,426 @@
     "crate": "umst-urge",
     "item": "admit_kleisli::excitement_select"
    }
+  },
+  {
+   "id": "urge.carrier_product.carrier_mk_umst_proj",
+   "statement": "the umst projection of the history carrier built from five factors returns its umst factor (the product law of the five-factor carrier)",
+   "lean": {
+    "name": "UMST.Urge.CarrierProduct.carrierMk_umstProj",
+    "file": "Lean/Urge/CarrierProduct.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "carrierMk_umstProj",
+    "file": "Coq/UrgeCarrierProduct.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "carrierMk-umstProj",
+    "file": "Agda/UrgeCarrierProduct.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "carrierMk_umstProj",
+    "file": "Haskell/UMST/UrgeCarrierProduct.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "carrier_product::build"
+   }
+  },
+  {
+   "id": "urge.carrier_product.carrier_mk_stamp_proj",
+   "statement": "the stamp projection of the history carrier built from five factors returns its stamp factor (the product law of the five-factor carrier)",
+   "lean": {
+    "name": "UMST.Urge.CarrierProduct.carrierMk_stampProj",
+    "file": "Lean/Urge/CarrierProduct.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "carrierMk_stampProj",
+    "file": "Coq/UrgeCarrierProduct.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "carrierMk-stampProj",
+    "file": "Agda/UrgeCarrierProduct.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "carrierMk_stampProj",
+    "file": "Haskell/UMST/UrgeCarrierProduct.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "carrier_product::build"
+   }
+  },
+  {
+   "id": "urge.carrier_product.carrier_mk_sdf_frep_proj",
+   "statement": "the sdfFRep projection of the history carrier built from five factors returns its sdfFRep factor (the product law of the five-factor carrier)",
+   "lean": {
+    "name": "UMST.Urge.CarrierProduct.carrierMk_sdfFRepProj",
+    "file": "Lean/Urge/CarrierProduct.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "carrierMk_sdfFRepProj",
+    "file": "Coq/UrgeCarrierProduct.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "carrierMk-sdfFRepProj",
+    "file": "Agda/UrgeCarrierProduct.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "carrierMk_sdfFRepProj",
+    "file": "Haskell/UMST/UrgeCarrierProduct.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "carrier_product::build"
+   }
+  },
+  {
+   "id": "urge.carrier_product.carrier_mk_exact_alg_proj",
+   "statement": "the exactAlg projection of the history carrier built from five factors returns its exactAlg factor (the product law of the five-factor carrier)",
+   "lean": {
+    "name": "UMST.Urge.CarrierProduct.carrierMk_exactAlgProj",
+    "file": "Lean/Urge/CarrierProduct.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "carrierMk_exactAlgProj",
+    "file": "Coq/UrgeCarrierProduct.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "carrierMk-exactAlgProj",
+    "file": "Agda/UrgeCarrierProduct.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "carrierMk_exactAlgProj",
+    "file": "Haskell/UMST/UrgeCarrierProduct.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "carrier_product::build"
+   }
+  },
+  {
+   "id": "urge.carrier_product.carrier_mk_witness_proj",
+   "statement": "the witness projection of the history carrier built from five factors returns its witness factor (the product law of the five-factor carrier)",
+   "lean": {
+    "name": "UMST.Urge.CarrierProduct.carrierMk_witnessProj",
+    "file": "Lean/Urge/CarrierProduct.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "carrierMk_witnessProj",
+    "file": "Coq/UrgeCarrierProduct.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "carrierMk-witnessProj",
+    "file": "Agda/UrgeCarrierProduct.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "carrierMk_witnessProj",
+    "file": "Haskell/UMST/UrgeCarrierProduct.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "carrier_product::build"
+   }
+  },
+  {
+   "id": "urge.carrier_product.carrier_well_formed",
+   "statement": "a history carrier is well formed when its ucrs stamp carries a wall time and its invariant witness margin is non-negative",
+   "lean": {
+    "name": "UMST.Urge.CarrierProduct.carrierWellFormed",
+    "file": "Lean/Urge/CarrierProduct.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "carrierWellFormed",
+    "file": "Coq/UrgeCarrierProduct.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "carrierWellFormed",
+    "file": "Agda/UrgeCarrierProduct.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "carrierWellFormed",
+    "file": "Haskell/UMST/UrgeCarrierProduct.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "carrier_product::wall_stamp_ok"
+   }
+  },
+  {
+   "id": "urge.carrier_product.extend_stamp_preserves_seq",
+   "statement": "a ucrs stamp extended along a history transition keeps its ucrs sequence",
+   "lean": {
+    "name": "UMST.Urge.CarrierProduct.extendStamp_preserves_seq",
+    "file": "Lean/Urge/CarrierProduct.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "extendStamp_preserves_seq",
+    "file": "Coq/UrgeCarrierProduct.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "extendStamp-preserves-seq",
+    "file": "Agda/UrgeCarrierProduct.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "extendStamp_preserves_seq",
+    "file": "Haskell/UMST/UrgeCarrierProduct.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "carrier_product::extend_stamp"
+   }
+  },
+  {
+   "id": "backlog_ratchet.admits",
+   "statement": "the ratchet admits a step that files f cells, removes r and follows c closes when f <= r + c",
+   "lean": {
+    "name": "UMST.BacklogRatchet.Admits",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "Admits",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "Admits",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "Admits",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
+  },
+  {
+   "id": "backlog_ratchet.conserves",
+   "statement": "a step conserves cells: o' + r + c = o + f",
+   "lean": {
+    "name": "UMST.BacklogRatchet.Conserves",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "Conserves",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "Conserves",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "Conserves",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
+  },
+  {
+   "id": "backlog_ratchet.step_nonincreasing",
+   "statement": "an admitted, conserving step never raises the open count",
+   "lean": {
+    "name": "UMST.BacklogRatchet.step_nonincreasing",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "step_nonincreasing",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "step-nonincreasing",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "stepNonincreasing",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
+  },
+  {
+   "id": "backlog_ratchet.chain",
+   "statement": "a chain of admitted, conserving steps carrying its summed dissipation",
+   "lean": {
+    "name": "UMST.BacklogRatchet.Chain",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "Chain",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "Chain",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Spec"
+   },
+   "haskell": {
+    "name": "Chain",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
+  },
+  {
+   "id": "backlog_ratchet.chain_dissipation",
+   "statement": "over a chain of admitted steps the drop of the open count equals the summed dissipation r + c - f",
+   "lean": {
+    "name": "UMST.BacklogRatchet.chain_dissipation",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "chain_dissipation",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "chain-dissipation",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "chainDissipation",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
+  },
+  {
+   "id": "backlog_ratchet.chain_nonincreasing",
+   "statement": "over a chain of admitted steps the final open count is at most the starting one",
+   "lean": {
+    "name": "UMST.BacklogRatchet.chain_nonincreasing",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "chain_nonincreasing",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "chain-nonincreasing",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "chainNonincreasing",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
+  },
+  {
+   "id": "backlog_ratchet.admits_compose",
+   "statement": "two admitted steps compose to one admitted step whose counts are the sums",
+   "lean": {
+    "name": "UMST.BacklogRatchet.admits_compose",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "admits_compose",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "admits-compose",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admitsCompose",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
+  },
+  {
+   "id": "backlog_ratchet.conservation_compose",
+   "statement": "two conserving steps in turn are one conserving step whose counts are the sums",
+   "lean": {
+    "name": "UMST.BacklogRatchet.conservation_compose",
+    "file": "Lean/BacklogRatchet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "conservation_compose",
+    "file": "Coq/BacklogRatchet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "conservation-compose",
+    "file": "Agda/BacklogRatchet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "conservationCompose",
+    "file": "Haskell/UMST/BacklogRatchet.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-adk",
+    "item": "cell_admission::backlog_ratchet"
+   }
   }
  ]
 }

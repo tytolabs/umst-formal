@@ -52,6 +52,8 @@ library
     UMST.Web
     UMST.Web.WebMat
     UMST.UrgeExactRatFreeEnergy
+    UMST.UrgeCarrierProduct
+    UMST.BacklogRatchet
     UMST.Chem.SecondLaw
     UMST.Chem.ProcessFunctor
     UMST.CoordinationContract
@@ -235,12 +237,17 @@ library liquid-twins
   exposed-modules:
     UMST.Excitement
     UMST.UrgeExactRatFreeEnergy
+    UMST.UrgeCarrierProduct
     UMST.Web
     UMST.Web.WebMat
   hs-source-dirs:   .
   build-depends:
     base          >= 4.18 && < 5,
-    liquidhaskell >= 0.9.10 && < 0.9.11
+    liquidhaskell >= 0.9.10 && < 0.9.11,
+    umst-formal
+  -- The twins' imports outside this library (the history records, the gate state) come from the main library by a
+  -- package-qualified import under LIQUID_TWINS, so the plugin checks only the modules listed here.
+  cpp-options:      -DLIQUID_TWINS
   ghc-options:      -Wall -fplugin=LiquidHaskell
   default-language: Haskell2010
   if !flag(liquid)
