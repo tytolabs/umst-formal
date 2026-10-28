@@ -9,8 +9,8 @@ use formal_parity::coverage::{
     LIQUID_SCHEMA,
 };
 use formal_parity::liquid::{
-    failure_tail, find_on_path, ledger_entries, liquid_component, module_verdicts, pinned_compiler,
-    stale_entries, LiquidComponent, LiquidRefusal,
+    failure_tail, find_on_path, ledger_entries, liquid_component, liquid_component_dist_dir,
+    module_verdicts, package_name, pinned_compiler, stale_entries, LiquidComponent, LiquidRefusal,
 };
 use std::collections::BTreeMap;
 
@@ -203,4 +203,27 @@ fn an_absent_tool_and_an_empty_check_are_refused() {
     // Trailing blank lines (colour resets) do not hide the error line of a failed build.
     assert_eq!(failure_tail("error: X\n\x1b[0m\n\n   \n", 1), "error: X");
     assert_eq!(failure_tail("Compiling A\nerror: X\n\n\n", 1), "error: X");
+}
+
+#[test]
+fn the_component_build_directory_is_read_from_the_plan() {
+    assert_eq!(
+        package_name("cabal-version: 3.0\nname:            umst-formal\n"),
+        Some("umst-formal".to_string())
+    );
+    assert_eq!(package_name("cabal-version: 3.0\n"), None);
+    let plan = serde_json::json!({"install-plan": [
+        {"pkg-name": "base", "style": "global", "component-name": "lib"},
+        {"pkg-name": "umst-formal", "style": "local", "component-name": "test:web-props", "dist-dir": "/b/t/web-props"},
+        {"pkg-name": "umst-formal", "style": "local", "component-name": "lib", "dist-dir": "/b/umst-formal-0.1.0.0"}]});
+    assert_eq!(
+        liquid_component_dist_dir(&plan, "umst-formal"),
+        Some(std::path::PathBuf::from(
+            "/b/umst-formal-0.1.0.0/l/liquid-twins"
+        ))
+    );
+    assert_eq!(
+        liquid_component_dist_dir(&plan, "umst-formal-double-slit"),
+        None
+    );
 }

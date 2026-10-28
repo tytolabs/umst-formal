@@ -2195,7 +2195,7 @@ fn program_line(program: &str, args: &[&str]) -> Result<String, liquid::LiquidRe
 }
 
 /// `liquid-check [--root DIR] [--write]`: build the cabal library liquid-twins of `DIR/Haskell` under the
-/// LiquidHaskell plugin in a fresh build directory, require a SAFE verdict for each of its modules, and either write
+/// LiquidHaskell plugin, offline in the project's build directory with the component rebuilt, require a SAFE verdict for each of its modules, and either write
 /// the liquid ledger (`--write`) or refuse a committed ledger that differs from this check.
 fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
     let (root, args) = take_flag(args, "--root")?;
@@ -2232,31 +2232,45 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         liquid::find_on_path(program, path.as_deref(), &|p| p.is_file()).map_err(CommandRefusal::Liquid)?;
     }
     let started = std::time::SystemTime::now();
-    let nanos = started
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_err(|e| io(Path::new("the system clock"), e.to_string()))?
-        .as_nanos();
-    let builddir = std::env::temp_dir().join(format!("formal-parity-liquid-{}-{nanos}", std::process::id()));
+    // The check builds in the project's own build directory (dist-newstyle), which already holds every source the
+    // project's packages name (a source-repository-package's clone among them), so the offline build fetches nothing;
+    // a build that prints no verdict is refused (LiquidPluginSilent).
+    let builddir = hdir.join("dist-newstyle");
+    // Cabal skips a component it judges up to date, so the component's own build directory (a build product, made
+    // again by this build) is removed first: the build then recompiles every twin module and prints its verdicts.
+    let plan_path = builddir.join("cache").join("plan.json");
+    let package = liquid::package_name(&cabal_text).ok_or_else(|| io(cabal_path, "declares no `name:`".to_string()))?;
+    match std::fs::read_to_string(&plan_path) {
+        Ok(text) => {
+            let previous: Value = serde_json::from_str(&text).map_err(|e| CommandRefusal::NotJson {
+                path: plan_path.display().to_string(),
+                detail: e.to_string(),
+            })?;
+            if let Some(dir) = liquid::liquid_component_dist_dir(&previous, &package) {
+                match std::fs::remove_dir_all(&dir) {
+                    Ok(()) => {}
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(e) => return Err(io(&dir, format!("the component build directory cannot be removed: {e}"))),
+                }
+            }
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => return Err(io(&plan_path, e.to_string())),
+    }
     let out = std::process::Command::new("cabal")
         .current_dir(&hdir)
         // Offline: the check never fetches a package or a source repository; a source the cabal store and caches do
         // not hold fails the build, typed as LiquidBuildFailed, and its download waits on the operator.
-        .args(["build", "--offline", "-f", liquid::LIQUID_FLAG, "--builddir"])
-        .arg(&builddir)
+        .args(["build", "--offline", "-f", liquid::LIQUID_FLAG])
         .arg(format!("lib:{}", liquid::LIQUID_COMPONENT))
         .output()
         .map_err(|e| io(&hdir, format!("cabal: {e}")))?;
     let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
     let plan = std::fs::read_to_string(builddir.join("cache").join("plan.json"));
-    // The build directory was created by this command for this check alone; a directory left behind is reported.
-    let left = match std::fs::remove_dir_all(&builddir) {
-        Ok(()) => String::new(),
-        Err(e) => format!("build directory {} left in place: {e}\n", builddir.display()),
-    };
     if !out.status.success() {
         return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::BuildFailed {
             status: out.status.to_string(),
-            tail: format!("{}\n{left}", liquid::failure_tail(&text, 40)),
+            tail: liquid::failure_tail(&text, 40),
         }));
     }
     let verdicts = liquid::module_verdicts(&text).map_err(CommandRefusal::Liquid)?;
@@ -2314,7 +2328,7 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         let doc = liquid::ledger_document(&entries, &toolchain, &rfc3339(started)?);
         let body = serde_json::to_string_pretty(&doc).map_err(|e| io(&ledger_path, e.to_string()))?;
         std::fs::write(&ledger_path, format!("{body}\n")).map_err(|e| io(&ledger_path, e.to_string()))?;
-        return Ok(CommandOutput::ok(format!("{summary}{left}wrote {}\n", coverage::LIQUID_LEDGER)));
+        return Ok(CommandOutput::ok(format!("{summary}wrote {}\n", coverage::LIQUID_LEDGER)));
     }
     let read = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
     let ledger = coverage::liquid_ledger(&read).map_err(|e| {
@@ -2324,7 +2338,7 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     if !stale.is_empty() {
         return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::LedgerStale { files: stale }));
     }
-    Ok(CommandOutput::ok(format!("{summary}{left}{} matches the check\n", coverage::LIQUID_LEDGER)))
+    Ok(CommandOutput::ok(format!("{summary}{} matches the check\n", coverage::LIQUID_LEDGER)))
 }
 
 fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {

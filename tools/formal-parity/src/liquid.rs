@@ -234,6 +234,34 @@ pub fn module_path(haskell: &str, dir: &str, module: &str) -> String {
     }
 }
 
+/// The package name a cabal file declares (`name:`).
+#[must_use]
+pub fn package_name(cabal: &str) -> Option<String> {
+    cabal
+        .lines()
+        .find_map(|l| l.strip_prefix("name:").map(|v| v.trim().to_string()))
+        .filter(|v| !v.is_empty())
+}
+
+/// The build directory of the library [`LIQUID_COMPONENT`] of `package` in a cabal `plan.json`: the `dist-dir` of the
+/// package's local main library with the sub-library under `l/` (cabal's layout), present in the plan whether or not
+/// the last build enabled the flag; `None` when the plan holds no local library of the package.
+#[must_use]
+pub fn liquid_component_dist_dir(plan: &Value, package: &str) -> Option<std::path::PathBuf> {
+    plan.get("install-plan")?.as_array()?.iter().find_map(|u| {
+        let local = u.get("style").and_then(Value::as_str) == Some("local");
+        let ours = u.get("pkg-name").and_then(Value::as_str) == Some(package);
+        let lib = u.get("component-name").and_then(Value::as_str) == Some("lib");
+        if local && ours && lib {
+            u.get("dist-dir")
+                .and_then(Value::as_str)
+                .map(|d| std::path::Path::new(d).join("l").join(LIQUID_COMPONENT))
+        } else {
+            None
+        }
+    })
+}
+
 /// The compiler `cabal.project` pins (`with-compiler: ghc-9.10.1`).
 ///
 /// # Errors
