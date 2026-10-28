@@ -182,7 +182,7 @@ pub mod ojson {
             }
         }
 
-        fn expect(&mut self, c: char) -> Result<(), String> {
+        fn expect_char(&mut self, c: char) -> Result<(), String> {
             self.ws();
             if self.s.get(self.i) == Some(&c) {
                 self.i += 1;
@@ -227,7 +227,7 @@ pub mod ojson {
         }
 
         fn object(&mut self) -> Result<OJson, String> {
-            self.expect('{')?;
+            self.expect_char('{')?;
             let mut pairs = Vec::new();
             self.ws();
             if self.s.get(self.i) == Some(&'}') {
@@ -237,7 +237,7 @@ pub mod ojson {
             loop {
                 self.ws();
                 let k = self.string()?;
-                self.expect(':')?;
+                self.expect_char(':')?;
                 let v = self.value()?;
                 pairs.push((k, v));
                 self.ws();
@@ -253,7 +253,7 @@ pub mod ojson {
         }
 
         fn array(&mut self) -> Result<OJson, String> {
-            self.expect('[')?;
+            self.expect_char('[')?;
             let mut items = Vec::new();
             self.ws();
             if self.s.get(self.i) == Some(&']') {
@@ -286,7 +286,7 @@ pub mod ojson {
         }
 
         fn string(&mut self) -> Result<String, String> {
-            self.expect('"')?;
+            self.expect_char('"')?;
             let mut out = String::new();
             loop {
                 let c = *self.s.get(self.i).ok_or("unterminated string")?;
