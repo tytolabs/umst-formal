@@ -9665,6 +9665,398 @@
     "crate": "umst-urge",
     "item": "frugal_mi::refuse_landauer_kernel_fork"
    }
+  },
+  {
+   "id": "urge.sdf_canonical.behavior_equiv",
+   "statement": "two history actions are behaviour-equivalent when their canonical SDF bytes are equal",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.BehaviorEquiv",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "BehaviorEquiv",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "BehaviorEquiv",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "behaviorEquiv",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::behavior_equiv"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdfcanonical",
+   "statement": "equal canonical SDF bytes make two history actions behaviour-equivalent",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.SDFCanonical",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "SDFCanonical",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "SDFCanonical",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonical",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::behavior_equiv"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_alias_refused",
+   "statement": "an alias without canonicalization is classed as refused",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalAliasRefused",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalAliasRefused",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalAliasRefused",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalAliasRefused",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::refuse_alias_without_canonicalization"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_admitted_when_not_alias",
+   "statement": "an action that is no alias is classed as admitted",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalAdmittedWhenNotAlias",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalAdmittedWhenNotAlias",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalAdmittedWhenNotAlias",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalAdmittedWhenNotAlias",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::refuse_alias_without_canonicalization"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_invented_equiv_refused",
+   "statement": "an equivalence invented without canonicalization is classed as refused",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalInventedEquivRefused",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalInventedEquivRefused",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalInventedEquivRefused",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalInventedEquivRefused",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::refuse_invented_equiv_without_canonical"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_fixture_canonical_sdf_id",
+   "statement": "the canonical SDF of the chair fixture action is its bytes",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalFixtureCanonicalSdfId",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalFixtureCanonicalSdfId",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalFixtureCanonicalSdfId",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalFixtureCanonicalSdfId",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::canonical_sdf"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_fixture_byte_equal_admitted",
+   "statement": "two byte-equal canonical history identities with one content id are admitted",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalFixtureByteEqualAdmitted",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalFixtureByteEqualAdmitted",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalFixtureByteEqualAdmitted",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalFixtureByteEqualAdmitted",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::admit_history_identity"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_fixture_apply_morphism_ok",
+   "statement": "the SDF-canonical morphism of the fixture identity under an admitting conjunct and an Excitement selection keeps its witness",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalFixtureApplyMorphismOk",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalFixtureApplyMorphismOk",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalFixtureApplyMorphismOk",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalFixtureApplyMorphismOk",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::admit_history_identity"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_fixture_witness_preserves_bytes",
+   "statement": "the witness of the fixture identity keeps its canonical bytes",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalFixtureWitnessPreservesBytes",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalFixtureWitnessPreservesBytes",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalFixtureWitnessPreservesBytes",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalFixtureWitnessPreservesBytes",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::canonical_sdf"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_theorem_tautology",
+   "statement": "a canonicalized action is behaviour-equivalent to itself",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalTheoremTautology",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalTheoremTautology",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalTheoremTautology",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalTheoremTautology",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::sdf_canonical_theorem"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_named_identity_tautology",
+   "statement": "the named SDF-canonical law applied to the fixture action and itself is its identity proof",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalNamedIdentityTautology",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalNamedIdentityTautology",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalNamedIdentityTautology",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalNamedIdentityTautology",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::sdf_canonical_theorem"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_alias_not_admitted",
+   "statement": "an alias without canonicalization is never classed as admitted",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalAliasNotAdmitted",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalAliasNotAdmitted",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalAliasNotAdmitted",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalAliasNotAdmitted",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::refuse_alias_without_canonicalization"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_positive_refuse_not_silent",
+   "statement": "an invented equivalence is never classed as admitted (the refusal is positive)",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonicalPositiveRefuseNotSilent",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonicalPositiveRefuseNotSilent",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonicalPositiveRefuseNotSilent",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonicalPositiveRefuseNotSilent",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::refuse_invented_equiv_without_canonical"
+   }
+  },
+  {
+   "id": "urge.sdf_canonical.sdf_canonical_named_on_history_identity",
+   "statement": "the fixture history identity carries the fixture content id",
+   "lean": {
+    "name": "UMST.Urge.SdfCanonical.sdfCanonical_namedOnHistoryIdentity",
+    "file": "Lean/Urge/SdfCanonical.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sdfCanonical_namedOnHistoryIdentity",
+    "file": "Coq/UrgeSdfCanonical.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sdfCanonical-namedOnHistoryIdentity",
+    "file": "Agda/UrgeSdfCanonical.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sdfCanonical_namedOnHistoryIdentity",
+    "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "sdf_canonical::content_id_from_canonical"
+   }
   }
  ]
 }

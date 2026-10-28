@@ -40,6 +40,7 @@ PrimeSpectralCategory.v
 UrgeGeometricMemory.v
 UrgeExcitementImport.v
 UrgeFrugalMi.v
+UrgeSdfCanonical.v
 BacklogRatchet.v
 UrgeAdmitKleisli.v
 UrgeProvenancePreserve.v

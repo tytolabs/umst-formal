@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-10-28T23:29:49Z",
-  "count": 9,
+  "checked_at_wall": "2026-10-28T23:39:44Z",
+  "count": 10,
   "entries": [
     {
       "file": "Haskell/UMST/Excitement.hs",
@@ -43,6 +43,12 @@
       "module": "UMST.UrgeGeometricMemory",
       "result": "SAFE",
       "sha256": "796b6b20da27cb7aa07147ef0f85c32cf9753dadd877b2c5ac2c9e57fb5240d1"
+    },
+    {
+      "file": "Haskell/UMST/UrgeSdfCanonical.hs",
+      "module": "UMST.UrgeSdfCanonical",
+      "result": "SAFE",
+      "sha256": "6135c4689468498562f3744bc27e6716a3aed4a3bbaa174a168b9e7086fa783a"
     },
     {
       "file": "Haskell/UMST/Web.hs",
