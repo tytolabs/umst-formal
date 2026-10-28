@@ -42,6 +42,7 @@ library
     UMST.Process
     UMST.Excitement
     UMST.OneInequality
+    UMST.FreeEnergyLandscape
     UMST.FluctuationTheorem
     UMST.UncertaintyRelation
     UMST.CoarseGraining

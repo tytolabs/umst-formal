@@ -9186,6 +9186,93 @@
     "crate": "umst-manifold",
     "item": "physics::prime_spectral_filter::apply"
    }
+  },
+  {
+   "id": "free_energy_landscape.psd",
+   "statement": "a positive semidefinite two-form [[a, c], [c, b]] on naturals: 2 c x y <= a x^2 + b y^2 at every (x, y)",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.PSD",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "PSD",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "PSD",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "PSD",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.transducer_bound",
+   "statement": "transducer bound (S11): a positive semidefinite two-form bounds its cross coefficient, c^2 <= a b, so the coupling k^2 = c^2/(a b) is at most one",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.transducer_bound",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "transducer_bound",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "transducer-bound",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "transducerBound",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.propagation_iff",
+   "statement": "propagation (S13): a release front turning a (x) c into b (x) c' with no external work or information advances admissibly exactly when the trigger cost c' - c is met by the released exergy a - b",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.propagation_iff",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "propagation_iff",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "propagation-iff",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "propagationIff",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
   }
  ]
 }
