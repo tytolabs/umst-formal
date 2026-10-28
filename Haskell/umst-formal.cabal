@@ -53,6 +53,7 @@ library
     UMST.Web.WebMat
     UMST.UrgeExactRatFreeEnergy
     UMST.UrgeCarrierProduct
+    UMST.UrgeExactAlgCoeffs
     UMST.BacklogRatchet
     UMST.Chem.SecondLaw
     UMST.Chem.ProcessFunctor
@@ -238,6 +239,7 @@ library liquid-twins
     UMST.Excitement
     UMST.UrgeExactRatFreeEnergy
     UMST.UrgeCarrierProduct
+    UMST.UrgeExactAlgCoeffs
     UMST.Web
     UMST.Web.WebMat
   hs-source-dirs:   .

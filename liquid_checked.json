@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-10-28T16:48:10Z",
-  "count": 5,
+  "checked_at_wall": "2026-10-28T16:54:14Z",
+  "count": 6,
   "entries": [
     {
       "file": "Haskell/UMST/Excitement.hs",
@@ -13,6 +13,12 @@
       "module": "UMST.UrgeCarrierProduct",
       "result": "SAFE",
       "sha256": "1ccbf8ba321811b447940bc38d90e3e8edf973bbdd86f9cbbd3fc97692dcb0e8"
+    },
+    {
+      "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+      "module": "UMST.UrgeExactAlgCoeffs",
+      "result": "SAFE",
+      "sha256": "f311a87c6b824dad05f33d192e7eef4e89c8c897b65e3bd76cbc3f45819bb514"
     },
     {
       "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",

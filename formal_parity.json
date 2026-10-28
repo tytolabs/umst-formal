@@ -8794,6 +8794,230 @@
     "crate": "umst-adk",
     "item": "cell_admission::backlog_ratchet"
    }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.admissible_exact_alg_coeffs",
+   "statement": "a history move of the exact rational coefficient slot is admissible when its gate check, non-zero denominator and provenance conditions hold",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.admissibleExactAlgCoeffs",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "admissibleExactAlgCoeffs",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "admissibleExactAlgCoeffs",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admissibleExactAlgCoeffs",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::admit_carrier_exact_alg"
+   }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.admissible_exact_alg_coeffs_intro",
+   "statement": "the gate check, the non-zero denominator and the provenance condition together admit a coefficient history move",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.admissibleExactAlgCoeffs_intro",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "admissibleExactAlgCoeffs_intro",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "admissibleExactAlgCoeffs-intro",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admissibleExactAlgCoeffs_intro",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::admit_carrier_exact_alg"
+   }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.exact_alg_coeff_zero_den_not_admitted",
+   "statement": "a zero denominator is never classed as admitted",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.exactAlgCoeffZeroDenNotAdmitted",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "exactAlgCoeffZeroDenNotAdmitted",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "exactAlgCoeffZeroDenNotAdmitted",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactAlgCoeffZeroDenNotAdmitted",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::evaluate_fixture_row"
+   }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.exact_alg_fixture_admit_ok",
+   "statement": "the coefficient 3/2 is admitted on the carrier slot",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.exactAlgFixtureAdmitOk",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "exactAlgFixtureAdmitOk",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "exactAlgFixtureAdmitOk",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactAlgFixtureAdmitOk",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::admit_carrier_exact_alg"
+   }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.exact_alg_fixture_apply_morphism_ok",
+   "statement": "the coefficient morphism of 3/2 under an admitting conjunct and an Excitement selection attaches the coefficient and keeps its witness",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.exactAlgFixtureApplyMorphismOk",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "exactAlgFixtureApplyMorphismOk",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "exactAlgFixtureApplyMorphismOk",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactAlgFixtureApplyMorphismOk",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::admit_carrier_exact_alg"
+   }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.exact_alg_fixture_attach_preserves_exact_alg",
+   "statement": "attaching the coefficient 3/2 to a carrier sets its exact-algorithm factor to 3/2",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.exactAlgFixtureAttachPreservesExactAlg",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "exactAlgFixtureAttachPreservesExactAlg",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "exactAlgFixtureAttachPreservesExactAlg",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactAlgFixtureAttachPreservesExactAlg",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::as_rat"
+   }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.exact_alg_fixture_witness_preserves_value",
+   "statement": "the witness of the admitted coefficient 3/2 keeps its exact value",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.exactAlgFixtureWitnessPreservesValue",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "exactAlgFixtureWitnessPreservesValue",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "exactAlgFixtureWitnessPreservesValue",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactAlgFixtureWitnessPreservesValue",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::as_rat"
+   }
+  },
+  {
+   "id": "urge.exact_alg_coeffs.exact_alg_fixture_zero_den_refused",
+   "statement": "the coefficient 1/0 is refused with the typed refusal zeroDenominator",
+   "lean": {
+    "name": "UMST.Urge.ExactAlgCoeffs.exactAlgFixtureZeroDenRefused",
+    "file": "Lean/Urge/ExactAlgCoeffs.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "exactAlgFixtureZeroDenRefused",
+    "file": "Coq/UrgeExactAlgCoeffs.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "exactAlgFixtureZeroDenRefused",
+    "file": "Agda/UrgeExactAlgCoeffs.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactAlgFixtureZeroDenRefused",
+    "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_alg_coeffs::admit_carrier_exact_alg"
+   }
   }
  ]
 }
