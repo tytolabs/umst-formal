@@ -52,6 +52,28 @@
       "module": "Adjoint"
     },
     {
+      "path": "BacklogRatchet.lean",
+      "content_sha256": "e455e4e40266362664f1b9501d4c2183417a3db02cab191e639bb5d686da9d8b",
+      "declarations": {
+        "def": [
+          "Admits",
+          "Conserves"
+        ],
+        "theorem": [
+          "step_nonincreasing",
+          "chain_dissipation",
+          "chain_nonincreasing",
+          "admits_compose",
+          "conservation_compose"
+        ],
+        "inductive": [
+          "Chain"
+        ]
+      },
+      "import_lines": [],
+      "module": "BacklogRatchet"
+    },
+    {
       "path": "Behavior/SDFCanonical.lean",
       "content_sha256": "b80fbf49bde2e78cee64178ae89a1a683c20f3cf3ce8a5b0d024cd626e858768",
       "declarations": {
@@ -3409,6 +3431,51 @@
         "PrimeSpectralCategory"
       ],
       "module": "FormalFoundations"
+    },
+    {
+      "path": "FreeEnergyLandscape.lean",
+      "content_sha256": "d22477e2ef6d7f53bb76276cfc00dfd3283c9c8062a72f37c3a1b3b0cd892531",
+      "declarations": {
+        "structure": [
+          "Environment",
+          "Landscape",
+          "Hom"
+        ],
+        "def": [
+          "Hom.toStep",
+          "idHom",
+          "compose",
+          "tensor",
+          "unit",
+          "tensorHom",
+          "isStore",
+          "isTrigger",
+          "isEngine",
+          "isHeatPump",
+          "isCatalyst",
+          "PSD"
+        ],
+        "theorem": [
+          "hom_oneInequality",
+          "admissible_iff",
+          "hom_uphill_refused",
+          "comp_id_left",
+          "comp_id_right",
+          "comp_assoc",
+          "tensor_unit_left",
+          "tensor_unit_right",
+          "tensor_assoc",
+          "tensor_symm",
+          "store_trigger_dual",
+          "loop_dissipates_input",
+          "transducer_bound",
+          "propagation_iff"
+        ]
+      },
+      "import_lines": [
+        "OneInequalitySecondLaw"
+      ],
+      "module": "FreeEnergyLandscape"
     },
     {
       "path": "FreeFall.lean",
@@ -7746,7 +7813,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "02d0c99108182b0327d282d90b5a853e639d0bc2a58150c8d0cbbe66831d33c5",
+      "content_sha256": "04d08d774013fed18c951783db72e1133879efb7202e625ce18ed5383c667dd7",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8954,6 +9021,11 @@
       "from": "FormalFoundations",
       "import": "PrimeSpectralCategory",
       "to_approx": "PrimeSpectralCategory"
+    },
+    {
+      "from": "FreeEnergyLandscape",
+      "import": "OneInequalitySecondLaw",
+      "to_approx": "OneInequalitySecondLaw"
     },
     {
       "from": "FreeFall",
@@ -10551,5 +10623,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "930db0152320db0432042e61087653b77b9567bad42c5d65c666d752cf9a42aa"
+  "digest": "798cd6fdedd5b654d7e8585f1424bfe5742f95c4b49ec137371875cda570ccdc"
 }

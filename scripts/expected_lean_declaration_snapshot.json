@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 109,
+  "lake_roots_count": 111,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -32,6 +32,7 @@
     "LandauerLaw",
     "Process",
     "OneInequalitySecondLaw",
+    "FreeEnergyLandscape",
     "Convex.PassiveRoute",
     "FluctuationTheorem",
     "UncertaintyRelation",
@@ -83,6 +84,7 @@
     "SelfHealingLaws",
     "UMST.GateSoundnessBounds",
     "GSetFold",
+    "BacklogRatchet",
     "PredictionFeedback",
     "ClassicalDPI",
     "ConditionalInformation",
@@ -113,14 +115,14 @@
     "Web.WebMat"
   ],
   "roots_only": {
-    "theorem": 829,
+    "theorem": 848,
     "lemma": 62,
-    "total": 891
+    "total": 910
   },
   "all_lean_glob": {
-    "theorem": 1686,
+    "theorem": 1705,
     "lemma": 62,
-    "total": 1748
+    "total": 1767
   },
   "per_root": {
     "Core.Scalar": {
@@ -242,6 +244,10 @@
     "OneInequalitySecondLaw": {
       "theorem": 14,
       "lemma": 1
+    },
+    "FreeEnergyLandscape": {
+      "theorem": 14,
+      "lemma": 0
     },
     "Convex.PassiveRoute": {
       "theorem": 7,
@@ -445,6 +451,10 @@
     },
     "GSetFold": {
       "theorem": 7,
+      "lemma": 0
+    },
+    "BacklogRatchet": {
+      "theorem": 5,
       "lemma": 0
     },
     "PredictionFeedback": {
