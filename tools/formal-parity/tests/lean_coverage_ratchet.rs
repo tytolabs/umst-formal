@@ -36,17 +36,17 @@ const HASKELL: &str = "{-# LANGUAGE TypeOperators #-}\nmodule Twins where\nimpor
 
 fn parity(consumer: bool) -> String {
     let consumer = if consumer {
-        r#", "consumer": {"crate": "fixture-rt", "item": "fixture_rt::TWIN_OK"}"#
+        r#""consumer": {"crate": "fixture-rt", "item": "fixture_rt::TWIN_OK"}"#
     } else {
-        ""
+        r#""consumer": {"absent": {"cell": "FIXTURE-TWIN-OK-WIRING"}}"#
     };
     format!(
         r#"{{"schema": "umst_formal_parity_v1", "contract_modules": [], "max_absent": 0, "statements": [
   {{"id": "twin_ok", "statement": "True",
-    "lean": {{"name": "Fix.twin_ok", "file": "Lean/Main.lean"}},
-    "coq": {{"name": "twin_ok", "file": "Coq/Twins.v"}},
-    "agda": {{"name": "Twins.twin-ok", "file": "Agda/Twins.agda"}},
-    "haskell": {{"name": "twin_ok", "file": "Haskell/Twins.hs"}}{consumer}}}
+    "lean": {{"name": "Fix.twin_ok", "file": "Lean/Main.lean", "twin_kind": "Proved"}},
+    "coq": {{"name": "twin_ok", "file": "Coq/Twins.v", "twin_kind": "Proved"}},
+    "agda": {{"name": "Twins.twin-ok", "file": "Agda/Twins.agda", "twin_kind": "Proved"}},
+    "haskell": {{"name": "twin_ok", "file": "Haskell/Twins.hs", "twin_kind": "Proved"}}, {consumer}}}
 ]}}
 "#
     )
@@ -309,7 +309,7 @@ fn require_clean_names_a_lean_only_declaration_and_passes_a_fully_twinned_file()
     );
     let (code, _, stderr) = coverage_of(&root, &["--require-clean", "Lean/Main.lean"]);
     assert_eq!(code, 1, "the twinned row names no consumer yet");
-    assert!(stderr.contains("row twin_ok names no consumer"), "{stderr}");
+    assert!(stderr.contains("row twin_ok names no consumer item"), "{stderr}");
     write(&root, "formal_parity.json", &parity(true));
     let (code, stdout, stderr) = coverage_of(&root, &["--require-clean", "Lean/Main.lean"]);
     assert_eq!(code, 0, "{stdout}{stderr}");
