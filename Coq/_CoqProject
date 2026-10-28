@@ -37,6 +37,8 @@ UrgeExactRatFreeEnergy.v
 UrgeCarrierProduct.v
 UrgeExactAlgCoeffs.v
 PrimeSpectralCategory.v
+UrgeGeometricMemory.v
+UrgeExcitementImport.v
 BacklogRatchet.v
 UrgeAdmitKleisli.v
 UrgeProvenancePreserve.v

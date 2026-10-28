@@ -1,12 +1,12 @@
 {
-  "checked_at_wall": "2026-10-28T21:16:00Z",
-  "count": 7,
+  "checked_at_wall": "2026-10-28T23:22:18Z",
+  "count": 8,
   "entries": [
     {
       "file": "Haskell/UMST/Excitement.hs",
       "module": "UMST.Excitement",
       "result": "SAFE",
-      "sha256": "503a2e85ae28cc975ac63a966b0b86da6316534437e0c3e862b52dde5147bc8f"
+      "sha256": "0bffa2ca05c40159fadd007de3757108227b3997cbaeaa37e12fbf044cf06ee1"
     },
     {
       "file": "Haskell/UMST/PrimeSpectralCategory.hs",
@@ -31,6 +31,12 @@
       "module": "UMST.UrgeExactRatFreeEnergy",
       "result": "SAFE",
       "sha256": "a0098039bdb0bb10f9c98205cf1bb6cf848c0990ac955e00098898b400036329"
+    },
+    {
+      "file": "Haskell/UMST/UrgeGeometricMemory.hs",
+      "module": "UMST.UrgeGeometricMemory",
+      "result": "SAFE",
+      "sha256": "796b6b20da27cb7aa07147ef0f85c32cf9753dadd877b2c5ac2c9e57fb5240d1"
     },
     {
       "file": "Haskell/UMST/Web.hs",

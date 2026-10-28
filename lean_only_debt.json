@@ -1,5 +1,5 @@
 {
-  "count": 2015,
+  "count": 2012,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -8062,21 +8062,6 @@
       "name": "tickGateAdmissible"
     },
     {
-      "file": "Lean/Urge/GeometricMemory.lean",
-      "kind": "def_prop",
-      "name": "geometricIdentity"
-    },
-    {
-      "file": "Lean/Urge/GeometricMemory.lean",
-      "kind": "theorem",
-      "name": "host_id_not_geometric"
-    },
-    {
-      "file": "Lean/Urge/GeometricMemory.lean",
-      "kind": "theorem",
-      "name": "payload_only_refused"
-    },
-    {
       "file": "Lean/Urge/GossipTick.lean",
       "kind": "def_prop",
       "name": "admissibleGossipTick"
@@ -10077,7 +10062,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "6a5e8aae3f394f8c4a4627b5899d4b1cf680e3ee",
+  "generated_from": "14cdc504289220036280963e0961a323e8577b69",
   "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
   "schema": "umst_lean_only_debt_v1"
 }

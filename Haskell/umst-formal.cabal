@@ -55,6 +55,7 @@ library
     UMST.UrgeExactRatFreeEnergy
     UMST.UrgeCarrierProduct
     UMST.UrgeExactAlgCoeffs
+    UMST.UrgeGeometricMemory
     UMST.PrimeSpectralCategory
     UMST.BacklogRatchet
     UMST.Chem.SecondLaw
@@ -242,6 +243,7 @@ library liquid-twins
     UMST.UrgeExactRatFreeEnergy
     UMST.UrgeCarrierProduct
     UMST.UrgeExactAlgCoeffs
+    UMST.UrgeGeometricMemory
     UMST.PrimeSpectralCategory
     UMST.Web
     UMST.Web.WebMat
