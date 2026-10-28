@@ -34,6 +34,7 @@ Concrete/PowersCapillary.v
 Concrete/SecondLaw.v
 Excitement.v
 UrgeExactRatFreeEnergy.v
+UrgeCarrierProduct.v
 UrgeAdmitKleisli.v
 UrgeProvenancePreserve.v
 OneInequalitySecondLaw.v
