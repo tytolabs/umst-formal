@@ -1,5 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 -- SPDX-License-Identifier: MIT
+{-@ LIQUID "--reflection" @-}
+{-@ LIQUID "--ple" @-}
 -- |
 -- Selection under cost, twin of Lean/Excitement.lean, Coq/Excitement.v and Agda/Excitement.agda: selection returns
 -- the evidence-tagged candidate of least global free energy (ties by id) when it lowers the source's free energy, and
@@ -13,6 +15,12 @@ module UMST.Excitement
   , select
   ) where
 
+import Data.Ratio (Ratio)
+
+-- The rationals are the reals of the solver (UMST.Web); candEnergy is reflected so that the refinement proofs of
+-- the modules over selection (UMST.UrgeExactRatFreeEnergy) read its definition.
+{-@ embed Ratio * as real @-}
+
 -- | Why selection returns no candidate.
 data Residue
   = NoCandidates
@@ -24,9 +32,11 @@ data Residue
   deriving (Eq, Show)
 
 -- | A candidate move: its id, target, ledger total and whether it carries evidence.
-data Cand s = Cand { cid :: Int, tgt :: s, ledger :: Rational, evidenceTagged :: Bool }
+{-@ data Cand s = Cand {cid :: Int, tgt :: s, ledger :: Rational, evidenceTagged :: Bool} @-}
+data Cand s = Cand { cid :: Int, tgt :: s, ledger :: Ratio Integer, evidenceTagged :: Bool }
   deriving (Show)
 
+{-@ reflect candEnergy @-}
 candEnergy :: (s -> Rational) -> Cand s -> Rational
 candEnergy energy c = energy (tgt c) + ledger c
 

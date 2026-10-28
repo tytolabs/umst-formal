@@ -1,7 +1,19 @@
 {
-  "checked_at_wall": "2026-10-28T14:10:27Z",
-  "count": 2,
+  "checked_at_wall": "2026-10-28T15:18:44Z",
+  "count": 4,
   "entries": [
+    {
+      "file": "Haskell/UMST/Excitement.hs",
+      "module": "UMST.Excitement",
+      "result": "SAFE",
+      "sha256": "503a2e85ae28cc975ac63a966b0b86da6316534437e0c3e862b52dde5147bc8f"
+    },
+    {
+      "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",
+      "module": "UMST.UrgeExactRatFreeEnergy",
+      "result": "SAFE",
+      "sha256": "a0098039bdb0bb10f9c98205cf1bb6cf848c0990ac955e00098898b400036329"
+    },
     {
       "file": "Haskell/UMST/Web.hs",
       "module": "UMST.Web",

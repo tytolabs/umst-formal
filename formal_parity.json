@@ -8206,6 +8206,174 @@
      "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
     }
    }
+  },
+  {
+   "id": "urge.exact_rat_free_energy.executable_cand_energy_eq_cand_energy",
+   "statement": "the executable candidate energy of selection is its candidate energy, an exact rational",
+   "lean": {
+    "name": "UMST.Urge.ExactRatFreeEnergy.executableCandEnergy_eq_candEnergy",
+    "file": "Lean/Urge/ExactRatFreeEnergy.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "executableCandEnergy_eq_candEnergy",
+    "file": "Coq/UrgeExactRatFreeEnergy.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "executableCandEnergy-eq-candEnergy",
+    "file": "Agda/UrgeExactRatFreeEnergy.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "executableCandEnergy_eq_candEnergy",
+    "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_rat_free_energy::executable_f"
+   }
+  },
+  {
+   "id": "urge.exact_rat_free_energy.executable_cand_energy_eq_global_free_energy_cand",
+   "statement": "the executable candidate energy is the global free energy of the candidate: its target joint free energy plus its ledger total",
+   "lean": {
+    "name": "UMST.Urge.ExactRatFreeEnergy.executableCandEnergy_eq_globalFreeEnergyCand",
+    "file": "Lean/Urge/ExactRatFreeEnergy.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "executableCandEnergy_eq_globalFreeEnergyCand",
+    "file": "Coq/UrgeExactRatFreeEnergy.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "executableCandEnergy-eq-globalFreeEnergyCand",
+    "file": "Agda/UrgeExactRatFreeEnergy.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "executableCandEnergy_eq_globalFreeEnergyCand",
+    "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_rat_free_energy::joint_free_energy"
+   }
+  },
+  {
+   "id": "urge.exact_rat_free_energy.exact_rat_free_energy_identity",
+   "statement": "the exact-rational free-energy identity: at every state the executable F is an exact rational equal to the joint free energy it reads",
+   "lean": {
+    "name": "UMST.Urge.ExactRatFreeEnergy.exactRatFreeEnergyIdentity",
+    "file": "Lean/Urge/ExactRatFreeEnergy.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "exactRatFreeEnergyIdentity",
+    "file": "Coq/UrgeExactRatFreeEnergy.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "exactRatFreeEnergyIdentity",
+    "file": "Agda/UrgeExactRatFreeEnergy.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactRatFreeEnergyIdentity",
+    "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_rat_free_energy::exact_rat_free_energy_identity"
+   }
+  },
+  {
+   "id": "urge.exact_rat_free_energy.exact_rat_free_energy_identity_holds",
+   "statement": "the exact-rational free-energy identity holds, witnessed by the joint free energy itself",
+   "lean": {
+    "name": "UMST.Urge.ExactRatFreeEnergy.exactRatFreeEnergyIdentityHolds",
+    "file": "Lean/Urge/ExactRatFreeEnergy.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "exactRatFreeEnergyIdentityHolds",
+    "file": "Coq/UrgeExactRatFreeEnergy.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "exactRatFreeEnergyIdentityHolds",
+    "file": "Agda/UrgeExactRatFreeEnergy.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "exactRatFreeEnergyIdentityHolds",
+    "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_rat_free_energy::exact_rat_free_energy_identity"
+   }
+  },
+  {
+   "id": "urge.exact_rat_free_energy.select_strict_improvement_exact_rat",
+   "statement": "the strict-improvement test of selection compares the same exact rationals as the executable F and candidate energy",
+   "lean": {
+    "name": "UMST.Urge.ExactRatFreeEnergy.select_strictImprovement_exact_rat",
+    "file": "Lean/Urge/ExactRatFreeEnergy.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "select_strictImprovement_exact_rat",
+    "file": "Coq/UrgeExactRatFreeEnergy.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "select-strictImprovement-exact-rat",
+    "file": "Agda/UrgeExactRatFreeEnergy.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "select_strictImprovement_exact_rat",
+    "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "exact_rat_free_energy::strict_improvement_exact_rat"
+   }
+  },
+  {
+   "id": "urge.exact_rat_free_energy.pick_min_uses_exact_rat_energy",
+   "statement": "the argmin of selection reads the exact-rational candidate energy",
+   "lean": {
+    "name": "UMST.Urge.ExactRatFreeEnergy.pickMin_uses_exact_rat_energy",
+    "file": "Lean/Urge/ExactRatFreeEnergy.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "pickMin_uses_exact_rat_energy",
+    "file": "Coq/UrgeExactRatFreeEnergy.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "pickMin-uses-exact-rat-energy",
+    "file": "Agda/UrgeExactRatFreeEnergy.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "pickMin_uses_exact_rat_energy",
+    "file": "Haskell/UMST/UrgeExactRatFreeEnergy.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "admit_kleisli::excitement_select"
+   }
   }
  ]
 }

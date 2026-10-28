@@ -1,5 +1,5 @@
 {
-  "count": 2042,
+  "count": 2036,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -7887,36 +7887,6 @@
       "name": "exactAlgFixtureZeroDenRefused"
     },
     {
-      "file": "Lean/Urge/ExactRatFreeEnergy.lean",
-      "kind": "def_prop",
-      "name": "exactRatFreeEnergyIdentity"
-    },
-    {
-      "file": "Lean/Urge/ExactRatFreeEnergy.lean",
-      "kind": "theorem",
-      "name": "exactRatFreeEnergyIdentityHolds"
-    },
-    {
-      "file": "Lean/Urge/ExactRatFreeEnergy.lean",
-      "kind": "theorem",
-      "name": "executableCandEnergy_eq_candEnergy"
-    },
-    {
-      "file": "Lean/Urge/ExactRatFreeEnergy.lean",
-      "kind": "theorem",
-      "name": "executableCandEnergy_eq_globalFreeEnergyCand"
-    },
-    {
-      "file": "Lean/Urge/ExactRatFreeEnergy.lean",
-      "kind": "theorem",
-      "name": "pickMin_uses_exact_rat_energy"
-    },
-    {
-      "file": "Lean/Urge/ExactRatFreeEnergy.lean",
-      "kind": "theorem",
-      "name": "select_strictImprovement_exact_rat"
-    },
-    {
       "file": "Lean/Urge/ExcitementImport.lean",
       "kind": "theorem",
       "name": "urgeRecoverySelect_eq_select"
@@ -10212,7 +10182,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "18c6deaa388ea301a15766cf9bd02e5a826b74e9",
+  "generated_from": "48d90da1fdf8da16aebe6df1957feec1805d225d",
   "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
   "schema": "umst_lean_only_debt_v1"
 }

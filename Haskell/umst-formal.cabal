@@ -51,6 +51,7 @@ library
     UMST.UrgeProvenancePreserve
     UMST.Web
     UMST.Web.WebMat
+    UMST.UrgeExactRatFreeEnergy
     UMST.Chem.SecondLaw
     UMST.Chem.ProcessFunctor
     UMST.CoordinationContract
@@ -232,6 +233,8 @@ executable umst-ffi-abi-check
 -- the {-@ … @-} annotations are comments.
 library liquid-twins
   exposed-modules:
+    UMST.Excitement
+    UMST.UrgeExactRatFreeEnergy
     UMST.Web
     UMST.Web.WebMat
   hs-source-dirs:   .
