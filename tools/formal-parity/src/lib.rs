@@ -2225,6 +2225,12 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     let project_path = hdir.join("cabal.project");
     let project = std::fs::read_to_string(&project_path).map_err(|e| io(&project_path, e.to_string()))?;
     let compiler = liquid::pinned_compiler(&project).map_err(CommandRefusal::Liquid)?;
+    // Each program the check runs is found before the build starts, so an absent one is a typed refusal and never a
+    // build that fails or stays silent for another reason.
+    let path = std::env::var_os("PATH");
+    for program in ["cabal", compiler.as_str(), "z3"] {
+        liquid::find_on_path(program, path.as_deref(), &|p| p.is_file()).map_err(CommandRefusal::Liquid)?;
+    }
     let started = std::time::SystemTime::now();
     let nanos = started
         .duration_since(std::time::UNIX_EPOCH)
@@ -2246,13 +2252,15 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         Err(e) => format!("build directory {} left in place: {e}\n", builddir.display()),
     };
     if !out.status.success() {
-        let lines: Vec<&str> = text.lines().collect();
         return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::BuildFailed {
             status: out.status.to_string(),
-            tail: format!("{}\n{left}", lines[lines.len().saturating_sub(40)..].join("\n")),
+            tail: format!("{}\n{left}", liquid::failure_tail(&text, 40)),
         }));
     }
     let verdicts = liquid::module_verdicts(&text).map_err(CommandRefusal::Liquid)?;
+    if verdicts.is_empty() {
+        return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::PluginSilent));
+    }
     let mut files = BTreeMap::new();
     for module in &component.modules {
         let mut unread = Vec::new();

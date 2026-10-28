@@ -9,8 +9,8 @@ use formal_parity::coverage::{
     LIQUID_SCHEMA,
 };
 use formal_parity::liquid::{
-    ledger_entries, liquid_component, module_verdicts, pinned_compiler, stale_entries,
-    LiquidComponent, LiquidRefusal,
+    failure_tail, find_on_path, ledger_entries, liquid_component, module_verdicts, pinned_compiler,
+    stale_entries, LiquidComponent, LiquidRefusal,
 };
 use std::collections::BTreeMap;
 
@@ -168,4 +168,39 @@ fn every_module_needs_a_safe_verdict() {
         stale_entries(&moved, &entries),
         vec!["Haskell/UMST.Web.hs".to_string()]
     );
+}
+
+#[test]
+fn an_absent_tool_and_an_empty_check_are_refused() {
+    let path = std::ffi::OsString::from("/opt/a:/opt/b");
+    let only_b_cabal = |p: &std::path::Path| p == std::path::Path::new("/opt/b/cabal");
+    assert_eq!(
+        find_on_path("cabal", Some(&path), &only_b_cabal).expect("cabal is in /opt/b"),
+        std::path::PathBuf::from("/opt/b/cabal")
+    );
+    assert_eq!(
+        find_on_path("ghc-9.10.1", Some(&path), &only_b_cabal),
+        Err(LiquidRefusal::ToolAbsent {
+            program: "ghc-9.10.1".to_string(),
+            searched: 2
+        })
+    );
+    assert_eq!(
+        find_on_path("z3", None, &only_b_cabal),
+        Err(LiquidRefusal::ToolAbsent {
+            program: "z3".to_string(),
+            searched: 0
+        })
+    );
+    let empty = LiquidComponent {
+        source_dirs: vec![".".to_string()],
+        modules: vec![],
+    };
+    assert_eq!(
+        ledger_entries(&empty, &BTreeMap::new(), &BTreeMap::new()),
+        Err(LiquidRefusal::NoModuleChecked)
+    );
+    // Trailing blank lines (colour resets) do not hide the error line of a failed build.
+    assert_eq!(failure_tail("error: X\n\x1b[0m\n\n   \n", 1), "error: X");
+    assert_eq!(failure_tail("Compiling A\nerror: X\n\n\n", 1), "error: X");
 }

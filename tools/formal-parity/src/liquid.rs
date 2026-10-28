@@ -44,6 +44,12 @@ pub enum LiquidRefusal {
     LedgerStale { files: Vec<String> },
     /// The committed ledger is not a liquid ledger.
     LedgerMalformed { detail: String },
+    /// A program the check runs (cabal, the pinned compiler, z3) is on no directory of PATH.
+    ToolAbsent { program: String, searched: usize },
+    /// The build finished and printed no LiquidHaskell verdict: the plugin did not run on the component.
+    PluginSilent,
+    /// The check admitted no module, so it vouches for nothing.
+    NoModuleChecked,
 }
 
 impl fmt::Display for LiquidRefusal {
@@ -65,6 +71,14 @@ impl fmt::Display for LiquidRefusal {
                 files.join(", ")
             ),
             Self::LedgerMalformed { detail } => write!(f, "LiquidLedgerMalformed: {detail}"),
+            Self::ToolAbsent { program, searched } => {
+                write!(f, "LiquidToolAbsent: {program} is on none of the {searched} directories of PATH")
+            }
+            Self::PluginSilent => write!(
+                f,
+                "LiquidPluginSilent: the build of {LIQUID_COMPONENT} printed no LIQUID verdict, so the LiquidHaskell plugin did not run"
+            ),
+            Self::NoModuleChecked => write!(f, "LiquidNoModuleChecked: the check admitted no module of {LIQUID_COMPONENT}"),
         }
     }
 }
@@ -145,6 +159,69 @@ pub fn liquid_component(cabal: &str, text: &str) -> Result<LiquidComponent, Liqu
         source_dirs,
         modules,
     })
+}
+
+/// The file that runs `program`: the program itself when it names a path, else the first directory of `path` (a PATH
+/// value) holding it, as `is_file` judges; the number of directories searched comes with an absence.
+///
+/// # Errors
+///
+/// [`LiquidRefusal::ToolAbsent`] when no directory holds the program.
+pub fn find_on_path(
+    program: &str,
+    path: Option<&std::ffi::OsStr>,
+    is_file: &dyn Fn(&std::path::Path) -> bool,
+) -> Result<std::path::PathBuf, LiquidRefusal> {
+    let direct = std::path::Path::new(program);
+    if program.contains('/') {
+        return if is_file(direct) {
+            Ok(direct.to_path_buf())
+        } else {
+            Err(LiquidRefusal::ToolAbsent {
+                program: program.to_string(),
+                searched: 0,
+            })
+        };
+    }
+    // An unset PATH is a search of no directory, refused below as an absence with zero directories searched.
+    let dirs: Vec<std::path::PathBuf> = match path {
+        Some(p) => std::env::split_paths(p).collect(),
+        None => Vec::new(),
+    };
+    dirs.iter()
+        .map(|d| d.join(program))
+        .find(|candidate| is_file(candidate))
+        .ok_or(LiquidRefusal::ToolAbsent {
+            program: program.to_string(),
+            searched: dirs.len(),
+        })
+}
+
+/// The lines of a build's output to show with its failure: the last `keep` non-blank lines after the colour escapes are
+/// removed, so the colour resets and blank lines LiquidHaskell prints last never hide the error.
+#[must_use]
+pub fn failure_tail(output: &str, keep: usize) -> String {
+    let plain = strip_colour(output);
+    let lines: Vec<&str> = plain.lines().filter(|l| !l.trim().is_empty()).collect();
+    lines[lines.len().saturating_sub(keep)..].join("\n")
+}
+
+/// `text` without its terminal colour escapes (`ESC [ … m`).
+fn strip_colour(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\u{1b}' && chars.peek() == Some(&'[') {
+            for d in chars.by_ref() {
+                if d == 'm' {
+                    break;
+                }
+            }
+        } else {
+            out.push(c);
+        }
+    }
+    out
 }
 
 /// The path of `module` under the source directory `dir` of the Haskell directory `haskell`, repository-relative.
@@ -280,6 +357,9 @@ pub fn ledger_entries(
             module: module.clone(),
             sha256: text_digest(text),
         });
+    }
+    if out.is_empty() {
+        return Err(LiquidRefusal::NoModuleChecked);
     }
     out.sort();
     Ok(out)
