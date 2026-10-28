@@ -6222,9 +6222,8 @@
     "twin_kind": "Spec"
    },
    "consumer": {
-    "absent": {
-     "cell": "FORMAL-FACE-FUNCTOR-LAWS"
-    }
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
    }
   },
   {
@@ -6335,9 +6334,8 @@
     "twin_kind": "Spec"
    },
    "consumer": {
-    "absent": {
-     "cell": "FORMAL-FACE-FUNCTOR-LAWS"
-    }
+    "crate": "umst-web",
+    "item": "state::transition_respects_monotone"
    }
   },
   {
@@ -6364,8 +6362,1848 @@
     "twin_kind": "Spec"
    },
    "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.d_web_int_neutral",
+   "statement": "the neutral web state has integrated discrepancy D_web_int = 1",
+   "lean": {
+    "name": "UMST.Web.D_web_int_neutral",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "D_web_int_neutral",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "D-web-int-neutral",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "d_web_int_neutral",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::web_int_dissipation"
+   }
+  },
+  {
+   "id": "web.d_web_int_heavy",
+   "statement": "the heavy-presentation fixture has integrated discrepancy D_web_int = -0.6",
+   "lean": {
+    "name": "UMST.Web.D_web_int_heavy",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "D_web_int_heavy",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "D-web-int-heavy",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "d_web_int_heavy",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::web_int_dissipation"
+   }
+  },
+  {
+   "id": "web.neutral_admissible",
+   "statement": "the neutral web state is admissible at the default informational tolerance",
+   "lean": {
+    "name": "UMST.Web.neutral_admissible",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "neutral_admissible",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "neutral-admissible",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "neutral_admissible",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::neutral"
+   }
+  },
+  {
+   "id": "web.heavy_inadmissible",
+   "statement": "the heavy-presentation fixture is not admissible at the default informational tolerance",
+   "lean": {
+    "name": "UMST.Web.heavy_inadmissible",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "heavy_inadmissible",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "heavy-inadmissible",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "heavy_inadmissible",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::heavy_presentation"
+   }
+  },
+  {
+   "id": "web.web_rendering_single_bit_floor",
+   "statement": "a one-bit rendering erasure satisfying the erase case of the second law at bath temperature T does work at least T times its entropy drop (k_B T ln 2 per bit)",
+   "lean": {
+    "name": "UMST.Web.web_rendering_single_bit_floor",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "web_rendering_single_bit_floor",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "web-rendering-single-bit-floor",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "web_rendering_single_bit_floor",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "formal_double_slit::landauer_bit_energy_at"
+   }
+  },
+  {
+   "id": "web.web_rendering_n_bit_floor",
+   "statement": "n rendering erasures each satisfying the erase case at one bath temperature T do total work at least n times T times the entropy drop per bit",
+   "lean": {
+    "name": "UMST.Web.web_rendering_n_bit_floor",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "web_rendering_n_bit_floor",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "web-rendering-n-bit-floor",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "web_rendering_n_bit_floor",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "formal_double_slit::landauer_rendering_from_bits"
+   }
+  },
+  {
+   "id": "web.landauer_rendering_embeds_physical",
+   "statement": "the informational rendering cost of one bit is bounded below by the physical Landauer scale of the erase case of the second law",
+   "lean": {
+    "name": "UMST.Web.landauer_rendering_embeds_physical",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "landauer_rendering_embeds_physical",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "landauer-rendering-embeds-physical",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "landauer_rendering_embeds_physical",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "formal_double_slit::landauer_rendering_from_bits"
+   }
+  },
+  {
+   "id": "web.d_web_int_nonneg_of_landauer_bound",
+   "statement": "when the weighted complexity and Landauer rendering costs are bounded by the intent fidelity, the integrated discrepancy is non-negative",
+   "lean": {
+    "name": "UMST.Web.D_web_int_nonneg_of_landauer_bound",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "D_web_int_nonneg_of_landauer_bound",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "D-web-int-nonneg-of-landauer-bound",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "d_web_int_nonneg_of_landauer_bound",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::web_int_dissipation"
+   }
+  },
+  {
+   "id": "web.admissible_of_nonneg",
+   "statement": "a web state with non-negative integrated discrepancy is admissible at every non-negative tolerance",
+   "lean": {
+    "name": "UMST.Web.admissible_of_nonneg",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "admissible_of_nonneg",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "admissible-of-nonneg",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admissible_of_nonneg",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::admissible"
+   }
+  },
+  {
+   "id": "web.web_gate_check_true_iff",
+   "statement": "the informational gate returns true exactly when the state is admissible at the tolerance",
+   "lean": {
+    "name": "UMST.Web.webGateCheck_true_iff",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "webGateCheck_true_iff",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "webGateCheck-true-iff",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "webGateCheck_true_iff",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.make_web_gate_arrow_well_typed",
+   "statement": "a proposal composed with the informational gate is a well-typed Kleisli arrow: every state it returns is admissible",
+   "lean": {
+    "name": "UMST.Web.makeWebGateArrowWellTyped",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "makeWebGateArrowWellTyped",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "makeWebGateArrow-well-typed",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "makeWebGateArrowWellTyped",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.web_kleisli_compose_well_typed",
+   "statement": "the Kleisli composite of two well-typed web arrows is well-typed",
+   "lean": {
+    "name": "UMST.Web.webKleisliComposeWellTyped",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "webKleisliComposeWellTyped",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "webKleisliCompose-well-typed",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "webKleisliComposeWellTyped",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "compose::compose"
+   }
+  },
+  {
+   "id": "web.web_kleisli_compose_well_typed",
+   "statement": "the graded re-export of Kleisli composition of well-typed web arrows is well-typed",
+   "lean": {
+    "name": "UMST.Web.web_kleisliComposeWellTyped",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "web_kleisliComposeWellTyped",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "web-kleisliCompose-well-typed",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "web_kleisliComposeWellTyped",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "compose::compose"
+   }
+  },
+  {
+   "id": "web.accessibility_monotonic",
+   "statement": "a monotone transition does not reduce accessibility coverage",
+   "lean": {
+    "name": "UMST.Web.accessibility_monotonic",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "accessibility_monotonic",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "accessibility-monotonic",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "accessibility_monotonic",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects"
+   }
+  },
+  {
+   "id": "web.transition_respects_monotone_accessibility",
+   "statement": "a web transition whose endpoints both carry monotone hooks and respects them does not reduce accessibility coverage",
+   "lean": {
+    "name": "UMST.Web.transitionRespectsMonotone_accessibility",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "transitionRespectsMonotone_accessibility",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "transition-respects-monotone-accessibility",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "transitionRespectsMonotone_accessibility",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects_monotone"
+   }
+  },
+  {
+   "id": "web.perf_budget_monotonic",
+   "statement": "a monotone transition does not shrink the consumed performance budget",
+   "lean": {
+    "name": "UMST.Web.perf_budget_monotonic",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "perf_budget_monotonic",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "perf-budget-monotonic",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "perf_budget_monotonic",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects"
+   }
+  },
+  {
+   "id": "web.monotone_baseline_in_bounds",
+   "statement": "the baseline monotone hooks lie in their [0, 1] envelopes",
+   "lean": {
+    "name": "UMST.Web.monotoneBaseline_inBounds",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "monotoneBaseline_inBounds",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "monotoneBaseline-in-bounds",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "monotoneBaseline_inBounds",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::baseline"
+   }
+  },
+  {
+   "id": "web.monotone_degraded_in_bounds",
+   "statement": "the degraded monotone hooks lie in their [0, 1] envelopes",
+   "lean": {
+    "name": "UMST.Web.monotoneDegraded_inBounds",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "monotoneDegraded_inBounds",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "monotoneDegraded-in-bounds",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "monotoneDegraded_inBounds",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::degraded"
+   }
+  },
+  {
+   "id": "web.monotone_transition_transitive",
+   "statement": "monotone transitions of hooks compose: two respecting steps give a respecting transition",
+   "lean": {
+    "name": "UMST.Web.monotone_transition_transitive",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "monotone_transition_transitive",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "monotone-transition-transitive",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "monotone_transition_transitive",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects"
+   }
+  },
+  {
+   "id": "web.monotone_orthogonal_to_admissibility",
+   "statement": "the monotone hooks are orthogonal to admissibility: the neutral state is admissible, the heavy fixture is not, and the degraded hooks are in bounds",
+   "lean": {
+    "name": "UMST.Web.monotone_orthogonal_to_admissibility",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "monotone_orthogonal_to_admissibility",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "monotone-orthogonal-to-admissibility",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "monotone_orthogonal_to_admissibility",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::admissible"
+   }
+  },
+  {
+   "id": "web.d_web_int_neutral_with_monotone",
+   "statement": "attaching baseline monotone hooks to the neutral state leaves its integrated discrepancy unchanged",
+   "lean": {
+    "name": "UMST.Web.D_web_int_neutralWithMonotone",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "D_web_int_neutralWithMonotone",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "D-web-int-neutralWithMonotone",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "d_web_int_neutralWithMonotone",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::neutral_with_monotone"
+   }
+  },
+  {
+   "id": "web.neutral_with_monotone_admissible",
+   "statement": "the neutral state with baseline monotone hooks is admissible at the default informational tolerance",
+   "lean": {
+    "name": "UMST.Web.neutral_with_monotone_admissible",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "neutral_with_monotone_admissible",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "neutral-with-monotone-admissible",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "neutral_with_monotone_admissible",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::neutral_with_monotone"
+   }
+  },
+  {
+   "id": "web.monotone_transition_rejects_a11y_regression",
+   "statement": "a transition from the baseline hooks to accessibility coverage 0.5 does not respect the monotone hooks",
+   "lean": {
+    "name": "UMST.Web.monotone_transition_rejects_a11y_regression",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "monotone_transition_rejects_a11y_regression",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "monotone-transition-rejects-a11y-regression",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "monotone_transition_rejects_a11y_regression",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects"
+   }
+  },
+  {
+   "id": "web.transition_respects_monotone_trans_chained",
+   "statement": "when the three states of a two-step chain carry monotone hooks, monotone web transitions compose",
+   "lean": {
+    "name": "UMST.Web.transitionRespectsMonotone_trans_chained",
+    "file": "Lean/Web.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "transitionRespectsMonotone_trans_chained",
+    "file": "Coq/Web.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "transition-respects-monotone-trans-chained",
+    "file": "Agda/Web.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "transitionRespectsMonotone_trans_chained",
+    "file": "Haskell/UMST/Web.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::transition_respects_monotone"
+   }
+  },
+  {
+   "id": "web.webmat.hom_id_comp",
+   "statement": "WebMat left unit: composing the identity arrow of an admissible source before an arrow gives the arrow",
+   "lean": {
+    "name": "UMST.Web.WebMat.hom_id_comp",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "hom_id_comp",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "hom-id-comp",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "hom_id_comp",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "compose::compose"
+   }
+  },
+  {
+   "id": "web.webmat.hom_comp_id",
+   "statement": "WebMat right unit: composing an arrow before the identity arrow of its target gives the arrow",
+   "lean": {
+    "name": "UMST.Web.WebMat.hom_comp_id",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "hom_comp_id",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "hom-comp-id",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "hom_comp_id",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "compose::compose"
+   }
+  },
+  {
+   "id": "web.webmat.hom_comp_assoc",
+   "statement": "WebMat composition is associative",
+   "lean": {
+    "name": "UMST.Web.WebMat.hom_comp_assoc",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "hom_comp_assoc",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "hom-comp-assoc",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "hom_comp_assoc",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "compose::compose_chain"
+   }
+  },
+  {
+   "id": "web.webmat.proposal_map_id",
+   "statement": "a proposal map that preserves admissibility sends the identity arrow of an admissible state to the identity arrow of its image",
+   "lean": {
+    "name": "UMST.Web.WebMat.proposal_map_id",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "proposal_map_id",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "proposal-map-id",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposal_map_id",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.proposal_map_comp",
+   "statement": "a proposal map that preserves admissibility sends the composite of composable arrows to the composite of their images",
+   "lean": {
+    "name": "UMST.Web.WebMat.proposal_map_comp",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "proposal_map_comp",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "proposal-map-comp",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposal_map_comp",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.proposal_map_obj_comp",
+   "statement": "the object map of a composite proposal is the composite of the object maps",
+   "lean": {
+    "name": "UMST.Web.WebMat.proposal_mapObj_comp",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "proposal_mapObj_comp",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "proposal-mapObj-comp",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposal_mapObj_comp",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_def",
+   "statement": "the GateNT component at a state returns the proposed state when the informational gate admits it and nothing otherwise",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_def",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_def",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-def",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_def",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_eq_make_web_gate_arrow",
+   "statement": "the GateNT component equals the proposal composed with the informational gate",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_eq_makeWebGateArrow",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_eq_makeWebGateArrow",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-eq-makeWebGateArrow",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_eq_makeWebGateArrow",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_some_iff",
+   "statement": "the GateNT component returns a state exactly when the proposed state is admissible",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_some_iff",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_some_iff",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-some-iff",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_some_iff",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_well_typed",
+   "statement": "the arrow GateNT classifies is a well-typed Kleisli arrow",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_wellTyped",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_wellTyped",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-well-typed",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_wellTyped",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_natural_step",
+   "statement": "for an admissibility-preserving proposal and an arrow, the proposed target is admissible and GateNT accepts it",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_natural_step",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_natural_step",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-natural-step",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_natural_step",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_natural",
+   "statement": "for an admissibility-preserving proposal, GateNT accepts the proposed target of every arrow",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_natural",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_natural",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-natural",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_natural",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_on_map_obj",
+   "statement": "GateNT on the image of the object map is the gated proposal of the proposed state",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_on_mapObj",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_on_mapObj",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-on-mapObj",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_on_mapObj",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.neutral_id_hom",
+   "statement": "the neutral state has an identity arrow in WebMat at the default informational tolerance",
+   "lean": {
+    "name": "UMST.Web.WebMat.neutral_idHom",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "neutral_idHom",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "neutral-idHom",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "neutral_idHom",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "state::neutral"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_rejects_heavy",
+   "statement": "GateNT rejects a proposal that sends the neutral state to the heavy-presentation fixture",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_rejects_heavy",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_rejects_heavy",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-rejects-heavy",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_rejects_heavy",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "web_int_cost_fixtures::verify_gate_reject_path"
+   }
+  },
+  {
+   "id": "web.webmat.proposal_preserves_id",
+   "statement": "the identity proposal preserves informational admissibility",
+   "lean": {
+    "name": "UMST.Web.WebMat.ProposalPreserves_id",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "ProposalPreserves_id",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "proposal-preserves-id",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposalPreserves_id",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.gate_nT_accepts_neutral_id",
+   "statement": "GateNT with the identity proposal accepts the neutral state",
+   "lean": {
+    "name": "UMST.Web.WebMat.gateNT_accepts_neutral_id",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateNT_accepts_neutral_id",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateNT-accepts-neutral-id",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateNT_accepts_neutral_id",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.proposal_gate_functoriality_neutral_gate",
+   "statement": "the identity proposal followed by the gate returns the neutral state at the neutral state",
+   "lean": {
+    "name": "UMST.Web.WebMat.proposal_gate_functoriality_neutral_gate",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "proposal_gate_functoriality_neutral_gate",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "proposal-gate-functoriality-neutral-gate",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposal_gate_functoriality_neutral_gate",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.proposal_gate_functoriality_neutral_map",
+   "statement": "the identity proposal maps the identity arrow of the neutral state to that identity arrow",
+   "lean": {
+    "name": "UMST.Web.WebMat.proposal_gate_functoriality_neutral_map",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "proposal_gate_functoriality_neutral_map",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "proposal-gate-functoriality-neutral-map",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposal_gate_functoriality_neutral_map",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "web.webmat.proposal_preserves_const",
+   "statement": "a constant proposal to an admissible state preserves informational admissibility",
+   "lean": {
+    "name": "UMST.Web.WebMat.ProposalPreserves_const",
+    "file": "Lean/Web/WebMat.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "ProposalPreserves_const",
+    "file": "Coq/Web/WebMat.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "proposal-preserves-const",
+    "file": "Agda/Web/WebMat.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "proposalPreserves_const",
+    "file": "Haskell/UMST/Web/WebMat.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-web",
+    "item": "intent_witness::transition_propose"
+   }
+  },
+  {
+   "id": "free_energy_landscape.hom",
+   "statement": "an admissible morphism of free-energy landscapes over one environment: work, information and dissipation with the balance F_a + W + I = F_b + D",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.Hom",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "Hom",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "Hom",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Spec"
+   },
+   "haskell": {
+    "name": "Hom",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
     "absent": {
-     "cell": "FORMAL-FACE-FUNCTOR-LAWS"
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.one_inequality",
+   "statement": "every landscape morphism is an instance of the one inequality dF <= W_in + k_B T I of the SecondLaw predicate, witnessed by its dissipation",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.hom_oneInequality",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "hom_oneInequality",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "hom-oneInequality",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "homBalance",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.admissible_iff",
+   "statement": "a morphism of given work and information exists exactly when the free energy rises by at most W + I",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.admissible_iff",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "admissible_iff",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "admissible-iff",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admissibleIff",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.uphill_refused",
+   "statement": "a morphism raising the free energy with no work and no information is refused: it has no term",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.hom_uphill_refused",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "hom_uphill_refused",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "hom-uphill-refused",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "homUphillRefused",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.id",
+   "statement": "the identity morphism costs no work, information or dissipation",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.idHom",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "idHom",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "idHom",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "idHom",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.compose",
+   "statement": "composition of landscape morphisms adds work, information and dissipation (the chaining lemma)",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.compose",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "compose",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "compose",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "compose",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.comp_id_left",
+   "statement": "the identity is a left unit of composition",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.comp_id_left",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "comp_id_left",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "comp-id-left",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "compIdLeft",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.comp_id_right",
+   "statement": "the identity is a right unit of composition",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.comp_id_right",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "comp_id_right",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "comp-id-right",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "compIdRight",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.comp_assoc",
+   "statement": "composition of landscape morphisms is associative",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.comp_assoc",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "comp_assoc",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "comp-assoc",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "compAssoc",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.tensor_hom",
+   "statement": "the tensor of morphisms sets two landscapes side by side over the shared environment; admissible morphisms are closed under it",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.tensorHom",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "tensorHom",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "tensorHom",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "tensorHom",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.tensor_unit_left",
+   "statement": "the trivial system is a left unit of the tensor",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.tensor_unit_left",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "tensor_unit_left",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "tensor-unit-left",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "tensorUnitLeft",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.tensor_unit_right",
+   "statement": "the trivial system is a right unit of the tensor",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.tensor_unit_right",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "tensor_unit_right",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "tensor-unit-right",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "tensorUnitRight",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.tensor_assoc",
+   "statement": "the tensor of landscapes is associative",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.tensor_assoc",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "tensor_assoc",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "tensor-assoc",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "tensorAssoc",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.tensor_symm",
+   "statement": "the tensor of landscapes is symmetric",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.tensor_symm",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "tensor_symm",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "tensor-symm",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "tensorSymm",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.is_store",
+   "statement": "a store: a morphism releasing free energy with no work and no information",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.isStore",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "isStore",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "isStore",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "IsStore",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.is_trigger",
+   "statement": "a trigger: a morphism raising the free energy, paid by work or information",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.isTrigger",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "isTrigger",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "isTrigger",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "IsTrigger",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.is_engine",
+   "statement": "an engine: a cycle of equal free energies driven by information",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.isEngine",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "isEngine",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "isEngine",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "IsEngine",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.is_heat_pump",
+   "statement": "a heat pump: a cycle of equal free energies driven by work",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.isHeatPump",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "isHeatPump",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "isHeatPump",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "IsHeatPump",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.is_catalyst",
+   "statement": "a catalyst c: a morphism on c (x) x that is the tensor of the identity on c with a morphism on x",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.isCatalyst",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "isCatalyst",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "isCatalyst",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "IsCatalyst",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.store_trigger_dual",
+   "statement": "dual pair of store and trigger: the opposite morphism back up a released step pays the released free energy and its dissipation",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.store_trigger_dual",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "store_trigger_dual",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "store-trigger-dual",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "storeTriggerDual",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
+    }
+   }
+  },
+  {
+   "id": "free_energy_landscape.loop_dissipates_input",
+   "statement": "hysteresis: around a closed loop of landscape morphisms the input W + I is dissipated exactly",
+   "lean": {
+    "name": "UMST.FreeEnergyLandscape.loop_dissipates_input",
+    "file": "Lean/FreeEnergyLandscape.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "loop_dissipates_input",
+    "file": "Coq/FreeEnergyLandscape.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "loop-dissipates-input",
+    "file": "Agda/FreeEnergyLandscape.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "loopDissipatesInput",
+    "file": "Haskell/UMST/FreeEnergyLandscape.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "HAL-ANALOGUE-DIGITAL-ONE-LAW"
     }
    }
   }

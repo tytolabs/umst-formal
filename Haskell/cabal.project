@@ -4,6 +4,10 @@
 
 packages: .
 
+-- The compiler liquidhaskell-0.9.10.1.2 is built for (each LiquidHaskell release targets one GHC), so plain `cabal`
+-- and the preflight's liquid step check the Haskell twins with the same compiler on every node.
+with-compiler: ghc-9.10.1
+
 -- Pin the index timestamp so builds are reproducible.
 -- Update this when you intentionally add new dependencies.
 -- index-state: 2026-03-09T00:00:00Z

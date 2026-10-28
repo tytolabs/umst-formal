@@ -128,6 +128,12 @@ pub enum TwinKind {
     Spec,
     /// A QuickCheck property (a Haskell `prop_` or a labelled entry of a checked list).
     Property,
+    /// A Haskell term with a LiquidHaskell refinement signature (`{-@ name :: … @-}`) in a file the liquid ledger
+    /// ([`LIQUID_LEDGER`]) records as checked SAFE at the digest of its present text.
+    LiquidChecked,
+    /// A Haskell term with a LiquidHaskell refinement signature that no ledger entry vouches for at the present text:
+    /// the file was never checked, or changed after its check.
+    LiquidUnchecked,
 }
 
 impl fmt::Display for TwinKind {
@@ -137,6 +143,8 @@ impl fmt::Display for TwinKind {
             Self::AxiomBacked { axioms } => write!(f, "AxiomBacked{{{}}}", axioms.join(", ")),
             Self::Spec => write!(f, "Spec"),
             Self::Property => write!(f, "Property"),
+            Self::LiquidChecked => write!(f, "LiquidChecked"),
+            Self::LiquidUnchecked => write!(f, "LiquidUnchecked"),
         }
     }
 }
@@ -147,9 +155,9 @@ impl TwinKind {
     #[must_use]
     pub fn carries(&self, kind: DeclKind) -> bool {
         match self {
-            Self::Proved => true,
+            Self::Proved | Self::LiquidChecked => true,
             Self::Spec => kind.is_definition(),
-            Self::AxiomBacked { .. } | Self::Property => false,
+            Self::AxiomBacked { .. } | Self::Property | Self::LiquidUnchecked => false,
         }
     }
 }
@@ -225,6 +233,8 @@ pub enum CoverageRefusal {
     ModuleAbsent { module: String },
     /// The debt list does not have the shape the check reads.
     DebtMalformed { detail: String },
+    /// The liquid ledger is present and is not a liquid ledger.
+    LiquidLedgerMalformed { detail: String },
     /// The parity document does not have the shape the check reads.
     ParityMalformed { detail: String },
     /// A scanner pattern does not compile.
@@ -239,6 +249,7 @@ impl fmt::Display for CoverageRefusal {
                 write!(f, "the default-target module {module} has no Lean file")
             }
             Self::DebtMalformed { detail } => write!(f, "{DEBT_FILE} is malformed: {detail}"),
+            Self::LiquidLedgerMalformed { detail } => write!(f, "LiquidLedgerMalformed: {LIQUID_LEDGER}: {detail}"),
             Self::ParityMalformed { detail } => write!(f, "formal_parity.json is malformed: {detail}"),
             Self::Pattern { detail } => write!(f, "a scanner pattern does not compile: {detail}"),
         }
@@ -709,12 +720,36 @@ fn agda_twin(name: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefusal
     }))
 }
 
-fn haskell_twin(name: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefusal> {
+/// The LiquidHaskell annotations that make the checker trust a statement it did not prove: `assume` signatures,
+/// `ignore`d and `lazy` (termination-unchecked) bindings, `trusted` modules, and the pragmas that skip a module or
+/// switch a check off. A file holding one has its refinement twins counted as axiom-backed by these words.
+const LIQUID_TRUST_ESCAPES: &str = r#"\{-@\s*(assume|ignore|lazy|trusted)\b|LIQUID\s+"--(skip-module|no-termination|no-totality|trust-internals|nostructuralterm|no-adt|allow-unsafe-constructors)"#;
+
+fn haskell_twin(name: &str, file: &str, text: &str, ledger: &LiquidLedger) -> Result<Option<TwinKind>, CoverageRefusal> {
     if !declared("haskell", name, text) {
         return Ok(None);
     }
     if name.starts_with('"') || name.starts_with("prop_") {
         return Ok(Some(TwinKind::Property));
+    }
+    let refined = pattern(&format!(r"(?m)^\{{-@\s*{}\s*::", regex::escape(name)))?;
+    if refined.is_match(text) {
+        let escapes = pattern(LIQUID_TRUST_ESCAPES)?;
+        let used: BTreeSet<String> = escapes
+            .captures_iter(text)
+            .filter_map(|c| c.get(1).or_else(|| c.get(2)).map(|m| m.as_str().to_string()))
+            .collect();
+        if !used.is_empty() {
+            return Ok(Some(TwinKind::AxiomBacked {
+                axioms: used.into_iter().collect(),
+            }));
+        }
+        let vouched = ledger.checked.get(file).is_some_and(|d| *d == text_digest(text));
+        return Ok(Some(if vouched {
+            TwinKind::LiquidChecked
+        } else {
+            TwinKind::LiquidUnchecked
+        }));
     }
     let sig = pattern(&format!(r"(?m)^{}\s*::((?:.|\n[ \t]+.)*)", regex::escape(name)))?;
     let proves = sig.captures(text).is_some_and(|c| c[1].contains(":~:"));
@@ -722,17 +757,112 @@ fn haskell_twin(name: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefu
 }
 
 /// The kind of the twin `name` of `language` in its source `text`, or `None` when the source does not declare it.
+/// A LiquidHaskell twin read here is [`TwinKind::LiquidUnchecked`], since no ledger is consulted; [`twin_kind_in`]
+/// reads one.
 ///
 /// # Errors
 ///
 /// [`CoverageRefusal::Pattern`] when a scanner pattern does not compile.
 pub fn twin_kind(language: &str, name: &str, text: &str) -> Result<Option<TwinKind>, CoverageRefusal> {
+    twin_kind_in(language, name, "", text, &LiquidLedger::default())
+}
+
+/// The kind of the twin `name` of `language` in the source `text` of the repository file `file`, a LiquidHaskell
+/// twin read against `ledger`.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::Pattern`] when a scanner pattern does not compile.
+pub fn twin_kind_in(
+    language: &str,
+    name: &str,
+    file: &str,
+    text: &str,
+    ledger: &LiquidLedger,
+) -> Result<Option<TwinKind>, CoverageRefusal> {
     let short = name.rsplit_once('.').map_or(name, |(_, s)| s);
     match language {
         "coq" => coq_twin(short, text),
         "agda" => agda_twin(short, text),
-        "haskell" => haskell_twin(name, text),
+        "haskell" => haskell_twin(name, file, text, ledger),
         _ => Ok(None),
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The liquid ledger.
+// ---------------------------------------------------------------------------------------------------------------
+
+/// The file name of a repository's liquid ledger, written by `formal-parity liquid-check --write`.
+pub const LIQUID_LEDGER: &str = "liquid_checked.json";
+
+/// The schema tag of the liquid ledger.
+pub const LIQUID_SCHEMA: &str = "umst_liquid_checked_v1";
+
+/// The Haskell files LiquidHaskell checked SAFE: repository path to the SHA-256 (lower-case hex) of the text it
+/// checked.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct LiquidLedger {
+    pub checked: BTreeMap<String, String>,
+}
+
+/// The SHA-256 of `text`, in lower-case hex: the digest a ledger entry records and a twin is compared against.
+#[must_use]
+pub fn text_digest(text: &str) -> String {
+    use sha2::Digest as _;
+    sha2::Sha256::digest(text.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
+/// The ledger of a liquid-ledger document. An entry whose result is not `SAFE` vouches for nothing and is refused,
+/// since the writer records only SAFE files.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::LiquidLedgerMalformed`] when the document is not a liquid ledger.
+pub fn parse_liquid_ledger(doc: &Value) -> Result<LiquidLedger, CoverageRefusal> {
+    let bad = |detail: String| CoverageRefusal::LiquidLedgerMalformed { detail };
+    if doc.get("schema").and_then(Value::as_str) != Some(LIQUID_SCHEMA) {
+        return Err(bad(format!("schema is not {LIQUID_SCHEMA}")));
+    }
+    let entries = doc
+        .get("entries")
+        .and_then(Value::as_array)
+        .ok_or_else(|| bad("no `entries` array".to_string()))?;
+    let mut checked = BTreeMap::new();
+    for e in entries {
+        let field = |k: &str| {
+            e.get(k)
+                .and_then(Value::as_str)
+                .map(str::to_string)
+                .ok_or_else(|| bad(format!("entry {e} has no string `{k}`")))
+        };
+        let result = field("result")?;
+        if result != "SAFE" {
+            return Err(bad(format!("entry {e} records result {result}, and the ledger holds SAFE files only")));
+        }
+        checked.insert(field("file")?, field("sha256")?);
+    }
+    Ok(LiquidLedger { checked })
+}
+
+/// The liquid ledger of a repository read through `read`: the empty ledger when the repository has no ledger file
+/// (every refinement twin then stands unchecked), the parsed ledger otherwise.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::LiquidLedgerMalformed`] when the file is present and is not a liquid ledger.
+pub fn liquid_ledger(read: &dyn Fn(&str) -> Result<String, String>) -> Result<LiquidLedger, CoverageRefusal> {
+    match read(LIQUID_LEDGER) {
+        Err(_) => Ok(LiquidLedger::default()),
+        Ok(text) => {
+            let doc: Value = serde_json::from_str(&text).map_err(|e| CoverageRefusal::LiquidLedgerMalformed {
+                detail: format!("{LIQUID_LEDGER} is not JSON: {e}"),
+            })?;
+            parse_liquid_ledger(&doc)
+        }
     }
 }
 
@@ -895,6 +1025,7 @@ pub fn standing(
     decl: &LeanDecl,
     row: Option<&Value>,
     read: &dyn Fn(&str) -> Result<String, String>,
+    ledger: &LiquidLedger,
 ) -> Result<Standing, CoverageRefusal> {
     let Some(row) = row else { return Ok(Standing::NoRow) };
     let id = row
@@ -916,7 +1047,7 @@ pub fn standing(
             continue;
         };
         let kind = match read(&file) {
-            Ok(text) => twin_kind(language, &name, &text)?,
+            Ok(text) => twin_kind_in(language, &name, &file, &text, ledger)?,
             Err(_) => None,
         };
         match kind {
@@ -954,12 +1085,13 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
         by_kind: DeclKind::ALL.into_iter().map(|k| (k, 0)).collect(),
         ..CoverageReport::default()
     };
+    let ledger = liquid_ledger(input.read)?;
     let listed_in = |k: &DebtKey| input.debt.is_some_and(|d| d.contains(k));
     let mut standings: BTreeMap<DebtKey, (Standing, Option<&Value>)> = BTreeMap::new();
     for d in input.decls {
         *report.by_kind.entry(d.kind).or_insert(0) += 1;
         let row = rows.get(&(d.file.clone(), d.name.clone())).copied();
-        let s = standing(d, row, input.read)?;
+        let s = standing(d, row, input.read, &ledger)?;
         let key = d.key();
         let listed = listed_in(&key);
         match (&s, listed) {

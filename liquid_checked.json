@@ -1,0 +1,26 @@
+{
+  "checked_at_wall": "2026-10-28T14:10:27Z",
+  "count": 2,
+  "entries": [
+    {
+      "file": "Haskell/UMST/Web.hs",
+      "module": "UMST.Web",
+      "result": "SAFE",
+      "sha256": "18e732504e41039c09d0e5a801fab5eaebc00a220e09a92afe367ee2d6d57096"
+    },
+    {
+      "file": "Haskell/UMST/Web/WebMat.hs",
+      "module": "UMST.Web.WebMat",
+      "result": "SAFE",
+      "sha256": "856e722efc2cd0f9088a5e24ced6c4a13151c8f24d44503d0f1ffa2f8ee779e1"
+    }
+  ],
+  "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",
+  "schema": "umst_liquid_checked_v1",
+  "toolchain": {
+    "ghc": "9.10.1",
+    "liquid-fixpoint": "0.9.6.3.2",
+    "liquidhaskell": "0.9.10.1.2",
+    "z3": "Z3 version 5.3.2 - 64 bit"
+  }
+}

@@ -1,0 +1,171 @@
+// SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
+// SPDX-License-Identifier: Apache-2.0
+//! A Haskell twin with a LiquidHaskell refinement signature carries its Lean statement only when the liquid ledger
+//! records its file as checked SAFE at the digest of its present text; the liquid step reads the component, the
+//! verdicts and the ledger with typed refusals.
+
+use formal_parity::coverage::{
+    parse_liquid_ledger, text_digest, twin_kind, twin_kind_in, DeclKind, LiquidLedger, TwinKind,
+    LIQUID_SCHEMA,
+};
+use formal_parity::liquid::{
+    ledger_entries, liquid_component, module_verdicts, pinned_compiler, stale_entries,
+    LiquidComponent, LiquidRefusal,
+};
+use std::collections::BTreeMap;
+
+const FILE: &str = "Haskell/UMST/T.hs";
+
+const REFINED: &str = "module UMST.T where\n\n{-@ floor_t :: t:Int -> { t >= t } @-}\nfloor_t :: Int -> ()\nfloor_t _ = ()\n\nprop_floor :: Int -> Bool\nprop_floor t = t >= t\n";
+
+fn ledger_of(text: &str) -> LiquidLedger {
+    LiquidLedger {
+        checked: [(FILE.to_string(), text_digest(text))]
+            .into_iter()
+            .collect(),
+    }
+}
+
+#[test]
+fn a_refinement_twin_carries_only_at_the_checked_digest() {
+    let checked = twin_kind_in("haskell", "floor_t", FILE, REFINED, &ledger_of(REFINED))
+        .expect("the scanner compiles");
+    assert_eq!(checked, Some(TwinKind::LiquidChecked));
+    assert!(TwinKind::LiquidChecked.carries(DeclKind::Theorem));
+
+    // One character changed after the check: the ledger no longer vouches for the text.
+    let edited = REFINED.replace("t >= t", "t > t");
+    let stale = twin_kind_in("haskell", "floor_t", FILE, &edited, &ledger_of(REFINED))
+        .expect("the scanner compiles");
+    assert_eq!(stale, Some(TwinKind::LiquidUnchecked));
+    assert!(!TwinKind::LiquidUnchecked.carries(DeclKind::Theorem));
+
+    // The ledger-free reader never counts a refinement twin as checked, and another file's entry does not vouch.
+    assert_eq!(
+        twin_kind("haskell", "floor_t", REFINED).expect("compiles"),
+        Some(TwinKind::LiquidUnchecked)
+    );
+    let other = twin_kind_in(
+        "haskell",
+        "floor_t",
+        "Haskell/UMST/U.hs",
+        REFINED,
+        &ledger_of(REFINED),
+    )
+    .expect("compiles");
+    assert_eq!(other, Some(TwinKind::LiquidUnchecked));
+}
+
+#[test]
+fn a_property_stays_a_property_and_a_trusted_file_is_axiom_backed() {
+    let prop = twin_kind_in("haskell", "prop_floor", FILE, REFINED, &ledger_of(REFINED))
+        .expect("compiles");
+    assert_eq!(prop, Some(TwinKind::Property));
+
+    let assumed =
+        format!("{REFINED}\n{{-@ assume helper :: {{ false }} @-}}\nhelper :: ()\nhelper = ()\n");
+    let kind =
+        twin_kind_in("haskell", "floor_t", FILE, &assumed, &ledger_of(&assumed)).expect("compiles");
+    assert_eq!(
+        kind,
+        Some(TwinKind::AxiomBacked {
+            axioms: vec!["assume".to_string()]
+        })
+    );
+
+    let skipped = format!("{{-@ LIQUID \"--skip-module\" @-}}\n{REFINED}");
+    let kind =
+        twin_kind_in("haskell", "floor_t", FILE, &skipped, &ledger_of(&skipped)).expect("compiles");
+    assert_eq!(
+        kind,
+        Some(TwinKind::AxiomBacked {
+            axioms: vec!["skip-module".to_string()]
+        })
+    );
+}
+
+#[test]
+fn the_ledger_holds_safe_files_only() {
+    let doc = serde_json::json!({"schema": LIQUID_SCHEMA, "entries": [
+        {"file": FILE, "module": "UMST.T", "sha256": text_digest(REFINED), "result": "UNSAFE"}]});
+    assert!(parse_liquid_ledger(&doc).is_err());
+    let doc = serde_json::json!({"schema": LIQUID_SCHEMA, "entries": [
+        {"file": FILE, "module": "UMST.T", "sha256": text_digest(REFINED), "result": "SAFE"}]});
+    assert_eq!(
+        parse_liquid_ledger(&doc).expect("a SAFE ledger parses"),
+        ledger_of(REFINED)
+    );
+}
+
+const CABAL: &str = "cabal-version: 3.0\nname: x\n\nlibrary\n  exposed-modules:\n    UMST.Main\n\nlibrary liquid-twins\n  exposed-modules:\n    UMST.Web\n    UMST.Web.WebMat\n  hs-source-dirs:   .\n  build-depends:\n    base\n  if !flag(liquid)\n    buildable: False\n";
+
+#[test]
+fn the_component_is_read_by_indentation() {
+    let c = liquid_component("x.cabal", CABAL).expect("the stanza is read");
+    assert_eq!(
+        c.modules,
+        vec!["UMST.Web".to_string(), "UMST.Web.WebMat".to_string()]
+    );
+    assert_eq!(c.source_dirs, vec![".".to_string()]);
+    assert!(matches!(
+        liquid_component("x.cabal", "library\n  exposed-modules: A\n"),
+        Err(LiquidRefusal::ComponentAbsent { .. })
+    ));
+    assert_eq!(
+        pinned_compiler("-- with-compiler: ghc-9.4\nwith-compiler: ghc-9.10.1\n").expect("pinned"),
+        "ghc-9.10.1"
+    );
+    assert_eq!(
+        pinned_compiler("packages: .\n"),
+        Err(LiquidRefusal::CompilerUnpinned)
+    );
+}
+
+/// The output of the real build: LiquidHaskell's colour reset opens the second module's line.
+const BUILD: &str = "[1 of 2] Compiling UMST.Web         ( UMST/Web.hs, o )\n\x1b[1;92m\n**** LIQUID: SAFE (98 constraints checked) ****\n\x1b[0m[2 of 2] Compiling UMST.Web.WebMat  ( UMST/Web/WebMat.hs, o )\n\x1b[1;91m\n**** LIQUID: UNSAFE ****\n\x1b[0m";
+
+#[test]
+fn every_module_needs_a_safe_verdict() {
+    let verdicts = module_verdicts(BUILD).expect("the patterns compile");
+    assert_eq!(verdicts.get("UMST.Web").map(String::as_str), Some("SAFE"));
+    assert_eq!(
+        verdicts.get("UMST.Web.WebMat").map(String::as_str),
+        Some("UNSAFE")
+    );
+    let component = LiquidComponent {
+        source_dirs: vec![".".to_string()],
+        modules: vec!["UMST.Web".to_string(), "UMST.Web.WebMat".to_string()],
+    };
+    let files: BTreeMap<String, (String, String)> = component
+        .modules
+        .iter()
+        .map(|m| (m.clone(), (format!("Haskell/{m}.hs"), REFINED.to_string())))
+        .collect();
+    assert_eq!(
+        ledger_entries(&component, &verdicts, &files),
+        Err(LiquidRefusal::ModuleNotSafe {
+            module: "UMST.Web.WebMat".to_string(),
+            verdict: "UNSAFE".to_string()
+        })
+    );
+    let safe = module_verdicts(&BUILD.replace("UNSAFE", "SAFE")).expect("compiles");
+    let entries = ledger_entries(&component, &safe, &files).expect("both modules are SAFE");
+    assert_eq!(entries.len(), 2);
+
+    // The committed ledger agrees with the fresh check, and a changed digest is named stale.
+    let ledger = LiquidLedger {
+        checked: entries
+            .iter()
+            .map(|e| (e.file.clone(), e.sha256.clone()))
+            .collect(),
+    };
+    assert!(stale_entries(&ledger, &entries).is_empty());
+    let mut moved = ledger.clone();
+    moved
+        .checked
+        .insert("Haskell/UMST.Web.hs".to_string(), text_digest("changed"));
+    assert_eq!(
+        stale_entries(&moved, &entries),
+        vec!["Haskell/UMST.Web.hs".to_string()]
+    );
+}

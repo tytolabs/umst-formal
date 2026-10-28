@@ -5,7 +5,8 @@
 //! A row's `consumer` is `{crate, item}` (with `key` when the item is a law table and the row is one of its entries)
 //! or `{absent: {cell}}`, a typed Absent naming the cell that will wire it. The rows of the base commit that have no
 //! consumer are listed in the repository's `unwired_debt.json`, which may only shrink. Each language entry carries a
-//! `twin_kind` computed from its source ([`crate::coverage::twin_kind`]), and the rows whose twins do not carry the
+//! `twin_kind` computed from its source ([`crate::coverage::twin_kind_in`], a LiquidHaskell twin read against the
+//! repository's liquid ledger), and the rows whose twins do not carry the
 //! Lean statement are listed in `twin_debt.json`, which may only shrink. A row a law table pins names that table's
 //! entry, and a consumer naming a table names one of its entries: checked both ways.
 //!
@@ -15,7 +16,7 @@
 //! no crate edge; a law table is read as text at the command edge. Exact arithmetic: counts only. Lambda: pure; the
 //! [`ojson`] editor rewrites the document keeping its key order and layout.
 
-use crate::coverage::{lean_declarations, twin_kind, DeclKind, TwinKind, TWIN_LANGUAGES};
+use crate::coverage::{lean_declarations, liquid_ledger, twin_kind_in, DeclKind, LiquidLedger, TwinKind, TWIN_LANGUAGES};
 use crate::{declared, entry_of, Entry, LANGUAGES};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -432,6 +433,8 @@ pub fn twin_kind_ojson(k: &TwinKind) -> OJson {
         TwinKind::Proved => OJson::str("Proved"),
         TwinKind::Spec => OJson::str("Spec"),
         TwinKind::Property => OJson::str("Property"),
+        TwinKind::LiquidChecked => OJson::str("LiquidChecked"),
+        TwinKind::LiquidUnchecked => OJson::str("LiquidUnchecked"),
         TwinKind::AxiomBacked { axioms } => OJson::Obj(vec![(
             "AxiomBacked".to_string(),
             OJson::Arr(axioms.iter().map(|a| OJson::str(a)).collect()),
@@ -447,6 +450,8 @@ pub fn written_twin_kind(v: &serde_json::Value) -> Option<TwinKind> {
             "Proved" => Some(TwinKind::Proved),
             "Spec" => Some(TwinKind::Spec),
             "Property" => Some(TwinKind::Property),
+            "LiquidChecked" => Some(TwinKind::LiquidChecked),
+            "LiquidUnchecked" => Some(TwinKind::LiquidUnchecked),
             _ => None,
         },
         serde_json::Value::Object(o) => {
@@ -521,13 +526,14 @@ pub fn lean_twin_kind(name: &str, text: &str) -> Result<Option<TwinKind>, String
 pub fn row_twin_kinds(
     row: &serde_json::Value,
     read: &dyn Fn(&str) -> Result<String, String>,
+    ledger: &LiquidLedger,
 ) -> Result<BTreeMap<&'static str, Option<TwinKind>>, String> {
     let mut out = BTreeMap::new();
     for lang in LANGUAGES {
         let kind = match entry_of(row, lang) {
             Ok(Entry::Named { name, file }) => match read(&file) {
                 Ok(text) if lang == "lean" => lean_twin_kind(&name, &text)?,
-                Ok(text) => twin_kind(lang, &name, &text).map_err(|e| e.to_string())?,
+                Ok(text) => twin_kind_in(lang, &name, &file, &text, ledger).map_err(|e| e.to_string())?,
                 Err(_) => None,
             },
             _ => None,
@@ -548,7 +554,7 @@ pub fn row_carried(kinds: &BTreeMap<&'static str, Option<TwinKind>>) -> bool {
         _ => return false,
     };
     TWIN_LANGUAGES.iter().all(|l| match kinds.get(l).cloned().flatten() {
-        Some(TwinKind::Proved) => true,
+        Some(TwinKind::Proved | TwinKind::LiquidChecked) => true,
         Some(TwinKind::Spec) => !needs_proof,
         _ => false,
     })
@@ -750,6 +756,7 @@ fn ids(doc: &serde_json::Value) -> Result<Vec<(String, &serde_json::Value)>, Str
 /// When the document has no statements, a statement has no id, or a scanner pattern does not compile.
 pub fn row_faults(input: &RowInput<'_>) -> Result<RowReport, String> {
     let rows = ids(input.doc)?;
+    let ledger = liquid_ledger(input.read).map_err(|e| e.to_string())?;
     let listed = |set: Option<&BTreeSet<String>>, id: &str| set.is_some_and(|s| s.contains(id));
     let mut r = RowReport {
         rows: rows.len(),
@@ -781,7 +788,7 @@ pub fn row_faults(input: &RowInput<'_>) -> Result<RowReport, String> {
                 }
             },
         }
-        let kinds = row_twin_kinds(row, input.read)?;
+        let kinds = row_twin_kinds(row, input.read, &ledger)?;
         for lang in LANGUAGES {
             let computed = kinds.get(lang).cloned().flatten();
             let written = row.get(lang).and_then(|e| e.get("twin_kind"));
@@ -895,6 +902,7 @@ pub fn write_rows(
     consumers: &BTreeMap<String, Consumer>,
     read: &dyn Fn(&str) -> Result<String, String>,
 ) -> Result<(BTreeSet<String>, BTreeSet<String>), String> {
+    let ledger = liquid_ledger(read).map_err(|e| e.to_string())?;
     let mut unwired = BTreeSet::new();
     let mut short = BTreeSet::new();
     let Some(OJson::Arr(statements)) = doc.get_mut("statements") else {
@@ -908,7 +916,7 @@ pub fn write_rows(
             .and_then(serde_json::Value::as_str)
             .ok_or("a statement has no string `id`")?
             .to_string();
-        let kinds = row_twin_kinds(&value, read)?;
+        let kinds = row_twin_kinds(&value, read, &ledger)?;
         for lang in LANGUAGES {
             if let (Some(entry), Some(Some(k))) = (st.get_mut(lang), kinds.get(lang)) {
                 if entry.get("name").is_some() {

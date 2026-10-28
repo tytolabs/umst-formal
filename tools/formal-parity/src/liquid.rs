@@ -1,0 +1,330 @@
+// SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
+// SPDX-License-Identifier: Apache-2.0
+//! The liquid step: the Haskell twins that are LiquidHaskell refinement proofs are checked by building the private
+//! cabal library [`LIQUID_COMPONENT`] under the LiquidHaskell GHC plugin, and the files it checked SAFE are recorded
+//! with the SHA-256 of their text in the repository's liquid ledger ([`crate::coverage::LIQUID_LEDGER`]), which the
+//! coverage ratchet reads ([`crate::coverage::TwinKind::LiquidChecked`]).
+//!
+//! Composition. Types: the component is a [`LiquidComponent`] (its source directories and modules), a check is a
+//! [`LiquidRun`] (the verdict of each module and the [`Toolchain`] it ran under), and every way the step refuses is a
+//! [`LiquidRefusal`], never a skipped module. Category: [`ledger_entries`] maps a run and the module texts to ledger
+//! entries; [`stale_entries`] compares a committed ledger with a fresh run (the empty difference is the identity of
+//! the check). Lambda: every function here is pure; running cabal, ghc and z3, reading files and the clock sit in the
+//! command edge of the crate root.
+
+use crate::coverage::{text_digest, LiquidLedger, LIQUID_LEDGER, LIQUID_SCHEMA};
+use regex::Regex;
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet};
+use std::fmt;
+
+/// The private cabal library whose modules the liquid step checks.
+pub const LIQUID_COMPONENT: &str = "liquid-twins";
+
+/// The cabal flag that makes [`LIQUID_COMPONENT`] buildable (it depends on liquidhaskell, which the plain build does
+/// not install).
+pub const LIQUID_FLAG: &str = "liquid";
+
+/// A way the liquid step refuses.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum LiquidRefusal {
+    /// The cabal file declares no `library liquid-twins` stanza, or the stanza names no module.
+    ComponentAbsent { cabal: String },
+    /// `cabal.project` pins no `with-compiler`, so the compiler LiquidHaskell is built for is unnamed.
+    CompilerUnpinned,
+    /// The build did not finish: the build's exit status and the tail of its output.
+    BuildFailed { status: String, tail: String },
+    /// A module of the component has no SAFE verdict in the build output (it was not checked, or was UNSAFE).
+    ModuleNotSafe { module: String, verdict: String },
+    /// The cabal plan of the build names no version of a package the toolchain records.
+    PlanVersionAbsent { package: String },
+    /// A toolchain program printed no version.
+    VersionUnread { program: String, detail: String },
+    /// The committed ledger differs from the fresh check: each file whose digest differs, is missing or is extra.
+    LedgerStale { files: Vec<String> },
+    /// The committed ledger is not a liquid ledger.
+    LedgerMalformed { detail: String },
+}
+
+impl fmt::Display for LiquidRefusal {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::ComponentAbsent { cabal } => {
+                write!(f, "LiquidComponentAbsent: {cabal} declares no `library {LIQUID_COMPONENT}` with modules")
+            }
+            Self::CompilerUnpinned => write!(f, "LiquidCompilerUnpinned: cabal.project pins no with-compiler"),
+            Self::BuildFailed { status, tail } => write!(f, "LiquidBuildFailed: {status}\n{tail}"),
+            Self::ModuleNotSafe { module, verdict } => write!(f, "LiquidModuleNotSafe: {module}: {verdict}"),
+            Self::PlanVersionAbsent { package } => {
+                write!(f, "LiquidPlanVersionAbsent: the cabal plan names no version of {package}")
+            }
+            Self::VersionUnread { program, detail } => write!(f, "LiquidVersionUnread: {program}: {detail}"),
+            Self::LedgerStale { files } => write!(
+                f,
+                "LiquidLedgerStale: {LIQUID_LEDGER} differs from the fresh check at {}; rerun `formal-parity liquid-check --write`",
+                files.join(", ")
+            ),
+            Self::LedgerMalformed { detail } => write!(f, "LiquidLedgerMalformed: {detail}"),
+        }
+    }
+}
+
+/// The source directories and modules of the cabal library [`LIQUID_COMPONENT`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LiquidComponent {
+    pub source_dirs: Vec<String>,
+    pub modules: Vec<String>,
+}
+
+/// The field values of `field` in a cabal stanza body: the text after `field:` and its continuation lines, which
+/// cabal reads as the lines indented deeper than the field's own line (comment lines are skipped).
+fn stanza_field(body: &[&str], field: &str) -> Vec<String> {
+    let words = |t: &str| {
+        t.split([',', ' '])
+            .filter(|w| !w.is_empty())
+            .map(str::to_string)
+            .collect::<Vec<_>>()
+    };
+    let indent = |l: &str| l.len() - l.trim_start().len();
+    let mut out = Vec::new();
+    let mut field_indent: Option<usize> = None;
+    for line in body {
+        let trimmed = line.trim_start();
+        if trimmed.is_empty() || trimmed.starts_with("--") {
+            continue;
+        }
+        if let Some(at) = field_indent {
+            if indent(line) > at {
+                out.extend(words(trimmed));
+                continue;
+            }
+            field_indent = None;
+        }
+        if let Some(rest) = trimmed
+            .strip_prefix(field)
+            .and_then(|r| r.trim_start().strip_prefix(':'))
+        {
+            field_indent = Some(indent(line));
+            out.extend(words(rest));
+        }
+    }
+    out
+}
+
+/// The component [`LIQUID_COMPONENT`] of the cabal file `text` (named `cabal` in a refusal).
+///
+/// # Errors
+///
+/// [`LiquidRefusal::ComponentAbsent`] when the file declares no such library with modules.
+pub fn liquid_component(cabal: &str, text: &str) -> Result<LiquidComponent, LiquidRefusal> {
+    let absent = || LiquidRefusal::ComponentAbsent {
+        cabal: cabal.to_string(),
+    };
+    let lines: Vec<&str> = text.lines().collect();
+    let head = format!("library {LIQUID_COMPONENT}");
+    let at = lines
+        .iter()
+        .position(|l| l.trim_end() == head)
+        .ok_or_else(absent)?;
+    let body: Vec<&str> = lines[at + 1..]
+        .iter()
+        .take_while(|l| {
+            l.is_empty() || l.starts_with(' ') || l.starts_with('\t') || l.starts_with("--")
+        })
+        .copied()
+        .collect();
+    let modules = stanza_field(&body, "exposed-modules");
+    if modules.is_empty() {
+        return Err(absent());
+    }
+    let mut source_dirs = stanza_field(&body, "hs-source-dirs");
+    if source_dirs.is_empty() {
+        source_dirs.push(".".to_string());
+    }
+    Ok(LiquidComponent {
+        source_dirs,
+        modules,
+    })
+}
+
+/// The path of `module` under the source directory `dir` of the Haskell directory `haskell`, repository-relative.
+#[must_use]
+pub fn module_path(haskell: &str, dir: &str, module: &str) -> String {
+    let rel = format!("{}.hs", module.replace('.', "/"));
+    match dir.trim_end_matches('/') {
+        "." | "" => format!("{haskell}/{rel}"),
+        d => format!("{haskell}/{d}/{rel}"),
+    }
+}
+
+/// The compiler `cabal.project` pins (`with-compiler: ghc-9.10.1`).
+///
+/// # Errors
+///
+/// [`LiquidRefusal::CompilerUnpinned`] when no uncommented `with-compiler` line names one.
+pub fn pinned_compiler(project: &str) -> Result<String, LiquidRefusal> {
+    project
+        .lines()
+        .filter(|l| !l.trim_start().starts_with("--"))
+        .find_map(|l| {
+            l.trim()
+                .strip_prefix("with-compiler:")
+                .map(|v| v.trim().to_string())
+        })
+        .filter(|v| !v.is_empty())
+        .ok_or(LiquidRefusal::CompilerUnpinned)
+}
+
+/// The version of `package` in a cabal `plan.json` document.
+///
+/// # Errors
+///
+/// [`LiquidRefusal::PlanVersionAbsent`] when the plan names no version of it.
+pub fn plan_version(plan: &Value, package: &str) -> Result<String, LiquidRefusal> {
+    plan.get("install-plan")
+        .and_then(Value::as_array)
+        .and_then(|units| {
+            units.iter().find_map(|u| {
+                (u.get("pkg-name").and_then(Value::as_str) == Some(package))
+                    .then(|| {
+                        u.get("pkg-version")
+                            .and_then(Value::as_str)
+                            .map(str::to_string)
+                    })
+                    .flatten()
+            })
+        })
+        .ok_or_else(|| LiquidRefusal::PlanVersionAbsent {
+            package: package.to_string(),
+        })
+}
+
+/// The toolchain a check ran under, each version as its program printed it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Toolchain {
+    pub ghc: String,
+    pub liquidhaskell: String,
+    pub liquid_fixpoint: String,
+    pub z3: String,
+}
+
+/// The verdict LiquidHaskell printed for each module the build compiled under the plugin: `SAFE`, `UNSAFE` or
+/// `ERROR`, read from the `[i of n] Compiling M` line and the `LIQUID: <verdict>` line that follows it, after the
+/// terminal colour escapes LiquidHaskell prints (an `ESC[0m` reset opens the next module's line) are removed.
+///
+/// # Errors
+///
+/// [`LiquidRefusal::BuildFailed`] when a verdict pattern does not compile.
+pub fn module_verdicts(output: &str) -> Result<BTreeMap<String, String>, LiquidRefusal> {
+    let bad = |e: regex::Error| LiquidRefusal::BuildFailed {
+        status: "a verdict pattern does not compile".to_string(),
+        tail: e.to_string(),
+    };
+    let compiling = Regex::new(r"^\[\s*\d+ of \d+\] Compiling (\S+)").map_err(bad)?;
+    let verdict = Regex::new(r"LIQUID: (SAFE|UNSAFE|ERROR)").map_err(bad)?;
+    let escape = Regex::new("\x1b\\[[0-9;]*m").map_err(bad)?;
+    let plain = escape.replace_all(output, "");
+    let mut out = BTreeMap::new();
+    let mut current: Option<String> = None;
+    for line in plain.lines() {
+        if let Some(c) = compiling.captures(line) {
+            current = Some(c[1].to_string());
+        } else if let (Some(v), Some(m)) = (verdict.captures(line), current.as_ref()) {
+            out.insert(m.clone(), v[1].to_string());
+        }
+    }
+    Ok(out)
+}
+
+/// One checked file: its repository path, module and SHA-256.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct LiquidEntry {
+    pub file: String,
+    pub module: String,
+    pub sha256: String,
+}
+
+/// The ledger entries of a check: every module of `component` must carry a SAFE verdict in `verdicts`, and `text`
+/// gives the source each digest is taken of (the text the build read).
+///
+/// # Errors
+///
+/// [`LiquidRefusal::ModuleNotSafe`] for the first module without a SAFE verdict.
+pub fn ledger_entries(
+    component: &LiquidComponent,
+    verdicts: &BTreeMap<String, String>,
+    files: &BTreeMap<String, (String, String)>,
+) -> Result<Vec<LiquidEntry>, LiquidRefusal> {
+    let mut out = Vec::new();
+    for module in &component.modules {
+        match verdicts.get(module).map(String::as_str) {
+            Some("SAFE") => {}
+            other => {
+                return Err(LiquidRefusal::ModuleNotSafe {
+                    module: module.clone(),
+                    verdict: other.map_or_else(
+                        || "no verdict in the build output".to_string(),
+                        str::to_string,
+                    ),
+                })
+            }
+        }
+        let (file, text) = files
+            .get(module)
+            .ok_or_else(|| LiquidRefusal::ModuleNotSafe {
+                module: module.clone(),
+                verdict: "its source file is unread".to_string(),
+            })?;
+        out.push(LiquidEntry {
+            file: file.clone(),
+            module: module.clone(),
+            sha256: text_digest(text),
+        });
+    }
+    out.sort();
+    Ok(out)
+}
+
+/// The liquid-ledger document of `entries`, checked under `toolchain` at the wall time `checked_at_wall`.
+#[must_use]
+pub fn ledger_document(
+    entries: &[LiquidEntry],
+    toolchain: &Toolchain,
+    checked_at_wall: &str,
+) -> Value {
+    serde_json::json!({
+        "schema": LIQUID_SCHEMA,
+        "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",
+        "checked_at_wall": checked_at_wall,
+        "toolchain": {
+            "ghc": toolchain.ghc,
+            "liquidhaskell": toolchain.liquidhaskell,
+            "liquid-fixpoint": toolchain.liquid_fixpoint,
+            "z3": toolchain.z3,
+        },
+        "count": entries.len(),
+        "entries": entries.iter().map(|e| serde_json::json!({
+            "file": e.file, "module": e.module, "sha256": e.sha256, "result": "SAFE"
+        })).collect::<Vec<_>>(),
+    })
+}
+
+/// The files on which the committed `ledger` and a fresh check's `entries` disagree: a digest that differs, a file
+/// the fresh check holds and the ledger lacks, or one the ledger holds and the fresh check lacks.
+#[must_use]
+pub fn stale_entries(ledger: &LiquidLedger, entries: &[LiquidEntry]) -> Vec<String> {
+    let fresh: BTreeMap<&str, &str> = entries
+        .iter()
+        .map(|e| (e.file.as_str(), e.sha256.as_str()))
+        .collect();
+    let files: BTreeSet<&str> = fresh
+        .keys()
+        .copied()
+        .chain(ledger.checked.keys().map(String::as_str))
+        .collect();
+    files
+        .into_iter()
+        .filter(|f| fresh.get(f).copied() != ledger.checked.get(*f).map(String::as_str))
+        .map(str::to_string)
+        .collect()
+}

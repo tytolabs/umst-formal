@@ -17,6 +17,15 @@ flag with-ffi
   default:     False
   manual:      True
 
+-- Flag: build the private library liquid-twins, which compiles the Haskell twins that are LiquidHaskell refinement
+-- proofs under the LiquidHaskell plugin; `formal-parity liquid-check` builds it (cabal build -f liquid
+-- lib:liquid-twins) and records the files it checked SAFE in ../liquid_checked.json. Default False, so the plain
+-- build needs no liquidhaskell.
+flag liquid
+  description: Check the refinement-proof twins with LiquidHaskell (requires liquidhaskell and z3)
+  default:     False
+  manual:      True
+
 library
   exposed-modules:
     UMST
@@ -216,4 +225,20 @@ executable umst-ffi-abi-check
     extra-libraries: umst_ffi
     ghc-options:      -Wall -optl-Wl,-rpath,$ORIGIN
   if !flag(with-ffi)
+    buildable: False
+
+-- The Haskell twins that are LiquidHaskell refinement proofs, compiled under the plugin: a module here builds only
+-- when LiquidHaskell checks every refinement signature in it SAFE. The main library compiles the same sources, where
+-- the {-@ … @-} annotations are comments.
+library liquid-twins
+  exposed-modules:
+    UMST.Web
+    UMST.Web.WebMat
+  hs-source-dirs:   .
+  build-depends:
+    base          >= 4.18 && < 5,
+    liquidhaskell >= 0.9.10 && < 0.9.11
+  ghc-options:      -Wall -fplugin=LiquidHaskell
+  default-language: Haskell2010
+  if !flag(liquid)
     buildable: False

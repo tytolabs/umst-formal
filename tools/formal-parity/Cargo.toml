@@ -21,3 +21,4 @@ path = "src/main.rs"
 regex = "1"
 umst-constants = { path = "../../constants-rs" }
 serde_json = "1"
+sha2 = "0.10"
