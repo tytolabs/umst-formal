@@ -2172,7 +2172,6 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     } else {
         None
     };
-    let debt = existing.clone().unwrap_or_default();
     let base_rev = base.clone().unwrap_or_else(|| "HEAD".to_string());
     let base_debt = match git_out(&root, &["show", &format!("{base_rev}:{}", coverage::DEBT_FILE)]) {
         Ok(text) => Some(
@@ -2213,14 +2212,13 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         }
     };
     let reader = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
-    let clean = clean.unwrap_or_default();
     let report = coverage::coverage(&coverage::CoverageInput {
         decls: &decls,
         doc: &doc,
-        debt: &debt,
+        debt: existing.as_ref(),
         base_debt: base_debt.as_ref(),
         diff: diff.as_ref(),
-        require_clean: &clean,
+        require_clean: clean.as_deref(),
         read: &reader,
     })
     .map_err(refuse)?;

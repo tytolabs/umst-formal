@@ -813,12 +813,14 @@ pub struct DiffInput {
 pub struct CoverageInput<'a> {
     pub decls: &'a [LeanDecl],
     pub doc: &'a Value,
-    pub debt: &'a BTreeSet<DebtKey>,
+    /// The repository's debt list; `None` when it has none, so every declaration short of a proving row is refused.
+    pub debt: Option<&'a BTreeSet<DebtKey>>,
     /// The debt list at the base (`--diff BASE`, else HEAD); `None` when the base has none.
     pub base_debt: Option<&'a BTreeSet<DebtKey>>,
     pub diff: Option<&'a DiffInput>,
     /// Paths (files or directories) whose every declaration must be fully twinned with a consumer.
-    pub require_clean: &'a [String],
+    /// `None` when no `--require-clean` path is named.
+    pub require_clean: Option<&'a [String]>,
     /// The text of a repository-relative file, or the reason it cannot be read.
     pub read: &'a dyn Fn(&str) -> Result<String, String>,
 }
@@ -827,7 +829,8 @@ pub struct CoverageInput<'a> {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct CoverageReport {
     pub declarations: usize,
-    pub by_kind: BTreeMap<&'static str, usize>,
+    /// The declarations of each kind, every kind present (a kind with no declaration counts 0).
+    pub by_kind: BTreeMap<DeclKind, usize>,
     pub admitted: usize,
     /// Debt declarations with no row.
     pub debt_no_row: usize,
@@ -846,15 +849,10 @@ impl CoverageReport {
     /// The summary line.
     #[must_use]
     pub fn summary(&self, repo: &str) -> String {
-        let kinds: Vec<String> = DeclKind::ALL
+        let kinds: Vec<String> = self
+            .by_kind
             .iter()
-            .map(|k| {
-                format!(
-                    "{} {}",
-                    k.as_str(),
-                    self.by_kind.get(k.as_str()).copied().unwrap_or_default()
-                )
-            })
+            .map(|(k, n)| format!("{} {n}", k.as_str()))
             .collect();
         format!(
             "lean coverage: {repo}: {} declarations ({}); admitted by a proving four-language row {}; Lean-only debt {} (no row {}, twin not proving {}); paid debt entries {}; refused {}",
@@ -953,15 +951,17 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
     let rows = row_index(input.doc)?;
     let mut report = CoverageReport {
         declarations: input.decls.len(),
+        by_kind: DeclKind::ALL.into_iter().map(|k| (k, 0)).collect(),
         ..CoverageReport::default()
     };
+    let listed_in = |k: &DebtKey| input.debt.is_some_and(|d| d.contains(k));
     let mut standings: BTreeMap<DebtKey, (Standing, Option<&Value>)> = BTreeMap::new();
     for d in input.decls {
-        *report.by_kind.entry(d.kind.as_str()).or_default() += 1;
+        *report.by_kind.entry(d.kind).or_insert(0) += 1;
         let row = rows.get(&(d.file.clone(), d.name.clone())).copied();
         let s = standing(d, row, input.read)?;
         let key = d.key();
-        let listed = input.debt.contains(&key);
+        let listed = listed_in(&key);
         match (&s, listed) {
             (Standing::Admitted { .. }, _) => {
                 report.admitted += 1;
@@ -987,13 +987,14 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
     let current: BTreeSet<DebtKey> = input.decls.iter().map(LeanDecl::key).collect();
     report.debt_paid = input
         .debt
-        .iter()
+        .into_iter()
+        .flatten()
         .filter(|k| !current.contains(k) || report.admitted_keys.contains(k))
         .count();
-    if let Some(base) = input.base_debt {
+    if let (Some(base), Some(debt)) = (input.base_debt, input.debt) {
         report
             .faults
-            .extend(input.debt.difference(base).map(|k| CoverageFault::DebtGrew {
+            .extend(debt.difference(base).map(|k| CoverageFault::DebtGrew {
                 file: k.file.clone(),
                 name: k.name.clone(),
                 kind: k.kind,
@@ -1011,7 +1012,7 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
                 continue;
             }
             let Some((s, row)) = standings.get(&key) else { continue };
-            if matches!(s, Standing::NoRow) && !input.debt.contains(&key) {
+            if matches!(s, Standing::NoRow) && !listed_in(&key) {
                 continue;
             }
             for language in TWIN_LANGUAGES {
@@ -1031,7 +1032,7 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
             }
         }
     }
-    for path in input.require_clean {
+    for path in input.require_clean.into_iter().flatten() {
         let selected: Vec<&LeanDecl> = input.decls.iter().filter(|d| under(&d.file, path)).collect();
         if selected.is_empty() {
             report
