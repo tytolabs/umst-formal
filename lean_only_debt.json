@@ -1,5 +1,5 @@
 {
-  "count": 2021,
+  "count": 2015,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -6312,36 +6312,6 @@
       "name": "turn_work_le"
     },
     {
-      "file": "Lean/PrimeSpectralCategory.lean",
-      "kind": "theorem",
-      "name": "GuidanceF_id_map"
-    },
-    {
-      "file": "Lean/PrimeSpectralCategory.lean",
-      "kind": "theorem",
-      "name": "GuidanceF_map_comp"
-    },
-    {
-      "file": "Lean/PrimeSpectralCategory.lean",
-      "kind": "theorem",
-      "name": "admissible_of_gateCheck_guidance"
-    },
-    {
-      "file": "Lean/PrimeSpectralCategory.lean",
-      "kind": "theorem",
-      "name": "gateCheckSound_guidance"
-    },
-    {
-      "file": "Lean/PrimeSpectralCategory.lean",
-      "kind": "theorem",
-      "name": "gateCheck_guidance_naturality"
-    },
-    {
-      "file": "Lean/PrimeSpectralCategory.lean",
-      "kind": "theorem",
-      "name": "gate_projection_naturality"
-    },
-    {
       "file": "Lean/PrimeSpectralGuidance.lean",
       "kind": "theorem",
       "name": "applyChannelFilter_admissible"
@@ -10107,7 +10077,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "5e552ff3ecea78172b94638ada69fd6c878aa356",
+  "generated_from": "6a5e8aae3f394f8c4a4627b5899d4b1cf680e3ee",
   "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
   "schema": "umst_lean_only_debt_v1"
 }

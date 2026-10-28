@@ -9018,6 +9018,174 @@
     "crate": "umst-urge",
     "item": "exact_alg_coeffs::admit_carrier_exact_alg"
    }
+  },
+  {
+   "id": "prime_spectral_category.guidance_f_id_map",
+   "statement": "the guidance endofunctor maps the identity channel map to the identity on guided states",
+   "lean": {
+    "name": "UMST.PrimeSpectral.GuidanceF_id_map",
+    "file": "Lean/PrimeSpectralCategory.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "GuidanceF_id_map",
+    "file": "Coq/PrimeSpectralCategory.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "GuidanceF-id-map",
+    "file": "Agda/PrimeSpectralCategory.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "guidanceF_id_map",
+    "file": "Haskell/UMST/PrimeSpectralCategory.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-manifold",
+    "item": "physics::prime_spectral_filter::apply"
+   }
+  },
+  {
+   "id": "prime_spectral_category.guidance_f_map_comp",
+   "statement": "the guidance endofunctor maps a composite channel map to the composite of the two guided-state maps",
+   "lean": {
+    "name": "UMST.PrimeSpectral.GuidanceF_map_comp",
+    "file": "Lean/PrimeSpectralCategory.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "GuidanceF_map_comp",
+    "file": "Coq/PrimeSpectralCategory.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "GuidanceF-map-comp",
+    "file": "Agda/PrimeSpectralCategory.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "guidanceF_map_comp",
+    "file": "Haskell/UMST/PrimeSpectralCategory.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-manifold",
+    "item": "physics::prime_spectral_filter::apply"
+   }
+  },
+  {
+   "id": "prime_spectral_category.gate_projection_naturality",
+   "statement": "the gate projection is natural for guidance: filtering the auxiliary channel leaves the thermodynamic state the gate reads unchanged",
+   "lean": {
+    "name": "UMST.PrimeSpectral.gate_projection_naturality",
+    "file": "Lean/PrimeSpectralCategory.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gate_projection_naturality",
+    "file": "Coq/PrimeSpectralCategory.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gate-projection-naturality",
+    "file": "Agda/PrimeSpectralCategory.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gate_projection_naturality",
+    "file": "Haskell/UMST/PrimeSpectralCategory.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-manifold",
+    "item": "physics::prime_spectral_filter::apply"
+   }
+  },
+  {
+   "id": "prime_spectral_category.gate_check_guidance_naturality",
+   "statement": "the gate check of two guided states is unchanged by channel-only guidance",
+   "lean": {
+    "name": "UMST.PrimeSpectral.gateCheck_guidance_naturality",
+    "file": "Lean/PrimeSpectralCategory.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateCheck_guidance_naturality",
+    "file": "Coq/PrimeSpectralCategory.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateCheck-guidance-naturality",
+    "file": "Agda/PrimeSpectralCategory.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateCheck_guidance_naturality",
+    "file": "Haskell/UMST/PrimeSpectralCategory.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-manifold",
+    "item": "physics::prime_spectral_filter::apply"
+   }
+  },
+  {
+   "id": "prime_spectral_category.gate_check_sound_guidance",
+   "statement": "a passing gate check stays passing under channel-only guidance",
+   "lean": {
+    "name": "UMST.PrimeSpectral.gateCheckSound_guidance",
+    "file": "Lean/PrimeSpectralCategory.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "gateCheckSound_guidance",
+    "file": "Coq/PrimeSpectralCategory.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "gateCheckSound-guidance",
+    "file": "Agda/PrimeSpectralCategory.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gateCheckSound_guidance",
+    "file": "Haskell/UMST/PrimeSpectralCategory.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-manifold",
+    "item": "physics::prime_spectral_filter::apply"
+   }
+  },
+  {
+   "id": "prime_spectral_category.admissible_of_gate_check_guidance",
+   "statement": "admissibility obtained from a passing gate check holds after channel-only guidance",
+   "lean": {
+    "name": "UMST.PrimeSpectral.admissible_of_gateCheck_guidance",
+    "file": "Lean/PrimeSpectralCategory.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "admissible_of_gateCheck_guidance",
+    "file": "Coq/PrimeSpectralCategory.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "admissible-of-gateCheck-guidance",
+    "file": "Agda/PrimeSpectralCategory.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admissible_of_gateCheck_guidance",
+    "file": "Haskell/UMST/PrimeSpectralCategory.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-manifold",
+    "item": "physics::prime_spectral_filter::apply"
+   }
   }
  ]
 }

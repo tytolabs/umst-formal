@@ -36,6 +36,7 @@ Excitement.v
 UrgeExactRatFreeEnergy.v
 UrgeCarrierProduct.v
 UrgeExactAlgCoeffs.v
+PrimeSpectralCategory.v
 BacklogRatchet.v
 UrgeAdmitKleisli.v
 UrgeProvenancePreserve.v

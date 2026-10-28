@@ -1,12 +1,18 @@
 {
-  "checked_at_wall": "2026-10-28T16:54:14Z",
-  "count": 6,
+  "checked_at_wall": "2026-10-28T21:16:00Z",
+  "count": 7,
   "entries": [
     {
       "file": "Haskell/UMST/Excitement.hs",
       "module": "UMST.Excitement",
       "result": "SAFE",
       "sha256": "503a2e85ae28cc975ac63a966b0b86da6316534437e0c3e862b52dde5147bc8f"
+    },
+    {
+      "file": "Haskell/UMST/PrimeSpectralCategory.hs",
+      "module": "UMST.PrimeSpectralCategory",
+      "result": "SAFE",
+      "sha256": "76f9c0e5a73c80b4ea67ffdc90cbdc0ed3b0d33a06dc0fcd772d25f23cbc14c4"
     },
     {
       "file": "Haskell/UMST/UrgeCarrierProduct.hs",
