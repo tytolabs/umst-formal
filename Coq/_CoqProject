@@ -39,6 +39,7 @@ UrgeExactAlgCoeffs.v
 PrimeSpectralCategory.v
 UrgeGeometricMemory.v
 UrgeExcitementImport.v
+UrgeFrugalMi.v
 BacklogRatchet.v
 UrgeAdmitKleisli.v
 UrgeProvenancePreserve.v

@@ -9357,6 +9357,314 @@
     "crate": "umst-urge",
     "item": "geometric_memory::refuse_payload_only_identity"
    }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_mi_landauer_proof_refused",
+   "statement": "a Landauer-proof operation is classed as refused",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalMiLandauerProofRefused",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalMiLandauerProofRefused",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalMiLandauerProofRefused",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalMiLandauerProofRefused",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::refuse_landauer_proof"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_mi_observation_ok_when_not_landauer",
+   "statement": "an operation that is no Landauer proof is classed as an observation",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalMiObservationOkWhenNotLandauer",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalMiObservationOkWhenNotLandauer",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalMiObservationOkWhenNotLandauer",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalMiObservationOkWhenNotLandauer",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::observe_frugal_mi_from_coalgebra"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.pairwise_mi_fixture_paired",
+   "statement": "the pairwise mutual information of entropies 4 and 3 with joint entropy 5 is 2 bits",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.pairwiseMiFixturePaired",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "pairwiseMiFixturePaired",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "pairwiseMiFixturePaired",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "pairwiseMiFixturePaired",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::pairwise_mutual_information_bits"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.pairwise_mi_fixture_zero",
+   "statement": "the pairwise mutual information of entropies 2 and 2 with joint entropy 4 is 0 bits",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.pairwiseMiFixtureZero",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "pairwiseMiFixtureZero",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "pairwiseMiFixtureZero",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "pairwiseMiFixtureZero",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::pairwise_mutual_information_bits"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_fixture_paired_observation_ok",
+   "statement": "an observation on the paired fixture carrier with positive mutual information and no deficit is admitted",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalFixturePairedObservationOk",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalFixturePairedObservationOk",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalFixturePairedObservationOk",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalFixturePairedObservationOk",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::observe_frugal_mi_from_coalgebra"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_fixture_mesh_absent_refused",
+   "statement": "an observation on a local-only carrier is refused with meshAbsentWhenPairedRequired",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalFixtureMeshAbsentRefused",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalFixtureMeshAbsentRefused",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalFixtureMeshAbsentRefused",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalFixtureMeshAbsentRefused",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::observe_frugal_mi_from_coalgebra"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_fixture_mi_zero_refused",
+   "statement": "an observation with zero mutual information is refused with mutualInformationZero",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalFixtureMiZeroRefused",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalFixtureMiZeroRefused",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalFixtureMiZeroRefused",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalFixtureMiZeroRefused",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::observe_frugal_mi_from_coalgebra"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_fixture_witness_deficit_refused",
+   "statement": "an observation that observes fewer bits than it requires is refused with the witness deficit",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalFixtureWitnessDeficitRefused",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalFixtureWitnessDeficitRefused",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalFixtureWitnessDeficitRefused",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalFixtureWitnessDeficitRefused",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::observe_frugal_mi_from_coalgebra"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_fixture_coalgebra_requires_paired",
+   "statement": "the deconstructed paired fixture carrier requires the paired observation",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalFixtureCoalgebraRequiresPaired",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalFixtureCoalgebraRequiresPaired",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalFixtureCoalgebraRequiresPaired",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalFixtureCoalgebraRequiresPaired",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::observe_frugal_mi_from_coalgebra"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_mi_positive_refuse_not_silent",
+   "statement": "a Landauer-proof operation is never classed as an observation (the refusal is positive)",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalMiPositiveRefuseNotSilent",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalMiPositiveRefuseNotSilent",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalMiPositiveRefuseNotSilent",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalMiPositiveRefuseNotSilent",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::refuse_landauer_proof"
+   }
+  },
+  {
+   "id": "urge.frugal_mi.frugal_mi_acting_coalgebra_not_landauer_proof",
+   "statement": "the Landauer-proof refusal differs from the Landauer kernel-fork refusal",
+   "lean": {
+    "name": "UMST.Urge.FrugalMi.frugalMiActingCoalgebraNotLandauerProof",
+    "file": "Lean/Urge/FrugalMi.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "frugalMiActingCoalgebraNotLandauerProof",
+    "file": "Coq/UrgeFrugalMi.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "frugalMiActingCoalgebraNotLandauerProof",
+    "file": "Agda/UrgeFrugalMi.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "frugalMiActingCoalgebraNotLandauerProof",
+    "file": "Haskell/UMST/UrgeFrugalMi.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "frugal_mi::refuse_landauer_kernel_fork"
+   }
   }
  ]
 }

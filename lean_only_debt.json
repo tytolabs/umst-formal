@@ -1,5 +1,5 @@
 {
-  "count": 2012,
+  "count": 2001,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -7937,61 +7937,6 @@
       "name": "slowPathRecovery_eq_urgeRecovery"
     },
     {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalFixtureCoalgebraRequiresPaired"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalFixtureMeshAbsentRefused"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalFixtureMiZeroRefused"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalFixturePairedObservationOk"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalFixtureWitnessDeficitRefused"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalMiActingCoalgebraNotLandauerProof"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalMiLandauerProofRefused"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalMiObservationOkWhenNotLandauer"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "frugalMiPositiveRefuseNotSilent"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "pairwiseMiFixturePaired"
-    },
-    {
-      "file": "Lean/Urge/FrugalMi.lean",
-      "kind": "theorem",
-      "name": "pairwiseMiFixtureZero"
-    },
-    {
       "file": "Lean/Urge/GateBeforeSync.lean",
       "kind": "def_prop",
       "name": "admit"
@@ -10062,7 +10007,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "14cdc504289220036280963e0961a323e8577b69",
+  "generated_from": "68055d550d1f46462faa7de6aa231cecd3760319",
   "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
   "schema": "umst_lean_only_debt_v1"
 }
