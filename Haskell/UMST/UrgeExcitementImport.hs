@@ -105,7 +105,7 @@ foldAdmitted f adm src acc (c : cs) _ = pickAdmitted f adm src acc c () `seq` fo
       -> {_:() | allAdm adm p succs} -> {_:() | urgeRecoverySelect f p succs == Selected c} -> { adm p (tgt c) } @-}
 urgeRecovery_admissible :: (s -> Rational) -> (s -> s -> Bool) -> s -> [Cand s] -> Cand s -> () -> () -> ()
 urgeRecovery_admissible _ _ _ [] _ _ _ = ()
-urgeRecovery_admissible f adm p succs@(_ : _) c _ _ = case taggedOf succs of
+urgeRecovery_admissible f adm p succs@(_ : _) _ _ _ = case taggedOf succs of
   [] -> ()
   tagged@(_ : _) -> case foldPick f Nothing tagged of
     Nothing -> ()

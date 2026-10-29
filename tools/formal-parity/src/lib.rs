@@ -2261,7 +2261,9 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         .current_dir(&hdir)
         // Offline: the check never fetches a package or a source repository; a source the cabal store and caches do
         // not hold fails the build, typed as LiquidBuildFailed, and its download waits on the operator.
-        .args(["build", "--offline", "-f", liquid::LIQUID_FLAG])
+        // -Werror, as the committed Haskell lane builds: the twin modules recompile on every check, so a warning in one
+        // fails the check here and never first in the lane.
+        .args(["build", "--offline", "-f", liquid::LIQUID_FLAG, "--ghc-options=-Werror"])
         .arg(format!("lib:{}", liquid::LIQUID_COMPONENT))
         .output()
         .map_err(|e| io(&hdir, format!("cabal: {e}")))?;
