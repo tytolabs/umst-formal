@@ -60,6 +60,7 @@ library
     UMST.UrgeSdfCanonical
     UMST.UrgeOccupancyNotForge
     UMST.UrgeExcitementImport
+    UMST.UrgeBackupRecovery
     UMST.PrimeSpectralCategory
     UMST.BacklogRatchet
     UMST.Chem.SecondLaw
@@ -252,6 +253,7 @@ library liquid-twins
     UMST.UrgeSdfCanonical
     UMST.UrgeOccupancyNotForge
     UMST.UrgeExcitementImport
+    UMST.UrgeBackupRecovery
     UMST.PrimeSpectralCategory
     UMST.Web
     UMST.Web.WebMat

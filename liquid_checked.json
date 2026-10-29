@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-10-29T00:53:43Z",
-  "count": 12,
+  "checked_at_wall": "2026-10-29T04:49:00Z",
+  "count": 13,
   "entries": [
     {
       "file": "Haskell/UMST/Excitement.hs",
@@ -13,6 +13,12 @@
       "module": "UMST.PrimeSpectralCategory",
       "result": "SAFE",
       "sha256": "76f9c0e5a73c80b4ea67ffdc90cbdc0ed3b0d33a06dc0fcd772d25f23cbc14c4"
+    },
+    {
+      "file": "Haskell/UMST/UrgeBackupRecovery.hs",
+      "module": "UMST.UrgeBackupRecovery",
+      "result": "SAFE",
+      "sha256": "d73282ab5f8e8704df635f1b407b3d5f1e14e3856354a384c4c5ade2982a11f9"
     },
     {
       "file": "Haskell/UMST/UrgeCarrierProduct.hs",

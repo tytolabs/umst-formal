@@ -10869,6 +10869,118 @@
     "crate": "umst-urge",
     "item": "excitement_import::urge_select"
    }
+  },
+  {
+   "id": "urge.backup_recovery.backuprecovery_morphism_ok_when_not_rsync",
+   "statement": "a recovery that is no blind copy is classed as a morphism",
+   "lean": {
+    "name": "UMST.Urge.BackupRecovery.backupRecovery_morphism_ok_when_not_rsync",
+    "file": "Lean/Urge/BackupRecovery.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "backupRecovery_morphism_ok_when_not_rsync",
+    "file": "Coq/UrgeBackupRecovery.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "backupRecovery-morphism-ok-when-not-rsync",
+    "file": "Agda/UrgeBackupRecovery.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "backupRecovery_morphism_ok_when_not_rsync",
+    "file": "Haskell/UMST/UrgeBackupRecovery.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "backup_recovery::evaluate_recovery_operation"
+   }
+  },
+  {
+   "id": "urge.backup_recovery.backup_fixture_apply_morphism_ok",
+   "statement": "a merge-safe snapshot with intact provenance recovers to the offline LUKS replica as a morphism keeping its witness",
+   "lean": {
+    "name": "UMST.Urge.BackupRecovery.backupFixture_apply_morphism_ok",
+    "file": "Lean/Urge/BackupRecovery.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "backupFixture_apply_morphism_ok",
+    "file": "Coq/UrgeBackupRecovery.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "backupFixture-apply-morphism-ok",
+    "file": "Agda/UrgeBackupRecovery.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "backupFixture_apply_morphism_ok",
+    "file": "Haskell/UMST/UrgeBackupRecovery.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "backup_recovery::apply_recovery_morphism"
+   }
+  },
+  {
+   "id": "urge.backup_recovery.backup_fixture_witness_preserves_ucrs",
+   "statement": "the recovery witness keeps the snapshot ucrs stamp",
+   "lean": {
+    "name": "UMST.Urge.BackupRecovery.backupFixture_witness_preserves_ucrs",
+    "file": "Lean/Urge/BackupRecovery.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "backupFixture_witness_preserves_ucrs",
+    "file": "Coq/UrgeBackupRecovery.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "backupFixture-witness-preserves-ucrs",
+    "file": "Agda/UrgeBackupRecovery.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "backupFixture_witness_preserves_ucrs",
+    "file": "Haskell/UMST/UrgeBackupRecovery.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "backup_recovery::witness_from_snapshot"
+   }
+  },
+  {
+   "id": "urge.backup_recovery.backup_recovery_positive_refuse_not_silent",
+   "statement": "a blind copy is never classed as a morphism (the refusal is positive)",
+   "lean": {
+    "name": "UMST.Urge.BackupRecovery.backup_recovery_positive_refuse_not_silent",
+    "file": "Lean/Urge/BackupRecovery.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "backup_recovery_positive_refuse_not_silent",
+    "file": "Coq/UrgeBackupRecovery.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "backup-recovery-positive-refuse-not-silent",
+    "file": "Agda/UrgeBackupRecovery.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "backup_recovery_positive_refuse_not_silent",
+    "file": "Haskell/UMST/UrgeBackupRecovery.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "backup_recovery::refuse_rsync_theater"
+   }
   }
  ]
 }
