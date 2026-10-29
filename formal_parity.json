@@ -10981,6 +10981,258 @@
     "crate": "umst-urge",
     "item": "backup_recovery::refuse_rsync_theater"
    }
+  },
+  {
+   "id": "urge.append_only.append_only_commit_move",
+   "statement": "a history transition moves the head to a strictly later commit id",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.appendOnlyCommitMove",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "appendOnlyCommitMove",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "appendOnlyCommitMove",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "appendOnlyCommitMove",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::evaluate_append_only_operation"
+   }
+  },
+  {
+   "id": "urge.append_only.append_only_invariant",
+   "statement": "the append-only invariant of an admitted transition is its strictly later commit id",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.appendOnlyInvariant",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "appendOnlyInvariant",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "appendOnlyInvariant",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "appendOnlyInvariant",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::evaluate_append_only_operation"
+   }
+  },
+  {
+   "id": "urge.append_only.silent_rewrite",
+   "statement": "a silent rewrite moves the head to an earlier or the same commit id",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.silentRewrite",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "silentRewrite",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "silentRewrite",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "silentRewrite",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::evaluate_append_only_operation"
+   }
+  },
+  {
+   "id": "urge.append_only.append_only_admitted_transition",
+   "statement": "an append-only admitted transition is admissible under the second law and strictly extends the commit id",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.appendOnlyAdmittedTransition",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "appendOnlyAdmittedTransition",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "appendOnlyAdmittedTransition",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "appendOnlyAdmittedTransition",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::recorded_history"
+   }
+  },
+  {
+   "id": "urge.append_only.append_only_history_chain",
+   "statement": "every transition of an append-only chain strictly extends its commit id",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.appendOnlyHistoryChain",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "appendOnlyHistoryChain",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "appendOnlyHistoryChain",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "appendOnlyHistoryChain",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::recorded_history"
+   }
+  },
+  {
+   "id": "urge.append_only.recovery_append_only",
+   "statement": "a recovery snapshot strictly extends its prior commit id",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.recoveryAppendOnly",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "recoveryAppendOnly",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "recoveryAppendOnly",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "recoveryAppendOnly",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::append_only_probe"
+   }
+  },
+  {
+   "id": "urge.append_only.silent_rewrite_snapshots",
+   "statement": "a silent rewrite of snapshots moves to an earlier or the same commit id",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.silentRewriteSnapshots",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "silentRewriteSnapshots",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "silentRewriteSnapshots",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "silentRewriteSnapshots",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::append_only_adversarial_probe"
+   }
+  },
+  {
+   "id": "urge.append_only.recovery_append_only_refuses_silent_rewrite",
+   "statement": "a recovery that strictly extends its prior snapshot is no silent rewrite",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.recoveryAppendOnly_refusesSilentRewrite",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "recoveryAppendOnly_refusesSilentRewrite",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "recoveryAppendOnly-refusesSilentRewrite",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "recoveryAppendOnly_refusesSilentRewrite",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::append_only_adversarial_probe"
+   }
+  },
+  {
+   "id": "urge.append_only.self_heal_append_only",
+   "statement": "a self-healing recovery transition is append-only on its snapshots",
+   "lean": {
+    "name": "UMST.Urge.AppendOnly.selfHealAppendOnly",
+    "file": "Lean/Urge/AppendOnly.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "selfHealAppendOnly",
+    "file": "Coq/UrgeAppendOnly.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "selfHealAppendOnly",
+    "file": "Agda/UrgeAppendOnly.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "selfHealAppendOnly",
+    "file": "Haskell/UMST/UrgeAppendOnly.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "crate": "umst-urge",
+    "item": "append_only::append_only_probe"
+   }
   }
  ]
 }

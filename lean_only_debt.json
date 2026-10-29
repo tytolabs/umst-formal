@@ -1,5 +1,5 @@
 {
-  "count": 1954,
+  "count": 1945,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -7107,51 +7107,6 @@
       "name": "evaluateAntichainOperation_witnessAdmit"
     },
     {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "appendOnlyAdmittedTransition"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "appendOnlyCommitMove"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "appendOnlyHistoryChain"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "appendOnlyInvariant"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "recoveryAppendOnly"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "theorem",
-      "name": "recoveryAppendOnly_refusesSilentRewrite"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "selfHealAppendOnly"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "silentRewrite"
-    },
-    {
-      "file": "Lean/Urge/AppendOnly.lean",
-      "kind": "def_prop",
-      "name": "silentRewriteSnapshots"
-    },
-    {
       "file": "Lean/Urge/ClosedLoopWitness.lean",
       "kind": "theorem",
       "name": "allExcludedByCBF_tag"
@@ -9772,7 +9727,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "8d47ad4b7d679d4b5b674da6f769b936fa191bb5",
+  "generated_from": "4027873d3a0e4af055bf2f0b899e5a2a7cdb1349",
   "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
   "schema": "umst_lean_only_debt_v1"
 }
