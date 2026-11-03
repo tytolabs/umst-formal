@@ -11255,7 +11255,7 @@
    "haskell": {
     "name": "meet_idempotent",
     "file": "Haskell/UMST/EvidenceFormMeet.hs",
-    "twin_kind": "Proved"
+    "twin_kind": "Property"
    }
   },
   {
@@ -11279,7 +11279,7 @@
    "haskell": {
     "name": "meet_commutative",
     "file": "Haskell/UMST/EvidenceFormMeet.hs",
-    "twin_kind": "Proved"
+    "twin_kind": "Property"
    }
   },
   {
@@ -11303,7 +11303,7 @@
    "haskell": {
     "name": "meet_associative",
     "file": "Haskell/UMST/EvidenceFormMeet.hs",
-    "twin_kind": "Proved"
+    "twin_kind": "Property"
    }
   }
  ]
