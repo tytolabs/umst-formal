@@ -164,16 +164,34 @@ fn git_ls_files(root: &Path, patterns: &[&str]) -> CensusResult<Vec<String>> {
     Ok(files)
 }
 
-fn read_utf8(root: &Path, rel: &str) -> String {
-    fs::read_to_string(root.join(rel))
-        .unwrap_or_default()
-        .replace('\u{fffd}', "")
+fn read_utf8(root: &Path, rel: &str) -> CensusResult<String> {
+    read_utf8_result(&root.join(rel)).map(|s| s.replace('\u{fffd}', ""))
 }
 
 fn read_utf8_result(path: &Path) -> CensusResult<String> {
     fs::read_to_string(path).map_err(|e| CensusFault::Unreadable {
         path: path.display().to_string(),
         detail: e.to_string(),
+    })
+}
+
+fn regex_capture_end(cap: &regex::Captures, group: usize) -> CensusResult<usize> {
+    cap.get(group)
+        .ok_or(CensusFault::Regex {
+            detail: format!("regex capture group {group} missing"),
+        })
+        .map(|m| m.end())
+}
+
+fn json_u64_field(v: &Value, path: &str) -> CensusResult<u64> {
+    v.as_u64().ok_or(CensusFault::Json {
+        detail: format!("missing or non-u64 JSON at {path}"),
+    })
+}
+
+fn census_count_total(opt: Option<usize>, field: &str) -> CensusResult<usize> {
+    opt.ok_or(CensusFault::Json {
+        detail: format!("missing {field}"),
     })
 }
 
@@ -240,7 +258,7 @@ fn lean_lang_census(files: &[String], root: &Path) -> CensusResult<LangCensus> {
     let mut definitional = 0usize;
     let mut open = 0usize;
     for f in files {
-        let text = lean_oracle_text(&read_utf8(root, f));
+        let text = lean_oracle_text(&read_utf8(root, f)?);
         open += re!(r"\bsorry\b")?.find_iter(&text).count()
             + re!(r"(?m)^\s*axiom\s")?.find_iter(&text).count();
         for m in decl.captures_iter(&text) {
@@ -288,7 +306,7 @@ fn coq_lang_census(files: &[String], root: &Path) -> CensusResult<LangCensus> {
         r"(?s)^((vm_compute|compute|simpl|cbv|unfold\s[\w' ]+)\s*\.\s*)*(reflexivity|trivial|easy|auto|lia|lra|now\s+\w+)\s*\.?$"
     )?;
     for f in files {
-        let text = strip_comments(&read_utf8(root, f), "\u{0000}", ("(*", "*)"));
+        let text = strip_comments(&read_utf8(root, f)?, "\u{0000}", ("(*", "*)"));
         open += re!(r"\bAdmitted\.|\badmit\s*\.")?.find_iter(&text).count()
             + re!(r"^\s*(Axiom|Parameter|Conjecture)\s")?.find_iter(&text).count();
         for m in head.captures_iter(&text) {
@@ -321,7 +339,7 @@ fn agda_lang_census(files: &[String], root: &Path) -> CensusResult<LangCensus> {
     let mut definitional = 0usize;
     let mut open = 0usize;
     for f in files {
-        let text = strip_comments(&read_utf8(root, f), "--", ("{-", "-}"));
+        let text = strip_comments(&read_utf8(root, f)?, "--", ("{-", "-}"));
         open += re!(r"^\s*postulate\b")?.find_iter(&text).count();
         let lines: Vec<&str> = text.lines().collect();
         for (i, ln) in lines.iter().enumerate() {
@@ -376,7 +394,7 @@ fn haskell_list_props(text: &str) -> CensusResult<usize> {
     let mut props = 0usize;
     for cap in head.captures_iter(text) {
         let name = cap.get(1).map_or("", |g| g.as_str());
-        let tail = &text[cap.get(0).map(|g| g.end()).unwrap_or(0)..];
+        let tail = &text[regex_capture_end(&cap, 0)?..];
         let needle = format!("\n{name} =");
         let Some(off) = tail.find(&needle) else {
             continue;
@@ -395,7 +413,7 @@ fn haskell_list_props(text: &str) -> CensusResult<usize> {
 fn haskell_lang_census(files: &[String], root: &Path) -> CensusResult<LangCensus> {
     let mut props = 0usize;
     for f in files {
-        let text = read_utf8(root, f);
+        let text = read_utf8(root, f)?;
         props += re!(r"(?m)^prop_\w+\s*::")?.find_iter(&text).count();
         props += haskell_list_props(&text)?;
     }
@@ -593,7 +611,7 @@ fn iter_defs(text: &str) -> CensusResult<Vec<DefEntry>> {
     for cap in hdr.captures_iter(text) {
         let full = cap.get(1).map_or("", |g| g.as_str());
         let short = full.split('.').next_back().unwrap_or(full).to_string();
-        let h_end = cap.get(0).map(|g| g.end()).unwrap_or(0);
+        let h_end = regex_capture_end(&cap, 0)?;
         let end = boundary.find_at(text, h_end).map_or(text.len(), |m| m.start());
         let chunk = &text[h_end..end];
         let Some(assign) = chunk.find(":=") else {
@@ -739,10 +757,11 @@ fn theatre_in_file(
             }
         }
 
-        if kind.is_none()
-            && binders_n.is_empty()
-            && uses.get(&short).copied().unwrap_or(0) <= 1
-        {
+        let use_count = match uses.get(&short) {
+            Some(&n) => n,
+            None => 0,
+        };
+        if kind.is_none() && binders_n.is_empty() && use_count <= 1 {
             let idents: Vec<String> = re!(r"[A-Za-z_][\w.']*")?
                 .find_iter(&stmt_n)
                 .map(|x| x.as_str().to_string())
@@ -915,7 +934,7 @@ pub fn measure_theatre_census(root: &Path) -> CensusResult<BTreeMap<String, Vec<
         .collect::<Vec<_>>();
     let mut texts = BTreeMap::new();
     for f in &files {
-        let raw = read_utf8(root, f);
+        let raw = read_utf8(root, f)?;
         texts.insert(f.clone(), lean_oracle_text(&raw));
     }
     let alltext = texts.values().cloned().collect::<Vec<_>>().join("\n");
@@ -1222,7 +1241,11 @@ fn tempfile_dir() -> CensusResult<PathBuf> {
     let base = std::env::temp_dir().join(format!(
         "lean-snapshot-repo-name-{}-{}",
         std::process::id(),
-        Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        Utc::now()
+            .timestamp_nanos_opt()
+            .ok_or(CensusFault::Command {
+                detail: "timestamp_nanos_opt unavailable".to_string(),
+            })?
     ));
     fs::create_dir_all(&base).map_err(|e| CensusFault::Command {
         detail: e.to_string(),
@@ -1562,9 +1585,10 @@ pub fn build_formal_gaps_inventory(ds_root: &Path) -> CensusResult<Value> {
     let native = scan_lean_native_decide(&lean_root, &repo_root)?;
     let coq = scan_coq_gaps(&coq_root, &repo_root)?;
     let agda = scan_agda_gaps(&agda_root, &repo_root)?;
-    let coq_axioms = coq["axiom_count"].as_u64().unwrap_or(0) as usize;
-    let coq_parameters = coq["parameter_count"].as_u64().unwrap_or(0) as usize;
-    let agda_blocks = agda["postulate_block_count"].as_u64().unwrap_or(0) as usize;
+    let coq_axioms = json_u64_field(&coq["axiom_count"], "coq.axiom_count")? as usize;
+    let coq_parameters = json_u64_field(&coq["parameter_count"], "coq.parameter_count")? as usize;
+    let agda_blocks =
+        json_u64_field(&agda["postulate_block_count"], "agda.postulate_block_count")? as usize;
     let generated_at = Utc::now()
         .to_rfc3339_opts(SecondsFormat::Secs, true)
         .replace("+00:00", "Z");
@@ -1651,7 +1675,7 @@ pub fn lean_decl_stats_scan(lean_root: &Path) -> CensusResult<(BTreeMap<String, 
     let mut nfiles = 0usize;
     for f in paths {
         nfiles += 1;
-        let text = read_utf8_result(&f).unwrap_or_default();
+        let text = read_utf8_result(&f)?;
         for line in text.lines() {
             let s = line.trim();
             if s.is_empty() || s.starts_with("--") {
@@ -1906,9 +1930,13 @@ pub fn run_lean_declaration_stats(args: &[String], cwd: &Path) -> CommandOutput 
             }
             return CommandOutput::err(1, err);
         }
+        let all_total = match census_count_total(data.all_lean_glob.total, "all_lean_glob.total") {
+            Ok(t) => t,
+            Err(e) => return CommandOutput::err(1, format!("error: {e}\n")),
+        };
         return CommandOutput::ok(format!(
             "OK: snapshot matches ({} all-Lean declarations); repo={:?}; renamed-checkout byte parity\n",
-            data.all_lean_glob.total.unwrap_or(0),
+            all_total,
             data.repo
         ));
     }
@@ -1936,14 +1964,22 @@ pub fn run_lean_declaration_stats(args: &[String], cwd: &Path) -> CommandOutput 
             data.missing_root_files
         ));
     }
+    let roots_total = match census_count_total(data.roots_only.total, "roots_only.total") {
+        Ok(t) => t,
+        Err(e) => return CommandOutput::err(1, format!("error: {e}\n")),
+    };
+    let all_total = match census_count_total(data.all_lean_glob.total, "all_lean_glob.total") {
+        Ok(t) => t,
+        Err(e) => return CommandOutput::err(1, format!("error: {e}\n")),
+    };
     out.push_str(&format!(
         "Roots-only:  {} theorem, {} lemma, total {}\nAll Lean/*:  {} theorem, {} lemma, total {}\nAxioms (^axiom ):\n",
         data.roots_only.theorem,
         data.roots_only.lemma,
-        data.roots_only.total.unwrap_or(0),
+        roots_total,
         data.all_lean_glob.theorem,
         data.all_lean_glob.lemma,
-        data.all_lean_glob.total.unwrap_or(0),
+        all_total,
     ));
     for a in &data.axioms {
         out.push_str(&format!("  {}:{}  {}\n", a.file, a.line, a.name));
@@ -1962,6 +1998,20 @@ pub fn run_lean_declaration_stats(args: &[String], cwd: &Path) -> CommandOutput 
         stdout: out,
         stderr: String::new(),
     }
+}
+
+fn lean_native_decide_sites_count(inv: &Value) -> CensusResult<u64> {
+    let census = inv.get("census").ok_or(CensusFault::Json {
+        detail: "missing census".to_string(),
+    })?;
+    json_u64_field(
+        census
+            .get("lean_native_decide_sites")
+            .ok_or(CensusFault::Json {
+                detail: "missing census.lean_native_decide_sites".to_string(),
+            })?,
+        "census.lean_native_decide_sites",
+    )
 }
 
 /// `formal_gaps` bin entry.
@@ -1990,7 +2040,10 @@ pub fn run_formal_gaps(args: &[String], cwd: &Path) -> CommandOutput {
         return CommandOutput::ok("formal_gaps: check OK\n".to_string());
     }
     if index_of_flag(args, "--stdout").is_some() {
-        let s = serde_json::to_string_pretty(&inv).unwrap_or_default();
+        let s = match serde_json::to_string_pretty(&inv) {
+            Ok(x) => x,
+            Err(e) => return CommandOutput::err(1, format!("{e}\n")),
+        };
         return CommandOutput::ok(format!("{s}\n"));
     }
     if let Some(i) = index_of_flag(args, "--emit") {
@@ -1998,19 +2051,31 @@ pub fn run_formal_gaps(args: &[String], cwd: &Path) -> CommandOutput {
             Some(p) => PathBuf::from(p),
             None => workspace_root_from_double_slit(&ds).join("workspace/ops/analysis/formal/FORMAL_GAPS.json"),
         };
-        let s = serde_json::to_string_pretty(&inv).unwrap_or_default();
+        let s = match serde_json::to_string_pretty(&inv) {
+            Ok(x) => x,
+            Err(e) => return CommandOutput::err(1, format!("{e}\n")),
+        };
         if let Err(e) = write_utf8(&out, &format!("{s}\n")) {
             return CommandOutput::err(1, format!("{e}\n"));
         }
-        let sites = inv["census"]["lean_native_decide_sites"].as_u64().unwrap_or(0);
+        let sites = match lean_native_decide_sites_count(&inv) {
+            Ok(n) => n,
+            Err(e) => return CommandOutput::err(1, format!("{e}\n")),
+        };
         return CommandOutput::ok(format!("wrote {} ({sites} native_decide sites)\n", out.display()));
     }
     let default = workspace_root_from_double_slit(&ds).join("workspace/ops/analysis/formal/FORMAL_GAPS.json");
-    let s = serde_json::to_string_pretty(&inv).unwrap_or_default();
+    let s = match serde_json::to_string_pretty(&inv) {
+        Ok(x) => x,
+        Err(e) => return CommandOutput::err(1, format!("{e}\n")),
+    };
     if let Err(e) = write_utf8(&default, &format!("{s}\n")) {
         return CommandOutput::err(1, format!("{e}\n"));
     }
-    let sites = inv["census"]["lean_native_decide_sites"].as_u64().unwrap_or(0);
+    let sites = match lean_native_decide_sites_count(&inv) {
+        Ok(n) => n,
+        Err(e) => return CommandOutput::err(1, format!("{e}\n")),
+    };
     CommandOutput::ok(format!(
         "wrote {} ({sites} native_decide sites)\n",
         default.display()
