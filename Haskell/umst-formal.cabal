@@ -63,6 +63,7 @@ library
     UMST.UrgeBackupRecovery
     UMST.UrgeAppendOnly
     UMST.PrimeSpectralCategory
+    UMST.OwnershipFlowTyped
     UMST.BacklogRatchet
     UMST.Chem.SecondLaw
     UMST.Chem.ProcessFunctor

@@ -11540,7 +11540,7 @@
   },
   {
    "id": "own.noninterference",
-   "statement": "in a labelled lambda calculus after Abadi, Banerjee, Heintze and Riecke 1999 (naturals, pairs, projections, a zero test, abstraction and application; a function shape carries its argument label and a latent result label, an abstraction is labelled Background, and an application carries the join of the latent label and the function label), a term of ground shape labelled l over a context of ground entries evaluates to equal results under two environments that agree on every variable whose label is <= l; proved through the fundamental lemma of a logical relation over a denotational semantics, by recursion on the labelling derivation (a proof-relevant relation in Lean and Agda), the first-order calculus with refusals kept as the lemma noninterference; the Haskell twin is an executable property over a fuel-bounded closure evaluator, because the relation at function shapes is universally quantified and LiquidHaskell refinements are quantifier-free",
+   "statement": "in a labelled lambda calculus after Abadi, Banerjee, Heintze and Riecke 1999 (naturals, pairs, projections, a zero test, abstraction and application; a function shape carries its argument label and a latent result label, an abstraction is labelled Background, and an application carries the join of the latent label and the function label), a term of ground shape labelled l over a context of ground entries evaluates to equal results under two environments that agree on every variable whose label is <= l; proved through the fundamental lemma of a logical relation over a denotational semantics, by recursion on the labelling derivation (a proof-relevant relation in Lean and Agda), the first-order calculus with refusals kept as the lemma noninterference; the Haskell twin is a type-level proof checked by GHC (UMST.OwnershipFlowTyped: owners as promoted naturals with a decidable equality, the lattice and its closed type family Join, a labelling-derivation GADT over promoted de Bruijn terms, evaluation as the type family Eval with closure application, the logical relation as a GADT with a rank-2 function case; the theorem returns Eval t r1 :~: Eval t r2 for the Agda Lambda calculus over the full lattice, the first environment a heterogeneous list of ground value singletons; GHC does not check the termination of the type family Eval), the fuel-bounded executable property prop_noninterference_lambda kept as a test",
    "lean": {
     "name": "UMST.OwnershipFlow.noninterference_lambda",
     "file": "Lean/OwnershipFlow.lean",
@@ -11557,9 +11557,9 @@
     "twin_kind": "Proved"
    },
    "haskell": {
-    "name": "prop_noninterference_lambda",
-    "file": "Haskell/UMST/OwnershipFlow.hs",
-    "twin_kind": "Property"
+    "name": "noninterference_lambda",
+    "file": "Haskell/UMST/OwnershipFlowTyped.hs",
+    "twin_kind": "Proved"
    },
    "consumer": {
     "absent": {
