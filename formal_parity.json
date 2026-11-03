@@ -11233,6 +11233,78 @@
     "crate": "umst-urge",
     "item": "append_only::append_only_probe"
    }
+  },
+  {
+   "id": "evidence_form.meet_idempotent",
+   "statement": "the meet of evidence forms is idempotent on every one of the seven generated forms",
+   "lean": {
+    "name": "UMST.EvidenceFormMeet.meet_idempotent",
+    "file": "Lean/EvidenceFormMeet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "meet_idempotent",
+    "file": "Coq/EvidenceFormMeet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "meet-idempotent",
+    "file": "Agda/EvidenceFormMeet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "meet_idempotent",
+    "file": "Haskell/UMST/EvidenceFormMeet.hs",
+    "twin_kind": "Proved"
+   }
+  },
+  {
+   "id": "evidence_form.meet_commutative",
+   "statement": "the meet of evidence forms is commutative on every pair of the seven generated forms",
+   "lean": {
+    "name": "UMST.EvidenceFormMeet.meet_commutative",
+    "file": "Lean/EvidenceFormMeet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "meet_commutative",
+    "file": "Coq/EvidenceFormMeet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "meet-commutative",
+    "file": "Agda/EvidenceFormMeet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "meet_commutative",
+    "file": "Haskell/UMST/EvidenceFormMeet.hs",
+    "twin_kind": "Proved"
+   }
+  },
+  {
+   "id": "evidence_form.meet_associative",
+   "statement": "the meet of evidence forms is associative on every triple of the seven generated forms",
+   "lean": {
+    "name": "UMST.EvidenceFormMeet.meet_associative",
+    "file": "Lean/EvidenceFormMeet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "meet_associative",
+    "file": "Coq/EvidenceFormMeet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "meet-associative",
+    "file": "Agda/EvidenceFormMeet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "meet_associative",
+    "file": "Haskell/UMST/EvidenceFormMeet.hs",
+    "twin_kind": "Proved"
+   }
   }
  ]
 }
