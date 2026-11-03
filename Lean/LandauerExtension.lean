@@ -11,7 +11,8 @@
        of individual lower bounds.
     4. Strict positivity of the Landauer bound (re-exported for convenience).
 
-  All proofs use only `physicalSecondLaw` (the inherited axiom) and
+  All proofs take `physicalSecondLaw`, the erase case of the SecondLaw predicate
+  (an abbrev in LandauerLaw.lean, not an axiom), as a hypothesis, with
   Mathlib/Real arithmetic.
 -/
 
