@@ -302,3 +302,209 @@ Proof.
 Qed.
 
 End Calculus.
+
+(* ---------------------------------------------------------------------- *)
+(* Labelled lambda calculus                                               *)
+(*                                                                        *)
+(* Shapes carry labels: ty_arr s1 la s2 lr names the label la its         *)
+(* argument may carry and the latent label lr of its result. Terms are    *)
+(* intrinsically shaped over a context of labelled entries; evaluation is *)
+(* a total denotational semantics; noninterference is the fundamental     *)
+(* lemma of a logical relation, by induction on the labelling derivation. *)
+(* ---------------------------------------------------------------------- *)
+
+Local Open Scope list_scope.
+
+Section Lambda.
+
+Context {C : Type} (C_eq_dec : forall x y : C, {x = y} + {x <> y}).
+
+Notation joinC := (join C_eq_dec).
+Notation leC := (le C_eq_dec).
+
+Inductive Ty : Type :=
+| ty_nat : Ty
+| ty_prod : Ty -> Ty -> Ty
+| ty_arr : Ty -> Own C -> Ty -> Own C -> Ty.
+
+Fixpoint denote (s : Ty) : Type :=
+  match s with
+  | ty_nat => nat
+  | ty_prod a b => (denote a * denote b)%type
+  | ty_arr a _ b _ => denote a -> denote b
+  end.
+
+Definition Entry : Type := (Ty * Own C)%type.
+
+Inductive Var : list Entry -> Entry -> Type :=
+| v_here : forall G e, Var (e :: G) e
+| v_there : forall G e e', Var G e -> Var (e' :: G) e.
+
+Inductive Tm : list Entry -> Ty -> Type :=
+| m_var : forall G s l, Var G (s, l) -> Tm G s
+| m_lit : forall G, nat -> Tm G ty_nat
+| m_add : forall G, Tm G ty_nat -> Tm G ty_nat -> Tm G ty_nat
+| m_pair : forall G s1 s2, Tm G s1 -> Tm G s2 -> Tm G (ty_prod s1 s2)
+| m_fst : forall G s1 s2, Tm G (ty_prod s1 s2) -> Tm G s1
+| m_snd : forall G s1 s2, Tm G (ty_prod s1 s2) -> Tm G s2
+| m_ifz : forall G s, Tm G ty_nat -> Tm G s -> Tm G s -> Tm G s
+| m_lam : forall G s1 la s2 lr, Tm ((s1, la) :: G) s2 -> Tm G (ty_arr s1 la s2 lr)
+| m_app : forall G s1 la s2 lr, Tm G (ty_arr s1 la s2 lr) -> Tm G s1 -> Tm G s2.
+
+Fixpoint Env (G : list Entry) : Type :=
+  match G with
+  | nil => unit
+  | e :: G' => (denote (fst e) * Env G')%type
+  end.
+
+Fixpoint lookup {G e} (x : Var G e) : Env G -> denote (fst e) :=
+  match x in Var G e return Env G -> denote (fst e) with
+  | v_here _ _ => fun r => fst r
+  | v_there _ _ _ x' => fun r => lookup x' (snd r)
+  end.
+
+Definition ifzN {A : Type} (n : nat) (a b : A) : A := match n with 0 => a | S _ => b end.
+
+Fixpoint leval {G s} (t : Tm G s) : Env G -> denote s :=
+  match t in Tm G s return Env G -> denote s with
+  | m_var _ _ _ x => fun r => lookup x r
+  | m_lit _ n => fun _ => n
+  | m_add _ a b => fun r => leval a r + leval b r
+  | m_pair _ _ _ a b => fun r => (leval a r, leval b r)
+  | m_fst _ _ _ a => fun r => fst (leval a r)
+  | m_snd _ _ _ a => fun r => snd (leval a r)
+  | m_ifz _ _ c a b => fun r => ifzN (leval c r) (leval a r) (leval b r)
+  | m_lam _ _ _ _ _ b => fun r => fun v => leval b (v, r)
+  | m_app _ _ _ _ _ f x => fun r => leval f r (leval x r)
+  end.
+
+Inductive Lab : forall G s, Tm G s -> Own C -> Prop :=
+| lb_var : forall G s l (x : Var G (s, l)), Lab G s (m_var G s l x) l
+| lb_lit : forall G n, Lab G ty_nat (m_lit G n) bg
+| lb_add : forall G a b l1 l2, Lab G ty_nat a l1 -> Lab G ty_nat b l2 ->
+    Lab G ty_nat (m_add G a b) (joinC l1 l2)
+| lb_pair : forall G s1 s2 a b l1 l2, Lab G s1 a l1 -> Lab G s2 b l2 ->
+    Lab G (ty_prod s1 s2) (m_pair G s1 s2 a b) (joinC l1 l2)
+| lb_fst : forall G s1 s2 a l, Lab G (ty_prod s1 s2) a l -> Lab G s1 (m_fst G s1 s2 a) l
+| lb_snd : forall G s1 s2 a l, Lab G (ty_prod s1 s2) a l -> Lab G s2 (m_snd G s1 s2 a) l
+| lb_ifz : forall G s c a b l0 l1 l2, Lab G ty_nat c l0 -> Lab G s a l1 -> Lab G s b l2 ->
+    Lab G s (m_ifz G s c a b) (joinC l0 (joinC l1 l2))
+| lb_lam : forall G s1 la s2 lr b, Lab ((s1, la) :: G) s2 b lr ->
+    Lab G (ty_arr s1 la s2 lr) (m_lam G s1 la s2 lr b) bg
+| lb_app : forall G s1 la s2 lr f x lf lx, Lab G (ty_arr s1 la s2 lr) f lf -> Lab G s1 x lx -> leC lx la ->
+    Lab G s2 (m_app G s1 la s2 lr f x) (joinC lr lf)
+| lb_sub : forall G s t l l', Lab G s t l -> leC l l' -> Lab G s t l'.
+
+Fixpoint VRel (o : Own C) (s : Ty) : denote s -> denote s -> Prop :=
+  match s return denote s -> denote s -> Prop with
+  | ty_nat => fun a b => a = b
+  | ty_prod s1 s2 => fun a b => VRel o s1 (fst a) (fst b) /\ VRel o s2 (snd a) (snd b)
+  | ty_arr s1 la s2 lr => fun f g =>
+      forall v w, (leC la o -> VRel o s1 v w) -> leC lr o -> VRel o s2 (f v) (g w)
+  end.
+
+Definition LRel (o : Own C) (s : Ty) (l : Own C) (v w : denote s) : Prop := leC l o -> VRel o s v w.
+
+Fixpoint EnvRel (o : Own C) (G : list Entry) : Env G -> Env G -> Prop :=
+  match G return Env G -> Env G -> Prop with
+  | nil => fun _ _ => True
+  | e :: G' => fun r r' => LRel o (fst e) (snd e) (fst r) (fst r') /\ EnvRel o G' (snd r) (snd r')
+  end.
+
+Lemma lookup_rel : forall o G e (x : Var G e) r1 r2,
+  EnvRel o G r1 r2 -> LRel o (fst e) (snd e) (lookup x r1) (lookup x r2).
+Proof.
+  intros o G e x. induction x as [G e | G e e' x IH]; intros r1 r2 h; simpl in *.
+  - exact (proj1 h).
+  - exact (IH _ _ (proj2 h)).
+Qed.
+
+(* The fundamental lemma of the logical relation. *)
+Theorem fundamental : forall o G s t l, Lab G s t l ->
+  forall r1 r2, EnvRel o G r1 r2 -> LRel o s l (leval t r1) (leval t r2).
+Proof.
+  intros o G s t l h.
+  induction h as
+    [G s l x | G n | G a b l1 l2 ha iha hb ihb | G s1 s2 a b l1 l2 ha iha hb ihb
+    | G s1 s2 a l ha iha | G s1 s2 a l ha iha | G s c a b l0 l1 l2 hc ihc ha iha hb ihb
+    | G s1 la s2 lr b hb ihb | G s1 la s2 lr f x lf lx hf ihf hx ihx hlx | G s t l l' ht iht hll];
+    intros r1 r2 hr hl.
+  - exact (lookup_rel o _ _ x r1 r2 hr hl).
+  - reflexivity.
+  - pose proof (iha r1 r2 hr (le_trans C_eq_dec _ _ _ (le_join_left C_eq_dec l1 l2) hl)) as e1.
+    pose proof (ihb r1 r2 hr (le_trans C_eq_dec _ _ _ (le_join_right C_eq_dec l1 l2) hl)) as e2.
+    simpl in *. rewrite e1, e2. reflexivity.
+  - simpl. split.
+    + exact (iha r1 r2 hr (le_trans C_eq_dec _ _ _ (le_join_left C_eq_dec l1 l2) hl)).
+    + exact (ihb r1 r2 hr (le_trans C_eq_dec _ _ _ (le_join_right C_eq_dec l1 l2) hl)).
+  - destruct (iha r1 r2 hr hl) as [h1 _]. exact h1.
+  - destruct (iha r1 r2 hr hl) as [_ h2]. exact h2.
+  - pose proof (ihc r1 r2 hr (le_trans C_eq_dec _ _ _ (le_join_left C_eq_dec l0 _) hl)) as e0.
+    simpl in e0 |- *. rewrite e0. destruct (leval c r2); simpl.
+    + apply (iha r1 r2 hr). eapply le_trans; [apply le_join_left |].
+      eapply le_trans; [apply le_join_right | exact hl].
+    + apply (ihb r1 r2 hr). eapply le_trans; [apply le_join_right |].
+      eapply le_trans; [apply le_join_right | exact hl].
+  - simpl. intros v w hvw hlr. exact (ihb (v, r1) (w, r2) (conj hvw hr) hlr).
+  - simpl.
+    refine (ihf r1 r2 hr (le_trans C_eq_dec _ _ _ (le_join_right C_eq_dec lr lf) hl)
+              (leval x r1) (leval x r2) _ (le_trans C_eq_dec _ _ _ (le_join_left C_eq_dec lr lf) hl)).
+    intro ha. exact (ihx r1 r2 hr (le_trans C_eq_dec _ _ _ hlx ha)).
+  - exact (iht r1 r2 hr (le_trans C_eq_dec _ _ _ hll hl)).
+Qed.
+
+Inductive Ground : Ty -> Prop :=
+| g_nat : Ground ty_nat
+| g_prod : forall a b, Ground a -> Ground b -> Ground (ty_prod a b).
+
+Lemma ground_vrel : forall o s, Ground s -> forall v w : denote s, VRel o s v w <-> v = w.
+Proof.
+  intros o s g. induction g as [| a b ga iha gb ihb]; intros v w; simpl.
+  - split; intro h; exact h.
+  - destruct v as [v1 v2], w as [w1 w2]; simpl. split.
+    + intros [h1 h2]. apply iha in h1. apply ihb in h2. subst. reflexivity.
+    + intro h. inversion h; subst. split; [apply iha | apply ihb]; reflexivity.
+Qed.
+
+Fixpoint GroundCtx (G : list Entry) : Prop :=
+  match G with nil => True | e :: G' => Ground (fst e) /\ GroundCtx G' end.
+
+Fixpoint LAgree (l : Own C) (G : list Entry) : Env G -> Env G -> Prop :=
+  match G return Env G -> Env G -> Prop with
+  | nil => fun _ _ => True
+  | e :: G' => fun r r' => (leC (snd e) l -> fst r = fst r') /\ LAgree l G' (snd r) (snd r')
+  end.
+
+Lemma envRel_of_agree : forall l G, GroundCtx G -> forall r1 r2, LAgree l G r1 r2 -> EnvRel l G r1 r2.
+Proof.
+  intros l G. induction G as [| e G IH]; intros hg r1 r2 h; simpl in *.
+  - exact I.
+  - destruct hg as [g hg]. destruct h as [h1 h2]. split.
+    + intro hl. apply (proj2 (ground_vrel l (fst e) g _ _)). exact (h1 hl).
+    + exact (IH hg _ _ h2).
+Qed.
+
+(* own.noninterference: a term of ground shape labelled l, over a context of ground entries, evaluates to equal
+   results under two environments that agree on every variable whose label is at most l. *)
+Theorem noninterference_lambda : forall G s t l, Lab G s t l -> Ground s -> GroundCtx G ->
+  forall r1 r2, LAgree l G r1 r2 -> leval t r1 = leval t r2.
+Proof.
+  intros G s t l h hs hG r1 r2 hag.
+  apply (proj1 (ground_vrel l s hs _ _)).
+  exact (fundamental l G s t l h r1 r2 (envRel_of_agree l G hG r1 r2 hag) (le_refl C_eq_dec l)).
+Qed.
+
+Corollary noninterference_lambda_bg : forall G s t, Lab G s t bg -> Ground s -> GroundCtx G ->
+  forall r1 r2, LAgree bg G r1 r2 -> leval t r1 = leval t r2.
+Proof. intros G s t h. exact (noninterference_lambda G s t bg h). Qed.
+
+(* fst (3, \y. h) reads the Foreground variable h inside an unapplied closure and is labelled Background. *)
+Lemma witness_unapplied_closure_bg : forall c,
+  Lab ((ty_nat, fg c) :: nil) ty_nat
+    (m_fst _ _ _ (m_pair _ _ _ (m_lit _ 3)
+       (m_lam _ ty_nat bg ty_nat (fg c) (m_var _ ty_nat (fg c) (v_there _ _ _ (v_here _ _)))))) bg.
+Proof.
+  intro c. eapply lb_sub; [apply lb_fst; apply lb_pair; [apply lb_lit | apply lb_lam; apply lb_var] | reflexivity].
+Qed.
+
+End Lambda.

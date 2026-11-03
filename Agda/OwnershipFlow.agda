@@ -18,7 +18,9 @@ open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Nat using (ℕ; zero; suc; _+_)
 import Data.Nat as Nat
-open import Data.Product using (_×_; _,_)
+open import Data.List using (List; []; _∷_)
+open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Data.Unit using (⊤; tt)
 open import Function using (_$_)
 open import Relation.Binary.Construct.Closure.ReflexiveTransitive using (Star; ε; _◅_)
 open import Relation.Binary.Definitions using (DecidableEquality)
@@ -359,3 +361,164 @@ module Calculus {C : Set} (_≟_ : DecidableEquality C) where
   noninterference-bg : ∀ {Γ t} → HasLabel Γ t bg → ∀ ρ₁ ρ₂ → (∀ x → Γ x ≡ bg → ρ₁ x ≡ ρ₂ x) →
     eval ρ₁ t ≡ eval ρ₂ t
   noninterference-bg h ρ₁ ρ₂ hag = noninterference h ρ₁ ρ₂ (λ x hx → hag x (≤-bg hx))
+
+------------------------------------------------------------------------
+-- Labelled lambda calculus: shapes carry labels (arr s₁ ℓa s₂ ℓr names the argument label ℓa and the latent result
+-- label ℓr); terms are intrinsically shaped over a context of labelled entries; evaluation is a total denotational
+-- semantics; noninterference is the fundamental lemma of a logical relation, by induction on the labelling.
+------------------------------------------------------------------------
+
+module Lambda {C : Set} (_≟_ : DecidableEquality C) where
+  open Lattice _≟_
+
+  data Ty : Set where
+    nat  : Ty
+    prod : Ty → Ty → Ty
+    arr  : Ty → Own C → Ty → Own C → Ty
+
+  ⟦_⟧ : Ty → Set
+  ⟦ nat ⟧          = ℕ
+  ⟦ prod a b ⟧     = ⟦ a ⟧ × ⟦ b ⟧
+  ⟦ arr a _ b _ ⟧  = ⟦ a ⟧ → ⟦ b ⟧
+
+  Entry : Set
+  Entry = Ty × Own C
+
+  data Var : List Entry → Entry → Set where
+    here  : ∀ {Γ e} → Var (e ∷ Γ) e
+    there : ∀ {Γ e e′} → Var Γ e → Var (e′ ∷ Γ) e
+
+  data Tm (Γ : List Entry) : Ty → Set where
+    var  : ∀ {s ℓ} → Var Γ (s , ℓ) → Tm Γ s
+    lit  : ℕ → Tm Γ nat
+    add  : Tm Γ nat → Tm Γ nat → Tm Γ nat
+    pair : ∀ {s₁ s₂} → Tm Γ s₁ → Tm Γ s₂ → Tm Γ (prod s₁ s₂)
+    fst  : ∀ {s₁ s₂} → Tm Γ (prod s₁ s₂) → Tm Γ s₁
+    snd  : ∀ {s₁ s₂} → Tm Γ (prod s₁ s₂) → Tm Γ s₂
+    ifz  : ∀ {s} → Tm Γ nat → Tm Γ s → Tm Γ s → Tm Γ s
+    lam  : ∀ {s₁ ℓa s₂ ℓr} → Tm ((s₁ , ℓa) ∷ Γ) s₂ → Tm Γ (arr s₁ ℓa s₂ ℓr)
+    app  : ∀ {s₁ ℓa s₂ ℓr} → Tm Γ (arr s₁ ℓa s₂ ℓr) → Tm Γ s₁ → Tm Γ s₂
+
+  Env : List Entry → Set
+  Env []      = ⊤
+  Env (e ∷ Γ) = ⟦ proj₁ e ⟧ × Env Γ
+
+  lookup : ∀ {Γ e} → Var Γ e → Env Γ → ⟦ proj₁ e ⟧
+  lookup here      ρ = proj₁ ρ
+  lookup (there x) ρ = lookup x (proj₂ ρ)
+
+  ifzN : ∀ {A : Set} → ℕ → A → A → A
+  ifzN zero    a _ = a
+  ifzN (suc _) _ b = b
+
+  leval : ∀ {Γ s} → Tm Γ s → Env Γ → ⟦ s ⟧
+  leval (var x)     ρ = lookup x ρ
+  leval (lit n)     ρ = n
+  leval (add a b)   ρ = leval a ρ + leval b ρ
+  leval (pair a b)  ρ = leval a ρ , leval b ρ
+  leval (fst a)     ρ = proj₁ (leval a ρ)
+  leval (snd a)     ρ = proj₂ (leval a ρ)
+  leval (ifz c a b) ρ = ifzN (leval c ρ) (leval a ρ) (leval b ρ)
+  leval (lam b)     ρ = λ v → leval b (v , ρ)
+  leval (app f x)   ρ = leval f ρ (leval x ρ)
+
+  data Lab : ∀ {Γ s} → Tm Γ s → Own C → Set where
+    lvar  : ∀ {Γ s ℓ} (x : Var Γ (s , ℓ)) → Lab (var x) ℓ
+    llit  : ∀ {Γ n} → Lab {Γ} (lit n) bg
+    ladd  : ∀ {Γ} {a b : Tm Γ nat} {l₁ l₂} → Lab a l₁ → Lab b l₂ → Lab (add a b) (l₁ ⊔ l₂)
+    lpair : ∀ {Γ s₁ s₂} {a : Tm Γ s₁} {b : Tm Γ s₂} {l₁ l₂} → Lab a l₁ → Lab b l₂ → Lab (pair a b) (l₁ ⊔ l₂)
+    lfst  : ∀ {Γ s₁ s₂} {a : Tm Γ (prod s₁ s₂)} {l} → Lab a l → Lab (fst a) l
+    lsnd  : ∀ {Γ s₁ s₂} {a : Tm Γ (prod s₁ s₂)} {l} → Lab a l → Lab (snd a) l
+    lifz  : ∀ {Γ s} {c : Tm Γ nat} {a b : Tm Γ s} {l₀ l₁ l₂} → Lab c l₀ → Lab a l₁ → Lab b l₂ →
+            Lab (ifz c a b) (l₀ ⊔ (l₁ ⊔ l₂))
+    llam  : ∀ {Γ s₁ ℓa s₂ ℓr} {b : Tm ((s₁ , ℓa) ∷ Γ) s₂} → Lab b ℓr → Lab (lam {ℓr = ℓr} b) bg
+    lapp  : ∀ {Γ s₁ ℓa s₂ ℓr} {f : Tm Γ (arr s₁ ℓa s₂ ℓr)} {x : Tm Γ s₁} {lf lx} →
+            Lab f lf → Lab x lx → lx ≤ ℓa → Lab (app f x) (ℓr ⊔ lf)
+    lsub  : ∀ {Γ s} {t : Tm Γ s} {l l′} → Lab t l → l ≤ l′ → Lab t l′
+
+  VRel : Own C → (s : Ty) → ⟦ s ⟧ → ⟦ s ⟧ → Set
+  VRel o nat               a b = a ≡ b
+  VRel o (prod s₁ s₂)      a b = VRel o s₁ (proj₁ a) (proj₁ b) × VRel o s₂ (proj₂ a) (proj₂ b)
+  VRel o (arr s₁ ℓa s₂ ℓr) f g = ∀ v w → (ℓa ≤ o → VRel o s₁ v w) → ℓr ≤ o → VRel o s₂ (f v) (g w)
+
+  LRel : Own C → (s : Ty) → Own C → ⟦ s ⟧ → ⟦ s ⟧ → Set
+  LRel o s ℓ v w = ℓ ≤ o → VRel o s v w
+
+  EnvRel : Own C → (Γ : List Entry) → Env Γ → Env Γ → Set
+  EnvRel o []      _ _  = ⊤
+  EnvRel o (e ∷ Γ) ρ ρ′ = LRel o (proj₁ e) (proj₂ e) (proj₁ ρ) (proj₁ ρ′) × EnvRel o Γ (proj₂ ρ) (proj₂ ρ′)
+
+  lookup-rel : ∀ {o Γ e} (x : Var Γ e) {ρ₁ ρ₂} → EnvRel o Γ ρ₁ ρ₂ →
+    LRel o (proj₁ e) (proj₂ e) (lookup x ρ₁) (lookup x ρ₂)
+  lookup-rel here      (h , _) = h
+  lookup-rel (there x) (_ , h) = lookup-rel x h
+
+  ifzN-rel : ∀ {o s m n} {a₁ a₂ b₁ b₂ : ⟦ s ⟧} → m ≡ n → VRel o s a₁ a₂ → VRel o s b₁ b₂ →
+    VRel o s (ifzN m a₁ b₁) (ifzN n a₂ b₂)
+  ifzN-rel {m = zero}  refl ra _  = ra
+  ifzN-rel {m = suc _} refl _  rb = rb
+
+  -- The fundamental lemma of the logical relation.
+  fundamental : ∀ o {Γ s} {t : Tm Γ s} {l} → Lab t l → ∀ ρ₁ ρ₂ → EnvRel o Γ ρ₁ ρ₂ →
+    LRel o s l (leval t ρ₁) (leval t ρ₂)
+  fundamental o (lvar x) ρ₁ ρ₂ hρ = lookup-rel x hρ
+  fundamental o llit ρ₁ ρ₂ hρ _ = refl
+  fundamental o (ladd {l₁ = l₁} {l₂ = l₂} ha hb) ρ₁ ρ₂ hρ hl =
+    cong₂ _+_ (fundamental o ha ρ₁ ρ₂ hρ (≤-trans (≤-join-left l₁ l₂) hl))
+              (fundamental o hb ρ₁ ρ₂ hρ (≤-trans (≤-join-right l₁ l₂) hl))
+  fundamental o (lpair {l₁ = l₁} {l₂ = l₂} ha hb) ρ₁ ρ₂ hρ hl =
+    fundamental o ha ρ₁ ρ₂ hρ (≤-trans (≤-join-left l₁ l₂) hl) ,
+    fundamental o hb ρ₁ ρ₂ hρ (≤-trans (≤-join-right l₁ l₂) hl)
+  fundamental o (lfst ha) ρ₁ ρ₂ hρ hl = proj₁ (fundamental o ha ρ₁ ρ₂ hρ hl)
+  fundamental o (lsnd ha) ρ₁ ρ₂ hρ hl = proj₂ (fundamental o ha ρ₁ ρ₂ hρ hl)
+  fundamental o (lifz {l₀ = l₀} {l₁ = l₁} {l₂ = l₂} hc ha hb) ρ₁ ρ₂ hρ hl =
+    ifzN-rel (fundamental o hc ρ₁ ρ₂ hρ (≤-trans (≤-join-left l₀ (l₁ ⊔ l₂)) hl))
+             (fundamental o ha ρ₁ ρ₂ hρ (≤-trans (≤-trans (≤-join-left l₁ l₂) (≤-join-right l₀ (l₁ ⊔ l₂))) hl))
+             (fundamental o hb ρ₁ ρ₂ hρ (≤-trans (≤-trans (≤-join-right l₁ l₂) (≤-join-right l₀ (l₁ ⊔ l₂))) hl))
+  fundamental o (llam hb) ρ₁ ρ₂ hρ _ v w hvw hr = fundamental o hb (v , ρ₁) (w , ρ₂) (hvw , hρ) hr
+  fundamental o (lapp {ℓr = ℓr} {lf = lf} hf hx hlx) ρ₁ ρ₂ hρ hl =
+    fundamental o hf ρ₁ ρ₂ hρ (≤-trans (≤-join-right ℓr lf) hl) _ _
+      (λ ha → fundamental o hx ρ₁ ρ₂ hρ (≤-trans hlx ha)) (≤-trans (≤-join-left ℓr lf) hl)
+  fundamental o (lsub h hll) ρ₁ ρ₂ hρ hl = fundamental o h ρ₁ ρ₂ hρ (≤-trans hll hl)
+
+  data Ground : Ty → Set where
+    gnat  : Ground nat
+    gprod : ∀ {a b} → Ground a → Ground b → Ground (prod a b)
+
+  ground-to-eq : ∀ {o s} → Ground s → ∀ {v w : ⟦ s ⟧} → VRel o s v w → v ≡ w
+  ground-to-eq gnat          h         = h
+  ground-to-eq (gprod ga gb) (h₁ , h₂) = cong₂ _,_ (ground-to-eq ga h₁) (ground-to-eq gb h₂)
+
+  ground-of-eq : ∀ {o s} → Ground s → ∀ {v w : ⟦ s ⟧} → v ≡ w → VRel o s v w
+  ground-of-eq gnat          refl = refl
+  ground-of-eq (gprod ga gb) refl = ground-of-eq ga refl , ground-of-eq gb refl
+
+  GroundCtx : List Entry → Set
+  GroundCtx []      = ⊤
+  GroundCtx (e ∷ Γ) = Ground (proj₁ e) × GroundCtx Γ
+
+  -- Agreement on every variable whose label is at most l.
+  LAgree : Own C → (Γ : List Entry) → Env Γ → Env Γ → Set
+  LAgree l []      _ _  = ⊤
+  LAgree l (e ∷ Γ) ρ ρ′ = (proj₂ e ≤ l → proj₁ ρ ≡ proj₁ ρ′) × LAgree l Γ (proj₂ ρ) (proj₂ ρ′)
+
+  envRel-of-agree : ∀ l {Γ} → GroundCtx Γ → ∀ {ρ₁ ρ₂} → LAgree l Γ ρ₁ ρ₂ → EnvRel l Γ ρ₁ ρ₂
+  envRel-of-agree l {[]}    _        _         = tt
+  envRel-of-agree l {e ∷ Γ} (g , gs) (h , hs) =
+    (λ hl → ground-of-eq g (h hl)) , envRel-of-agree l gs hs
+
+  -- own.noninterference: a term of ground shape labelled l, over a context of ground entries, evaluates to equal
+  -- results under two environments that agree on every variable whose label is at most l.
+  noninterference-lambda : ∀ {Γ s} {t : Tm Γ s} {l} → Lab t l → Ground s → GroundCtx Γ →
+    ∀ ρ₁ ρ₂ → LAgree l Γ ρ₁ ρ₂ → leval t ρ₁ ≡ leval t ρ₂
+  noninterference-lambda {l = l} h hs hΓ ρ₁ ρ₂ hag =
+    ground-to-eq hs (fundamental l h ρ₁ ρ₂ (envRel-of-agree l hΓ hag) (≤-refl l))
+
+  noninterference-lambda-bg : ∀ {Γ s} {t : Tm Γ s} → Lab t bg → Ground s → GroundCtx Γ →
+    ∀ ρ₁ ρ₂ → LAgree bg Γ ρ₁ ρ₂ → leval t ρ₁ ≡ leval t ρ₂
+  noninterference-lambda-bg = noninterference-lambda
+
+  -- fst (3, λy. h) reads the Foreground variable h inside an unapplied closure and is labelled Background.
+  witness-unapplied-closure-bg : ∀ c →
+    Lab {(nat , fg c) ∷ []} (fst (pair (lit 3) (lam {s₁ = nat} {ℓa = bg} {ℓr = fg c} (var (there here))))) bg
+  witness-unapplied-closure-bg c = lsub (lfst (lpair llit (llam (lvar (there here))))) (≤-refl bg)

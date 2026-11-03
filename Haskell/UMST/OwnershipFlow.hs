@@ -356,3 +356,148 @@ noninterference_bg g t r1 r2 _ agree = noninterference g t Bg r1 r2 (bg_unit (la
     {-@ agreeBg :: i:Int -> { _:() | ownJoin (ctxAt g i) Bg == Bg } -> { lookupE r1 i == lookupE r2 i } @-}
     agreeBg :: Int -> () -> ()
     agreeBg i _ = bg_unit (ctxAt g i) &&& agree i ()
+
+------------------------------------------------------------------------------------------------------------------------
+-- Labelled lambda calculus: an executable property twin
+------------------------------------------------------------------------------------------------------------------------
+
+-- The Lean, Coq and Agda twins prove noninterference of the labelled lambda calculus by a logical relation over a
+-- denotational semantics. That relation is universally quantified at function shapes, which a quantifier-free
+-- refinement cannot state, and a value domain holding functions is refused by the LiquidHaskell positivity check.
+-- This twin is therefore a property: a fuel-bounded closure evaluator, the algorithmic labelling, and
+-- prop_noninterference_lambda, which holds when two terminating runs over environments that agree on every variable
+-- whose label is at most l give equal ground results.
+
+-- | Shapes: naturals, products, and functions with an argument label and a latent result label.
+data LTy = LNat | LProd LTy LTy | LArr LTy Own LTy Own
+  deriving (Show)
+
+data LTm
+  = LVar Int
+  | LLit Int
+  | LAdd LTm LTm
+  | LPair LTm LTm
+  | LFst LTm
+  | LSnd LTm
+  | LIfz LTm LTm LTm
+  | LLam LTy Own LTy Own LTm
+  | LApp LTm LTm
+  deriving (Show)
+
+data LVal = LVNat Int | LVPair LVal LVal | LVClo [LVal] LTm
+  deriving (Show)
+
+eqOwn :: Own -> Own -> Bool
+eqOwn Bg Bg = True
+eqOwn (Fg c) (Fg d) = c == d
+eqOwn Conflict Conflict = True
+eqOwn _ _ = False
+
+leOwn :: Own -> Own -> Bool
+leOwn a b = eqOwn (ownJoin a b) b
+
+eqTy :: LTy -> LTy -> Bool
+eqTy LNat LNat = True
+eqTy (LProd a b) (LProd c d) = eqTy a c && eqTy b d
+eqTy (LArr a la b lr) (LArr c lc d ld) = eqTy a c && eqOwn la lc && eqTy b d && eqOwn lr ld
+eqTy _ _ = False
+
+ground :: LTy -> Bool
+ground LNat = True
+ground (LProd a b) = ground a && ground b
+ground (LArr _ _ _ _) = False
+
+-- | The algorithmic labelling: the shape and least label of a term, or Nothing when it is not well labelled.
+labelOfL :: [(LTy, Own)] -> LTm -> Maybe (LTy, Own)
+labelOfL g (LVar i) = lookupCtx g i
+labelOfL _ (LLit _) = Just (LNat, Bg)
+labelOfL g (LAdd a b) = case (labelOfL g a, labelOfL g b) of
+  (Just (LNat, la), Just (LNat, lb)) -> Just (LNat, ownJoin la lb)
+  _ -> Nothing
+labelOfL g (LPair a b) = case (labelOfL g a, labelOfL g b) of
+  (Just (sa, la), Just (sb, lb)) -> Just (LProd sa sb, ownJoin la lb)
+  _ -> Nothing
+labelOfL g (LFst a) = case labelOfL g a of
+  Just (LProd sa _, la) -> Just (sa, la)
+  _ -> Nothing
+labelOfL g (LSnd a) = case labelOfL g a of
+  Just (LProd _ sb, la) -> Just (sb, la)
+  _ -> Nothing
+labelOfL g (LIfz c a b) = case (labelOfL g c, labelOfL g a, labelOfL g b) of
+  (Just (LNat, lc), Just (sa, la), Just (sb, lb)) | eqTy sa sb -> Just (sa, ownJoin lc (ownJoin la lb))
+  _ -> Nothing
+labelOfL g (LLam s1 la s2 lr b) = case labelOfL ((s1, la) : g) b of
+  Just (sb, lb) | eqTy sb s2 && leOwn lb lr -> Just (LArr s1 la s2 lr, Bg)
+  _ -> Nothing
+labelOfL g (LApp f x) = case (labelOfL g f, labelOfL g x) of
+  (Just (LArr s1 la s2 lr, lf), Just (sx, lx)) | eqTy sx s1 && leOwn lx la -> Just (s2, ownJoin lr lf)
+  _ -> Nothing
+
+lookupCtx :: [(LTy, Own)] -> Int -> Maybe (LTy, Own)
+lookupCtx [] _ = Nothing
+lookupCtx (e : es) i = if i == 0 then Just e else lookupCtx es (i - 1)
+
+lookupVal :: [LVal] -> Int -> Maybe LVal
+lookupVal [] _ = Nothing
+lookupVal (v : vs) i = if i == 0 then Just v else lookupVal vs (i - 1)
+
+{-@ measure ltsize @-}
+{-@ ltsize :: LTm -> Nat @-}
+ltsize :: LTm -> Int
+ltsize (LVar _) = 1
+ltsize (LLit _) = 1
+ltsize (LAdd a b) = 1 + ltsize a + ltsize b
+ltsize (LPair a b) = 1 + ltsize a + ltsize b
+ltsize (LFst a) = 1 + ltsize a
+ltsize (LSnd a) = 1 + ltsize a
+ltsize (LIfz c a b) = 1 + ltsize c + ltsize a + ltsize b
+ltsize (LLam _ _ _ _ b) = 1 + ltsize b
+ltsize (LApp f x) = 1 + ltsize f + ltsize x
+
+-- | Call-by-value evaluation with closures; the fuel bounds the applications, and Nothing is a refusal or no fuel.
+{-@ leval :: n:Nat -> [LVal] -> t:LTm -> Maybe LVal / [n, ltsize t] @-}
+leval :: Int -> [LVal] -> LTm -> Maybe LVal
+leval _ r (LVar i) = lookupVal r i
+leval _ _ (LLit k) = Just (LVNat k)
+leval n r (LAdd a b) = case (leval n r a, leval n r b) of
+  (Just (LVNat x), Just (LVNat y)) -> Just (LVNat (x + y))
+  _ -> Nothing
+leval n r (LPair a b) = case (leval n r a, leval n r b) of
+  (Just u, Just v) -> Just (LVPair u v)
+  _ -> Nothing
+leval n r (LFst a) = case leval n r a of
+  Just (LVPair u _) -> Just u
+  _ -> Nothing
+leval n r (LSnd a) = case leval n r a of
+  Just (LVPair _ v) -> Just v
+  _ -> Nothing
+leval n r (LIfz c a b) = case leval n r c of
+  Just (LVNat k) -> if k == 0 then leval n r a else leval n r b
+  _ -> Nothing
+leval _ r (LLam _ _ _ _ b) = Just (LVClo r b)
+leval n r (LApp f x) = case (leval n r f, leval n r x) of
+  (Just (LVClo r' b), Just v) -> if n > 0 then leval (n - 1) (v : r') b else Nothing
+  _ -> Nothing
+
+eqGroundVal :: LVal -> LVal -> Bool
+eqGroundVal (LVNat a) (LVNat b) = a == b
+eqGroundVal (LVPair a b) (LVPair c d) = eqGroundVal a c && eqGroundVal b d
+eqGroundVal _ _ = False
+
+-- | The environments are well shaped for a ground context and agree on every variable whose label is at most l.
+agreeL :: Own -> [(LTy, Own)] -> [LVal] -> [LVal] -> Bool
+agreeL _ [] [] [] = True
+agreeL l ((s, ls) : g) (v : vs) (w : ws) =
+  ground s && (not (leOwn ls l) || eqGroundVal v w) && agreeL l g vs ws
+agreeL _ _ _ _ = False
+
+-- | own.noninterference, executable twin: a ground term labelled at most l gives equal results on two terminating
+-- runs over environments that agree on every variable whose label is at most l.
+prop_noninterference_lambda :: Int -> [(LTy, Own)] -> LTm -> Own -> [LVal] -> [LVal] -> Bool
+prop_noninterference_lambda n g t l r1 r2
+  | n < 0 = True
+  | otherwise = case labelOfL g t of
+      Just (s, lt) | ground s && leOwn lt l && agreeL l g r1 r2 -> case (leval n r1 t, leval n r2 t) of
+        (Just v1, Just v2) -> eqGroundVal v1 v2
+        _ -> True
+      _ -> True

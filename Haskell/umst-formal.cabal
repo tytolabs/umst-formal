@@ -259,6 +259,7 @@ library liquid-twins
     UMST.PrimeSpectralCategory
     UMST.Web
     UMST.Web.WebMat
+    UMST.OwnershipFlow
   hs-source-dirs:   .
   build-depends:
     base          >= 4.18 && < 5,

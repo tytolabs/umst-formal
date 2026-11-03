@@ -1,12 +1,18 @@
 {
-  "checked_at_wall": "2026-10-29T05:06:25Z",
-  "count": 14,
+  "checked_at_wall": "2026-11-03T19:32:45Z",
+  "count": 15,
   "entries": [
     {
       "file": "Haskell/UMST/Excitement.hs",
       "module": "UMST.Excitement",
       "result": "SAFE",
       "sha256": "e3cbc2a59e0336d411da69ebcecc3a5b7c51a17fe12d570f764da12a5e5dc2fc"
+    },
+    {
+      "file": "Haskell/UMST/OwnershipFlow.hs",
+      "module": "UMST.OwnershipFlow",
+      "result": "SAFE",
+      "sha256": "7e69465df3da74f3b78872048ba92746cce49c0c9e19dc0ce69f29c56d509eed"
     },
     {
       "file": "Haskell/UMST/PrimeSpectralCategory.hs",
