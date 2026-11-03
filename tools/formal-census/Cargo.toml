@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "formal-census"
+version = "0.1.0"
+edition = "2021"
+authors = ["Santhosh Shyamsundar", "Santosh Prabhu Shenbagamoorthy"]
+description = "Machine-checked census of umst-formal: per-language content, theatre ratchet, Lean declaration stats, formal gaps inventory."
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "formal_census"
+path = "src/lib.rs"
+
+[[bin]]
+name = "formal_census"
+path = "src/bin/formal_census.rs"
+
+[[bin]]
+name = "theatre_census"
+path = "src/bin/theatre_census.rs"
+
+[[bin]]
+name = "lean_declaration_stats"
+path = "src/bin/lean_declaration_stats.rs"
+
+[[bin]]
+name = "formal_gaps"
+path = "src/bin/formal_gaps.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+formal-parity = { path = "../formal-parity" }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+
+[dev-dependencies]
+serde_json = "1"

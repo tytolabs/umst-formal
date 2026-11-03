@@ -7,6 +7,7 @@ members = [
     "constants-rs",
     "tools/formal-parity",
     "tools/constants-gen",
+    "tools/formal-census",
 ]
 
 # Optimize release profile for verification

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 # SPDX-License-Identifier: MIT
+# Superseded by FORMAL-CENSUS-IN-RUST
 """Machine-checked content of this repository, per language, measured on tracked files.
 
 Byte-identical in umst-formal and umst-formal-double-slit (scripts/check_shared_lean_drift.sh compares them).

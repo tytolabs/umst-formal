@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 # SPDX-License-Identifier: MIT
+# Superseded by FORMAL-CENSUS-IN-RUST
 """Theatre in the Lean tree: proved statements that add nothing to what the file already says.
 
 Four kinds, each decided from the text of one file:
