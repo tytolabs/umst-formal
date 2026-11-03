@@ -15,6 +15,8 @@
 
 module Main where
 
+import Data.Maybe (isJust)
+
 import Test.QuickCheck
 import PropertyRunner (check, finish, newRunner)
 
@@ -538,14 +540,17 @@ prop_urge_kleisli_right_unit = forAllArrow $ \f -> forAll genState $ \s ->
 
 -- Provenance aligned to a move's prior commit, with a random stamp chain and witness.
 genProvenanceAt :: Int -> Gen UP.Provenance
-genProvenanceAt c = UP.Provenance <$> listOf (choose (0, 50)) <*> pure c <*> frequency [(7, pure True), (3, pure False)]
+genProvenanceAt c =
+  UP.Provenance <$> listOf (choose (0, 50)) <*> pure c
+    <*> frequency [(7, pure (Just UP.LandauerWitnessRetained)), (3, pure Nothing)]
 
 -- A candidate post provenance: the one the move produces, the same without its witness, or an arbitrary one.
 genPost :: UA.HistoryTransition -> UP.Provenance -> Gen UP.Provenance
 genPost t prior = frequency
   [ (5, pure (UP.postProvenance t prior))
-  , (2, pure (UP.postProvenance t prior) { UP.landauerWitness = False })
-  , (1, UP.Provenance <$> listOf (choose (0, 50)) <*> choose (0, 50) <*> arbitrary)
+  , (2, pure (UP.postProvenance t prior) { UP.landauerWitness = Nothing })
+  , (1, UP.Provenance <$> listOf (choose (0, 50)) <*> choose (0, 50)
+        <*> frequency [(1, pure Nothing), (1, pure (Just UP.LandauerWitnessRetained))])
   ]
 
 prop_urge_preserves_chain_append :: Property
@@ -556,7 +561,7 @@ prop_urge_preserves_chain_append = forAll genTransition $ \t ->
 prop_urge_preserves_witness_retained :: Property
 prop_urge_preserves_witness_retained = forAll genTransition $ \t ->
   forAll (genProvenanceAt (UA.commitId (UA.priorSnapshot t))) $ \prior -> forAll (genPost t prior) $ \post ->
-    UP.preserves t prior post && UP.landauerWitness prior ==> UP.landauerWitness post
+    UP.preserves t prior post && isJust (UP.landauerWitness prior) ==> isJust (UP.landauerWitness post)
 
 prop_urge_post_provenance_preserves :: Property
 prop_urge_post_provenance_preserves = forAll genTransition $ \t ->

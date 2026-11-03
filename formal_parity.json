@@ -2053,7 +2053,7 @@
   },
   {
    "id": "urge.provenance_preserve.preserves_witness_retained",
-   "statement": "a move that preserves provenance retains a held second-law witness (the Haskell witness slot is a Boolean)",
+   "statement": "a move that preserves provenance retains a held second-law witness (the Haskell witness type is LandauerWitnessRetained)",
    "lean": {
     "name": "preserves_witness_retained",
     "file": "Lean/Urge/ProvenancePreserve.lean",
@@ -2077,7 +2077,7 @@
   },
   {
    "id": "urge.provenance_preserve.postProvenance_preserves",
-   "statement": "an admissible history move from the prior's commit preserves provenance; the one predicate discharges the witness (the Haskell witness slot is a Boolean)",
+   "statement": "an admissible history move from the prior's commit preserves provenance; the one predicate discharges the witness (the Haskell witness type is LandauerWitnessRetained)",
    "lean": {
     "name": "postProvenance_preserves",
     "file": "Lean/Urge/ProvenancePreserve.lean",
