@@ -108,6 +108,26 @@ join_monotone a a' b b' ha hb =
 conflict_not_le_fg :: Int -> ()
 conflict_not_le_fg _ = ()
 
+{-@ le_antisymm :: a:Own -> b:Own -> { _:() | ownJoin a b == b } -> { _:() | ownJoin b a == a } -> { a == b } @-}
+le_antisymm :: Own -> Own -> () -> () -> ()
+le_antisymm a b _ _ = join_commutative a b
+
+{-@ order_chain :: c:Int
+      -> { ownJoin Bg (Fg c) == Fg c && ownJoin (Fg c) Conflict == Conflict && ownJoin Conflict (Fg c) /= Fg c } @-}
+order_chain :: Int -> ()
+order_chain _ = ()
+
+{-@ join_conflict_right :: t:Own -> { ownJoin t Conflict == Conflict } @-}
+join_conflict_right :: Own -> ()
+join_conflict_right Bg = ()
+join_conflict_right (Fg _) = ()
+join_conflict_right Conflict = ()
+
+{-@ own_trust_algebra :: a:Own -> b:Own -> c:Own -> t:Own
+      -> { ownJoin (ownJoin a b) c == ownJoin a (ownJoin b c) && ownJoin t Conflict == Conflict } @-}
+own_trust_algebra :: Own -> Own -> Own -> Own -> ()
+own_trust_algebra a b c t = join_associative a b c &&& join_conflict_right t
+
 ------------------------------------------------------------------------------------------------------------------------
 -- Dependency closure over a finite edge list
 ------------------------------------------------------------------------------------------------------------------------
@@ -174,6 +194,11 @@ witnessOwn = [(1, Fg 7)]
       -> { ownJoin (ownOf witnessOwn y) (ownOf witnessOwn x) == ownOf witnessOwn x } @-}
 witness_edges_monotone :: Int -> Int -> () -> ()
 witness_edges_monotone _ _ _ = ()
+
+{-@ witness_solver_closure_bg :: ns:[Int] -> b:Int -> { _:() | walk witnessEdges 0 ns b }
+      -> { ownOf witnessOwn b == Bg } @-}
+witness_solver_closure_bg :: [Int] -> Int -> () -> ()
+witness_solver_closure_bg ns b w = dep_bg_closure witnessEdges witnessOwn witness_edges_monotone 0 ns b w ()
 
 ------------------------------------------------------------------------------------------------------------------------
 -- Assignment record

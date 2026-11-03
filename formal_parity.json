@@ -11540,7 +11540,7 @@
   },
   {
    "id": "own.noninterference",
-   "statement": "in a labelled lambda calculus after Abadi, Banerjee, Heintze and Riecke 1999 (naturals, pairs, projections, a zero test, abstraction and application; a function shape carries its argument label and a latent result label, an abstraction is labelled Background, and an application carries the join of the latent label and the function label), a term of ground shape labelled l over a context of ground entries evaluates to equal results under two environments that agree on every variable whose label is <= l; proved through the fundamental lemma of a logical relation over a denotational semantics, by induction on the labelling derivation, the first-order calculus with refusals kept as the lemma noninterference; the Haskell twin is an executable property over a fuel-bounded closure evaluator, because the relation at function shapes is universally quantified and LiquidHaskell refinements are quantifier-free",
+   "statement": "in a labelled lambda calculus after Abadi, Banerjee, Heintze and Riecke 1999 (naturals, pairs, projections, a zero test, abstraction and application; a function shape carries its argument label and a latent result label, an abstraction is labelled Background, and an application carries the join of the latent label and the function label), a term of ground shape labelled l over a context of ground entries evaluates to equal results under two environments that agree on every variable whose label is <= l; proved through the fundamental lemma of a logical relation over a denotational semantics, by recursion on the labelling derivation (a proof-relevant relation in Lean and Agda), the first-order calculus with refusals kept as the lemma noninterference; the Haskell twin is an executable property over a fuel-bounded closure evaluator, because the relation at function shapes is universally quantified and LiquidHaskell refinements are quantifier-free",
    "lean": {
     "name": "UMST.OwnershipFlow.noninterference_lambda",
     "file": "Lean/OwnershipFlow.lean",
@@ -11560,6 +11560,383 @@
     "name": "prop_noninterference_lambda",
     "file": "Haskell/UMST/OwnershipFlow.hs",
     "twin_kind": "Property"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.le_trans",
+   "statement": "the ownership order (a <= b iff a join b = b) is transitive",
+   "lean": {
+    "name": "UMST.OwnershipFlow.le_trans",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "le_trans",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "≤-trans",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "le_trans",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.le_antisymm",
+   "statement": "the ownership order is antisymmetric",
+   "lean": {
+    "name": "UMST.OwnershipFlow.le_antisymm",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "le_antisym",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "≤-antisym",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "le_antisymm",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.le_join_left",
+   "statement": "the join of two grades is an upper bound of the left grade",
+   "lean": {
+    "name": "UMST.OwnershipFlow.le_join_left",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "le_join_left",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "≤-join-left",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "le_join_left",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.le_join_right",
+   "statement": "the join of two grades is an upper bound of the right grade",
+   "lean": {
+    "name": "UMST.OwnershipFlow.le_join_right",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "le_join_right",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "≤-join-right",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "le_join_right",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.join_least",
+   "statement": "the join of two grades is below every common upper bound",
+   "lean": {
+    "name": "UMST.OwnershipFlow.join_least",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "join_least",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "join-least",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "join_least",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.order_chain",
+   "statement": "Background <= Fg c <= Conflict for every owner c, and Conflict lies below no atom",
+   "lean": {
+    "name": "UMST.OwnershipFlow.order_chain",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "order_chain",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "order-chain",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "order_chain",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.trust_algebra",
+   "statement": "the ownership join with Conflict as revoked trust satisfies the trust-algebra laws of Crypto.Composability: the join is associative and Conflict absorbs it (the Lean twin reads Crypto.Composability.TrustAlgebra at Own)",
+   "lean": {
+    "name": "UMST.OwnershipFlow.own_trust_algebra",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "own_trust_algebra",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "own-trust-algebra",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "own_trust_algebra",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.dep_no_cross_owner",
+   "statement": "in a dependency relation whose edges do not raise the grade, no atom of another owner lies in the closure of an owner node",
+   "lean": {
+    "name": "UMST.OwnershipFlow.dep_no_cross_owner",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "dep_no_cross_owner",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "dep-no-cross-owner",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "dep_no_cross_owner",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.dep_bg_closure",
+   "statement": "in a dependency relation whose edges do not raise the grade, a Background node reaches Background nodes only",
+   "lean": {
+    "name": "UMST.OwnershipFlow.dep_bg_closure",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "dep_bg_closure",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "dep-bg-closure",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "dep_bg_closure",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.witness_edges_monotone",
+   "statement": "in the witness graph (Background solver 0 and kernel 2, client instance 1 of owner 7 depending on both) every edge does not raise the grade",
+   "lean": {
+    "name": "UMST.OwnershipFlow.witness_edges_monotone",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "witness_edges_monotone",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "witness-edges-monotone",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "witness_edges_monotone",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.witness_solver_closure_bg",
+   "statement": "in the witness graph the Background solver reaches Background nodes only",
+   "lean": {
+    "name": "UMST.OwnershipFlow.witness_solver_closure_bg",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "witness_solver_closure_bg",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "witness-solver-closure-bg",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "witness_solver_closure_bg",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.noninterference_first_order",
+   "statement": "in the first-order labelled calculus (base values, pairs, projections, a zero test and a strict let), a term typed at l evaluates to equal results, refusals included, under two environments that agree on every variable whose label is <= l (the Haskell twin states it for the algorithmic label labelOf)",
+   "lean": {
+    "name": "UMST.OwnershipFlow.noninterference",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "noninterference",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "noninterference",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "noninterference",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.noninterference_first_order_bg",
+   "statement": "in the first-order labelled calculus a Background term depends on Background variables only",
+   "lean": {
+    "name": "UMST.OwnershipFlow.noninterference_bg",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "noninterference_bg",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "noninterference-bg",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "noninterference_bg",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
    },
    "consumer": {
     "absent": {

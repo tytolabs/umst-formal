@@ -123,6 +123,16 @@ Qed.
 Lemma le_bg : forall a, le a bg -> a = bg.
 Proof. intros [| c |] h; unfold le in h; simpl in h; try reflexivity; discriminate. Qed.
 
+(* own.order_chain: bg <= fg c <= conflict, and conflict lies below no atom. *)
+Theorem order_chain : forall c, le bg (fg c) /\ le (fg c) conflict /\ ~ le conflict (fg c).
+Proof. intro c. split; [reflexivity | split; [reflexivity | apply conflict_not_le_fg]]. Qed.
+
+(* own.trust_algebra: the join is associative and conflict absorbs it, the laws of the trust algebra of
+   Lean/Crypto/Composability.lean. *)
+Theorem own_trust_algebra : forall a b c,
+  join (join a b) c = join a (join b c) /\ (forall t, join t conflict = conflict).
+Proof. intros a b c. split; [apply join_associative | intros [| x |]; reflexivity]. Qed.
+
 (* ---------------------------------------------------------------------- *)
 (* Dependency closure                                                     *)
 (* ---------------------------------------------------------------------- *)

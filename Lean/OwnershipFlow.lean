@@ -51,10 +51,8 @@ def join : Own C → Own C → Own C
   | .fg _, .conflict => .conflict
   | .conflict, _ => .conflict
 
-/-- The semilattice order: `a ≤ b` when `a ⊔ b = b`. -/
-def le (a b : Own C) : Prop := join a b = b
-
-instance (a b : Own C) : Decidable (le a b) := inferInstanceAs (Decidable (join a b = b))
+/-- The semilattice order: `le a b` is the equation `join a b = b`. -/
+notation:50 "le " a:max b:max => join a b = b
 
 /-- **own.join_idempotent**: `a ⊔ a = a`. -/
 theorem join_idempotent (a : Own C) : join a a = a := by
@@ -91,50 +89,35 @@ theorem bg_unit (a : Own C) : join .bg a = a ∧ join a .bg = a := by
 theorem cross_owner_join_top {c d : C} (h : c ≠ d) : join (.fg c) (.fg d) = (.conflict : Own C) := by
   simp [join, h]
 
-theorem le_refl (a : Own C) : le a a := join_idempotent a
-
+/-- **own.le_trans**: the order is transitive. -/
 theorem le_trans {a b c : Own C} (hab : le a b) (hbc : le b c) : le a c := by
-  unfold le at *
   calc join a c = join a (join b c) := by rw [hbc]
     _ = join (join a b) c := (join_associative a b c).symm
     _ = c := by rw [hab, hbc]
 
+/-- **own.le_antisymm**: the order is antisymmetric. -/
 theorem le_antisymm {a b : Own C} (hab : le a b) (hba : le b a) : a = b := by
-  unfold le at *
   rw [← hab, join_commutative, hba]
 
+/-- **own.le_join_left**: the join is an upper bound of its left argument. -/
 theorem le_join_left (a b : Own C) : le a (join a b) := by
-  unfold le; rw [← join_associative, join_idempotent]
+  rw [← join_associative, join_idempotent]
 
+/-- **own.le_join_right**: the join is an upper bound of its right argument. -/
 theorem le_join_right (a b : Own C) : le b (join a b) := by
   rw [join_commutative a b]; exact le_join_left b a
 
+/-- **own.join_least**: the join is the least upper bound. -/
 theorem join_least {a b c : Own C} (hac : le a c) (hbc : le b c) : le (join a b) c := by
-  unfold le at *
   rw [join_associative, hbc, hac]
 
 /-- **own.join_monotone**: the join is monotone in both arguments. -/
 theorem join_monotone {a a' b b' : Own C} (ha : le a a') (hb : le b b') : le (join a b) (join a' b') :=
   join_least (le_trans ha (le_join_left a' b')) (le_trans hb (le_join_right a' b'))
 
-/-- The stated order: `bg ≤ fg c ≤ conflict`, and `conflict` lies below no atom. -/
-theorem bg_le (a : Own C) : le .bg a := rfl
-
-theorem fg_le_conflict (c : C) : le (.fg c) (.conflict : Own C) := rfl
-
-theorem conflict_not_le_fg (c : C) : ¬ le (.conflict : Own C) (.fg c) := by
-  simp [le, join]
-
-theorem fg_le_fg_iff {c d : C} : le (.fg c : Own C) (.fg d) ↔ c = d := by
-  by_cases h : c = d
-  · subst h; simp [le, join]
-  · simp [le, join, h]
-
-theorem le_bg_iff {a : Own C} : le a .bg ↔ a = .bg := by
-  cases a <;> simp [le, join]
-
-theorem join_conflict_right (a : Own C) : join a .conflict = .conflict := by
-  cases a <;> rfl
+/-- **own.order_chain**: the stated order `bg ≤ fg c ≤ conflict`, with `conflict` below no atom. -/
+theorem order_chain (c : C) : le .bg (.fg c) ∧ le (.fg c) (.conflict : Own C) ∧ ¬ le (.conflict : Own C) (.fg c) :=
+  ⟨rfl, rfl, by simp [join]⟩
 
 /-- `Own` is a trust algebra of `Crypto.Composability` (the L-S4 trust algebra that egoff's `TrustGate` consumes):
 the join composes, and `conflict` is the revoked trust that absorbs every composition, so a Conflict is a refusal
@@ -146,9 +129,10 @@ def ownTrustAlgebra (C : Type) [DecidableEq C] : Crypto.Composability.Spec where
   revoke := fun _ _ => .conflict
   revoked := fun _ => .conflict
   compose_assoc := join_associative
-  revoke_absorb_left := fun _ T => join_conflict_right T
+  revoke_absorb_left := fun _ T => by cases T <;> rfl
 
-/-- The trust-algebra laws of `Crypto.Composability.TrustAlgebra`, read at the ownership grade. -/
+/-- **own.trust_algebra**: the trust-algebra laws of `Crypto.Composability.TrustAlgebra`, read at the ownership
+grade. -/
 theorem own_trust_algebra (a b c : Own C) :
     join (join a b) c = join a (join b c) ∧ ∀ T : Own C, join T .conflict = .conflict :=
   Crypto.Composability.TrustAlgebra (ownTrustAlgebra C) a b c ()
@@ -165,24 +149,26 @@ theorem dep_monotone (E : N → N → Prop) (own : N → Own C)
     (hE : ∀ a b, E a b → le (own b) (own a)) {a b : N} (h : Relation.ReflTransGen E a b) :
     le (own b) (own a) := by
   induction h with
-  | refl => exact le_refl _
+  | refl => exact join_idempotent _
   | tail _ hbc ih => exact le_trans (hE _ _ hbc) ih
 
-/-- Corollary: no atom of another owner lies in the closure of an owner's node. -/
+/-- **own.dep_no_cross_owner**: no atom of another owner lies in the closure of an owner's node. -/
 theorem dep_no_cross_owner (E : N → N → Prop) (own : N → Own C)
     (hE : ∀ a b, E a b → le (own b) (own a)) {a b : N} {c d : C}
     (ha : own a = .fg c) (hb : own b = .fg d) (hcd : d ≠ c) (h : Relation.ReflTransGen E a b) : False := by
   have hle := dep_monotone E own hE h
   rw [ha, hb] at hle
-  exact hcd (fg_le_fg_iff.mp hle)
+  by_cases e : d = c
+  · exact hcd e
+  · simp [join, e] at hle
 
-/-- Corollary: a Background node reaches Background nodes only. -/
+/-- **own.dep_bg_closure**: a Background node reaches Background nodes only. -/
 theorem dep_bg_closure (E : N → N → Prop) (own : N → Own C)
     (hE : ∀ a b, E a b → le (own b) (own a)) {a b : N}
     (ha : own a = .bg) (h : Relation.ReflTransGen E a b) : own b = .bg := by
   have hle := dep_monotone E own hE h
   rw [ha] at hle
-  exact le_bg_iff.mp hle
+  revert hle; cases own b <;> simp [join]
 
 end Dependency
 
@@ -197,10 +183,12 @@ def witnessOwn : Nat → Own Nat
   | 1 => .fg 7
   | _ => .bg
 
+/-- **own.witness_edges_monotone** -/
 theorem witness_edges_monotone : ∀ a b, WitnessEdge a b → le (witnessOwn b) (witnessOwn a) := by
   intro a b h
   cases h <;> rfl
 
+/-- **own.witness_solver_closure_bg** -/
 theorem witness_solver_closure_bg {b : Nat} (h : Relation.ReflTransGen WitnessEdge 0 b) :
     witnessOwn b = .bg :=
   dep_bg_closure WitnessEdge witnessOwn witness_edges_monotone (a := 0) rfl h
@@ -297,38 +285,34 @@ inductive HasLabel : (Nat → Own C) → Term → Own C → Prop
   | letIn {Γ a b l₁ l₂} : HasLabel Γ a l₁ → HasLabel (extend l₁ Γ) b l₂ → HasLabel Γ (.letIn a b) (join l₁ l₂)
   | sub {Γ t l l'} : HasLabel Γ t l → le l l' → HasLabel Γ t l'
 
-/-- Agreement of two environments on every variable whose label is at most `l`. -/
-def Agree (Γ : Nat → Own C) (l : Own C) (ρ₁ ρ₂ : Nat → Val) : Prop :=
-  ∀ x, le (Γ x) l → ρ₁ x = ρ₂ x
-
-theorem Agree.mono {Γ : Nat → Own C} {l l' : Own C} {ρ₁ ρ₂ : Nat → Val} (h : Agree Γ l' ρ₁ ρ₂) (hl : le l l') :
-    Agree Γ l ρ₁ ρ₂ :=
-  fun x hx => h x (le_trans hx hl)
-
-/-- **own.noninterference**: a term typed at `l` evaluates to equal results under two environments that agree on
-every variable whose label is at most `l`. Proved by induction on the typing derivation. -/
+/-- **own.noninterference_first_order**: a term of the first-order calculus typed at `l` evaluates to equal results,
+refusals included, under two environments that agree on every variable whose label is at most `l`. Proved by
+induction on the typing derivation. -/
 theorem noninterference {Γ : Nat → Own C} {t : Term} {l : Own C} (h : HasLabel Γ t l) :
-    ∀ ρ₁ ρ₂, Agree Γ l ρ₁ ρ₂ → eval ρ₁ t = eval ρ₂ t := by
+    ∀ ρ₁ ρ₂, (∀ x, le (Γ x) l → ρ₁ x = ρ₂ x) → eval ρ₁ t = eval ρ₂ t := by
+  have mono : ∀ {Γ : Nat → Own C} {l l' : Own C} {ρ₁ ρ₂ : Nat → Val}, (∀ x, le (Γ x) l' → ρ₁ x = ρ₂ x) →
+      le l l' → ∀ x, le (Γ x) l → ρ₁ x = ρ₂ x :=
+    fun h hl x hx => h x (le_trans hx hl)
   induction h with
-  | var => intro ρ₁ ρ₂ hag; simp only [eval]; rw [hag _ (le_refl _)]
+  | var => intro ρ₁ ρ₂ hag; simp only [eval]; rw [hag _ (join_idempotent _)]
   | lit => intro _ _ _; rfl
   | add _ _ iha ihb =>
     intro ρ₁ ρ₂ hag; simp only [eval]
-    rw [iha ρ₁ ρ₂ (hag.mono (le_join_left _ _)), ihb ρ₁ ρ₂ (hag.mono (le_join_right _ _))]
+    rw [iha ρ₁ ρ₂ (mono hag (le_join_left _ _)), ihb ρ₁ ρ₂ (mono hag (le_join_right _ _))]
   | pair _ _ iha ihb =>
     intro ρ₁ ρ₂ hag; simp only [eval]
-    rw [iha ρ₁ ρ₂ (hag.mono (le_join_left _ _)), ihb ρ₁ ρ₂ (hag.mono (le_join_right _ _))]
+    rw [iha ρ₁ ρ₂ (mono hag (le_join_left _ _)), ihb ρ₁ ρ₂ (mono hag (le_join_right _ _))]
   | fst _ iha => intro ρ₁ ρ₂ hag; simp only [eval]; rw [iha ρ₁ ρ₂ hag]
   | snd _ iha => intro ρ₁ ρ₂ hag; simp only [eval]; rw [iha ρ₁ ρ₂ hag]
   | ifz _ _ _ ihc iha ihb =>
     intro ρ₁ ρ₂ hag; simp only [eval]
-    rw [ihc ρ₁ ρ₂ (hag.mono (le_join_left _ _)),
-      iha ρ₁ ρ₂ (hag.mono (le_trans (le_join_left _ _) (le_join_right _ _))),
-      ihb ρ₁ ρ₂ (hag.mono (le_trans (le_join_right _ _) (le_join_right _ _)))]
+    rw [ihc ρ₁ ρ₂ (mono hag (le_join_left _ _)),
+      iha ρ₁ ρ₂ (mono hag (le_trans (le_join_left _ _) (le_join_right _ _))),
+      ihb ρ₁ ρ₂ (mono hag (le_trans (le_join_right _ _) (le_join_right _ _)))]
   | @letIn Γ a b l₁ l₂ _ _ iha ihb =>
     intro ρ₁ ρ₂ hag
     simp only [eval]
-    rw [iha ρ₁ ρ₂ (hag.mono (le_join_left _ _))]
+    rw [iha ρ₁ ρ₂ (mono hag (le_join_left _ _))]
     cases eval ρ₂ a with
     | none => rfl
     | some v =>
@@ -337,12 +321,13 @@ theorem noninterference {Γ : Nat → Own C} {t : Term} {l : Own C} (h : HasLabe
       cases x with
       | zero => rfl
       | succ n => exact hag n (le_trans hx (le_join_right _ _))
-  | sub _ hll' ih => intro ρ₁ ρ₂ hag; exact ih ρ₁ ρ₂ (hag.mono hll')
+  | sub _ hll' ih => intro ρ₁ ρ₂ hag; exact ih ρ₁ ρ₂ (mono hag hll')
 
-/-- The headline case `l = bg`: a Background term depends on Background variables only. -/
+/-- **own.noninterference_first_order_bg**: the case `l = bg`: a Background term depends on Background variables
+only. -/
 theorem noninterference_bg {Γ : Nat → Own C} {t : Term} (h : HasLabel Γ t .bg) (ρ₁ ρ₂ : Nat → Val)
     (hag : ∀ x, Γ x = .bg → ρ₁ x = ρ₂ x) : eval ρ₁ t = eval ρ₂ t :=
-  noninterference h ρ₁ ρ₂ (fun x hx => hag x (le_bg_iff.mp hx))
+  noninterference h ρ₁ ρ₂ (fun x hx => hag x (by revert hx; cases Γ x <;> simp [join]))
 
 end Calculus
 
@@ -412,8 +397,9 @@ def Tm.eval : {Γ : List (Ty C × Own C)} → {s : Ty C} → Tm Γ s → Env Γ 
 
 variable [DecidableEq C]
 
-/-- The labelling judgment of the lambda calculus. -/
-inductive Lab : {Γ : List (Ty C × Own C)} → {s : Ty C} → Tm Γ s → Own C → Prop
+/-- The labelling judgment of the lambda calculus; derivations are data, as in the Agda twin, so that the
+proof-relevant logical relation can be built by recursion on them. -/
+inductive Lab : {Γ : List (Ty C × Own C)} → {s : Ty C} → Tm Γ s → Own C → Type
   | var {Γ s ℓ} (x : Var Γ (s, ℓ)) : Lab (.var x) ℓ
   | lit {Γ n} : Lab (Γ := Γ) (.lit n) .bg
   | add {Γ} {a b : Tm Γ .nat} {l₁ l₂} : Lab a l₁ → Lab b l₂ → Lab (.add a b) (join l₁ l₂)
@@ -427,107 +413,84 @@ inductive Lab : {Γ : List (Ty C × Own C)} → {s : Ty C} → Tm Γ s → Own C
       Lab f lf → Lab x lx → le lx ℓa → Lab (.app f x) (join ℓr lf)
   | sub {Γ s} {t : Tm Γ s} {l l'} : Lab t l → le l l' → Lab t l'
 
-/-- The logical relation at observer `o`: equal naturals, related components, and functions that map related
-arguments (at the argument label) to related results (at the latent label). -/
-def VRel (o : Own C) : (s : Ty C) → s.denote → s.denote → Prop
-  | .nat, a, b => a = b
-  | .prod s₁ s₂, a, b => VRel o s₁ a.1 b.1 ∧ VRel o s₂ a.2 b.2
-  | .arr s₁ ℓa s₂ ℓr, f, g => ∀ v w, (le ℓa o → VRel o s₁ v w) → le ℓr o → VRel o s₂ (f v) (g w)
-
-/-- Values related at a label: related when the label is visible to the observer. -/
-def Rel (o : Own C) (s : Ty C) (ℓ : Own C) (v w : s.denote) : Prop := le ℓ o → VRel o s v w
-
-def EnvRel (o : Own C) : (Γ : List (Ty C × Own C)) → Env Γ → Env Γ → Prop
-  | [], _, _ => True
-  | e :: Γ, ρ, ρ' => Rel o e.1 e.2 ρ.1 ρ'.1 ∧ EnvRel o Γ ρ.2 ρ'.2
-
-theorem Var.lookup_rel (o : Own C) : {Γ : List (Ty C × Own C)} → {e : Ty C × Own C} → (x : Var Γ e) →
-    {ρ₁ ρ₂ : Env Γ} → EnvRel o Γ ρ₁ ρ₂ → Rel o e.1 e.2 (x.lookup ρ₁) (x.lookup ρ₂)
-  | _, _, .here, _, _, h => h.1
-  | _, _, .there x, _, _, h => x.lookup_rel o h.2
-
-/-- The fundamental lemma of the logical relation, by induction on the labelling derivation. -/
-theorem Lab.fundamental (o : Own C) {Γ : List (Ty C × Own C)} {s : Ty C} {t : Tm Γ s} {l : Own C}
-    (h : Lab t l) : ∀ ρ₁ ρ₂, EnvRel o Γ ρ₁ ρ₂ → Rel o s l (t.eval ρ₁) (t.eval ρ₂) := by
-  induction h with
-  | var x => intro ρ₁ ρ₂ hρ; exact x.lookup_rel o hρ
-  | lit => intro _ _ _ _; rfl
-  | add _ _ iha ihb =>
-    intro ρ₁ ρ₂ hρ hl
-    have ha := iha ρ₁ ρ₂ hρ (le_trans (le_join_left _ _) hl)
-    have hb := ihb ρ₁ ρ₂ hρ (le_trans (le_join_right _ _) hl)
-    show (_ : Nat) + _ = _ + _
-    exact congrArg₂ (· + ·) ha hb
-  | pair _ _ iha ihb =>
-    intro ρ₁ ρ₂ hρ hl
-    exact ⟨iha ρ₁ ρ₂ hρ (le_trans (le_join_left _ _) hl), ihb ρ₁ ρ₂ hρ (le_trans (le_join_right _ _) hl)⟩
-  | fst _ iha => intro ρ₁ ρ₂ hρ hl; exact (iha ρ₁ ρ₂ hρ hl).1
-  | snd _ iha => intro ρ₁ ρ₂ hρ hl; exact (iha ρ₁ ρ₂ hρ hl).2
-  | @ifz Γ s c a b l₀ l₁ l₂ _ _ _ ihc iha ihb =>
-    intro ρ₁ ρ₂ hρ hl
-    have hc : c.eval ρ₁ = c.eval ρ₂ := ihc ρ₁ ρ₂ hρ (le_trans (le_join_left _ _) hl)
-    show VRel o s (ifzN (c.eval ρ₁) (a.eval ρ₁) (b.eval ρ₁)) (ifzN (c.eval ρ₂) (a.eval ρ₂) (b.eval ρ₂))
-    rw [hc]
-    cases (c.eval ρ₂ : Nat) with
-    | zero => exact iha ρ₁ ρ₂ hρ (le_trans (le_trans (le_join_left l₁ l₂) (le_join_right l₀ _)) hl)
-    | succ _ => exact ihb ρ₁ ρ₂ hρ (le_trans (le_trans (le_join_right l₁ l₂) (le_join_right l₀ _)) hl)
-  | lam _ ihb =>
-    intro ρ₁ ρ₂ hρ _ v w hvw hr
-    exact ihb (v, ρ₁) (w, ρ₂) ⟨hvw, hρ⟩ hr
-  | app _ _ hlx ihf ihx =>
-    intro ρ₁ ρ₂ hρ hl
-    exact ihf ρ₁ ρ₂ hρ (le_trans (le_join_right _ _) hl) _ _
-      (fun ha => ihx ρ₁ ρ₂ hρ (le_trans hlx ha)) (le_trans (le_join_left _ _) hl)
-  | sub _ hll' ih => intro ρ₁ ρ₂ hρ hl; exact ih ρ₁ ρ₂ hρ (le_trans hll' hl)
-
 /-- Ground shapes: naturals and products of ground shapes. -/
-inductive Ground : Ty C → Prop
+inductive Ground : Ty C → Type
   | nat : Ground .nat
   | prod {a b : Ty C} : Ground a → Ground b → Ground (.prod a b)
 
-theorem Ground.vrel_iff (o : Own C) {s : Ty C} (g : Ground s) : ∀ v w : s.denote, VRel o s v w ↔ v = w := by
-  induction g with
-  | nat => intro v w; exact Iff.rfl
-  | prod _ _ iha ihb =>
-    intro v w
-    show VRel o _ v.1 w.1 ∧ VRel o _ v.2 w.2 ↔ v = w
-    rw [iha, ihb]
-    exact ⟨fun ⟨h₁, h₂⟩ => Prod.ext h₁ h₂, fun h => ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩⟩
+/-- A context of ground entries. -/
+inductive GroundCtx : List (Ty C × Own C) → Type
+  | nil : GroundCtx []
+  | cons {e : Ty C × Own C} {Γ : List (Ty C × Own C)} : Ground e.1 → GroundCtx Γ → GroundCtx (e :: Γ)
 
-def GroundCtx : List (Ty C × Own C) → Prop
-  | [] => True
-  | e :: Γ => Ground e.1 ∧ GroundCtx Γ
+/-- Agreement of two environments on every variable whose label is at most `l`. -/
+inductive LAgree (l : Own C) : (Γ : List (Ty C × Own C)) → Env Γ → Env Γ → Type
+  | nil : LAgree l [] () ()
+  | cons {e : Ty C × Own C} {Γ : List (Ty C × Own C)} {v w : e.1.denote} {ρ ρ' : Env Γ} :
+      (le e.2 l → v = w) → LAgree l Γ ρ ρ' → LAgree l (e :: Γ) (v, ρ) (w, ρ')
 
-/-- Agreement on every variable whose label is at most `l`. -/
-def LAgree (l : Own C) : (Γ : List (Ty C × Own C)) → Env Γ → Env Γ → Prop
-  | [], _, _ => True
-  | e :: Γ, ρ, ρ' => (le e.2 l → ρ.1 = ρ'.1) ∧ LAgree l Γ ρ.2 ρ'.2
+/-- The logical relation at observer `o`, proof-relevant as in the Agda twin: equal naturals, related components,
+and functions that map related arguments (at the argument label) to related results (at the latent label). -/
+def VRel (o : Own C) : (s : Ty C) → s.denote → s.denote → Type
+  | .nat, a, b => PLift (a = b)
+  | .prod s₁ s₂, a, b => VRel o s₁ a.1 b.1 × VRel o s₂ a.2 b.2
+  | .arr s₁ ℓa s₂ ℓr, f, g => ∀ v w, (le ℓa o → VRel o s₁ v w) → le ℓr o → VRel o s₂ (f v) (g w)
 
-theorem envRel_of_agree (l : Own C) : {Γ : List (Ty C × Own C)} → GroundCtx Γ → {ρ₁ ρ₂ : Env Γ} →
+def EnvRel (o : Own C) : (Γ : List (Ty C × Own C)) → Env Γ → Env Γ → Type
+  | [], _, _ => PUnit
+  | e :: Γ, ρ, ρ' => (le e.2 o → VRel o e.1 ρ.1 ρ'.1) × EnvRel o Γ ρ.2 ρ'.2
+
+def Var.lookupRel (o : Own C) : {Γ : List (Ty C × Own C)} → {e : Ty C × Own C} → (x : Var Γ e) →
+    {ρ₁ ρ₂ : Env Γ} → EnvRel o Γ ρ₁ ρ₂ → le e.2 o → VRel o e.1 (x.lookup ρ₁) (x.lookup ρ₂)
+  | _, _, .here, _, _, h => h.1
+  | _, _, .there x, _, _, h => x.lookupRel o h.2
+
+/-- The fundamental lemma of the logical relation, by recursion on the labelling derivation. -/
+def Lab.fundamental (o : Own C) : {Γ : List (Ty C × Own C)} → {s : Ty C} → {t : Tm Γ s} → {l : Own C} →
+    Lab t l → (ρ₁ ρ₂ : Env Γ) → EnvRel o Γ ρ₁ ρ₂ → le l o → VRel o s (t.eval ρ₁) (t.eval ρ₂)
+  | _, _, _, _, .var x, _, _, hρ, hl => x.lookupRel o hρ hl
+  | _, _, _, _, .lit, _, _, _, _ => ⟨rfl⟩
+  | _, _, _, _, .add ha hb, ρ₁, ρ₂, hρ, hl =>
+    ⟨congrArg₂ (· + ·) (ha.fundamental o ρ₁ ρ₂ hρ (le_trans (le_join_left _ _) hl)).down
+      (hb.fundamental o ρ₁ ρ₂ hρ (le_trans (le_join_right _ _) hl)).down⟩
+  | _, _, _, _, .pair ha hb, ρ₁, ρ₂, hρ, hl =>
+    (ha.fundamental o ρ₁ ρ₂ hρ (le_trans (le_join_left _ _) hl),
+      hb.fundamental o ρ₁ ρ₂ hρ (le_trans (le_join_right _ _) hl))
+  | _, _, _, _, .fst ha, ρ₁, ρ₂, hρ, hl => (ha.fundamental o ρ₁ ρ₂ hρ hl).1
+  | _, _, _, _, .snd ha, ρ₁, ρ₂, hρ, hl => (ha.fundamental o ρ₁ ρ₂ hρ hl).2
+  | _, s, _, _, .ifz (c := c) (a := a) (b := b) (l₀ := l₀) (l₁ := l₁) (l₂ := l₂) hc ha hb, ρ₁, ρ₂, hρ, hl => by
+    have e : c.eval ρ₁ = c.eval ρ₂ := (hc.fundamental o ρ₁ ρ₂ hρ (le_trans (le_join_left _ _) hl)).down
+    show VRel o s (ifzN (c.eval ρ₁) (a.eval ρ₁) (b.eval ρ₁)) (ifzN (c.eval ρ₂) (a.eval ρ₂) (b.eval ρ₂))
+    rw [e]
+    cases (c.eval ρ₂ : Nat) with
+    | zero => exact ha.fundamental o ρ₁ ρ₂ hρ (le_trans (le_trans (le_join_left l₁ l₂) (le_join_right l₀ _)) hl)
+    | succ _ => exact hb.fundamental o ρ₁ ρ₂ hρ (le_trans (le_trans (le_join_right l₁ l₂) (le_join_right l₀ _)) hl)
+  | _, _, _, _, .lam hb, ρ₁, ρ₂, hρ, _ => fun v w hvw hr => hb.fundamental o (v, ρ₁) (w, ρ₂) (hvw, hρ) hr
+  | _, _, _, _, .app hf hx hlx, ρ₁, ρ₂, hρ, hl =>
+    hf.fundamental o ρ₁ ρ₂ hρ (le_trans (le_join_right _ _) hl) _ _
+      (fun ha => hx.fundamental o ρ₁ ρ₂ hρ (le_trans hlx ha)) (le_trans (le_join_left _ _) hl)
+  | _, _, _, _, .sub h hll', ρ₁, ρ₂, hρ, hl => h.fundamental o ρ₁ ρ₂ hρ (le_trans hll' hl)
+
+def Ground.ofEq (o : Own C) : {s : Ty C} → Ground s → (v w : s.denote) → v = w → VRel o s v w
+  | _, .nat, _, _, e => ⟨e⟩
+  | _, .prod ga gb, v, w, e => (ga.ofEq o v.1 w.1 (congrArg Prod.fst e), gb.ofEq o v.2 w.2 (congrArg Prod.snd e))
+
+def LAgree.envRel (l : Own C) : {Γ : List (Ty C × Own C)} → GroundCtx Γ → {ρ₁ ρ₂ : Env Γ} →
     LAgree l Γ ρ₁ ρ₂ → EnvRel l Γ ρ₁ ρ₂
-  | [], _, _, _, _ => trivial
-  | _ :: _, ⟨hg, hΓ⟩, _, _, ⟨h, hrest⟩ =>
-    ⟨fun hl => ((hg.vrel_iff l _ _).mpr (h hl)), envRel_of_agree l hΓ hrest⟩
+  | _, .nil, _, _, .nil => PUnit.unit
+  | _, .cons g gs, _, _, .cons h hs => (fun hl => g.ofEq l _ _ (h hl), hs.envRel l gs)
 
 /-- **own.noninterference**: in the labelled lambda calculus, a term of ground shape labelled `l`, over a context of
 ground entries, evaluates to equal results under two environments that agree on every variable whose label is at
-most `l`. Functions occur inside the term; the proof is the fundamental lemma of the logical relation. -/
+most `l`. Functions occur inside the term; the proof is the fundamental lemma of the logical relation `VRel`. -/
 theorem noninterference_lambda {Γ : List (Ty C × Own C)} {s : Ty C} {t : Tm Γ s} {l : Own C} (h : Lab t l)
     (hs : Ground s) (hΓ : GroundCtx Γ) (ρ₁ ρ₂ : Env Γ) (hag : LAgree l Γ ρ₁ ρ₂) : t.eval ρ₁ = t.eval ρ₂ :=
-  (hs.vrel_iff l _ _).mp (h.fundamental l ρ₁ ρ₂ (envRel_of_agree l hΓ hag) (le_refl l))
-
-/-- The case `l = bg`: a Background term of ground shape depends on Background variables only. -/
-theorem noninterference_lambda_bg {Γ : List (Ty C × Own C)} {s : Ty C} {t : Tm Γ s} (h : Lab t .bg)
-    (hs : Ground s) (hΓ : GroundCtx Γ) (ρ₁ ρ₂ : Env Γ) (hag : LAgree .bg Γ ρ₁ ρ₂) : t.eval ρ₁ = t.eval ρ₂ :=
-  noninterference_lambda h hs hΓ ρ₁ ρ₂ hag
-
-/-- A witness that the relation, and not the free variables, carries the result: `fst (3, λy. h)` reads the
-Foreground variable `h` inside an unapplied closure, and is labelled Background. -/
-theorem witness_unapplied_closure_bg (c : C) :
-    Lab (Tm.fst (Tm.pair (Tm.lit 3)
-      (Tm.lam (s₁ := .nat) (ℓa := .bg) (ℓr := .fg c) (Tm.var (Var.there Var.here)))) :
-        Tm [((.nat : Ty C), Own.fg c)] .nat) .bg :=
-  Lab.sub (Lab.fst (Lab.sub (Lab.pair Lab.lit (Lab.lam (Lab.var _))) (le_refl _))) (le_refl _)
+  toEq l hs _ _ (h.fundamental l ρ₁ ρ₂ (hag.envRel l hΓ) (join_idempotent l))
+where
+  /-- At a ground shape, related values are equal. -/
+  toEq (o : Own C) : {s : Ty C} → Ground s → (v w : s.denote) → VRel o s v w → v = w
+    | _, .nat, _, _, r => r.down
+    | _, .prod ga gb, v, w, r => Prod.ext (toEq o ga v.1 w.1 r.1) (toEq o gb v.2 w.2 r.2)
 
 end Lambda
 

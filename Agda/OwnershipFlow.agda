@@ -178,6 +178,19 @@ module Lattice {C : Set} (_≟_ : DecidableEquality C) where
   ≤-bg {fg _} (le ())
   ≤-bg {conflict} (le ())
 
+  -- own.order_chain: bg ≤ fg c ≤ conflict, and conflict lies below no atom.
+  order-chain : ∀ c → (bg ≤ fg c) × (fg c ≤ conflict) × ¬ (conflict ≤ fg c)
+  order-chain c = le refl , le refl , conflict-≰-fg c
+
+  join-conflict-right : ∀ t → t ⊔ conflict ≡ conflict
+  join-conflict-right bg       = refl
+  join-conflict-right (fg _)   = refl
+  join-conflict-right conflict = refl
+
+  -- own.trust_algebra: the join is associative and conflict absorbs it.
+  own-trust-algebra : ∀ a b c → ((a ⊔ b) ⊔ c ≡ a ⊔ (b ⊔ c)) × (∀ t → t ⊔ conflict ≡ conflict)
+  own-trust-algebra a b c = join-associative a b c , join-conflict-right
+
   ----------------------------------------------------------------------
   -- Dependency closure
   ----------------------------------------------------------------------
