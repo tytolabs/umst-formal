@@ -11540,7 +11540,7 @@
   },
   {
    "id": "own.noninterference",
-   "statement": "in a labelled lambda calculus after Abadi, Banerjee, Heintze and Riecke 1999 (naturals, pairs, projections, a zero test, abstraction and application; a function shape carries its argument label and a latent result label, an abstraction is labelled Background, and an application carries the join of the latent label and the function label), a term of ground shape labelled l over a context of ground entries evaluates to equal results under two environments that agree on every variable whose label is <= l; proved through the fundamental lemma of a logical relation over a denotational semantics, by recursion on the labelling derivation (a proof-relevant relation in Lean and Agda), the first-order calculus with refusals kept as the lemma noninterference; the Haskell twin is a type-level proof checked by GHC (UMST.OwnershipFlowTyped: owners as promoted naturals with a decidable equality, the lattice and its closed type family Join, a labelling-derivation GADT over promoted de Bruijn terms, evaluation as the type family Eval with closure application, the logical relation as a GADT with a rank-2 function case; the theorem returns Eval t r1 :~: Eval t r2 for the Agda Lambda calculus over the full lattice, the first environment a heterogeneous list of ground value singletons; GHC does not check the termination of the type family Eval), the fuel-bounded executable property prop_noninterference_lambda kept as a test",
+   "statement": "in the labelled lambda calculus after Abadi, Banerjee, Heintze and Riecke 1999 that Lean, Coq, Agda and Haskell state with the same syntax and rules (variables, nat literals, add, pairs, the two projections, ifz, a strict let whose label joins the bound term's label with the body's, abstraction with an argument label and a latent label labelled Background, application labelled the join of the latent label and the function's label and admitted when the argument's label is at most the argument label, and subsumption), a term of ground shape labelled l over a context of ground entries evaluates to equal results under two environments that agree on every variable whose label is <= l; Lean, Coq and Agda give intrinsically shaped terms a total denotational semantics and prove the fundamental lemma of a logical relation by recursion on the labelling derivation (proof-relevant in Lean and Agda); Haskell (UMST.OwnershipFlowTyped) states the same rules over promoted de Bruijn terms with a shape-indexed derivation and a call-by-value big-step relation Ev, proves the theorem as Ev r1 t v1 -> Ev r2 t v2 -> v1 :~: v2, proves that Ev is total on labelled terms (evaluate, a Tait-style reducibility relation) and deterministic (evDet), and uses no type family; the first-order calculus with refusals is the lemma own.noninterference_first_order and the fuel-bounded executable property prop_noninterference_lambda (with let) is kept as a test. Typed absences: the bridge from the calculus to the Rust runtime is absent until OWN-LATTICE-IN-MODEL-CORE (the lattice in umst-model-core) and OWN-DEPS-CHECK-IN-ADK (the own-deps check over cargo metadata); timing and resource channels are out of scope, the calculus being total and its observation the result value only",
    "lean": {
     "name": "UMST.OwnershipFlow.noninterference_lambda",
     "file": "Lean/OwnershipFlow.lean",
@@ -11559,7 +11559,8 @@
    "haskell": {
     "name": "noninterference_lambda",
     "file": "Haskell/UMST/OwnershipFlowTyped.hs",
-    "twin_kind": "Proved"
+    "twin_kind": "Proved",
+    "unchecked": "GHC checks the types, the exhaustiveness of every match (-Wall -Werror -Wincomplete-patterns -Wincomplete-uni-patterns) and, with no type family and UndecidableInstances off, no type-level reduction is assumed to terminate; GHC does not check the termination of value-level recursion: fundamental, lookupRel, plusFun, evDet, lookupDet, evaluate, lookupRed, plusTotal, neqIrrefl and decN recur structurally on their first GADT argument, the same definitions Agda/OwnershipFlow.agda checks under --safe (Lambda.fundamental, Lambda.leval)"
    },
    "consumer": {
     "absent": {
@@ -11935,6 +11936,181 @@
    },
    "haskell": {
     "name": "noninterference_bg",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.curry_to_background",
+   "statement": "in the calculus of own.noninterference, if the context extended by a parameter p at Fg c labels t at l, the context labels the abstraction over p at Background with argument label Fg c and latent label l, and applying it to any term labelled at most Fg c is labelled l and evaluates to t at the value of the argument (Lean, Coq and Agda by definitional equality of the denotation; Haskell by determinism of Ev): the curry isomorphism Hom(P x X, A) ~ Hom(X, A^P) as a typing theorem, the soundness of the upstream factorisation x = x'(p); the abstraction rule asks nothing of the context, so the theorem holds for every context and in particular for one whose every variable is Background",
+   "lean": {
+    "name": "UMST.OwnershipFlow.curry_to_background",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "curry_to_background",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "curry-to-background",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "curry_to_background",
+    "file": "Haskell/UMST/OwnershipFlowTyped.hs",
+    "twin_kind": "Proved",
+    "unchecked": "GHC does not check the termination of the value-level recursion of evDet and lookupDet, structural on the evaluation derivation; the same statement is checked by Agda --safe (Lambda.curry-to-background)"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.noninterference_zero_information",
+   "statement": "for a Background-labelled term of ground shape over a ground context, environments built from Foreground inputs x and Background inputs y that agree on every Background variable whenever y agrees, and any finite readout of the output: for every finite joint distribution of the inputs the conditional mutual information between the Foreground inputs and the output given the Background inputs is 0 and so is its measurement-cost lower bound I k_B T (nats; k_B T ln 2 per bit), and when the inputs are independent the mutual information between the Foreground inputs and the output is 0 and so is its measurement-energy lower bound; composed by key from own.noninterference, conditionalInformation.readout_conditional_zero, conditionalInformation.mutualInformation_nonneg, dpi.mutualInformation_summary_le and classicalMeasurementCost.zero_info_zero_energy; Lean proves it over finite joint distributions (JointDist, the pushforward of the inputs along the term); Coq and Agda prove that the output factors through the Background inputs and, over the entropies of the history as the reused rows state them, that a readout has zero conditional information and zero cost and that an output information between 0 and the product's 0 is 0; Haskell (LiquidHaskell, over Double read as reals) proves the entropy arithmetic, the factorisation being own.noninterference. Regime: finite alphabets and finite distributions, any bath temperature",
+   "lean": {
+    "name": "UMST.OwnershipFlow.noninterference_zero_information",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "noninterference_zero_information",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "noninterference-zero-information",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "noninterference_zero_information",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.background_feedback_extracts_no_work",
+   "statement": "for a feedback process whose joint distribution pairs Foreground inputs, independent of the Background inputs, with the output of a Background-labelled term, the one predicate UMST.ProcessFamily.SecondLaw (.measureFeedback proc) (.feedback J) of Lean/Process.lean holds exactly when proc.extWork <= -proc.deltaFreeEnergy, since mutualInformation J = 0 by own.noninterference_zero_information: the separation of Foreground and Background is a case of the one predicate and the feedback gains no work from the Foreground; Coq and Agda over their SecondLaw twins (Coq/Process.v, Agda/Process.agda, where the two types are equal), Haskell over the measureFeedback case of UMST.Process.secondLaw restated for LiquidHaskell. Regime: finite distributions, Foreground inputs independent of Background inputs (with correlated inputs only the conditional information vanishes), and the bath temperature the process names",
+   "lean": {
+    "name": "UMST.OwnershipFlow.background_feedback_extracts_no_work",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "background_feedback_extracts_no_work",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "background-feedback-extracts-no-work",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "background_feedback_extracts_no_work",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.grade_order",
+   "statement": "the order of grades (evidence form, ownership): x is below y when the evidence meet of x and y is the evidence of x (weaker or equal evidence) and the ownership of y is below the ownership of x in the ownership order (more or equally owned), the product of the evidence meet order and the dual ownership order that own.evidence_product_lattice proves a lattice (a definition)",
+   "lean": {
+    "name": "UMST.OwnershipFlow.gradeLe",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "gradeLe",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "GradeLe",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gradeLe",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.evidence_product_lattice",
+   "statement": "the product of the evidence meet order of the evidence_form.* rows (seven forms ranked absent < definition < policy < cited < measured < bounded < derived, a below b when meet a b = a) and the dual ownership order is a lattice: the product order is a partial order, the meet-based derive (the weaker evidence and the join of the owners) is its greatest lower bound and the stronger evidence with the ownership meet its least upper bound, and derive is monotone and acts by the evidence meet on the first coordinate and the ownership join on the second, so a value derived from a Foreground input is Foreground; Agda imports EvidenceFormMeet (rank, meet); Lean, Coq and Haskell restate its forms, rank and meet because Lean/EvidenceFormMeet.lean is not a lakefile target, Coq/EvidenceFormMeet.v is not in _CoqProject and UMST.EvidenceFormMeet is not in the cabal file",
+   "lean": {
+    "name": "UMST.OwnershipFlow.evidence_product_lattice",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "evidence_product_lattice",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "evidence-product-lattice",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "evidence_product_lattice",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "own.label_inference_least",
+   "statement": "on a dependency relation whose closure from each node is a finite list and whose out-edges are a finite list (every finite crate graph), with declared labels base, the labelling L a = the join of base over the closure of a (the join over the dependencies' labels) satisfies base a <= L a and own(b) <= own(a) on every edge a -> b, lies below every labelling that does, and is the fixed point L a = base a join (the join of L over the successors of a): the least fixed point, which own-deps computes; Lean and Coq over the reflexive-transitive closure of the relation, Agda over Star, Haskell (LiquidHaskell) over a finite edge list with walks",
+   "lean": {
+    "name": "UMST.OwnershipFlow.label_inference_least",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "label_inference_least",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "label-inference-least",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "label_inference_least",
     "file": "Haskell/UMST/OwnershipFlow.hs",
     "twin_kind": "LiquidChecked"
    },

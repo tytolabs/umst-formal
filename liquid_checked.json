@@ -1,5 +1,5 @@
 {
-  "checked_at_wall": "2026-11-03T20:00:56Z",
+  "checked_at_wall": "2026-11-03T21:37:12Z",
   "count": 15,
   "entries": [
     {
@@ -12,7 +12,7 @@
       "file": "Haskell/UMST/OwnershipFlow.hs",
       "module": "UMST.OwnershipFlow",
       "result": "SAFE",
-      "sha256": "41084931f8be62e7823521034e4f1baeaba9151aeaeabdee9023a1e76778bf7c"
+      "sha256": "574e153eefa7baeed03a871ed4b62b522baec8f57858045988a0fdd9ab0db711"
     },
     {
       "file": "Haskell/UMST/PrimeSpectralCategory.hs",

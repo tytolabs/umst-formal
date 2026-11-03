@@ -20,6 +20,14 @@
     `ℓ` to equal results, refusals (stuck projections and additions) included. `let` is strict, so its label carries
     the label of the bound term: the refusal of the bound term is observable.
   * `noninterference_bg`: the case `ℓ = bg`: a Background term reads Background variables only.
+  * `noninterference_lambda` (own.noninterference): the labelled lambda calculus of the four languages (naturals,
+    add, pairs, projections, ifz, a strict let, abstraction with argument and latent labels, application), through
+    the fundamental lemma of a logical relation over a denotational semantics.
+  * `curry_to_background`, `noninterference_zero_information`, `background_feedback_extracts_no_work`,
+    `evidence_product_lattice` and `label_inference_least`: the factorisation `x = x'(p)`, zero conditional information
+    of a Background output about the Foreground inputs and its SecondLaw consequence (composed from
+    ConditionalInformation, ClassicalDPI, ClassicalMeasurementCost and Process by key), the lattice of grades, and the
+    least labelling of a dependency relation.
 
   Composed, not re-proved: `Own` with `conflict` as the revoked trust is an instance of the trust algebra
   `Crypto.Composability.Spec`, and `own_trust_algebra` reads `Crypto.Composability.TrustAlgebra` at it.
@@ -28,6 +36,8 @@
 -/
 import Mathlib.Logic.Relation
 import Crypto.Composability
+import ConditionalInformation
+import Process
 
 namespace UMST.OwnershipFlow
 
@@ -338,7 +348,8 @@ section Lambda
 Shapes carry labels: a function shape `arr s₁ ℓa s₂ ℓr` names the label `ℓa` its argument may carry and the latent
 label `ℓr` of its result. Terms are intrinsically shaped over a context of labelled entries, and evaluation is a
 total denotational semantics. The labelling judgment `Lab` gives `lam` the label `bg` (building a closure reads
-nothing) and an application the join of the latent label and the function's own label. -/
+nothing), an application the join of the latent label and the function's own label, and a strict `let` the join of
+the bound term's label and the body's. -/
 
 /-- Shapes: naturals, products, and functions with an argument label and a latent result label. -/
 inductive Ty (C : Type) where
@@ -369,6 +380,7 @@ inductive Tm : List (Ty C × Own C) → Ty C → Type
   | ifz {Γ s} : Tm Γ .nat → Tm Γ s → Tm Γ s → Tm Γ s
   | lam {Γ s₁ ℓa s₂ ℓr} : Tm ((s₁, ℓa) :: Γ) s₂ → Tm Γ (.arr s₁ ℓa s₂ ℓr)
   | app {Γ s₁ ℓa s₂ ℓr} : Tm Γ (.arr s₁ ℓa s₂ ℓr) → Tm Γ s₁ → Tm Γ s₂
+  | letE {Γ s₁ ℓ s₂} : Tm Γ s₁ → Tm ((s₁, ℓ) :: Γ) s₂ → Tm Γ s₂
 
 /-- An environment: one value of each entry's shape. -/
 @[reducible] def Env : List (Ty C × Own C) → Type
@@ -394,6 +406,7 @@ def Tm.eval : {Γ : List (Ty C × Own C)} → {s : Ty C} → Tm Γ s → Env Γ 
   | _, _, .ifz c a b, ρ => ifzN (c.eval ρ) (a.eval ρ) (b.eval ρ)
   | _, _, .lam b, ρ => fun v => b.eval (v, ρ)
   | _, _, .app f x, ρ => f.eval ρ (x.eval ρ)
+  | _, _, .letE a b, ρ => b.eval (a.eval ρ, ρ)
 
 variable [DecidableEq C]
 
@@ -411,6 +424,7 @@ inductive Lab : {Γ : List (Ty C × Own C)} → {s : Ty C} → Tm Γ s → Own C
   | lam {Γ s₁ ℓa s₂ ℓr} {b : Tm ((s₁, ℓa) :: Γ) s₂} : Lab b ℓr → Lab (Tm.lam (ℓr := ℓr) b) .bg
   | app {Γ s₁ ℓa s₂ ℓr} {f : Tm Γ (.arr s₁ ℓa s₂ ℓr)} {x : Tm Γ s₁} {lf lx} :
       Lab f lf → Lab x lx → le lx ℓa → Lab (.app f x) (join ℓr lf)
+  | letE {Γ s₁ ℓ s₂} {a : Tm Γ s₁} {b : Tm ((s₁, ℓ) :: Γ) s₂} {l₂} : Lab a ℓ → Lab b l₂ → Lab (.letE a b) (join ℓ l₂)
   | sub {Γ s} {t : Tm Γ s} {l l'} : Lab t l → le l l' → Lab t l'
 
 /-- Ground shapes: naturals and products of ground shapes. -/
@@ -469,6 +483,8 @@ def Lab.fundamental (o : Own C) : {Γ : List (Ty C × Own C)} → {s : Ty C} →
   | _, _, _, _, .app hf hx hlx, ρ₁, ρ₂, hρ, hl =>
     hf.fundamental o ρ₁ ρ₂ hρ (le_trans (le_join_right _ _) hl) _ _
       (fun ha => hx.fundamental o ρ₁ ρ₂ hρ (le_trans hlx ha)) (le_trans (le_join_left _ _) hl)
+  | _, _, _, _, .letE ha hb, ρ₁, ρ₂, hρ, hl =>
+    hb.fundamental o (_, ρ₁) (_, ρ₂) (fun h => ha.fundamental o ρ₁ ρ₂ hρ h, hρ) (le_trans (le_join_right _ _) hl)
   | _, _, _, _, .sub h hll', ρ₁, ρ₂, hρ, hl => h.fundamental o ρ₁ ρ₂ hρ (le_trans hll' hl)
 
 def Ground.ofEq (o : Own C) : {s : Ty C} → Ground s → (v w : s.denote) → v = w → VRel o s v w
@@ -493,5 +509,335 @@ where
     | _, .prod ga gb, v, w, r => Prod.ext (toEq o ga v.1 w.1 r.1) (toEq o gb v.2 w.2 r.2)
 
 end Lambda
+
+section Curry
+
+variable {C : Type} [DecidableEq C]
+
+/-- **own.curry_to_background**: if the context extended by a parameter `p` at `Fg c` labels `t` at `l`, the context
+labels the abstraction `λp. t` at Background, with argument label `Fg c` and latent label `l`; applying it to any
+term `p` labelled at most `Fg c` is labelled `l` again and evaluates to `t` at the value of `p`. This is the curry
+isomorphism `Hom(P × X, A) ≅ Hom(X, A^P)` as a typing theorem, the soundness of the upstream factorisation
+`x = x'(p)`: the function `x'` is Background and the Foreground enters only as its argument. The `lam` rule asks
+nothing of `Γ`, so the theorem holds for every context, in particular for one whose every variable is Background. -/
+theorem curry_to_background {Γ : List (Ty C × Own C)} {s₁ s₂ : Ty C} {c : C} {l : Own C}
+    {t : Tm ((s₁, .fg c) :: Γ) s₂} (h : Lab t l) :
+    Nonempty (Lab (Tm.lam (ℓr := l) t) .bg) ∧
+      ∀ {p : Tm Γ s₁} {lp : Own C}, Lab p lp → le lp (.fg c) →
+        Nonempty (Lab (Tm.app (Tm.lam (ℓr := l) t) p) l) ∧
+          ∀ ρ : Env Γ, (Tm.app (Tm.lam (ℓr := l) t) p).eval ρ = t.eval (p.eval ρ, ρ) :=
+  ⟨⟨Lab.lam h⟩, fun {p} {_} hp hlp =>
+    ⟨⟨cast (congrArg (Lab (Tm.app (Tm.lam (ℓr := l) t) p)) (bg_unit l).2) (Lab.app (Lab.lam h) hp hlp)⟩,
+      fun _ => rfl⟩⟩
+
+end Curry
+
+section Information
+
+open UMST.LandauerLaw UMST.InfoTheory UMST.InfoTheory.JointDist
+
+variable {C : Type} [DecidableEq C]
+
+/-- The joint of the Foreground inputs `X` with the history `(Y₁, Y₂)` of the Background inputs `Y₁` and the output
+`Y₂ = out X Y₁` of a term: the pushforward of `K` along `(x, y) ↦ (x, (y, out x y))`. -/
+noncomputable def outputHistory {nF nB nO : ℕ} (K : JointDist nF nB) (out : Fin nF → Fin nB → Fin nO) :
+    JointDist nF (nB * nO) where
+  mass xh := ∑ y ∈ Finset.univ.filter (fun y => UMST.ConditionalInformation.withReadout (out xh.1) y = xh.2),
+    K.mass (xh.1, y)
+  nonneg := fun xh => Finset.sum_nonneg fun y _ => K.nonneg (xh.1, y)
+  sumOne := by
+    rw [Fintype.sum_prod_type]
+    have h : ∀ i : Fin nF, ∑ c : Fin (nB * nO), ∑ y ∈ Finset.univ.filter
+        (fun y => UMST.ConditionalInformation.withReadout (out i) y = c), K.mass (i, y) = ∑ y, K.mass (i, y) :=
+      fun i => Finset.sum_fiberwise Finset.univ (UMST.ConditionalInformation.withReadout (out i))
+        (fun y => K.mass (i, y))
+    simp only [h]
+    rw [← Fintype.sum_prod_type (f := fun xy : Fin nF × Fin nB => K.mass xy)]
+    exact K.sumOne
+
+/-- The joint of the Foreground inputs `X` with the output `out X Y₁` alone. -/
+noncomputable def outputJoint {nF nB nO : ℕ} (K : JointDist nF nB) (out : Fin nF → Fin nB → Fin nO) :
+    JointDist nF nO where
+  mass xc := ∑ y ∈ Finset.univ.filter (fun y => out xc.1 y = xc.2), K.mass (xc.1, y)
+  nonneg := fun xc => Finset.sum_nonneg fun y _ => K.nonneg (xc.1, y)
+  sumOne := by
+    rw [Fintype.sum_prod_type]
+    have h : ∀ i : Fin nF, ∑ c : Fin nO, ∑ y ∈ Finset.univ.filter (fun y => out i y = c), K.mass (i, y) =
+        ∑ y, K.mass (i, y) :=
+      fun i => Finset.sum_fiberwise Finset.univ (out i) (fun y => K.mass (i, y))
+    simp only [h]
+    rw [← Fintype.sum_prod_type (f := fun xy : Fin nF × Fin nB => K.mass xy)]
+    exact K.sumOne
+
+/-- **own.noninterference_zero_information**: for a term of ground shape labelled Background over a context of ground
+entries, environments built from Foreground inputs `x : Fin nF` and Background inputs `y : Fin nB` that agree on
+every Background variable whenever `y` agrees, and any finite readout `obs` of the output:
+* for every finite joint `K` of the inputs, the conditional mutual information between the Foreground inputs and the
+  output given the Background inputs is `I(X; Y₂ | Y₁) = 0`, so its measurement-cost lower bound
+  `I · k_B T` (nats; `k_B T ln 2` per bit) is zero (`conditionalInformation.readout_conditional_zero`: by
+  own.noninterference the output is a readout of the Background inputs);
+* when the inputs are independent (`K = p ⊗ q`), the mutual information between the Foreground inputs and the output
+  is zero and so is its measurement-energy lower bound (`dpi.mutualInformation_summary_le`,
+  `conditionalInformation.mutualInformation_nonneg`, `classicalMeasurementCost.zero_info_zero_energy`).
+Regime: finite alphabets and finite joint distributions; `T` is any bath temperature. -/
+theorem noninterference_zero_information {nF nB nO : ℕ} {Γ : List (Ty C × Own C)} {s : Ty C} {t : Tm Γ s}
+    (h : Lab t .bg) (hs : Ground s) (hΓ : GroundCtx Γ) (env : Fin nF → Fin nB → Env Γ)
+    (hbg : ∀ x x' y, LAgree .bg Γ (env x y) (env x' y)) (obs : s.denote → Fin nO) (T : ℝ) :
+    (∀ K : JointDist nF nB,
+      UMST.ConditionalInformation.conditionalMutualInformation
+          (outputHistory K (fun x y => obs (t.eval (env x y)))) = 0 ∧
+        UMST.ConditionalInformation.conditionalMutualInformation
+          (outputHistory K (fun x y => obs (t.eval (env x y)))) * (kB * T) = 0) ∧
+    (∀ (p : ProbDist nF) (q : ProbDist nB),
+      mutualInformation (outputJoint (productJoint p q) (fun x y => obs (t.eval (env x y)))) = 0 ∧
+        UMST.ClassicalMeasurementCost.measurementEnergyLowerBound T
+          (outputJoint (productJoint p q) (fun x y => obs (t.eval (env x y)))) = 0) := by
+  have hout : ∀ x x' y, obs (t.eval (env x y)) = obs (t.eval (env x' y)) := fun x x' y =>
+    congrArg obs (noninterference_lambda h hs hΓ _ _ (hbg x x' y))
+  have ext : ∀ {m : ℕ} {J K : JointDist nF m}, J.mass = K.mass → J = K := by
+    intro m J K e; cases J; cases K; simp only at e; subst e; rfl
+  have pos : ∀ K : JointDist nF nB, 0 < nF := by
+    intro K
+    rcases Nat.eq_zero_or_pos nF with e | e
+    · subst e; have := K.sumOne; simp at this
+    · exact e
+  refine ⟨fun K => ?_, fun p q => ?_⟩
+  · let x₀ : Fin nF := ⟨0, pos K⟩
+    have hJ : outputHistory K (fun x y => obs (t.eval (env x y))) =
+        UMST.ClassicalDPI.summary K (UMST.ConditionalInformation.withReadout (fun y => obs (t.eval (env x₀ y)))) :=
+      ext (funext fun xh => by
+        simp only [outputHistory, UMST.ClassicalDPI.summary, hout xh.1 x₀])
+    have hz := UMST.ConditionalInformation.readout_conditional_zero K (fun y => obs (t.eval (env x₀ y)))
+    rw [hJ, hz]
+    exact ⟨rfl, zero_mul _⟩
+  · let x₀ : Fin nF := ⟨0, pos (productJoint p q)⟩
+    have hJ : outputJoint (productJoint p q) (fun x y => obs (t.eval (env x y))) =
+        UMST.ClassicalDPI.summary (productJoint p q) (fun y => obs (t.eval (env x₀ y))) :=
+      ext (funext fun xc => by
+        simp only [outputJoint, UMST.ClassicalDPI.summary, hout xc.1 x₀])
+    have hle := UMST.ClassicalDPI.mutualInformation_summary_le (productJoint p q) (fun y => obs (t.eval (env x₀ y)))
+    have hnn := UMST.ConditionalInformation.mutualInformation_nonneg
+      (UMST.ClassicalDPI.summary (productJoint p q) (fun y => obs (t.eval (env x₀ y))))
+    have hzero := mutualInformation_product_zero p q
+    have hmi : mutualInformation (outputJoint (productJoint p q) (fun x y => obs (t.eval (env x y)))) = 0 := by
+      rw [hJ]; linarith
+    refine ⟨hmi, ?_⟩
+    have e : UMST.ClassicalMeasurementCost.measurementEnergyLowerBound T
+        (outputJoint (productJoint p q) (fun x y => obs (t.eval (env x y)))) =
+        UMST.ClassicalMeasurementCost.measurementEnergyLowerBound T (productJoint p q) := by
+      unfold UMST.ClassicalMeasurementCost.measurementEnergyLowerBound; rw [hmi, hzero]
+    rw [e]
+    exact UMST.ClassicalMeasurementCost.zero_info_zero_energy T p q
+
+/-- **own.background_feedback_extracts_no_work**: for a feedback process whose joint `J` pairs independent
+Foreground inputs with the output of a Background-labelled term, the one predicate
+`UMST.ProcessFamily.SecondLaw (.measureFeedback proc) (.feedback J)` reduces to `W_ext ≤ -ΔF`: the feedback gains
+no work from the Foreground, since `I(J) = 0` by own.noninterference_zero_information. Regime: finite distributions,
+Foreground inputs independent of Background inputs (with correlated inputs a Background output can carry
+information about the Foreground through the Background inputs, and only the conditional information vanishes), and
+the bath temperature that `proc` names. -/
+theorem background_feedback_extracts_no_work {nF nB nO : ℕ} {Γ : List (Ty C × Own C)} {s : Ty C} {t : Tm Γ s}
+    (h : Lab t .bg) (hs : Ground s) (hΓ : GroundCtx Γ) (env : Fin nF → Fin nB → Env Γ)
+    (hbg : ∀ x x' y, LAgree .bg Γ (env x y) (env x' y)) (obs : s.denote → Fin nO)
+    (p : ProbDist nF) (q : ProbDist nB) (proc : UMST.ProcessFamily.FeedbackProcess) :
+    UMST.ProcessFamily.SecondLaw (.measureFeedback proc)
+        (.feedback (outputJoint (productJoint p q) (fun x y => obs (t.eval (env x y))))) ↔
+      proc.extWork ≤ -proc.deltaFreeEnergy := by
+  have hmi := ((noninterference_zero_information h hs hΓ env hbg obs 0).2 p q).1
+  show proc.extWork ≤ -proc.deltaFreeEnergy + kB * proc.bath.bathTemp.val *
+      mutualInformation (outputJoint (productJoint p q) (fun x y => obs (t.eval (env x y)))) ↔ _
+  rw [hmi, mul_zero, add_zero]
+
+end Information
+
+section EvidenceProduct
+
+/-! ### The product of the evidence meet order and the dual ownership order
+
+`EvidenceFormMeet.lean` (the evidence_form.* rows) is not a target of the lakefile, so its order is restated here:
+the seven forms ranked as there, the meet the weaker form. The grade of a value is the pair (evidence, ownership);
+the evidence coordinate is ordered by the meet (`meet a b = a`), the ownership coordinate by the dual of `le`, so the
+meet-based `derive` takes the weaker evidence and the join of the owners: a value derived from a Foreground input is
+Foreground. -/
+
+/-- The seven evidence forms, as in `EvidenceFormMeet.lean`. -/
+inductive EvidenceForm where
+  | derived | bounded | measured | cited | policy | definition | absent
+  deriving DecidableEq
+
+/-- The rank of `EvidenceFormMeet.rank`. -/
+def EvidenceForm.rank : EvidenceForm → Nat
+  | .absent => 0
+  | .definition => 1
+  | .policy => 2
+  | .cited => 3
+  | .measured => 4
+  | .bounded => 5
+  | .derived => 6
+
+/-- The evidence meet of `EvidenceFormMeet.meet`: the weaker form. -/
+def EvidenceForm.meet (a b : EvidenceForm) : EvidenceForm := if a.rank ≤ b.rank then a else b
+
+/-- The evidence join: the stronger form. -/
+def EvidenceForm.join (a b : EvidenceForm) : EvidenceForm := if a.rank ≤ b.rank then b else a
+
+variable {C : Type} [DecidableEq C]
+
+/-- The ownership meet: `bg` absorbs, an atom met with itself is itself, two different atoms meet at `bg`, and
+`conflict` is the unit. -/
+def ownMeet : Own C → Own C → Own C
+  | .conflict, b => b
+  | .fg c, .conflict => .fg c
+  | .fg c, .fg d => if c = d then .fg c else .bg
+  | .fg _, .bg => .bg
+  | .bg, _ => .bg
+
+/-- The product order: weaker-or-equal evidence and more-or-equally owned. -/
+def gradeLe (x y : EvidenceForm × Own C) : Prop := x.1.meet y.1 = x.1 ∧ le y.2 x.2
+
+/-- The meet-based derive: the weaker evidence and the join of the owners. -/
+def derive (x y : EvidenceForm × Own C) : EvidenceForm × Own C := (x.1.meet y.1, join x.2 y.2)
+
+/-- The product join: the stronger evidence and the meet of the owners. -/
+def gradeJoin (x y : EvidenceForm × Own C) : EvidenceForm × Own C := (x.1.join y.1, ownMeet x.2 y.2)
+
+/-- **own.evidence_product_lattice**: the product order is a partial order in which `derive` is the greatest lower
+bound and `gradeJoin` the least upper bound, so the product is a lattice; `derive` is monotone and acts by the
+evidence meet on the first coordinate and the ownership join on the second. -/
+theorem evidence_product_lattice :
+    (∀ x : EvidenceForm × Own C, gradeLe x x) ∧
+    (∀ x y z : EvidenceForm × Own C, gradeLe x y → gradeLe y z → gradeLe x z) ∧
+    (∀ x y : EvidenceForm × Own C, gradeLe x y → gradeLe y x → x = y) ∧
+    (∀ x y : EvidenceForm × Own C, gradeLe (derive x y) x ∧ gradeLe (derive x y) y ∧
+      ∀ z, gradeLe z x → gradeLe z y → gradeLe z (derive x y)) ∧
+    (∀ x y : EvidenceForm × Own C, gradeLe x (gradeJoin x y) ∧ gradeLe y (gradeJoin x y) ∧
+      ∀ z, gradeLe x z → gradeLe y z → gradeLe (gradeJoin x y) z) ∧
+    (∀ x x' y y' : EvidenceForm × Own C, gradeLe x x' → gradeLe y y' → gradeLe (derive x y) (derive x' y')) ∧
+    (∀ x y : EvidenceForm × Own C, (derive x y).1 = x.1.meet y.1 ∧ (derive x y).2 = join x.2 y.2) := by
+  have eLe : ∀ a b : EvidenceForm, a.meet b = a ↔ a.rank ≤ b.rank := by
+    intro a b; cases a <;> cases b <;> decide
+  have eInj : ∀ a b : EvidenceForm, a.rank = b.rank → a = b := by
+    intro a b; cases a <;> cases b <;> decide
+  have eMeetRank : ∀ a b : EvidenceForm, (a.meet b).rank = min a.rank b.rank := by
+    intro a b; unfold EvidenceForm.meet; split_ifs <;> omega
+  have eJoinRank : ∀ a b : EvidenceForm, (a.join b).rank = max a.rank b.rank := by
+    intro a b; unfold EvidenceForm.join; split_ifs <;> omega
+  have eTrans : ∀ a b c : EvidenceForm, a.meet b = a → b.meet c = b → a.meet c = a := fun a b c h₁ h₂ =>
+    (eLe a c).2 (Nat.le_trans ((eLe a b).1 h₁) ((eLe b c).1 h₂))
+  have eMeet : ∀ a b z : EvidenceForm, (a.meet b).meet a = a.meet b ∧ (a.meet b).meet b = a.meet b ∧
+      (z.meet a = z → z.meet b = z → z.meet (a.meet b) = z) := fun a b z =>
+    ⟨(eLe _ _).2 (by rw [eMeetRank]; omega), (eLe _ _).2 (by rw [eMeetRank]; omega), fun h₁ h₂ =>
+      (eLe _ _).2 (by have := (eLe _ _).1 h₁; have := (eLe _ _).1 h₂; rw [eMeetRank]; omega)⟩
+  have eJoin : ∀ a b z : EvidenceForm, a.meet (a.join b) = a ∧ b.meet (a.join b) = b ∧
+      (a.meet z = a → b.meet z = b → (a.join b).meet z = a.join b) := fun a b z =>
+    ⟨(eLe _ _).2 (by rw [eJoinRank]; omega), (eLe _ _).2 (by rw [eJoinRank]; omega), fun h₁ h₂ =>
+      (eLe _ _).2 (by have := (eLe _ _).1 h₁; have := (eLe _ _).1 h₂; rw [eJoinRank]; omega)⟩
+  have fgLe : ∀ (e : C) (a : Own C), le (Own.fg e) a → a = .fg e ∨ a = .conflict := by
+    intro e a h
+    cases a with
+    | bg => simp [join] at h
+    | fg c =>
+      left
+      by_cases hc : e = c
+      · rw [hc]
+      · simp [join, hc] at h
+    | conflict => right; rfl
+  have oMeetL : ∀ a b : Own C, le (ownMeet a b) a := by
+    intro a b
+    cases a with
+    | bg => rfl
+    | conflict => cases b <;> rfl
+    | fg c =>
+      cases b with
+      | bg => rfl
+      | conflict => exact join_idempotent _
+      | fg d => by_cases h : c = d <;> simp [ownMeet, join, h]
+  have oMeetR : ∀ a b : Own C, le (ownMeet a b) b := by
+    intro a b
+    cases a with
+    | bg => rfl
+    | conflict => exact join_idempotent _
+    | fg c =>
+      cases b with
+      | bg => rfl
+      | conflict => rfl
+      | fg d => by_cases h : c = d <;> simp [ownMeet, join, h]
+  have oMeetG : ∀ a b z : Own C, le z a → le z b → le z (ownMeet a b) := by
+    intro a b z ha hb
+    cases z with
+    | bg => rfl
+    | conflict =>
+      have ha' : a = .conflict := ha.symm
+      have hb' : b = .conflict := hb.symm
+      subst ha' hb'; rfl
+    | fg e =>
+      rcases fgLe e a ha with rfl | rfl <;> rcases fgLe e b hb with rfl | rfl <;> simp [ownMeet, join]
+  have eRefl : ∀ a : EvidenceForm, a.meet a = a := fun a => (eLe a a).2 (Nat.le_refl _)
+  have eAnti : ∀ a b : EvidenceForm, a.meet b = a → b.meet a = b → a = b := fun a b h₁ h₂ =>
+    eInj a b (Nat.le_antisymm ((eLe a b).1 h₁) ((eLe b a).1 h₂))
+  have glb : ∀ x y : EvidenceForm × Own C, gradeLe (derive x y) x ∧ gradeLe (derive x y) y ∧
+      ∀ z, gradeLe z x → gradeLe z y → gradeLe z (derive x y) := fun x y =>
+    ⟨⟨(eMeet x.1 y.1 x.1).1, le_join_left _ _⟩, ⟨(eMeet x.1 y.1 x.1).2.1, le_join_right _ _⟩,
+      fun z hx hy => ⟨(eMeet x.1 y.1 z.1).2.2 hx.1 hy.1, join_least hx.2 hy.2⟩⟩
+  have trans' : ∀ x y z : EvidenceForm × Own C, gradeLe x y → gradeLe y z → gradeLe x z := fun x y z hxy hyz =>
+    ⟨eTrans _ _ _ hxy.1 hyz.1, le_trans hyz.2 hxy.2⟩
+  refine ⟨fun x => ⟨eRefl x.1, join_idempotent x.2⟩, trans', fun x y hxy hyx =>
+    Prod.ext (eAnti _ _ hxy.1 hyx.1) (le_antisymm hyx.2 hxy.2), glb, fun x y =>
+    ⟨⟨(eJoin x.1 y.1 x.1).1, oMeetL _ _⟩, ⟨(eJoin x.1 y.1 x.1).2.1, oMeetR _ _⟩,
+      fun z hx hy => ⟨(eJoin x.1 y.1 z.1).2.2 hx.1 hy.1, oMeetG _ _ _ hx.2 hy.2⟩⟩, ?_, fun _ _ => ⟨rfl, rfl⟩⟩
+  intro x x' y y' hx hy
+  exact (glb x' y').2.2 _ (trans' _ _ _ (glb x y).1 hx) (trans' _ _ _ (glb x y).2.1 hy)
+
+end EvidenceProduct
+
+section Inference
+
+variable {C : Type} [DecidableEq C]
+
+/-- The join of the labels `f b` over a list of nodes. -/
+def joinOver {N : Type} (f : N → Own C) : List N → Own C
+  | [] => .bg
+  | b :: bs => join (f b) (joinOver f bs)
+
+/-- **own.label_inference_least**: on a dependency relation `E` whose closure from each node is the finite list
+`reach a` and whose out-edges are the finite list `succ a` (every finite crate graph), with declared labels `base`,
+the labelling `L a = ⨆_{b ∈ reach a} base b` (the join over the dependencies' labels) satisfies `base a ≤ L a` and
+`L b ≤ L a` on every edge, is below every labelling that does, and is the fixed point
+`L a = base a ⊔ ⨆_{a → b} L b`: the least fixed point (Knaster–Tarski on the finite case), which own-deps computes. -/
+theorem label_inference_least {N : Type} (E : N → N → Prop) (base : N → Own C) (reach succ : N → List N)
+    (hreach : ∀ a b, b ∈ reach a ↔ Relation.ReflTransGen E a b) (hsucc : ∀ a b, b ∈ succ a ↔ E a b) :
+    (∀ a, le (base a) (joinOver base (reach a))) ∧
+    (∀ a b, E a b → le (joinOver base (reach b)) (joinOver base (reach a))) ∧
+    (∀ L : N → Own C, (∀ a, le (base a) (L a)) → (∀ a b, E a b → le (L b) (L a)) →
+      ∀ a, le (joinOver base (reach a)) (L a)) ∧
+    (∀ a, joinOver base (reach a) = join (base a) (joinOver (fun b => joinOver base (reach b)) (succ a))) := by
+  have memLe : ∀ (f : N → Own C) (xs : List N) b, b ∈ xs → le (f b) (joinOver f xs) := by
+    intro f xs b hb
+    induction xs with
+    | nil => cases hb
+    | cons x xs ih =>
+      rcases List.mem_cons.mp hb with e | e
+      · subst e; exact le_join_left _ _
+      · exact le_trans (ih e) (le_join_right _ _)
+  have least : ∀ (f : N → Own C) (xs : List N) u, (∀ b ∈ xs, le (f b) u) → le (joinOver f xs) u := by
+    intro f xs u h
+    induction xs with
+    | nil => rfl
+    | cons x xs ih =>
+      exact join_least (h x (List.mem_cons_self ..)) (ih fun b hb => h b (List.mem_cons_of_mem _ hb))
+  have p1 : ∀ a, le (base a) (joinOver base (reach a)) := fun a =>
+    memLe base _ a ((hreach a a).2 Relation.ReflTransGen.refl)
+  have p2 : ∀ a b, E a b → le (joinOver base (reach b)) (joinOver base (reach a)) := fun a b e =>
+    least base _ _ fun x hx => memLe base _ x ((hreach a x).2 (Relation.ReflTransGen.head e ((hreach b x).1 hx)))
+  refine ⟨p1, p2, fun L hb hE a => least base _ _ fun x hx =>
+    le_trans (hb x) (dep_monotone E L hE ((hreach a x).1 hx)), fun a => le_antisymm ?_ ?_⟩
+  · refine least base _ _ fun x hx => ?_
+    rcases Relation.ReflTransGen.cases_head ((hreach a x).1 hx) with e | ⟨c, hac, hcx⟩
+    · subst e; exact le_join_left _ _
+    · exact le_trans (memLe base _ x ((hreach c x).2 hcx))
+        (le_trans (memLe (fun b => joinOver base (reach b)) _ c ((hsucc a c).2 hac)) (le_join_right _ _))
+  · exact join_least (p1 a) (least _ _ _ fun c hc => p2 a c ((hsucc a c).1 hc))
+
+end Inference
 
 end UMST.OwnershipFlow

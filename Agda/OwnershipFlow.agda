@@ -7,7 +7,10 @@
 -- atom fg c per owner, conflict on top), its join laws, monotonicity of a dependency closure (Star of the standard
 -- library), the assignment record update, and noninterference of a first-order labelled calculus (base values,
 -- pairs, projections, a zero test and a strict let; no lambda abstraction) after Abadi, Banerjee, Heintze and
--- Riecke, A core calculus of dependency, POPL 1999. No postulate.
+-- Riecke, A core calculus of dependency, POPL 1999; the labelled lambda calculus with a strict let (Lambda), the
+-- factorisation x = x′(p), zero information of a Background output and its SecondLaw consequence (ConditionalInformation
+-- and Process by key), the least labelling of a dependency relation (Inference) and the lattice of grades over
+-- EvidenceFormMeet (EvidenceProduct). No postulate.
 ------------------------------------------------------------------------
 
 {-# OPTIONS --safe #-}
@@ -24,8 +27,16 @@ open import Data.Unit using (⊤; tt)
 open import Function using (_$_)
 open import Relation.Binary.Construct.Closure.ReflexiveTransitive using (Star; ε; _◅_)
 open import Relation.Binary.Definitions using (DecidableEquality)
-open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; refl; sym; trans; cong; cong₂)
+open import Relation.Binary.PropositionalEquality using (_≡_; _≢_; refl; sym; trans; cong; cong₂; subst)
 open import Relation.Nullary using (Dec; yes; no; ¬_)
+open import Data.List.Membership.Propositional using (_∈_)
+open import Data.List.Relation.Unary.Any using (here; there)
+import Data.Nat.Properties as ℕP
+open import Data.Rational using (ℚ; 0ℚ) renaming (_≤_ to _≤ℚ_; _+_ to _+ℚ_; _*_ to _*ℚ_; -_ to -ℚ_)
+import Data.Rational.Properties as ℚP
+open import ConditionalInformation using (mi; cmi; readout-conditional-zero; measurementEnergy; zero-info-zero-energy)
+open import Process using (FeedbackProcess; SecondLaw; measureFeedback; feedback)
+open import EvidenceFormMeet using (EvidenceForm; rank; meet; derived; bounded; measured; cited; policy; definition; absent)
 
 data Own (C : Set) : Set where
   bg       : Own C
@@ -411,6 +422,7 @@ module Lambda {C : Set} (_≟_ : DecidableEquality C) where
     ifz  : ∀ {s} → Tm Γ nat → Tm Γ s → Tm Γ s → Tm Γ s
     lam  : ∀ {s₁ ℓa s₂ ℓr} → Tm ((s₁ , ℓa) ∷ Γ) s₂ → Tm Γ (arr s₁ ℓa s₂ ℓr)
     app  : ∀ {s₁ ℓa s₂ ℓr} → Tm Γ (arr s₁ ℓa s₂ ℓr) → Tm Γ s₁ → Tm Γ s₂
+    letE : ∀ {s₁ ℓ s₂} → Tm Γ s₁ → Tm ((s₁ , ℓ) ∷ Γ) s₂ → Tm Γ s₂
 
   Env : List Entry → Set
   Env []      = ⊤
@@ -434,6 +446,7 @@ module Lambda {C : Set} (_≟_ : DecidableEquality C) where
   leval (ifz c a b) ρ = ifzN (leval c ρ) (leval a ρ) (leval b ρ)
   leval (lam b)     ρ = λ v → leval b (v , ρ)
   leval (app f x)   ρ = leval f ρ (leval x ρ)
+  leval (letE a b)  ρ = leval b (leval a ρ , ρ)
 
   data Lab : ∀ {Γ s} → Tm Γ s → Own C → Set where
     lvar  : ∀ {Γ s ℓ} (x : Var Γ (s , ℓ)) → Lab (var x) ℓ
@@ -447,6 +460,8 @@ module Lambda {C : Set} (_≟_ : DecidableEquality C) where
     llam  : ∀ {Γ s₁ ℓa s₂ ℓr} {b : Tm ((s₁ , ℓa) ∷ Γ) s₂} → Lab b ℓr → Lab (lam {ℓr = ℓr} b) bg
     lapp  : ∀ {Γ s₁ ℓa s₂ ℓr} {f : Tm Γ (arr s₁ ℓa s₂ ℓr)} {x : Tm Γ s₁} {lf lx} →
             Lab f lf → Lab x lx → lx ≤ ℓa → Lab (app f x) (ℓr ⊔ lf)
+    llet  : ∀ {Γ s₁ ℓ s₂} {a : Tm Γ s₁} {b : Tm ((s₁ , ℓ) ∷ Γ) s₂} {l₂} → Lab a ℓ → Lab b l₂ →
+            Lab (letE a b) (ℓ ⊔ l₂)
     lsub  : ∀ {Γ s} {t : Tm Γ s} {l l′} → Lab t l → l ≤ l′ → Lab t l′
 
   VRel : Own C → (s : Ty) → ⟦ s ⟧ → ⟦ s ⟧ → Set
@@ -492,6 +507,9 @@ module Lambda {C : Set} (_≟_ : DecidableEquality C) where
   fundamental o (lapp {ℓr = ℓr} {lf = lf} hf hx hlx) ρ₁ ρ₂ hρ hl =
     fundamental o hf ρ₁ ρ₂ hρ (≤-trans (≤-join-right ℓr lf) hl) _ _
       (λ ha → fundamental o hx ρ₁ ρ₂ hρ (≤-trans hlx ha)) (≤-trans (≤-join-left ℓr lf) hl)
+  fundamental o (llet {ℓ = ℓ} {a = a} {l₂ = l₂} ha hb) ρ₁ ρ₂ hρ hl =
+    fundamental o hb (leval a ρ₁ , ρ₁) (leval a ρ₂ , ρ₂) ((λ h → fundamental o ha ρ₁ ρ₂ hρ h) , hρ)
+      (≤-trans (≤-join-right ℓ l₂) hl)
   fundamental o (lsub h hll) ρ₁ ρ₂ hρ hl = fundamental o h ρ₁ ρ₂ hρ (≤-trans hll hl)
 
   data Ground : Ty → Set where
@@ -535,3 +553,272 @@ module Lambda {C : Set} (_≟_ : DecidableEquality C) where
   witness-unapplied-closure-bg : ∀ c →
     Lab {(nat , fg c) ∷ []} (fst (pair (lit 3) (lam {s₁ = nat} {ℓa = bg} {ℓr = fg c} (var (there here))))) bg
   witness-unapplied-closure-bg c = lsub (lfst (lpair llit (llam (lvar (there here))))) (≤-refl bg)
+
+  -- own.curry_to_background: if the context extended by p at fg c labels t at l, the context labels λp. t at bg with
+  -- argument label fg c and latent label l, and its application to a term p labelled at most fg c is labelled l and
+  -- evaluates to t at the value of p: the curry isomorphism as the soundness of the factorisation x = x′(p). The
+  -- llam rule asks nothing of Γ, so this holds for every context, in particular one whose every variable is bg.
+  curry-to-background : ∀ {Γ s₁ c s₂ l} {t : Tm ((s₁ , fg c) ∷ Γ) s₂} → Lab t l →
+    Lab (lam {ℓr = l} t) bg ×
+    (∀ {p : Tm Γ s₁} {lp} → Lab p lp → lp ≤ fg c →
+      Lab (app (lam {ℓr = l} t) p) l × (∀ ρ → leval (app (lam {ℓr = l} t) p) ρ ≡ leval t (leval p ρ , ρ)))
+  curry-to-background {l = l} {t = t} h =
+    llam h , λ {p} hp hlp → subst (Lab (app (lam {ℓr = l} t) p)) (join-bg-right l) (lapp (llam h) hp hlp) , λ ρ → refl
+
+  -- own.noninterference_zero_information: for a bg-labelled term of ground shape over a ground context and
+  -- environments built from Foreground inputs x and Background inputs y that agree on every bg variable whenever y
+  -- agrees, the output is a readout of the Background inputs alone (own.noninterference); over the entropies of the
+  -- history a readout carries I(X; Y₂ | Y₁) = 0 with a zero measurement-cost bound (readout-conditional-zero,
+  -- zero-info-zero-energy), and with independent inputs the information of the output, between 0 and that of the
+  -- product joint, is 0 with a zero bound.
+  noninterference-zero-information : ∀ {Γ s} {t : Tm Γ s} → Lab t bg → Ground s → GroundCtx Γ →
+    ∀ {X Y O : Set} (x₀ : X) (env : X → Y → Env Γ) (obs : ⟦ s ⟧ → O) →
+    (∀ x x′ y → LAgree bg Γ (env x y) (env x′ y)) →
+    (∀ x y → obs (leval t (env x y)) ≡ obs (leval t (env x₀ y))) ×
+    (∀ hX hY₁ hXY₁ hY hXY kBT → mi hX hY₁ hXY₁ ≤ℚ mi hX hY hXY → mi hX hY hXY ≤ℚ mi hX hY₁ hXY₁ →
+       (cmi hXY₁ hY hY₁ hXY ≡ 0ℚ) × (measurementEnergy kBT (cmi hXY₁ hY hY₁ hXY) ≡ 0ℚ)) ×
+    (∀ iOut iProd kBT → iOut ≤ℚ iProd → iProd ≡ 0ℚ → 0ℚ ≤ℚ iOut →
+       (iOut ≡ 0ℚ) × (measurementEnergy kBT iOut ≡ 0ℚ))
+  noninterference-zero-information h hs hΓ x₀ env obs hag =
+    (λ x y → cong obs (noninterference-lambda h hs hΓ (env x y) (env x₀ y) (hag x x₀ y))) ,
+    (λ hX hY₁ hXY₁ hY hXY kBT h₁ h₂ →
+       readout-conditional-zero hX hY₁ hXY₁ hY hXY h₁ h₂ ,
+       trans (cong (measurementEnergy kBT) (readout-conditional-zero hX hY₁ hXY₁ hY hXY h₁ h₂))
+             (zero-info-zero-energy kBT)) ,
+    (λ iOut iProd kBT h₁ e h₃ →
+       ℚP.≤-antisym (subst (iOut ≤ℚ_) e h₁) h₃ ,
+       trans (cong (measurementEnergy kBT) (ℚP.≤-antisym (subst (iOut ≤ℚ_) e h₁) h₃)) (zero-info-zero-energy kBT))
+
+  -- own.background_feedback_extracts_no_work: a feedback process whose information is that of the output of a
+  -- bg-labelled term about independent Foreground inputs satisfies the one predicate SecondLaw (measureFeedback f)
+  -- (feedback I) exactly when W_ext ≤ -ΔF: the two types are equal. Regime: finite distributions, independent
+  -- inputs, the k_B T of f.
+  background-feedback-extracts-no-work : ∀ {Γ s} {t : Tm Γ s} → Lab t bg → Ground s → GroundCtx Γ →
+    ∀ {X Y O : Set} (x₀ : X) (env : X → Y → Env Γ) (obs : ⟦ s ⟧ → O) →
+    (∀ x x′ y → LAgree bg Γ (env x y) (env x′ y)) →
+    ∀ (f : FeedbackProcess) iOut iProd → iOut ≤ℚ iProd → iProd ≡ 0ℚ → 0ℚ ≤ℚ iOut →
+    (∀ x y → obs (leval t (env x y)) ≡ obs (leval t (env x₀ y))) ×
+    (SecondLaw (measureFeedback f) (feedback iOut) ≡
+      (FeedbackProcess.extWork f ≤ℚ -ℚ FeedbackProcess.deltaFreeEnergy f))
+  background-feedback-extracts-no-work h hs hΓ x₀ env obs hag f iOut iProd h₁ e h₃ =
+    proj₁ (noninterference-zero-information h hs hΓ x₀ env obs hag) ,
+    trans (cong (λ i → W ≤ℚ (-ℚ dF) +ℚ k *ℚ i) noInfo)
+          (cong (W ≤ℚ_) (trans (cong ((-ℚ dF) +ℚ_) (ℚP.*-zeroʳ k)) (ℚP.+-identityʳ (-ℚ dF))))
+    where
+      W = FeedbackProcess.extWork f
+      dF = FeedbackProcess.deltaFreeEnergy f
+      k = FeedbackProcess.kBT f
+      noInfo : iOut ≡ 0ℚ
+      noInfo = proj₁ (proj₂ (proj₂ (noninterference-zero-information h hs hΓ x₀ env obs hag)) iOut iProd k h₁ e h₃)
+
+------------------------------------------------------------------------
+-- Least label inference over a dependency relation
+------------------------------------------------------------------------
+
+module Inference {C : Set} (_≟_ : DecidableEquality C) where
+  open Lattice _≟_
+
+  joinOver : ∀ {N : Set} → (N → Own C) → List N → Own C
+  joinOver f []       = bg
+  joinOver f (b ∷ bs) = f b ⊔ joinOver f bs
+
+  joinOver-mem : ∀ {N : Set} (f : N → Own C) {xs b} → b ∈ xs → f b ≤ joinOver f xs
+  joinOver-mem f {x ∷ xs} (here refl) = ≤-join-left (f x) (joinOver f xs)
+  joinOver-mem f {x ∷ xs} (there m)   = ≤-trans (joinOver-mem f m) (≤-join-right (f x) (joinOver f xs))
+
+  joinOver-least : ∀ {N : Set} (f : N → Own C) xs {u} → (∀ {b} → b ∈ xs → f b ≤ u) → joinOver f xs ≤ u
+  joinOver-least f []       h = bg-≤ _
+  joinOver-least f (x ∷ xs) h = join-least (h (here refl)) (joinOver-least f xs (λ m → h (there m)))
+
+  -- own.label_inference_least: on a dependency relation E whose closure from each node is the finite list reach a and
+  -- whose out-edges are the finite list succ a, with declared labels base, L a = the join of base over reach a
+  -- satisfies base a ≤ L a and L b ≤ L a on every edge, lies below every labelling that does, and is the fixed point
+  -- L a = base a ⊔ (the join of L over succ a): the least fixed point.
+  label-inference-least : ∀ {N : Set} (E : N → N → Set) (base : N → Own C) (reach succ : N → List N) →
+    (∀ {a b} → b ∈ reach a → Star E a b) → (∀ {a b} → Star E a b → b ∈ reach a) →
+    (∀ {a b} → b ∈ succ a → E a b) → (∀ {a b} → E a b → b ∈ succ a) →
+    (∀ a → base a ≤ joinOver base (reach a)) ×
+    (∀ {a b} → E a b → joinOver base (reach b) ≤ joinOver base (reach a)) ×
+    (∀ (L : N → Own C) → (∀ a → base a ≤ L a) → (∀ {a b} → E a b → L b ≤ L a) →
+       ∀ a → joinOver base (reach a) ≤ L a) ×
+    (∀ a → joinOver base (reach a) ≡ base a ⊔ joinOver (λ b → joinOver base (reach b)) (succ a))
+  label-inference-least {N} E base reach succ rOut rIn sOut sIn = p₁ , p₂ , p₃ , p₄
+    where
+      p₁ : ∀ a → base a ≤ joinOver base (reach a)
+      p₁ a = joinOver-mem base (rIn ε)
+      p₂ : ∀ {a b} → E a b → joinOver base (reach b) ≤ joinOver base (reach a)
+      p₂ {a} {b} e = joinOver-least base (reach b) (λ m → joinOver-mem base (rIn (e ◅ rOut m)))
+      p₃ : ∀ (L : N → Own C) → (∀ a → base a ≤ L a) → (∀ {a b} → E a b → L b ≤ L a) →
+           ∀ a → joinOver base (reach a) ≤ L a
+      p₃ L hb hE a = joinOver-least base (reach a) (λ {x} m → ≤-trans (hb x) (dep-monotone E L hE (rOut m)))
+      R : N → Own C
+      R b = joinOver base (reach b)
+      step : ∀ {a x} → Star E a x → base x ≤ (base a ⊔ joinOver R (succ a))
+      step {a} ε = ≤-join-left (base a) (joinOver R (succ a))
+      step {a} {x} (e ◅ path) =
+        ≤-trans (joinOver-mem base (rIn path))
+          (≤-trans (joinOver-mem R (sIn e)) (≤-join-right (base a) (joinOver R (succ a))))
+      p₄ : ∀ a → joinOver base (reach a) ≡ base a ⊔ joinOver R (succ a)
+      p₄ a = ≤-antisym (joinOver-least base (reach a) (λ m → step (rOut m)))
+                       (join-least (p₁ a) (joinOver-least R (succ a) (λ m → p₂ (sOut m))))
+
+------------------------------------------------------------------------
+-- The product of the evidence meet order (EvidenceFormMeet, the evidence_form.* rows) and the dual ownership order
+------------------------------------------------------------------------
+
+module EvidenceProduct {C : Set} (_≟_ : DecidableEquality C) where
+  open Lattice _≟_
+
+  ejoin : EvidenceForm → EvidenceForm → EvidenceForm
+  ejoin a b with rank a Nat.≤? rank b
+  ... | yes _ = b
+  ... | no  _ = a
+
+  unrank : ℕ → EvidenceForm
+  unrank 0 = absent
+  unrank 1 = definition
+  unrank 2 = policy
+  unrank 3 = cited
+  unrank 4 = measured
+  unrank 5 = bounded
+  unrank _ = derived
+
+  unrank-rank : ∀ a → unrank (rank a) ≡ a
+  unrank-rank derived    = refl
+  unrank-rank bounded    = refl
+  unrank-rank measured   = refl
+  unrank-rank cited      = refl
+  unrank-rank policy     = refl
+  unrank-rank definition = refl
+  unrank-rank absent     = refl
+
+  rank-inj : ∀ {a b} → rank a ≡ rank b → a ≡ b
+  rank-inj {a} {b} e = trans (sym (unrank-rank a)) (trans (cong unrank e) (unrank-rank b))
+
+  meet-≤ : ∀ a b → meet a b ≡ a → rank a Nat.≤ rank b
+  meet-≤ a b e with rank a Nat.≤? rank b
+  ... | yes p = p
+  ... | no  _ = subst (λ z → rank z Nat.≤ rank b) e ℕP.≤-refl
+
+  ≤-meet : ∀ a b → rank a Nat.≤ rank b → meet a b ≡ a
+  ≤-meet a b h with rank a Nat.≤? rank b
+  ... | yes _ = refl
+  ... | no ¬p = ⊥-elim (¬p h)
+
+  rank-meet : ∀ a b → rank (meet a b) ≡ rank a Nat.⊓ rank b
+  rank-meet a b with rank a Nat.≤? rank b
+  ... | yes p = sym (ℕP.m≤n⇒m⊓n≡m p)
+  ... | no ¬p = sym (ℕP.m≥n⇒m⊓n≡n (ℕP.≰⇒≥ ¬p))
+
+  rank-ejoin : ∀ a b → rank (ejoin a b) ≡ rank a Nat.⊔ rank b
+  rank-ejoin a b with rank a Nat.≤? rank b
+  ... | yes p = sym (ℕP.m≤n⇒m⊔n≡n p)
+  ... | no ¬p = sym (ℕP.m≥n⇒m⊔n≡m (ℕP.≰⇒≥ ¬p))
+
+  fgMeet : C → C → Own C
+  fgMeet c d with c ≟ d
+  ... | yes _ = fg c
+  ... | no  _ = bg
+
+  ownMeet : Own C → Own C → Own C
+  ownMeet conflict b        = b
+  ownMeet (fg c)   conflict = fg c
+  ownMeet (fg c)   (fg d)   = fgMeet c d
+  ownMeet (fg _)   bg       = bg
+  ownMeet bg       _        = bg
+
+  fgMeet-refl : ∀ c → fgMeet c c ≡ fg c
+  fgMeet-refl c with c ≟ c
+  ... | yes _ = refl
+  ... | no ¬p = ⊥-elim (¬p refl)
+
+  fgMeet-left : ∀ c d → fgMeet c d ≤ fg c
+  fgMeet-left c d with c ≟ d
+  ... | yes _ = ≤-refl (fg c)
+  ... | no  _ = bg-≤ (fg c)
+
+  fgMeet-right : ∀ c d → fgMeet c d ≤ fg d
+  fgMeet-right c d with c ≟ d
+  ... | yes refl = ≤-refl (fg c)
+  ... | no  _    = bg-≤ (fg d)
+
+  ownMeet-left : ∀ a b → ownMeet a b ≤ a
+  ownMeet-left conflict b        = record { eq = join-conflict-right b }
+  ownMeet-left (fg c)   conflict = ≤-refl (fg c)
+  ownMeet-left (fg c)   (fg d)   = fgMeet-left c d
+  ownMeet-left (fg c)   bg       = bg-≤ (fg c)
+  ownMeet-left bg       _        = bg-≤ bg
+
+  ownMeet-right : ∀ a b → ownMeet a b ≤ b
+  ownMeet-right conflict b        = ≤-refl b
+  ownMeet-right (fg c)   conflict = fg-≤-conflict c
+  ownMeet-right (fg c)   (fg d)   = fgMeet-right c d
+  ownMeet-right (fg _)   bg       = bg-≤ bg
+  ownMeet-right bg       b        = bg-≤ b
+
+  conflict-≤ : ∀ {a} → conflict ≤ a → a ≡ conflict
+  conflict-≤ record { eq = e } = sym e
+
+  ownMeet-glb : ∀ {z a b} → z ≤ a → z ≤ b → z ≤ ownMeet a b
+  ownMeet-glb {bg} _ _ = bg-≤ _
+  ownMeet-glb {conflict} ha hb rewrite conflict-≤ ha | conflict-≤ hb = ≤-refl conflict
+  ownMeet-glb {fg e} {bg} record { eq = () } _
+  ownMeet-glb {fg e} {conflict} {b} _ hb = hb
+  ownMeet-glb {fg e} {fg c} {bg} _ record { eq = () }
+  ownMeet-glb {fg e} {fg c} {conflict} ha _ = ha
+  ownMeet-glb {fg e} {fg c} {fg d} ha hb with fg-≤-fg ha | fg-≤-fg hb
+  ... | refl | refl = subst (fg e ≤_) (sym (fgMeet-refl e)) (≤-refl (fg e))
+
+  Grade : Set
+  Grade = EvidenceForm × Own C
+
+  GradeLe : Grade → Grade → Set
+  GradeLe x y = (meet (proj₁ x) (proj₁ y) ≡ proj₁ x) × (proj₂ y ≤ proj₂ x)
+
+  derive : Grade → Grade → Grade
+  derive x y = meet (proj₁ x) (proj₁ y) , (proj₂ x ⊔ proj₂ y)
+
+  gradeJoin : Grade → Grade → Grade
+  gradeJoin x y = ejoin (proj₁ x) (proj₁ y) , ownMeet (proj₂ x) (proj₂ y)
+
+  glb : ∀ x y → GradeLe (derive x y) x × GradeLe (derive x y) y ×
+    (∀ z → GradeLe z x → GradeLe z y → GradeLe z (derive x y))
+  glb (e₁ , o₁) (e₂ , o₂) =
+    (≤-meet _ _ (subst (Nat._≤ rank e₁) (sym (rank-meet e₁ e₂)) (ℕP.m⊓n≤m (rank e₁) (rank e₂))) , ≤-join-left o₁ o₂) ,
+    (≤-meet _ _ (subst (Nat._≤ rank e₂) (sym (rank-meet e₁ e₂)) (ℕP.m⊓n≤n (rank e₁) (rank e₂))) , ≤-join-right o₁ o₂) ,
+    λ { (e₃ , o₃) (h₁ , h₂) (h₃ , h₄) →
+      ≤-meet _ _ (subst (rank e₃ Nat.≤_) (sym (rank-meet e₁ e₂)) (ℕP.⊓-glb (meet-≤ _ _ h₁) (meet-≤ _ _ h₃))) ,
+      join-least h₂ h₄ }
+
+  gtrans : ∀ x y z → GradeLe x y → GradeLe y z → GradeLe x z
+  gtrans (e₁ , _) (e₂ , _) (e₃ , _) (h₁ , h₂) (h₃ , h₄) =
+    ≤-meet _ _ (ℕP.≤-trans (meet-≤ _ _ h₁) (meet-≤ _ _ h₃)) , ≤-trans h₄ h₂
+
+  -- own.evidence_product_lattice: the product order is a partial order in which derive is the greatest lower bound
+  -- and gradeJoin the least upper bound, so the product is a lattice; derive is monotone and acts by the evidence
+  -- meet (EvidenceFormMeet.meet) on the first coordinate and the ownership join on the second.
+  evidence-product-lattice :
+    (∀ x → GradeLe x x) ×
+    (∀ x y z → GradeLe x y → GradeLe y z → GradeLe x z) ×
+    (∀ x y → GradeLe x y → GradeLe y x → x ≡ y) ×
+    (∀ x y → GradeLe (derive x y) x × GradeLe (derive x y) y ×
+       (∀ z → GradeLe z x → GradeLe z y → GradeLe z (derive x y))) ×
+    (∀ x y → GradeLe x (gradeJoin x y) × GradeLe y (gradeJoin x y) ×
+       (∀ z → GradeLe x z → GradeLe y z → GradeLe (gradeJoin x y) z)) ×
+    (∀ x x′ y y′ → GradeLe x x′ → GradeLe y y′ → GradeLe (derive x y) (derive x′ y′)) ×
+    (∀ x y → (proj₁ (derive x y) ≡ meet (proj₁ x) (proj₁ y)) × (proj₂ (derive x y) ≡ proj₂ x ⊔ proj₂ y))
+  evidence-product-lattice =
+    (λ { (e , o) → ≤-meet e e ℕP.≤-refl , ≤-refl o }) ,
+    gtrans ,
+    (λ { (e₁ , o₁) (e₂ , o₂) (h₁ , h₂) (h₃ , h₄) →
+      cong₂ _,_ (rank-inj (ℕP.≤-antisym (meet-≤ _ _ h₁) (meet-≤ _ _ h₃))) (≤-antisym h₄ h₂) }) ,
+    glb ,
+    (λ { (e₁ , o₁) (e₂ , o₂) →
+      (≤-meet _ _ (subst (rank e₁ Nat.≤_) (sym (rank-ejoin e₁ e₂)) (ℕP.m≤m⊔n (rank e₁) (rank e₂))) , ownMeet-left o₁ o₂) ,
+      (≤-meet _ _ (subst (rank e₂ Nat.≤_) (sym (rank-ejoin e₁ e₂)) (ℕP.m≤n⊔m (rank e₁) (rank e₂))) , ownMeet-right o₁ o₂) ,
+      λ { (e₃ , o₃) (h₁ , h₂) (h₃ , h₄) →
+        ≤-meet _ _ (subst (Nat._≤ rank e₃) (sym (rank-ejoin e₁ e₂)) (ℕP.⊔-lub (meet-≤ _ _ h₁) (meet-≤ _ _ h₃))) ,
+        ownMeet-glb h₂ h₄ } }) ,
+    (λ x x′ y y′ hx hy → proj₂ (proj₂ (glb x′ y′)) (derive x y)
+      (gtrans _ _ _ (proj₁ (glb x y)) hx) (gtrans _ _ _ (proj₁ (proj₂ (glb x y))) hy)) ,
+    (λ x y → refl , refl)

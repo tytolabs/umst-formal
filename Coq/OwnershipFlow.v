@@ -10,10 +10,18 @@
 (*  calculus (base values, pairs, projections, a zero test and a strict   *)
 (*  let; no lambda abstraction) after Abadi, Banerjee, Heintze and        *)
 (*  Riecke, A core calculus of dependency, POPL 1999.                     *)
-(*  Zero Axiom, Parameter or Admitted.                                    *)
+(*  The labelled lambda calculus with a strict let (noninterference_    *)
+(*  lambda), the factorisation x = x'(p), zero information of a          *)
+(*  Background output and its SecondLaw consequence, the lattice of      *)
+(*  grades and the least labelling of a dependency relation follow.      *)
+(*  Zero Axiom, Parameter or Admitted; the real-number lemmas use the    *)
+(*  axioms of the standard library's Reals.                              *)
 (* ===================================================================== *)
 
-From Stdlib Require Import PeanoNat Relations.
+From Stdlib Require Import PeanoNat Relations Reals Lra Lia List.
+Require Import UMSTFormal.Process UMSTFormal.ConditionalInformation.
+
+Local Open Scope nat_scope.
 
 Inductive Own (C : Type) : Type :=
 | bg : Own C
@@ -359,7 +367,8 @@ Inductive Tm : list Entry -> Ty -> Type :=
 | m_snd : forall G s1 s2, Tm G (ty_prod s1 s2) -> Tm G s2
 | m_ifz : forall G s, Tm G ty_nat -> Tm G s -> Tm G s -> Tm G s
 | m_lam : forall G s1 la s2 lr, Tm ((s1, la) :: G) s2 -> Tm G (ty_arr s1 la s2 lr)
-| m_app : forall G s1 la s2 lr, Tm G (ty_arr s1 la s2 lr) -> Tm G s1 -> Tm G s2.
+| m_app : forall G s1 la s2 lr, Tm G (ty_arr s1 la s2 lr) -> Tm G s1 -> Tm G s2
+| m_let : forall G s1 l s2, Tm G s1 -> Tm ((s1, l) :: G) s2 -> Tm G s2.
 
 Fixpoint Env (G : list Entry) : Type :=
   match G with
@@ -386,6 +395,7 @@ Fixpoint leval {G s} (t : Tm G s) : Env G -> denote s :=
   | m_ifz _ _ c a b => fun r => ifzN (leval c r) (leval a r) (leval b r)
   | m_lam _ _ _ _ _ b => fun r => fun v => leval b (v, r)
   | m_app _ _ _ _ _ f x => fun r => leval f r (leval x r)
+  | m_let _ _ _ _ a b => fun r => leval b (leval a r, r)
   end.
 
 Inductive Lab : forall G s, Tm G s -> Own C -> Prop :=
@@ -403,6 +413,8 @@ Inductive Lab : forall G s, Tm G s -> Own C -> Prop :=
     Lab G (ty_arr s1 la s2 lr) (m_lam G s1 la s2 lr b) bg
 | lb_app : forall G s1 la s2 lr f x lf lx, Lab G (ty_arr s1 la s2 lr) f lf -> Lab G s1 x lx -> leC lx la ->
     Lab G s2 (m_app G s1 la s2 lr f x) (joinC lr lf)
+| lb_let : forall G s1 l s2 a b l2, Lab G s1 a l -> Lab ((s1, l) :: G) s2 b l2 ->
+    Lab G s2 (m_let G s1 l s2 a b) (joinC l l2)
 | lb_sub : forall G s t l l', Lab G s t l -> leC l l' -> Lab G s t l'.
 
 Fixpoint VRel (o : Own C) (s : Ty) : denote s -> denote s -> Prop :=
@@ -437,7 +449,8 @@ Proof.
   induction h as
     [G s l x | G n | G a b l1 l2 ha iha hb ihb | G s1 s2 a b l1 l2 ha iha hb ihb
     | G s1 s2 a l ha iha | G s1 s2 a l ha iha | G s c a b l0 l1 l2 hc ihc ha iha hb ihb
-    | G s1 la s2 lr b hb ihb | G s1 la s2 lr f x lf lx hf ihf hx ihx hlx | G s t l l' ht iht hll];
+    | G s1 la s2 lr b hb ihb | G s1 la s2 lr f x lf lx hf ihf hx ihx hlx
+    | G s1 l s2 a b l2 ha iha hb ihb | G s t l l' ht iht hll];
     intros r1 r2 hr hl.
   - exact (lookup_rel o _ _ x r1 r2 hr hl).
   - reflexivity.
@@ -460,6 +473,8 @@ Proof.
     refine (ihf r1 r2 hr (le_trans C_eq_dec _ _ _ (le_join_right C_eq_dec lr lf) hl)
               (leval x r1) (leval x r2) _ (le_trans C_eq_dec _ _ _ (le_join_left C_eq_dec lr lf) hl)).
     intro ha. exact (ihx r1 r2 hr (le_trans C_eq_dec _ _ _ hlx ha)).
+  - simpl. apply (ihb (leval a r1, r1) (leval a r2, r2) (conj (iha r1 r2 hr) hr)).
+    exact (le_trans C_eq_dec _ _ _ (le_join_right C_eq_dec l l2) hl).
   - exact (iht r1 r2 hr (le_trans C_eq_dec _ _ _ hll hl)).
 Qed.
 
@@ -517,4 +532,231 @@ Proof.
   intro c. eapply lb_sub; [apply lb_fst; apply lb_pair; [apply lb_lit | apply lb_lam; apply lb_var] | reflexivity].
 Qed.
 
+(* own.curry_to_background: if the context extended by p at Fg c labels t at l, the context labels the abstraction
+   over p at Bg with argument label Fg c and latent label l, and applying it to a term p labelled at most Fg c is
+   labelled l and evaluates to t at the value of p: the curry isomorphism Hom(P x X, A) ~ Hom(X, A^P) as the
+   soundness of the factorisation x = x'(p). The lam rule asks nothing of the context, so this holds for every
+   context, in particular one whose every variable is Background. *)
+Theorem curry_to_background : forall G s1 c s2 l (t : Tm ((s1, fg c) :: G) s2),
+  Lab ((s1, fg c) :: G) s2 t l ->
+  Lab G (ty_arr s1 (fg c) s2 l) (m_lam G s1 (fg c) s2 l t) bg /\
+  forall p lp, Lab G s1 p lp -> leC lp (fg c) ->
+    Lab G s2 (m_app G s1 (fg c) s2 l (m_lam G s1 (fg c) s2 l t) p) l /\
+    forall r, leval (m_app G s1 (fg c) s2 l (m_lam G s1 (fg c) s2 l t) p) r = leval t (leval p r, r).
+Proof.
+  intros G s1 c s2 l t h. split; [exact (lb_lam G s1 (fg c) s2 l t h) |].
+  intros p lp hp hlp. split.
+  - pose proof (lb_app G s1 (fg c) s2 l _ p bg lp (lb_lam G s1 (fg c) s2 l t h) hp hlp) as H.
+    rewrite (proj2 (bg_unit C_eq_dec l)) in H. exact H.
+  - intro r. reflexivity.
+Qed.
+
+(* own.noninterference_zero_information: for a Background-labelled term of ground shape over a ground context and
+   environments built from Foreground inputs x and Background inputs y that agree on every Background variable
+   whenever y agrees, the output is a readout of the Background inputs alone (by own.noninterference); a readout
+   carries I(X; Y2 | Y1) = 0 and a zero measurement-cost bound over the entropies of the history
+   (conditionalInformation.readout_conditional_zero, classicalMeasurementCost.zero_info_zero_energy), and with
+   independent inputs the information of the output, between 0 and that of the product joint, is 0 with a zero
+   bound. *)
+Theorem noninterference_zero_information : forall G s t, Lab G s t bg -> Ground s -> GroundCtx G ->
+  forall (X Y O : Type) (x0 : X) (env : X -> Y -> Env G) (obs : denote s -> O),
+  (forall x x' y, LAgree bg G (env x y) (env x' y)) ->
+  (forall x y, obs (leval t (env x y)) = obs (leval t (env x0 y))) /\
+  (forall hX hY1 hXY1 hY hXY T,
+     (mutualInformation hX hY1 hXY1 <= mutualInformation hX hY hXY)%R ->
+     (mutualInformation hX hY hXY <= mutualInformation hX hY1 hXY1)%R ->
+     conditionalMutualInformation hXY1 hY hY1 hXY = 0%R /\
+     measurementEnergyLowerBound T (conditionalMutualInformation hXY1 hY hY1 hXY) = 0%R) /\
+  (forall iOut iProd T, (iOut <= iProd)%R -> iProd = 0%R -> (0 <= iOut)%R ->
+     iOut = 0%R /\ measurementEnergyLowerBound T iOut = 0%R).
+Proof.
+  intros G s t h hs hG X Y O x0 env obs hag. split; [| split].
+  - intros x y. f_equal. exact (noninterference_lambda G s t bg h hs hG _ _ (hag x x0 y)).
+  - intros hX hY1 hXY1 hY hXY T h1 h2.
+    pose proof (readout_conditional_zero hX hY1 hXY1 hY hXY h1 h2) as hz. split; [exact hz |].
+    rewrite hz. exact (zero_info_zero_energy T).
+  - intros iOut iProd T h1 h2 h3. assert (hz : iOut = 0%R) by lra. split; [exact hz |].
+    rewrite hz. exact (zero_info_zero_energy T).
+Qed.
+
+(* own.background_feedback_extracts_no_work: a feedback process whose information is that of the output of a
+   Background-labelled term about independent Foreground inputs (between 0 and the information 0 of the product
+   joint) satisfies the one predicate SecondLaw (measureFeedback f) (feedback I) exactly when W_ext <= -dF. Regime:
+   finite distributions, inputs independent, the bath of f. *)
+Theorem background_feedback_extracts_no_work : forall G s t, Lab G s t bg -> Ground s -> GroundCtx G ->
+  forall (X Y O : Type) (x0 : X) (env : X -> Y -> Env G) (obs : denote s -> O),
+  (forall x x' y, LAgree bg G (env x y) (env x' y)) ->
+  forall (f : FeedbackProcess) iOut iProd, (iOut <= iProd)%R -> iProd = 0%R -> (0 <= iOut)%R ->
+  (forall x y, obs (leval t (env x y)) = obs (leval t (env x0 y))) /\
+  (SecondLaw (measureFeedback f) (feedback iOut) <-> (extWork f <= - deltaFreeEnergy f)%R).
+Proof.
+  intros G s t h hs hG X Y O x0 env obs hag f iOut iProd h1 h2 h3.
+  destruct (noninterference_zero_information G s t h hs hG X Y O x0 env obs hag) as [hf [_ hp]].
+  destruct (hp iOut iProd 0%R h1 h2 h3) as [hz _]. split; [exact hf |].
+  simpl. rewrite hz, Rmult_0_r, Rplus_0_r. tauto.
+Qed.
+
+Fixpoint joinOver {N : Type} (f : N -> Own C) (xs : list N) : Own C :=
+  match xs with nil => bg | b :: bs => joinC (f b) (joinOver f bs) end.
+
+Lemma joinOver_mem : forall (N : Type) (f : N -> Own C) xs b, In b xs -> leC (f b) (joinOver f xs).
+Proof.
+  intros N f xs b. induction xs as [| x xs ih]; simpl; [tauto |]. intros [e | e].
+  - subst. apply le_join_left.
+  - eapply le_trans; [exact (ih e) | apply le_join_right].
+Qed.
+
+Lemma joinOver_least : forall (N : Type) (f : N -> Own C) xs u, (forall b, In b xs -> leC (f b) u) ->
+  leC (joinOver f xs) u.
+Proof.
+  intros N f xs u. induction xs as [| x xs ih]; simpl; intro h; [reflexivity |].
+  apply join_least; [apply h; left; reflexivity | apply ih; intros b hb; apply h; right; exact hb].
+Qed.
+
+(* own.label_inference_least: on a dependency relation E whose closure from each node is the finite list reach a
+   and whose out-edges are the finite list succ a, with declared labels base, the labelling
+   L a = join over reach a of base satisfies base a <= L a and L b <= L a on every edge, lies below every labelling
+   that does, and is the fixed point L a = base a join (join over succ a of L): the least fixed point. *)
+Theorem label_inference_least : forall (N : Type) (E : relation N) (base : N -> Own C) (reach succ : N -> list N),
+  (forall a b, In b (reach a) <-> clos_refl_trans N E a b) -> (forall a b, In b (succ a) <-> E a b) ->
+  (forall a, leC (base a) (joinOver base (reach a))) /\
+  (forall a b, E a b -> leC (joinOver base (reach b)) (joinOver base (reach a))) /\
+  (forall L : N -> Own C, (forall a, leC (base a) (L a)) -> (forall a b, E a b -> leC (L b) (L a)) ->
+     forall a, leC (joinOver base (reach a)) (L a)) /\
+  (forall a, joinOver base (reach a) = joinC (base a) (joinOver (fun b => joinOver base (reach b)) (succ a))).
+Proof.
+  intros N E base reach succ hr hs.
+  assert (p1 : forall a, leC (base a) (joinOver base (reach a))).
+  { intro a. apply joinOver_mem. apply hr. apply rt_refl. }
+  assert (p2 : forall a b, E a b -> leC (joinOver base (reach b)) (joinOver base (reach a))).
+  { intros a b e. apply joinOver_least. intros x hx. apply joinOver_mem. apply hr.
+    eapply rt_trans; [apply rt_step; exact e | apply hr; exact hx]. }
+  split; [exact p1 | split; [exact p2 | split]].
+  - intros L hb hE a. apply joinOver_least. intros x hx.
+    eapply le_trans; [apply hb | apply (dep_monotone C_eq_dec N E L hE); apply hr; exact hx].
+  - intro a. apply (le_antisym C_eq_dec).
+    + apply joinOver_least. intros x hx. apply hr in hx. apply clos_rt_rt1n in hx.
+      destruct hx as [| y z e hyz].
+      * apply le_join_left.
+      * eapply le_trans; [apply joinOver_mem; apply hr; apply clos_rt1n_rt; exact hyz |].
+        eapply le_trans; [apply (joinOver_mem N (fun b => joinOver base (reach b))); apply hs; exact e |].
+        apply le_join_right.
+    + apply join_least; [apply p1 |]. apply joinOver_least. intros c hc. apply p2. apply hs. exact hc.
+Qed.
+
 End Lambda.
+
+(* ---------------------------------------------------------------------- *)
+(* The product of the evidence meet order and the dual ownership order.   *)
+(* EvidenceFormMeet.v (the evidence_form.* rows) is not in _CoqProject,  *)
+(* so its seven forms, rank and meet are restated here.                   *)
+(* ---------------------------------------------------------------------- *)
+
+Inductive EvidenceForm : Type := derived | bounded | measured | cited | policy | definition | absent.
+
+Definition rank (f : EvidenceForm) : nat :=
+  match f with absent => 0 | definition => 1 | policy => 2 | cited => 3 | measured => 4 | bounded => 5 | derived => 6 end.
+
+Definition emeet (a b : EvidenceForm) : EvidenceForm := if Nat.leb (rank a) (rank b) then a else b.
+Definition ejoin (a b : EvidenceForm) : EvidenceForm := if Nat.leb (rank a) (rank b) then b else a.
+
+Section EvidenceProduct.
+
+Context {C : Type} (C_eq_dec : forall x y : C, {x = y} + {x <> y}).
+
+Notation joinC := (join C_eq_dec).
+Notation leC := (le C_eq_dec).
+
+Definition ownMeet (a b : Own C) : Own C :=
+  match a, b with
+  | conflict, b => b
+  | fg c, conflict => fg c
+  | fg c, fg d => if C_eq_dec c d then fg c else bg
+  | fg _, bg => bg
+  | bg, _ => bg
+  end.
+
+Definition gradeLe (x y : EvidenceForm * Own C) : Prop := emeet (fst x) (fst y) = fst x /\ leC (snd y) (snd x).
+Definition derive (x y : EvidenceForm * Own C) : EvidenceForm * Own C := (emeet (fst x) (fst y), joinC (snd x) (snd y)).
+Definition gradeJoin (x y : EvidenceForm * Own C) : EvidenceForm * Own C := (ejoin (fst x) (fst y), ownMeet (snd x) (snd y)).
+
+Lemma eLe : forall a b, emeet a b = a <-> rank a <= rank b.
+Proof. intros a b; destruct a, b; unfold emeet; simpl; split; intro; first [lia | reflexivity | discriminate]. Qed.
+
+Lemma eInj : forall a b, rank a = rank b -> a = b.
+Proof. intros a b; destruct a, b; simpl; intro; first [reflexivity | discriminate]. Qed.
+
+Lemma eMeetRank : forall a b, rank (emeet a b) = Nat.min (rank a) (rank b).
+Proof. intros a b. unfold emeet. destruct (Nat.leb (rank a) (rank b)) eqn:e; apply Nat.leb_le in e || apply Nat.leb_gt in e; lia. Qed.
+
+Lemma eJoinRank : forall a b, rank (ejoin a b) = Nat.max (rank a) (rank b).
+Proof. intros a b. unfold ejoin. destruct (Nat.leb (rank a) (rank b)) eqn:e; apply Nat.leb_le in e || apply Nat.leb_gt in e; lia. Qed.
+
+Lemma fgLe : forall (e : C) (a : Own C), leC (fg e) a -> a = fg e \/ a = conflict.
+Proof.
+  intros e a h. destruct a as [| c |]; unfold le, join in h.
+  - discriminate.
+  - left. destruct (C_eq_dec e c) as [ec | ec]; [subst; reflexivity | discriminate].
+  - right; reflexivity.
+Qed.
+
+Lemma ownMeet_glb : forall a b z : Own C, leC (ownMeet a b) a /\ leC (ownMeet a b) b /\
+  (leC z a -> leC z b -> leC z (ownMeet a b)).
+Proof.
+  intros a b z. split; [| split].
+  - destruct a as [| c |], b as [| d |]; unfold le, join, ownMeet; try reflexivity;
+      try (destruct (C_eq_dec c d); simpl); try (destruct (C_eq_dec c c) as [|n]; [reflexivity | contradiction n; reflexivity]); reflexivity.
+  - destruct a as [| c |], b as [| d |]; unfold le, join, ownMeet; try reflexivity;
+      try (destruct (C_eq_dec c d) as [e|]; [subst | ]; simpl); try (destruct (C_eq_dec d d) as [|n]; [reflexivity | contradiction n; reflexivity]); reflexivity.
+  - intros ha hb. destruct z as [| e |].
+    + reflexivity.
+    + destruct (fgLe e a ha) as [-> | ->]; destruct (fgLe e b hb) as [-> | ->]; unfold ownMeet;
+        try (destruct (C_eq_dec e e) as [|n]; [| contradiction n; reflexivity]); first [apply le_refl | reflexivity].
+    + unfold le, join in ha, hb. subst. reflexivity.
+Qed.
+
+(* own.evidence_product_lattice: the product order is a partial order in which derive is the greatest lower bound
+   and gradeJoin the least upper bound, so the product is a lattice; derive is monotone and acts by the evidence meet
+   on the first coordinate and the ownership join on the second. *)
+Theorem evidence_product_lattice :
+  (forall x, gradeLe x x) /\
+  (forall x y z, gradeLe x y -> gradeLe y z -> gradeLe x z) /\
+  (forall x y, gradeLe x y -> gradeLe y x -> x = y) /\
+  (forall x y, gradeLe (derive x y) x /\ gradeLe (derive x y) y /\
+     forall z, gradeLe z x -> gradeLe z y -> gradeLe z (derive x y)) /\
+  (forall x y, gradeLe x (gradeJoin x y) /\ gradeLe y (gradeJoin x y) /\
+     forall z, gradeLe x z -> gradeLe y z -> gradeLe (gradeJoin x y) z) /\
+  (forall x x' y y', gradeLe x x' -> gradeLe y y' -> gradeLe (derive x y) (derive x' y')) /\
+  (forall x y, fst (derive x y) = emeet (fst x) (fst y) /\ snd (derive x y) = joinC (snd x) (snd y)).
+Proof.
+  assert (refl : forall x, gradeLe x x).
+  { intros [e o]. split; [apply eLe; lia | apply le_refl]. }
+  assert (trans : forall x y z, gradeLe x y -> gradeLe y z -> gradeLe x z).
+  { intros x y z [h1 h2] [h3 h4]. split.
+    - apply eLe. apply eLe in h1. apply eLe in h3. lia.
+    - eapply le_trans; [exact h4 | exact h2]. }
+  assert (glb : forall x y, gradeLe (derive x y) x /\ gradeLe (derive x y) y /\
+     forall z, gradeLe z x -> gradeLe z y -> gradeLe z (derive x y)).
+  { intros [e1 o1] [e2 o2]. unfold gradeLe, derive; cbn [fst snd]. split; [| split].
+    - split; [apply eLe; rewrite eMeetRank; lia | apply le_join_left].
+    - split; [apply eLe; rewrite eMeetRank; lia | apply le_join_right].
+    - intros [e3 o3] [h1 h2] [h3 h4]; cbn [fst snd] in *. apply eLe in h1. apply eLe in h3. split.
+      + apply eLe. rewrite eMeetRank. lia.
+      + apply join_least; assumption. }
+  split; [exact refl | split; [exact trans | split; [| split; [exact glb | split; [| split]]]]].
+  - intros [e1 o1] [e2 o2] [h1 h2] [h3 h4]; cbn [fst snd] in *. apply eLe in h1. apply eLe in h3. f_equal.
+    + apply eInj. lia.
+    + apply (le_antisym C_eq_dec); assumption.
+  - intros [e1 o1] [e2 o2]. unfold gradeLe, gradeJoin; cbn [fst snd].
+    destruct (ownMeet_glb o1 o2 o1) as [m1 [m2 _]]. split; [| split].
+    + split; [apply eLe; rewrite eJoinRank; lia | exact m1].
+    + split; [apply eLe; rewrite eJoinRank; lia | exact m2].
+    + intros [e3 o3] [h1 h2] [h3 h4]; cbn [fst snd] in *. apply eLe in h1. apply eLe in h3. split.
+      * apply eLe. rewrite eJoinRank. lia.
+      * apply (proj2 (proj2 (ownMeet_glb o1 o2 o3))); assumption.
+  - intros x x' y y' hx hy. destruct (glb x y) as [g1 [g2 _]]. destruct (glb x' y') as [_ [_ g3]].
+    apply g3; [eapply trans; [exact g1 | exact hx] | eapply trans; [exact g2 | exact hy]].
+  - intros x y. split; reflexivity.
+Qed.
+
+End EvidenceProduct.

@@ -10,12 +10,14 @@
 -- A core calculus of dependency, POPL 1999. Each theorem is a LiquidHaskell proof (checked when the cabal library
 -- liquid-twins builds). Owners are Int; the order a <= b is the refinement ownJoin a b == b. The dependency relation
 -- is a finite edge list and its closure a walk; the labelling judgment is its algorithmic form labelOf (the least
--- label of the declarative judgment with subsumption), and an environment is a list.
+-- label of the declarative judgment with subsumption), and an environment is a list. Later sections: the entropy
+-- arithmetic of zero information at Background and its second-law case, the lattice of grades, and the least
+-- labelling of a dependency relation.
 module UMST.OwnershipFlow where
 
 -- | The ownership grade: Background, one Foreground atom per owner, and the top Conflict (a refusal).
 data Own = Bg | Fg Int | Conflict
-  deriving (Show)
+  deriving (Show, Eq)
 
 {-@ reflect ownJoin @-}
 ownJoin :: Own -> Own -> Own
@@ -407,6 +409,7 @@ data LTm
   | LIfz LTm LTm LTm
   | LLam LTy Own LTy Own LTm
   | LApp LTm LTm
+  | LLet Own LTm LTm
   deriving (Show)
 
 data LVal = LVNat Int | LVPair LVal LVal | LVClo [LVal] LTm
@@ -458,6 +461,12 @@ labelOfL g (LApp f x) = case (labelOfL g f, labelOfL g x) of
   (Just (LArr s1 la s2 lr, lf), Just (sx, lx)) | eqTy sx s1 && leOwn lx la -> Just (s2, ownJoin lr lf)
   _ -> Nothing
 
+labelOfL g (LLet l a b) = case labelOfL g a of
+  Just (sa, la) | leOwn la l -> case labelOfL ((sa, l) : g) b of
+    Just (sb, lb) -> Just (sb, ownJoin l lb)
+    _ -> Nothing
+  _ -> Nothing
+
 lookupCtx :: [(LTy, Own)] -> Int -> Maybe (LTy, Own)
 lookupCtx [] _ = Nothing
 lookupCtx (e : es) i = if i == 0 then Just e else lookupCtx es (i - 1)
@@ -478,6 +487,7 @@ ltsize (LSnd a) = 1 + ltsize a
 ltsize (LIfz c a b) = 1 + ltsize c + ltsize a + ltsize b
 ltsize (LLam _ _ _ _ b) = 1 + ltsize b
 ltsize (LApp f x) = 1 + ltsize f + ltsize x
+ltsize (LLet _ a b) = 1 + ltsize a + ltsize b
 
 -- | Call-by-value evaluation with closures; the fuel bounds the applications, and Nothing is a refusal or no fuel.
 {-@ leval :: n:Nat -> [LVal] -> t:LTm -> Maybe LVal / [n, ltsize t] @-}
@@ -503,6 +513,9 @@ leval _ r (LLam _ _ _ _ b) = Just (LVClo r b)
 leval n r (LApp f x) = case (leval n r f, leval n r x) of
   (Just (LVClo r' b), Just v) -> if n > 0 then leval (n - 1) (v : r') b else Nothing
   _ -> Nothing
+leval n r (LLet _ a b) = case leval n r a of
+  Just v -> leval n (v : r) b
+  _ -> Nothing
 
 eqGroundVal :: LVal -> LVal -> Bool
 eqGroundVal (LVNat a) (LVNat b) = a == b
@@ -526,3 +539,343 @@ prop_noninterference_lambda n g t l r1 r2
         (Just v1, Just v2) -> eqGroundVal v1 v2
         _ -> True
       _ -> True
+
+------------------------------------------------------------------------------------------------------------------------
+-- Information and the second law at Background
+------------------------------------------------------------------------------------------------------------------------
+
+-- The entropy identities of ConditionalInformation and the measureFeedback case of UMST.Process.secondLaw, restated
+-- over Double for the refinement check (LiquidHaskell reads Double as a real). The output of a Background-labelled
+-- term is a readout of the Background inputs by own.noninterference (UMST.OwnershipFlowTyped.noninterference_lambda),
+-- which gives the data-processing orders taken here as hypotheses.
+
+{-@ reflect miH @-}
+miH :: Double -> Double -> Double -> Double
+miH hX hY hXY = hX + hY - hXY
+
+{-@ reflect cmiH @-}
+cmiH :: Double -> Double -> Double -> Double -> Double
+cmiH hXY1 hY hY1 hXY = hXY1 + hY - hY1 - hXY
+
+{-@ reflect measurementEnergyH @-}
+measurementEnergyH :: Double -> Double -> Double
+measurementEnergyH kbt i = i * kbt
+
+-- | The measureFeedback case of UMST.Process.secondLaw: W_ext <= -dF + k_B T I.
+{-@ reflect feedbackSecondLaw @-}
+feedbackSecondLaw :: Double -> Double -> Double -> Double -> Bool
+feedbackSecondLaw w df kbt i = w <= (0 - df) + kbt * i
+
+-- | own.noninterference_zero_information: a readout carries I(X; Y2 | Y1) = 0 with a zero measurement-cost bound,
+-- and with independent inputs the information of the output, between 0 and the information 0 of the product joint,
+-- is 0 with a zero bound.
+{-@ noninterference_zero_information :: hX:Double -> hY1:Double -> hXY1:Double -> hY:Double -> hXY:Double
+      -> kbt:Double -> iOut:Double -> iProd:Double
+      -> { _:() | miH hX hY1 hXY1 <= miH hX hY hXY } -> { _:() | miH hX hY hXY <= miH hX hY1 hXY1 }
+      -> { _:() | iOut <= iProd } -> { _:() | iProd == 0 } -> { _:() | 0 <= iOut }
+      -> { cmiH hXY1 hY hY1 hXY == 0 && measurementEnergyH kbt (cmiH hXY1 hY hY1 hXY) == 0
+           && iOut == 0 && measurementEnergyH kbt iOut == 0 } @-}
+noninterference_zero_information ::
+  Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> () -> () -> () -> () -> () -> ()
+noninterference_zero_information _ _ _ _ _ _ _ _ _ _ _ _ _ = ()
+
+-- | own.background_feedback_extracts_no_work: at the information of a Background output about independent
+-- Foreground inputs, the measureFeedback second law is W_ext <= -dF.
+{-@ background_feedback_extracts_no_work :: w:Double -> df:Double -> kbt:Double -> iOut:Double -> iProd:Double
+      -> { _:() | iOut <= iProd } -> { _:() | iProd == 0 } -> { _:() | 0 <= iOut }
+      -> { feedbackSecondLaw w df kbt iOut <=> w <= 0 - df } @-}
+background_feedback_extracts_no_work :: Double -> Double -> Double -> Double -> Double -> () -> () -> () -> ()
+background_feedback_extracts_no_work _ _ _ _ _ _ _ _ = ()
+
+------------------------------------------------------------------------------------------------------------------------
+-- The product of the evidence meet order and the dual ownership order
+------------------------------------------------------------------------------------------------------------------------
+
+-- | The seven evidence forms of UMST.EvidenceFormMeet (restated: that module is not in the cabal file).
+data EvForm = Derived | Bounded | Measured | Cited | Policy | Definition | Absent
+
+{-@ reflect evRank @-}
+evRank :: EvForm -> Int
+evRank Absent = 0
+evRank Definition = 1
+evRank Policy = 2
+evRank Cited = 3
+evRank Measured = 4
+evRank Bounded = 5
+evRank Derived = 6
+
+{-@ reflect evMeet @-}
+evMeet :: EvForm -> EvForm -> EvForm
+evMeet a b = if evRank a <= evRank b then a else b
+
+{-@ reflect evJoin @-}
+evJoin :: EvForm -> EvForm -> EvForm
+evJoin a b = if evRank a <= evRank b then b else a
+
+{-@ reflect evUnrank @-}
+evUnrank :: Int -> EvForm
+evUnrank n
+  | n == 0 = Absent
+  | n == 1 = Definition
+  | n == 2 = Policy
+  | n == 3 = Cited
+  | n == 4 = Measured
+  | n == 5 = Bounded
+  | otherwise = Derived
+
+-- | The rank is injective: unranking the rank gives the form back.
+{-@ ev_unrank_rank :: a:EvForm -> { evUnrank (evRank a) == a } @-}
+ev_unrank_rank :: EvForm -> ()
+ev_unrank_rank Derived = ()
+ev_unrank_rank Bounded = ()
+ev_unrank_rank Measured = ()
+ev_unrank_rank Cited = ()
+ev_unrank_rank Policy = ()
+ev_unrank_rank Definition = ()
+ev_unrank_rank Absent = ()
+
+{-@ reflect ownMeet @-}
+ownMeet :: Own -> Own -> Own
+ownMeet Conflict b = b
+ownMeet (Fg c) Conflict = Fg c
+ownMeet (Fg c) (Fg d) = if c == d then Fg c else Bg
+ownMeet (Fg _) Bg = Bg
+ownMeet Bg _ = Bg
+
+{-@ own_meet_glb :: a:Own -> b:Own -> z:Own
+      -> { ownJoin (ownMeet a b) a == a && ownJoin (ownMeet a b) b == b
+           && ((ownJoin z a == a && ownJoin z b == b) => ownJoin z (ownMeet a b) == ownMeet a b) } @-}
+own_meet_glb :: Own -> Own -> Own -> ()
+own_meet_glb Bg _ _ = ()
+own_meet_glb Conflict Bg _ = ()
+own_meet_glb Conflict (Fg _) Bg = ()
+own_meet_glb Conflict (Fg _) (Fg _) = ()
+own_meet_glb Conflict (Fg _) Conflict = ()
+own_meet_glb Conflict Conflict _ = ()
+own_meet_glb (Fg _) Bg _ = ()
+own_meet_glb (Fg _) Conflict Bg = ()
+own_meet_glb (Fg _) Conflict (Fg _) = ()
+own_meet_glb (Fg _) Conflict Conflict = ()
+own_meet_glb (Fg c) (Fg d) z
+  | c == d = case z of
+      Bg -> ()
+      Fg _ -> ()
+      Conflict -> ()
+  | otherwise = case z of
+      Bg -> ()
+      Fg _ -> ()
+      Conflict -> ()
+
+-- | A grade: evidence and ownership.
+data Grade = Grade EvForm Own
+
+{-@ reflect gEv @-}
+gEv :: Grade -> EvForm
+gEv (Grade e _) = e
+
+{-@ reflect gOwn @-}
+gOwn :: Grade -> Own
+gOwn (Grade _ o) = o
+
+-- | The product order: weaker-or-equal evidence and more-or-equally owned.
+{-@ reflect gradeLe @-}
+gradeLe :: Grade -> Grade -> Bool
+gradeLe x y = evRank (gEv x) <= evRank (gEv y) && ownJoin (gOwn y) (gOwn x) == gOwn x
+
+-- | The meet-based derive: the weaker evidence and the join of the owners.
+{-@ reflect derive @-}
+derive :: Grade -> Grade -> Grade
+derive x y = Grade (evMeet (gEv x) (gEv y)) (ownJoin (gOwn x) (gOwn y))
+
+{-@ reflect gradeJoin @-}
+gradeJoin :: Grade -> Grade -> Grade
+gradeJoin x y = Grade (evJoin (gEv x) (gEv y)) (ownMeet (gOwn x) (gOwn y))
+
+{-@ ev_meet_rank :: a:EvForm -> b:EvForm
+      -> { evRank (evMeet a b) <= evRank a && evRank (evMeet a b) <= evRank b
+           && (evRank (evMeet a b) == evRank a || evRank (evMeet a b) == evRank b)
+           && evRank a <= evRank (evJoin a b) && evRank b <= evRank (evJoin a b)
+           && (evRank (evJoin a b) == evRank a || evRank (evJoin a b) == evRank b) } @-}
+ev_meet_rank :: EvForm -> EvForm -> ()
+ev_meet_rank a b = if evRank a <= evRank b then () else ()
+
+-- | own.evidence_product_lattice: the product order is a partial order in which derive is the greatest lower bound and
+-- gradeJoin the least upper bound, derive is monotone, and derive acts by the evidence meet on the first coordinate
+-- and the ownership join on the second.
+{-@ evidence_product_lattice :: x:Grade -> y:Grade -> z:Grade -> w:Grade
+      -> { gradeLe x x
+           && ((gradeLe x y && gradeLe y z) => gradeLe x z)
+           && ((gradeLe x y && gradeLe y x) => x == y)
+           && gradeLe (derive x y) x && gradeLe (derive x y) y
+           && ((gradeLe z x && gradeLe z y) => gradeLe z (derive x y))
+           && gradeLe x (gradeJoin x y) && gradeLe y (gradeJoin x y)
+           && ((gradeLe x z && gradeLe y z) => gradeLe (gradeJoin x y) z)
+           && ((gradeLe x z && gradeLe y w) => gradeLe (derive x y) (derive z w))
+           && gEv (derive x y) == evMeet (gEv x) (gEv y) && gOwn (derive x y) == ownJoin (gOwn x) (gOwn y) } @-}
+evidence_product_lattice :: Grade -> Grade -> Grade -> Grade -> ()
+evidence_product_lattice x@(Grade ex ox) y@(Grade ey oy) z@(Grade ez oz) (Grade ew ow) =
+  join_idempotent ox
+    &&& gradeTrans x y z
+    &&& join_commutative ox oy
+    &&& ev_unrank_rank ex
+    &&& ev_unrank_rank ey
+    &&& ev_meet_rank ex ey
+    &&& ev_meet_rank ez ew
+    &&& le_join_left ox oy
+    &&& le_join_right ox oy
+    &&& join_associative ox oy oz
+    &&& own_meet_glb ox oy oz
+    &&& monotoneImpl oz ox ow oy
+
+{-@ monotoneImpl :: a:Own -> a':Own -> b:Own -> b':Own
+      -> { (ownJoin a a' == a' && ownJoin b b' == b') => ownJoin (ownJoin a b) (ownJoin a' b') == ownJoin a' b' } @-}
+monotoneImpl :: Own -> Own -> Own -> Own -> ()
+monotoneImpl a a' b b' =
+  if ownJoin a a' == a' && ownJoin b b' == b' then join_monotone a a' b b' () () else ()
+
+{-@ gradeTrans :: x:Grade -> y:Grade -> z:Grade -> { (gradeLe x y && gradeLe y z) => gradeLe x z } @-}
+gradeTrans :: Grade -> Grade -> Grade -> ()
+gradeTrans (Grade _ ox) (Grade _ oy) (Grade _ oz) = le_trans_impl oz oy ox
+
+{-@ le_trans_impl :: a:Own -> b:Own -> c:Own
+      -> { (ownJoin a b == b && ownJoin b c == c) => ownJoin a c == c } @-}
+le_trans_impl :: Own -> Own -> Own -> ()
+le_trans_impl a b c = join_associative a b c
+
+------------------------------------------------------------------------------------------------------------------------
+-- Least label inference
+------------------------------------------------------------------------------------------------------------------------
+
+{-@ reflect memI @-}
+memI :: Int -> [Int] -> Bool
+memI _ [] = False
+memI x (y : ys) = x == y || memI x ys
+
+{-@ reflect listOf @-}
+listOf :: [(Int, [Int])] -> Int -> [Int]
+listOf [] _ = []
+listOf ((n, xs) : rest) a = if n == a then xs else listOf rest a
+
+-- | The join of the declared labels over a list of nodes.
+{-@ reflect joinOver @-}
+joinOver :: [(Int, Own)] -> [Int] -> Own
+joinOver _ [] = Bg
+joinOver base (b : bs) = ownJoin (ownOf base b) (joinOver base bs)
+
+-- | The least labelling: the join of the declared labels over the closure of a node.
+{-@ reflect leastLabel @-}
+leastLabel :: [(Int, Own)] -> [(Int, [Int])] -> Int -> Own
+leastLabel base rs a = joinOver base (listOf rs a)
+
+-- | The join of the least labels over a list of nodes.
+{-@ reflect joinLeast @-}
+joinLeast :: [(Int, Own)] -> [(Int, [Int])] -> [Int] -> Own
+joinLeast _ _ [] = Bg
+joinLeast base rs (b : bs) = ownJoin (leastLabel base rs b) (joinLeast base rs bs)
+
+{-@ joinOver_mem :: base:[(Int, Own)] -> xs:[Int] -> b:Int -> { _:() | memI b xs }
+      -> { ownJoin (ownOf base b) (joinOver base xs) == joinOver base xs } / [len xs] @-}
+joinOver_mem :: [(Int, Own)] -> [Int] -> Int -> () -> ()
+joinOver_mem _ [] _ _ = ()
+joinOver_mem base (x : xs) b _
+  | b == x = le_join_left (ownOf base x) (joinOver base xs)
+  | otherwise =
+      le_trans (ownOf base b) (joinOver base xs) (joinOver base (x : xs))
+        (joinOver_mem base xs b ()) (le_join_right (ownOf base x) (joinOver base xs))
+
+{-@ joinOver_least :: base:[(Int, Own)] -> xs:[Int] -> u:Own
+      -> (b:Int -> { _:() | memI b xs } -> { ownJoin (ownOf base b) u == u })
+      -> { ownJoin (joinOver base xs) u == u } / [len xs] @-}
+joinOver_least :: [(Int, Own)] -> [Int] -> Own -> (Int -> () -> ()) -> ()
+joinOver_least _ [] u _ = bg_unit u
+joinOver_least base (x : xs) u h =
+  join_least (ownOf base x) (joinOver base xs) u (h x ()) (joinOver_least base xs u (\b _ -> h b ()))
+
+{-@ joinLeast_mem :: base:[(Int, Own)] -> rs:[(Int, [Int])] -> xs:[Int] -> b:Int -> { _:() | memI b xs }
+      -> { ownJoin (leastLabel base rs b) (joinLeast base rs xs) == joinLeast base rs xs } / [len xs] @-}
+joinLeast_mem :: [(Int, Own)] -> [(Int, [Int])] -> [Int] -> Int -> () -> ()
+joinLeast_mem _ _ [] _ _ = ()
+joinLeast_mem base rs (x : xs) b _
+  | b == x = le_join_left (leastLabel base rs x) (joinLeast base rs xs)
+  | otherwise =
+      le_trans (leastLabel base rs b) (joinLeast base rs xs) (joinLeast base rs (x : xs))
+        (joinLeast_mem base rs xs b ()) (le_join_right (leastLabel base rs x) (joinLeast base rs xs))
+
+{-@ joinLeast_least :: base:[(Int, Own)] -> rs:[(Int, [Int])] -> xs:[Int] -> u:Own
+      -> (b:Int -> { _:() | memI b xs } -> { ownJoin (leastLabel base rs b) u == u })
+      -> { ownJoin (joinLeast base rs xs) u == u } / [len xs] @-}
+joinLeast_least :: [(Int, Own)] -> [(Int, [Int])] -> [Int] -> Own -> (Int -> () -> ()) -> ()
+joinLeast_least _ _ [] u _ = bg_unit u
+joinLeast_least base rs (x : xs) u h =
+  join_least (leastLabel base rs x) (joinLeast base rs xs) u (h x ())
+    (joinLeast_least base rs xs u (\b _ -> h b ()))
+
+-- | The closure of every node above an edge contains the closure of the node below it.
+{-@ edge_closure :: es:[(Int, Int)] -> base:[(Int, Own)] -> rs:[(Int, [Int])]
+      -> (a:Int -> b:Int -> ns:[Int] -> { _:() | walk es a ns b } -> { memI b (listOf rs a) })
+      -> (a:Int -> b:Int -> { _:() | memI b (listOf rs a) } -> { ns:[Int] | walk es a ns b })
+      -> a:Int -> b:Int -> { _:() | hasEdge es a b }
+      -> { ownJoin (leastLabel base rs b) (leastLabel base rs a) == leastLabel base rs a } @-}
+edge_closure ::
+  [(Int, Int)] -> [(Int, Own)] -> [(Int, [Int])] -> (Int -> Int -> [Int] -> () -> ()) -> (Int -> Int -> () -> [Int]) ->
+  Int -> Int -> () -> ()
+edge_closure _ base rs rIn rOut a b _ =
+  joinOver_least base (listOf rs b) (leastLabel base rs a)
+    (\x _ -> joinOver_mem base (listOf rs a) x (rIn a x (b : rOut b x ()) ()))
+
+-- | own.label_inference_least: over a finite edge list es, with closure lists rs (b is listed for a exactly when a walk
+-- leads from a to b) and successor lists ss (b is listed for a exactly when a -> b is an edge), the labelling
+-- leastLabel (the join of the declared labels base over the closure) lies above base, is monotone on every edge, lies
+-- below every labelling lab that does, and is the fixed point leastLabel a = base a join (the join of leastLabel over
+-- the successors of a).
+{-@ label_inference_least :: es:[(Int, Int)] -> base:[(Int, Own)] -> rs:[(Int, [Int])] -> ss:[(Int, [Int])]
+      -> lab:[(Int, Own)]
+      -> (a:Int -> b:Int -> ns:[Int] -> { _:() | walk es a ns b } -> { memI b (listOf rs a) })
+      -> (a:Int -> b:Int -> { _:() | memI b (listOf rs a) } -> { ns:[Int] | walk es a ns b })
+      -> (a:Int -> b:Int -> { _:() | hasEdge es a b } -> { memI b (listOf ss a) })
+      -> (a:Int -> b:Int -> { _:() | memI b (listOf ss a) } -> { hasEdge es a b })
+      -> (x:Int -> { ownJoin (ownOf base x) (ownOf lab x) == ownOf lab x })
+      -> (x:Int -> y:Int -> { _:() | hasEdge es x y } -> { ownJoin (ownOf lab y) (ownOf lab x) == ownOf lab x })
+      -> a:Int -> b:Int
+      -> { ownJoin (ownOf base a) (leastLabel base rs a) == leastLabel base rs a
+           && (hasEdge es a b => ownJoin (leastLabel base rs b) (leastLabel base rs a) == leastLabel base rs a)
+           && ownJoin (leastLabel base rs a) (ownOf lab a) == ownOf lab a
+           && leastLabel base rs a == ownJoin (ownOf base a) (joinLeast base rs (listOf ss a)) } @-}
+label_inference_least ::
+  [(Int, Int)] -> [(Int, Own)] -> [(Int, [Int])] -> [(Int, [Int])] -> [(Int, Own)] ->
+  (Int -> Int -> [Int] -> () -> ()) -> (Int -> Int -> () -> [Int]) ->
+  (Int -> Int -> () -> ()) -> (Int -> Int -> () -> ()) ->
+  (Int -> ()) -> (Int -> Int -> () -> ()) -> Int -> Int -> ()
+label_inference_least es base rs ss lab rIn rOut sIn sOut hb hE a b =
+  p1 &&& p2 &&& p3 &&& p4
+  where
+    la = leastLabel base rs a
+    rhs = ownJoin (ownOf base a) (joinLeast base rs (listOf ss a))
+    p1 = joinOver_mem base (listOf rs a) a (rIn a a [] ())
+    p2 = if hasEdge es a b then edge_closure es base rs rIn rOut a b () else ()
+    p3 = joinOver_least base (listOf rs a) (ownOf lab a)
+      (\x _ -> le_trans (ownOf base x) (ownOf lab x) (ownOf lab a) (hb x)
+        (dep_monotone es lab hE a (rOut a x ()) x ()))
+    upper = joinOver_least base (listOf rs a) rhs (\x _ -> step_up es base rs ss rIn sIn a x (rOut a x ()))
+    lower = join_least (ownOf base a) (joinLeast base rs (listOf ss a)) la p1
+      (joinLeast_least base rs (listOf ss a) la (\n _ -> edge_closure es base rs rIn rOut a n (sOut a n ())))
+    p4 = upper &&& lower &&& le_antisymm la rhs upper lower
+
+{-@ step_up :: es:[(Int, Int)] -> base:[(Int, Own)] -> rs:[(Int, [Int])] -> ss:[(Int, [Int])]
+      -> (a:Int -> b:Int -> ns:[Int] -> { _:() | walk es a ns b } -> { memI b (listOf rs a) })
+      -> (a:Int -> b:Int -> { _:() | hasEdge es a b } -> { memI b (listOf ss a) })
+      -> a:Int -> x:Int -> { ns:[Int] | walk es a ns x }
+      -> { ownJoin (ownOf base x) (ownJoin (ownOf base a) (joinLeast base rs (listOf ss a)))
+             == ownJoin (ownOf base a) (joinLeast base rs (listOf ss a)) } @-}
+step_up ::
+  [(Int, Int)] -> [(Int, Own)] -> [(Int, [Int])] -> [(Int, [Int])] ->
+  (Int -> Int -> [Int] -> () -> ()) -> (Int -> Int -> () -> ()) -> Int -> Int -> [Int] -> ()
+step_up _ base rs ss _ _ a _ [] = le_join_left (ownOf base a) (joinLeast base rs (listOf ss a))
+step_up _ base rs ss rIn sIn a x (n : ns) =
+  le_trans (ownOf base x) (leastLabel base rs n) rhs
+    (joinOver_mem base (listOf rs n) x (rIn n x ns ()))
+    (le_trans (leastLabel base rs n) (joinLeast base rs (listOf ss a)) rhs
+      (joinLeast_mem base rs (listOf ss a) n (sIn a n ()))
+      (le_join_right (ownOf base a) (joinLeast base rs (listOf ss a))))
+  where
+    rhs = ownJoin (ownOf base a) (joinLeast base rs (listOf ss a))
