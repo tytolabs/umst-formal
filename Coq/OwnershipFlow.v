@@ -19,7 +19,7 @@
 (* ===================================================================== *)
 
 From Stdlib Require Import PeanoNat Relations Reals Lra Lia List.
-Require Import UMSTFormal.Process UMSTFormal.ConditionalInformation.
+Require Import UMSTFormal.Process UMSTFormal.ConditionalInformation UMSTFormal.EvidenceFormMeet.
 
 Local Open Scope nat_scope.
 
@@ -647,17 +647,11 @@ Qed.
 End Lambda.
 
 (* ---------------------------------------------------------------------- *)
-(* The product of the evidence meet order and the dual ownership order.   *)
-(* EvidenceFormMeet.v (the evidence_form.* rows) is not in _CoqProject,  *)
-(* so its seven forms, rank and meet are restated here.                   *)
+(* The product of the evidence meet order (EvidenceFormMeet.v, the       *)
+(* evidence_form.* rows: EvidenceForm, rank, meet) and the dual ownership *)
+(* order.                                                                 *)
 (* ---------------------------------------------------------------------- *)
 
-Inductive EvidenceForm : Type := derived | bounded | measured | cited | policy | definition | absent.
-
-Definition rank (f : EvidenceForm) : nat :=
-  match f with absent => 0 | definition => 1 | policy => 2 | cited => 3 | measured => 4 | bounded => 5 | derived => 6 end.
-
-Definition emeet (a b : EvidenceForm) : EvidenceForm := if Nat.leb (rank a) (rank b) then a else b.
 Definition ejoin (a b : EvidenceForm) : EvidenceForm := if Nat.leb (rank a) (rank b) then b else a.
 
 Section EvidenceProduct.
@@ -676,18 +670,18 @@ Definition ownMeet (a b : Own C) : Own C :=
   | bg, _ => bg
   end.
 
-Definition gradeLe (x y : EvidenceForm * Own C) : Prop := emeet (fst x) (fst y) = fst x /\ leC (snd y) (snd x).
-Definition derive (x y : EvidenceForm * Own C) : EvidenceForm * Own C := (emeet (fst x) (fst y), joinC (snd x) (snd y)).
+Definition gradeLe (x y : EvidenceForm * Own C) : Prop := meet (fst x) (fst y) = fst x /\ leC (snd y) (snd x).
+Definition derive (x y : EvidenceForm * Own C) : EvidenceForm * Own C := (meet (fst x) (fst y), joinC (snd x) (snd y)).
 Definition gradeJoin (x y : EvidenceForm * Own C) : EvidenceForm * Own C := (ejoin (fst x) (fst y), ownMeet (snd x) (snd y)).
 
-Lemma eLe : forall a b, emeet a b = a <-> rank a <= rank b.
-Proof. intros a b; destruct a, b; unfold emeet; simpl; split; intro; first [lia | reflexivity | discriminate]. Qed.
+Lemma eLe : forall a b, meet a b = a <-> rank a <= rank b.
+Proof. intros a b; destruct a, b; unfold meet; simpl; split; intro; first [lia | reflexivity | discriminate]. Qed.
 
 Lemma eInj : forall a b, rank a = rank b -> a = b.
 Proof. intros a b; destruct a, b; simpl; intro; first [reflexivity | discriminate]. Qed.
 
-Lemma eMeetRank : forall a b, rank (emeet a b) = Nat.min (rank a) (rank b).
-Proof. intros a b. unfold emeet. destruct (Nat.leb (rank a) (rank b)) eqn:e; apply Nat.leb_le in e || apply Nat.leb_gt in e; lia. Qed.
+Lemma eMeetRank : forall a b, rank (meet a b) = Nat.min (rank a) (rank b).
+Proof. intros a b. unfold meet. destruct (Nat.leb (rank a) (rank b)) eqn:e; apply Nat.leb_le in e || apply Nat.leb_gt in e; lia. Qed.
 
 Lemma eJoinRank : forall a b, rank (ejoin a b) = Nat.max (rank a) (rank b).
 Proof. intros a b. unfold ejoin. destruct (Nat.leb (rank a) (rank b)) eqn:e; apply Nat.leb_le in e || apply Nat.leb_gt in e; lia. Qed.
@@ -727,7 +721,7 @@ Theorem evidence_product_lattice :
   (forall x y, gradeLe x (gradeJoin x y) /\ gradeLe y (gradeJoin x y) /\
      forall z, gradeLe x z -> gradeLe y z -> gradeLe (gradeJoin x y) z) /\
   (forall x x' y y', gradeLe x x' -> gradeLe y y' -> gradeLe (derive x y) (derive x' y')) /\
-  (forall x y, fst (derive x y) = emeet (fst x) (fst y) /\ snd (derive x y) = joinC (snd x) (snd y)).
+  (forall x y, fst (derive x y) = meet (fst x) (fst y) /\ snd (derive x y) = joinC (snd x) (snd y)).
 Proof.
   assert (refl : forall x, gradeLe x x).
   { intros [e o]. split; [apply eLe; lia | apply le_refl]. }

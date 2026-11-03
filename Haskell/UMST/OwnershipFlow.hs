@@ -15,6 +15,8 @@
 -- labelling of a dependency relation.
 module UMST.OwnershipFlow where
 
+import UMST.EvidenceFormMeet (EvidenceForm (..), meet, rank, rank_injective)
+
 -- | The ownership grade: Background, one Foreground atom per owner, and the top Conflict (a refusal).
 data Own = Bg | Fg Int | Conflict
   deriving (Show, Eq)
@@ -591,48 +593,9 @@ background_feedback_extracts_no_work _ _ _ _ _ _ _ _ = ()
 -- The product of the evidence meet order and the dual ownership order
 ------------------------------------------------------------------------------------------------------------------------
 
--- | The seven evidence forms of UMST.EvidenceFormMeet (restated: that module is not in the cabal file).
-data EvForm = Derived | Bounded | Measured | Cited | Policy | Definition | Absent
-
-{-@ reflect evRank @-}
-evRank :: EvForm -> Int
-evRank Absent = 0
-evRank Definition = 1
-evRank Policy = 2
-evRank Cited = 3
-evRank Measured = 4
-evRank Bounded = 5
-evRank Derived = 6
-
-{-@ reflect evMeet @-}
-evMeet :: EvForm -> EvForm -> EvForm
-evMeet a b = if evRank a <= evRank b then a else b
-
 {-@ reflect evJoin @-}
-evJoin :: EvForm -> EvForm -> EvForm
-evJoin a b = if evRank a <= evRank b then b else a
-
-{-@ reflect evUnrank @-}
-evUnrank :: Int -> EvForm
-evUnrank n
-  | n == 0 = Absent
-  | n == 1 = Definition
-  | n == 2 = Policy
-  | n == 3 = Cited
-  | n == 4 = Measured
-  | n == 5 = Bounded
-  | otherwise = Derived
-
--- | The rank is injective: unranking the rank gives the form back.
-{-@ ev_unrank_rank :: a:EvForm -> { evUnrank (evRank a) == a } @-}
-ev_unrank_rank :: EvForm -> ()
-ev_unrank_rank Derived = ()
-ev_unrank_rank Bounded = ()
-ev_unrank_rank Measured = ()
-ev_unrank_rank Cited = ()
-ev_unrank_rank Policy = ()
-ev_unrank_rank Definition = ()
-ev_unrank_rank Absent = ()
+evJoin :: EvidenceForm -> EvidenceForm -> EvidenceForm
+evJoin a b = if rank a <= rank b then b else a
 
 {-@ reflect ownMeet @-}
 ownMeet :: Own -> Own -> Own
@@ -667,10 +630,10 @@ own_meet_glb (Fg c) (Fg d) z
       Conflict -> ()
 
 -- | A grade: evidence and ownership.
-data Grade = Grade EvForm Own
+data Grade = Grade EvidenceForm Own
 
 {-@ reflect gEv @-}
-gEv :: Grade -> EvForm
+gEv :: Grade -> EvidenceForm
 gEv (Grade e _) = e
 
 {-@ reflect gOwn @-}
@@ -680,24 +643,24 @@ gOwn (Grade _ o) = o
 -- | The product order: weaker-or-equal evidence and more-or-equally owned.
 {-@ reflect gradeLe @-}
 gradeLe :: Grade -> Grade -> Bool
-gradeLe x y = evRank (gEv x) <= evRank (gEv y) && ownJoin (gOwn y) (gOwn x) == gOwn x
+gradeLe x y = rank (gEv x) <= rank (gEv y) && ownJoin (gOwn y) (gOwn x) == gOwn x
 
 -- | The meet-based derive: the weaker evidence and the join of the owners.
 {-@ reflect derive @-}
 derive :: Grade -> Grade -> Grade
-derive x y = Grade (evMeet (gEv x) (gEv y)) (ownJoin (gOwn x) (gOwn y))
+derive x y = Grade (meet (gEv x) (gEv y)) (ownJoin (gOwn x) (gOwn y))
 
 {-@ reflect gradeJoin @-}
 gradeJoin :: Grade -> Grade -> Grade
 gradeJoin x y = Grade (evJoin (gEv x) (gEv y)) (ownMeet (gOwn x) (gOwn y))
 
-{-@ ev_meet_rank :: a:EvForm -> b:EvForm
-      -> { evRank (evMeet a b) <= evRank a && evRank (evMeet a b) <= evRank b
-           && (evRank (evMeet a b) == evRank a || evRank (evMeet a b) == evRank b)
-           && evRank a <= evRank (evJoin a b) && evRank b <= evRank (evJoin a b)
-           && (evRank (evJoin a b) == evRank a || evRank (evJoin a b) == evRank b) } @-}
-ev_meet_rank :: EvForm -> EvForm -> ()
-ev_meet_rank a b = if evRank a <= evRank b then () else ()
+{-@ ev_meet_rank :: a:EvidenceForm -> b:EvidenceForm
+      -> { rank (meet a b) <= rank a && rank (meet a b) <= rank b
+           && (rank (meet a b) == rank a || rank (meet a b) == rank b)
+           && rank a <= rank (evJoin a b) && rank b <= rank (evJoin a b)
+           && (rank (evJoin a b) == rank a || rank (evJoin a b) == rank b) } @-}
+ev_meet_rank :: EvidenceForm -> EvidenceForm -> ()
+ev_meet_rank a b = if rank a <= rank b then () else ()
 
 -- | own.evidence_product_lattice: the product order is a partial order in which derive is the greatest lower bound and
 -- gradeJoin the least upper bound, derive is monotone, and derive acts by the evidence meet on the first coordinate
@@ -711,14 +674,13 @@ ev_meet_rank a b = if evRank a <= evRank b then () else ()
            && gradeLe x (gradeJoin x y) && gradeLe y (gradeJoin x y)
            && ((gradeLe x z && gradeLe y z) => gradeLe (gradeJoin x y) z)
            && ((gradeLe x z && gradeLe y w) => gradeLe (derive x y) (derive z w))
-           && gEv (derive x y) == evMeet (gEv x) (gEv y) && gOwn (derive x y) == ownJoin (gOwn x) (gOwn y) } @-}
+           && gEv (derive x y) == meet (gEv x) (gEv y) && gOwn (derive x y) == ownJoin (gOwn x) (gOwn y) } @-}
 evidence_product_lattice :: Grade -> Grade -> Grade -> Grade -> ()
 evidence_product_lattice x@(Grade ex ox) y@(Grade ey oy) z@(Grade ez oz) (Grade ew ow) =
   join_idempotent ox
     &&& gradeTrans x y z
     &&& join_commutative ox oy
-    &&& ev_unrank_rank ex
-    &&& ev_unrank_rank ey
+    &&& rank_injective ex ey
     &&& ev_meet_rank ex ey
     &&& ev_meet_rank ez ew
     &&& le_join_left ox oy

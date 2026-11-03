@@ -260,6 +260,7 @@ library liquid-twins
     UMST.PrimeSpectralCategory
     UMST.Web
     UMST.Web.WebMat
+    UMST.EvidenceFormMeet
     UMST.OwnershipFlow
   hs-source-dirs:   .
   build-depends:

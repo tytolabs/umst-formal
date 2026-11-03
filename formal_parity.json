@@ -11255,7 +11255,12 @@
    "haskell": {
     "name": "meet_idempotent",
     "file": "Haskell/UMST/EvidenceFormMeet.hs",
-    "twin_kind": "Property"
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
    }
   },
   {
@@ -11279,7 +11284,12 @@
    "haskell": {
     "name": "meet_commutative",
     "file": "Haskell/UMST/EvidenceFormMeet.hs",
-    "twin_kind": "Property"
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
    }
   },
   {
@@ -11303,7 +11313,99 @@
    "haskell": {
     "name": "meet_associative",
     "file": "Haskell/UMST/EvidenceFormMeet.hs",
-    "twin_kind": "Property"
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "evidence_form.bounded_below_derived",
+   "statement": "in the evidence order of the seven forms, Bounded ranks strictly below Derived (a fact of the rank, a Definition of the order)",
+   "lean": {
+    "name": "UMST.EvidenceFormMeet.bounded_below_derived",
+    "file": "Lean/EvidenceFormMeet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "bounded_below_derived",
+    "file": "Coq/EvidenceFormMeet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "bounded-below-derived",
+    "file": "Agda/EvidenceFormMeet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "bounded_below_derived",
+    "file": "Haskell/UMST/EvidenceFormMeet.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "evidence_form.bounded_above_cited",
+   "statement": "in the evidence order of the seven forms, Cited ranks strictly below Bounded (a fact of the rank, a Definition of the order)",
+   "lean": {
+    "name": "UMST.EvidenceFormMeet.bounded_above_cited",
+    "file": "Lean/EvidenceFormMeet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "bounded_above_cited",
+    "file": "Coq/EvidenceFormMeet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "bounded-above-cited",
+    "file": "Agda/EvidenceFormMeet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "bounded_above_cited",
+    "file": "Haskell/UMST/EvidenceFormMeet.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
+   }
+  },
+  {
+   "id": "evidence_form.bounded_above_measured",
+   "statement": "in the evidence order of the seven forms, Measured ranks strictly below Bounded (a fact of the rank, a Definition of the order)",
+   "lean": {
+    "name": "UMST.EvidenceFormMeet.bounded_above_measured",
+    "file": "Lean/EvidenceFormMeet.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "bounded_above_measured",
+    "file": "Coq/EvidenceFormMeet.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "bounded-above-measured",
+    "file": "Agda/EvidenceFormMeet.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "bounded_above_measured",
+    "file": "Haskell/UMST/EvidenceFormMeet.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "OWN-LATTICE-IN-MODEL-CORE"
+    }
    }
   },
   {
@@ -12064,7 +12166,7 @@
   },
   {
    "id": "own.evidence_product_lattice",
-   "statement": "the product of the evidence meet order of the evidence_form.* rows (seven forms ranked absent < definition < policy < cited < measured < bounded < derived, a below b when meet a b = a) and the dual ownership order is a lattice: the product order is a partial order, the meet-based derive (the weaker evidence and the join of the owners) is its greatest lower bound and the stronger evidence with the ownership meet its least upper bound, and derive is monotone and acts by the evidence meet on the first coordinate and the ownership join on the second, so a value derived from a Foreground input is Foreground; Agda imports EvidenceFormMeet (rank, meet); Lean, Coq and Haskell restate its forms, rank and meet because Lean/EvidenceFormMeet.lean is not a lakefile target, Coq/EvidenceFormMeet.v is not in _CoqProject and UMST.EvidenceFormMeet is not in the cabal file",
+   "statement": "the product of the evidence meet order of the evidence_form.* rows (seven forms ranked absent < definition < policy < cited < measured < bounded < derived, a below b when meet a b = a) and the dual ownership order is a lattice: the product order is a partial order, the meet-based derive (the weaker evidence and the join of the owners) is its greatest lower bound and the stronger evidence with the ownership meet its least upper bound, and derive is monotone and acts by the evidence meet on the first coordinate and the ownership join on the second, so a value derived from a Foreground input is Foreground; all four languages import EvidenceFormMeet (EvidenceForm, rank, meet, and in Haskell rank_injective) and add only the dual evidence join",
    "lean": {
     "name": "UMST.OwnershipFlow.evidence_product_lattice",
     "file": "Lean/OwnershipFlow.lean",

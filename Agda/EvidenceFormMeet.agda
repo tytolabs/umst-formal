@@ -11,7 +11,7 @@
 
 module EvidenceFormMeet where
 
-open import Data.Nat using (ℕ; zero; suc; _≤_; _<_; _≤?_)
+open import Data.Nat using (ℕ; zero; suc; _≤_; _<_; _≤?_; s≤s; z≤n)
 open import Data.Nat.Properties using (≤-refl)
 open import Relation.Binary.PropositionalEquality using (_≡_; refl)
 open import Relation.Nullary using (yes; no)
@@ -437,3 +437,13 @@ meet-associative absent absent cited = refl
 meet-associative absent absent policy = refl
 meet-associative absent absent definition = refl
 meet-associative absent absent absent = refl
+
+-- Bounded sits below Derived and above Cited and Measured.
+bounded-below-derived : rank bounded < rank derived
+bounded-below-derived = s≤s (s≤s (s≤s (s≤s (s≤s (s≤s z≤n)))))
+
+bounded-above-cited : rank cited < rank bounded
+bounded-above-cited = s≤s (s≤s (s≤s (s≤s z≤n)))
+
+bounded-above-measured : rank measured < rank bounded
+bounded-above-measured = s≤s (s≤s (s≤s (s≤s (s≤s z≤n))))

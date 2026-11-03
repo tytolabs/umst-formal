@@ -3217,6 +3217,29 @@
       "module": "EtaCog"
     },
     {
+      "path": "EvidenceFormMeet.lean",
+      "content_sha256": "5bdc284e64d70ec698f8a04b244204e071030726d07b1a470707d83b6e0c54f9",
+      "declarations": {
+        "inductive": [
+          "EvidenceForm"
+        ],
+        "def": [
+          "rank",
+          "meet"
+        ],
+        "theorem": [
+          "bounded_below_derived",
+          "bounded_above_cited",
+          "bounded_above_measured",
+          "meet_idempotent",
+          "meet_commutative",
+          "meet_associative"
+        ]
+      },
+      "import_lines": [],
+      "module": "EvidenceFormMeet"
+    },
+    {
       "path": "Excitement.lean",
       "content_sha256": "1109990c5af9e1e28780bac9832fc25cb622ee429fea6943c416d1a5c52d5dc9",
       "declarations": {
@@ -3705,7 +3728,7 @@
     },
     {
       "path": "LandauerExtension.lean",
-      "content_sha256": "141246315b8ffb9b303bf1741ac036264cfe442c46f9b61e1a770a24d698ac6c",
+      "content_sha256": "f2e112c8fa46bd806d46c2357c287891460b19631b0f607c377aecc2c1af542d",
       "declarations": {
         "theorem": [
           "landauerBound_temp_scaling",
@@ -4104,6 +4127,98 @@
         "MedianConvergence"
       ],
       "module": "OrderStatisticsBand"
+    },
+    {
+      "path": "OwnershipFlow.lean",
+      "content_sha256": "84c02268f935b270afc8e7aa6796e35229478e769db9b40ca613d23d7df978c7",
+      "declarations": {
+        "inductive": [
+          "Own",
+          "WitnessEdge",
+          "Val",
+          "Term",
+          "HasLabel",
+          "Ty",
+          "Var",
+          "Tm",
+          "Lab",
+          "Ground",
+          "GroundCtx",
+          "LAgree"
+        ],
+        "def": [
+          "join",
+          "ownTrustAlgebra",
+          "witnessOwn",
+          "assign",
+          "extend",
+          "addV",
+          "pairV",
+          "fstV",
+          "sndV",
+          "ifzV",
+          "eval",
+          "Ty.denote",
+          "Env",
+          "Var.lookup",
+          "ifzN",
+          "Tm.eval",
+          "VRel",
+          "EnvRel",
+          "Var.lookupRel",
+          "Lab.fundamental",
+          "Ground.ofEq",
+          "LAgree.envRel",
+          "outputHistory",
+          "outputJoint",
+          "evidenceJoin",
+          "ownMeet",
+          "gradeLe",
+          "derive",
+          "gradeJoin",
+          "joinOver"
+        ],
+        "theorem": [
+          "join_idempotent",
+          "join_commutative",
+          "join_associative",
+          "bg_unit",
+          "cross_owner_join_top",
+          "le_trans",
+          "le_antisymm",
+          "le_join_left",
+          "le_join_right",
+          "join_least",
+          "join_monotone",
+          "order_chain",
+          "own_trust_algebra",
+          "dep_monotone",
+          "dep_no_cross_owner",
+          "dep_bg_closure",
+          "witness_edges_monotone",
+          "witness_solver_closure_bg",
+          "assign_preserves_content_and_class",
+          "noninterference",
+          "noninterference_bg",
+          "noninterference_lambda",
+          "curry_to_background",
+          "noninterference_zero_information",
+          "background_feedback_extracts_no_work",
+          "evidence_product_lattice",
+          "label_inference_least"
+        ],
+        "structure": [
+          "Assignment"
+        ]
+      },
+      "import_lines": [
+        "ConditionalInformation",
+        "Crypto.Composability",
+        "EvidenceFormMeet",
+        "Mathlib.Logic.Relation",
+        "Process"
+      ],
+      "module": "OwnershipFlow"
     },
     {
       "path": "PredictionFeedback.lean",
@@ -7813,7 +7928,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "57c07000bedc3744184e3bcb2eed1bef5eb9343f776e6e12beb00e4e8129cdac",
+      "content_sha256": "da74cf2f3445fe23d8b18a00c477ba7582558373acfadb8a4647b18cc0004b84",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -9253,6 +9368,31 @@
       "to_approx": "MedianConvergence"
     },
     {
+      "from": "OwnershipFlow",
+      "import": "ConditionalInformation",
+      "to_approx": "ConditionalInformation"
+    },
+    {
+      "from": "OwnershipFlow",
+      "import": "Crypto.Composability",
+      "to_approx": "Crypto.Composability"
+    },
+    {
+      "from": "OwnershipFlow",
+      "import": "EvidenceFormMeet",
+      "to_approx": "EvidenceFormMeet"
+    },
+    {
+      "from": "OwnershipFlow",
+      "import": "Mathlib.Logic.Relation",
+      "to_approx": "Mathlib.Logic.Relation"
+    },
+    {
+      "from": "OwnershipFlow",
+      "import": "Process",
+      "to_approx": "Process"
+    },
+    {
       "from": "PredictionFeedback",
       "import": "ClassicalDPI",
       "to_approx": "ClassicalDPI"
@@ -10623,5 +10763,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "957415f09657c4888e69162b263eff1667ab40f028801990ea948cdbc3888d20"
+  "digest": "20f5b8dec1893e709ebfcf98ab12b7d14ae6ab8636bf6769e3bebed8e275c29c"
 }

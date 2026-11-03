@@ -13,7 +13,7 @@ From Stdlib Require Import PeanoNat Nat.
 Inductive EvidenceForm : Type :=
   | derived | bounded | measured | cited | policy | definition | absent.
 
-Fixpoint rank (f : EvidenceForm) : nat :=
+Definition rank (f : EvidenceForm) : nat :=
   match f with
   | absent => 0
   | definition => 1
@@ -36,3 +36,13 @@ Proof. destruct a; destruct b; reflexivity. Qed.
 Theorem meet_associative (a b c : EvidenceForm) :
   meet (meet a b) c = meet a (meet b c).
 Proof. destruct a; destruct b; destruct c; reflexivity. Qed.
+
+(** Bounded sits below Derived and above Cited and Measured. *)
+Theorem bounded_below_derived : rank bounded < rank derived.
+Proof. simpl. repeat constructor. Qed.
+
+Theorem bounded_above_cited : rank cited < rank bounded.
+Proof. simpl. repeat constructor. Qed.
+
+Theorem bounded_above_measured : rank measured < rank bounded.
+Proof. simpl. repeat constructor. Qed.

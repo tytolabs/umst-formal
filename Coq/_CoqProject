@@ -59,6 +59,7 @@ InfoTheory.v
 Coordination/AgentColimit.v
 LearningLoopLaws.v
 GSetFold.v
+EvidenceFormMeet.v
 OwnershipFlow.v
 PredictionFeedback.v
 ClassicalDPI.v

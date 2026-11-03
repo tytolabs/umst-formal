@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 111,
+  "lake_roots_count": 113,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -84,6 +84,8 @@
     "SelfHealingLaws",
     "UMST.GateSoundnessBounds",
     "GSetFold",
+    "OwnershipFlow",
+    "EvidenceFormMeet",
     "BacklogRatchet",
     "PredictionFeedback",
     "ClassicalDPI",
@@ -115,14 +117,14 @@
     "Web.WebMat"
   ],
   "roots_only": {
-    "theorem": 848,
+    "theorem": 881,
     "lemma": 62,
-    "total": 910
+    "total": 943
   },
   "all_lean_glob": {
-    "theorem": 1705,
+    "theorem": 1738,
     "lemma": 62,
-    "total": 1767
+    "total": 1800
   },
   "per_root": {
     "Core.Scalar": {
@@ -451,6 +453,14 @@
     },
     "GSetFold": {
       "theorem": 7,
+      "lemma": 0
+    },
+    "OwnershipFlow": {
+      "theorem": 27,
+      "lemma": 0
+    },
+    "EvidenceFormMeet": {
+      "theorem": 6,
       "lemma": 0
     },
     "BacklogRatchet": {

@@ -38,6 +38,7 @@ import Mathlib.Logic.Relation
 import Crypto.Composability
 import ConditionalInformation
 import Process
+import EvidenceFormMeet
 
 namespace UMST.OwnershipFlow
 
@@ -654,32 +655,16 @@ section EvidenceProduct
 
 /-! ### The product of the evidence meet order and the dual ownership order
 
-`EvidenceFormMeet.lean` (the evidence_form.* rows) is not a target of the lakefile, so its order is restated here:
-the seven forms ranked as there, the meet the weaker form. The grade of a value is the pair (evidence, ownership);
+The evidence order is that of `EvidenceFormMeet` (the evidence_form.* rows): the seven forms by rank, the meet the
+weaker form. The grade of a value is the pair (evidence, ownership);
 the evidence coordinate is ordered by the meet (`meet a b = a`), the ownership coordinate by the dual of `le`, so the
 meet-based `derive` takes the weaker evidence and the join of the owners: a value derived from a Foreground input is
 Foreground. -/
 
-/-- The seven evidence forms, as in `EvidenceFormMeet.lean`. -/
-inductive EvidenceForm where
-  | derived | bounded | measured | cited | policy | definition | absent
-  deriving DecidableEq
+open UMST.EvidenceFormMeet (EvidenceForm rank meet)
 
-/-- The rank of `EvidenceFormMeet.rank`. -/
-def EvidenceForm.rank : EvidenceForm → Nat
-  | .absent => 0
-  | .definition => 1
-  | .policy => 2
-  | .cited => 3
-  | .measured => 4
-  | .bounded => 5
-  | .derived => 6
-
-/-- The evidence meet of `EvidenceFormMeet.meet`: the weaker form. -/
-def EvidenceForm.meet (a b : EvidenceForm) : EvidenceForm := if a.rank ≤ b.rank then a else b
-
-/-- The evidence join: the stronger form. -/
-def EvidenceForm.join (a b : EvidenceForm) : EvidenceForm := if a.rank ≤ b.rank then b else a
+/-- The evidence join: the stronger form (the dual of `EvidenceFormMeet.meet`). -/
+def evidenceJoin (a b : EvidenceForm) : EvidenceForm := if rank a ≤ rank b then b else a
 
 variable {C : Type} [DecidableEq C]
 
@@ -693,13 +678,13 @@ def ownMeet : Own C → Own C → Own C
   | .bg, _ => .bg
 
 /-- The product order: weaker-or-equal evidence and more-or-equally owned. -/
-def gradeLe (x y : EvidenceForm × Own C) : Prop := x.1.meet y.1 = x.1 ∧ le y.2 x.2
+def gradeLe (x y : EvidenceForm × Own C) : Prop := meet x.1 y.1 = x.1 ∧ le y.2 x.2
 
 /-- The meet-based derive: the weaker evidence and the join of the owners. -/
-def derive (x y : EvidenceForm × Own C) : EvidenceForm × Own C := (x.1.meet y.1, join x.2 y.2)
+def derive (x y : EvidenceForm × Own C) : EvidenceForm × Own C := (meet x.1 y.1, join x.2 y.2)
 
 /-- The product join: the stronger evidence and the meet of the owners. -/
-def gradeJoin (x y : EvidenceForm × Own C) : EvidenceForm × Own C := (x.1.join y.1, ownMeet x.2 y.2)
+def gradeJoin (x y : EvidenceForm × Own C) : EvidenceForm × Own C := (evidenceJoin x.1 y.1, ownMeet x.2 y.2)
 
 /-- **own.evidence_product_lattice**: the product order is a partial order in which `derive` is the greatest lower
 bound and `gradeJoin` the least upper bound, so the product is a lattice; `derive` is monotone and acts by the
@@ -713,23 +698,23 @@ theorem evidence_product_lattice :
     (∀ x y : EvidenceForm × Own C, gradeLe x (gradeJoin x y) ∧ gradeLe y (gradeJoin x y) ∧
       ∀ z, gradeLe x z → gradeLe y z → gradeLe (gradeJoin x y) z) ∧
     (∀ x x' y y' : EvidenceForm × Own C, gradeLe x x' → gradeLe y y' → gradeLe (derive x y) (derive x' y')) ∧
-    (∀ x y : EvidenceForm × Own C, (derive x y).1 = x.1.meet y.1 ∧ (derive x y).2 = join x.2 y.2) := by
-  have eLe : ∀ a b : EvidenceForm, a.meet b = a ↔ a.rank ≤ b.rank := by
+    (∀ x y : EvidenceForm × Own C, (derive x y).1 = meet x.1 y.1 ∧ (derive x y).2 = join x.2 y.2) := by
+  have eLe : ∀ a b : EvidenceForm, meet a b = a ↔ rank a ≤ rank b := by
     intro a b; cases a <;> cases b <;> decide
-  have eInj : ∀ a b : EvidenceForm, a.rank = b.rank → a = b := by
+  have eInj : ∀ a b : EvidenceForm, rank a = rank b → a = b := by
     intro a b; cases a <;> cases b <;> decide
-  have eMeetRank : ∀ a b : EvidenceForm, (a.meet b).rank = min a.rank b.rank := by
-    intro a b; unfold EvidenceForm.meet; split_ifs <;> omega
-  have eJoinRank : ∀ a b : EvidenceForm, (a.join b).rank = max a.rank b.rank := by
-    intro a b; unfold EvidenceForm.join; split_ifs <;> omega
-  have eTrans : ∀ a b c : EvidenceForm, a.meet b = a → b.meet c = b → a.meet c = a := fun a b c h₁ h₂ =>
+  have eMeetRank : ∀ a b : EvidenceForm, rank (meet a b) = min (rank a) (rank b) := by
+    intro a b; unfold meet; split_ifs <;> omega
+  have eJoinRank : ∀ a b : EvidenceForm, rank (evidenceJoin a b) = max (rank a) (rank b) := by
+    intro a b; unfold evidenceJoin; split_ifs <;> omega
+  have eTrans : ∀ a b c : EvidenceForm, meet a b = a → meet b c = b → meet a c = a := fun a b c h₁ h₂ =>
     (eLe a c).2 (Nat.le_trans ((eLe a b).1 h₁) ((eLe b c).1 h₂))
-  have eMeet : ∀ a b z : EvidenceForm, (a.meet b).meet a = a.meet b ∧ (a.meet b).meet b = a.meet b ∧
-      (z.meet a = z → z.meet b = z → z.meet (a.meet b) = z) := fun a b z =>
+  have eMeet : ∀ a b z : EvidenceForm, meet (meet a b) a = meet a b ∧ meet (meet a b) b = meet a b ∧
+      (meet z a = z → meet z b = z → meet z (meet a b) = z) := fun a b z =>
     ⟨(eLe _ _).2 (by rw [eMeetRank]; omega), (eLe _ _).2 (by rw [eMeetRank]; omega), fun h₁ h₂ =>
       (eLe _ _).2 (by have := (eLe _ _).1 h₁; have := (eLe _ _).1 h₂; rw [eMeetRank]; omega)⟩
-  have eJoin : ∀ a b z : EvidenceForm, a.meet (a.join b) = a ∧ b.meet (a.join b) = b ∧
-      (a.meet z = a → b.meet z = b → (a.join b).meet z = a.join b) := fun a b z =>
+  have eJoin : ∀ a b z : EvidenceForm, meet a (evidenceJoin a b) = a ∧ meet b (evidenceJoin a b) = b ∧
+      (meet a z = a → meet b z = b → meet (evidenceJoin a b) z = evidenceJoin a b) := fun a b z =>
     ⟨(eLe _ _).2 (by rw [eJoinRank]; omega), (eLe _ _).2 (by rw [eJoinRank]; omega), fun h₁ h₂ =>
       (eLe _ _).2 (by have := (eLe _ _).1 h₁; have := (eLe _ _).1 h₂; rw [eJoinRank]; omega)⟩
   have fgLe : ∀ (e : C) (a : Own C), le (Own.fg e) a → a = .fg e ∨ a = .conflict := by
@@ -772,8 +757,8 @@ theorem evidence_product_lattice :
       subst ha' hb'; rfl
     | fg e =>
       rcases fgLe e a ha with rfl | rfl <;> rcases fgLe e b hb with rfl | rfl <;> simp [ownMeet, join]
-  have eRefl : ∀ a : EvidenceForm, a.meet a = a := fun a => (eLe a a).2 (Nat.le_refl _)
-  have eAnti : ∀ a b : EvidenceForm, a.meet b = a → b.meet a = b → a = b := fun a b h₁ h₂ =>
+  have eRefl : ∀ a : EvidenceForm, meet a a = a := fun a => (eLe a a).2 (Nat.le_refl _)
+  have eAnti : ∀ a b : EvidenceForm, meet a b = a → meet b a = b → a = b := fun a b h₁ h₂ =>
     eInj a b (Nat.le_antisymm ((eLe a b).1 h₁) ((eLe b a).1 h₂))
   have glb : ∀ x y : EvidenceForm × Own C, gradeLe (derive x y) x ∧ gradeLe (derive x y) y ∧
       ∀ z, gradeLe z x → gradeLe z y → gradeLe z (derive x y) := fun x y =>
