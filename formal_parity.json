@@ -11305,6 +11305,222 @@
     "file": "Haskell/UMST/EvidenceFormMeet.hs",
     "twin_kind": "Property"
    }
+  },
+  {
+   "id": "own.join_idempotent",
+   "statement": "the ownership join is idempotent on Background, every owner atom and Conflict",
+   "lean": {
+    "name": "UMST.OwnershipFlow.join_idempotent",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "join_idempotent",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "join-idempotent",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "join_idempotent",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.join_commutative",
+   "statement": "the ownership join is commutative on every pair of grades, owners drawn from a decidable type",
+   "lean": {
+    "name": "UMST.OwnershipFlow.join_commutative",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "join_commutative",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "join-commutative",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "join_commutative",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.join_associative",
+   "statement": "the ownership join is associative on every triple of grades, owners drawn from a decidable type",
+   "lean": {
+    "name": "UMST.OwnershipFlow.join_associative",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "join_associative",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "join-associative",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "join_associative",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.bg_unit",
+   "statement": "Background is a two-sided unit of the ownership join",
+   "lean": {
+    "name": "UMST.OwnershipFlow.bg_unit",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "bg_unit",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "bg-unit",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "bg_unit",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.join_monotone",
+   "statement": "the ownership join is monotone in both arguments for the semilattice order a <= b iff a join b = b, under which Background <= Fg c <= Conflict",
+   "lean": {
+    "name": "UMST.OwnershipFlow.join_monotone",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "join_monotone",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "join-monotone",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "join_monotone",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.cross_owner_join_top",
+   "statement": "the join of the atoms of two different owners is Conflict",
+   "lean": {
+    "name": "UMST.OwnershipFlow.cross_owner_join_top",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "cross_owner_join_top",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "cross-owner-join-top",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "cross_owner_join_top",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.dep_monotone",
+   "statement": "for a dependency relation whose every edge a -> b satisfies own(b) <= own(a), every node in the reflexive-transitive closure of a has own <= own(a); finiteness and acyclicity are not used, and the corollaries refuse an atom of another owner in the closure of an owner node and keep the closure of a Background node Background (the Haskell twin states it for a finite edge list and walks)",
+   "lean": {
+    "name": "UMST.OwnershipFlow.dep_monotone",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "dep_monotone",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "dep-monotone",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "dep_monotone",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.assign_preserves_content_and_class",
+   "statement": "an assignment is a record update of the holder field: the content digest and the ownership class are unchanged and the holder is the new one",
+   "lean": {
+    "name": "UMST.OwnershipFlow.assign_preserves_content_and_class",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "assign_preserves_content_and_class",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "assign-preserves-content-and-class",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "assign_preserves_content_and_class",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
+  },
+  {
+   "id": "own.noninterference",
+   "statement": "in a first-order labelled calculus (base values, pairs, projections, a zero test and a strict let; no lambda abstraction) after Abadi, Banerjee, Heintze and Riecke 1999, a term typed at label l evaluates to equal results, refusals included, under two environments that agree on every variable whose label is <= l; proved by induction on the typing derivation, the case l = Background being noninterference_bg (the Haskell twin states it for the algorithmic label labelOf)",
+   "lean": {
+    "name": "UMST.OwnershipFlow.noninterference",
+    "file": "Lean/OwnershipFlow.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "noninterference",
+    "file": "Coq/OwnershipFlow.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "noninterference",
+    "file": "Agda/OwnershipFlow.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "noninterference",
+    "file": "Haskell/UMST/OwnershipFlow.hs",
+    "twin_kind": "LiquidUnchecked"
+   }
   }
  ]
 }
