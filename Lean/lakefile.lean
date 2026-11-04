@@ -117,6 +117,8 @@ lean_lib «UMST» where
     -- The ownership order of design instances and noninterference of its labelled calculi (FORMAL-OWNERSHIP-LATTICE-AND-NONINTERFERENCE).
     `OwnershipFlow,
     `EvidenceFormMeet,
+    -- The laws the family sort of failed attempts relies on: dominance, the family join, the work-kept barrier, HodgeRank (FORMAL-WORK-KEPT-BARRIER-AND-HODGE-RANK-CONSISTENCY).
+    `WorkKept,
     -- The backlog ratchet of worklist apply: an admitted step never raises the open count (WORKLIST-APPLY-ADMISSION-GATE).
     `BacklogRatchet,
     -- A prediction-then-observation turn as a measureFeedback instance (FORMAL-PREDICTION-AS-MEASURE-FEEDBACK).

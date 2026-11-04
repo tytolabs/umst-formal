@@ -262,9 +262,11 @@ library liquid-twins
     UMST.Web.WebMat
     UMST.EvidenceFormMeet
     UMST.OwnershipFlow
+    WorkKept
   hs-source-dirs:   .
   build-depends:
     base          >= 4.18 && < 5,
+    containers,
     liquidhaskell >= 0.9.10 && < 0.9.11,
     umst-formal
   -- The twins' imports outside this library (the history records, the gate state) come from the main library by a

@@ -7903,6 +7903,60 @@
       "module": "Web"
     },
     {
+      "path": "WorkKept.lean",
+      "content_sha256": "46962ceb62c1d7f570e28a5e9e1b9aa2c88290cc0871486c8d52de983ec18e93",
+      "declarations": {
+        "def": [
+          "gradeLe",
+          "Dominates",
+          "join",
+          "Route.added",
+          "Route.apply",
+          "applyAll",
+          "barrier",
+          "Account.workIn",
+          "Account.deltaF",
+          "Account.dissipation",
+          "Account.chain",
+          "Route.account",
+          "Route.step"
+        ],
+        "theorem": [
+          "gradeLe_refl",
+          "gradeLe_trans",
+          "gradeLe_antisymm",
+          "evidenceJoin_ub",
+          "evidenceJoin_lub",
+          "dominance_partial_order",
+          "join_ub",
+          "join_lub",
+          "family_join_semilattice",
+          "applyAll_inflationary",
+          "route_barrier_invariant",
+          "route_account_one_inequality",
+          "route_step_oneInequality",
+          "hodge_gradient_consistent",
+          "workFlow_curl_free_and_monotone"
+        ],
+        "structure": [
+          "Attempt",
+          "Account"
+        ],
+        "inductive": [
+          "Route"
+        ]
+      },
+      "import_lines": [
+        "EvidenceFormMeet",
+        "GSetFold",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Tactic",
+        "OneInequalitySecondLaw",
+        "OwnershipFlow"
+      ],
+      "module": "WorkKept"
+    },
+    {
       "path": "experiments/AutoExperimenterPlaceholder.lean",
       "content_sha256": "ae0e80c30b50df2612e03a0eb64e006d56530e6e49289c07bb1c53257f5865a1",
       "declarations": {
@@ -7928,7 +7982,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "da74cf2f3445fe23d8b18a00c477ba7582558373acfadb8a4647b18cc0004b84",
+      "content_sha256": "76e7dd28a496fd7830aa8c76b8c50c98233f3e15f52b03704af5d9f5be848812",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -10728,6 +10782,36 @@
       "to_approx": "Mathlib.Tactic.Linarith"
     },
     {
+      "from": "WorkKept",
+      "import": "EvidenceFormMeet",
+      "to_approx": "EvidenceFormMeet"
+    },
+    {
+      "from": "WorkKept",
+      "import": "GSetFold",
+      "to_approx": "GSetFold"
+    },
+    {
+      "from": "WorkKept",
+      "import": "Mathlib.Data.Finset.Card",
+      "to_approx": "Mathlib.Data.Finset.Card"
+    },
+    {
+      "from": "WorkKept",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "WorkKept",
+      "import": "OneInequalitySecondLaw",
+      "to_approx": "OneInequalitySecondLaw"
+    },
+    {
+      "from": "WorkKept",
+      "import": "OwnershipFlow",
+      "to_approx": "OwnershipFlow"
+    },
+    {
       "from": "experiments.CementThermo.cement_thermo_minimiser_unique_strict",
       "import": "Mathlib.Data.Real.Basic",
       "to_approx": "Mathlib.Data.Real.Basic"
@@ -10763,5 +10847,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "20f5b8dec1893e709ebfcf98ab12b7d14ae6ab8636bf6769e3bebed8e275c29c"
+  "digest": "230bc42ef91c364d87d123f455ff2bf915ca75035641b02ee8a8045f7e805fef"
 }

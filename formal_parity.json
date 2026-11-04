@@ -12221,6 +12221,151 @@
      "cell": "OWN-LATTICE-IN-MODEL-CORE"
     }
    }
+  },
+  {
+   "id": "work_kept.dominance_partial_order",
+   "statement": "attempt a dominates attempt b when a covers b's obligations, a's evidence grade is at least b's in the meet order of the evidence_form.* rows (meet b a = b) and a's landed work contains b's; dominance is reflexive, transitive and antisymmetric, its grade part composing evidence_form.meet_idempotent, evidence_form.meet_associative and evidence_form.meet_commutative (Lean over finite sets with equality of attempts, Coq and Agda over membership of lists with the same members and the same grade, Haskell over Data.Set with equal fields)",
+   "lean": {
+    "name": "UMST.WorkKept.dominance_partial_order",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "dominance_partial_order",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "dominance-partial-order",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "dominance_partial_order",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
+   "id": "work_kept.family_join_semilattice",
+   "statement": "the family join of two attempts (union of obligations, the stronger grade by the evidence join of own.evidence_product_lattice, union of landed work) is an upper bound of both and below every common upper bound in dominance, so attempts under dominance form a join semilattice; the join is monotone, and the landed work of the join of two ledger folds is the fold of the ledgers laid end to end, by gset_fold.fold_append_join (Haskell states the fold clause as the elements of two appended ledgers being the union of their elements)",
+   "lean": {
+    "name": "UMST.WorkKept.family_join_semilattice",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "family_join_semilattice",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "family-join-semilattice",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "family_join_semilattice",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
+   "id": "work_kept.route_barrier_invariant",
+   "statement": "every route of the family sort (fold ledger rows into the representative, cite another attempt's landed work, resume from kept work) maps the work kept s to s with the route's work added, so each route and every composite of routes keeps the work it starts with and the safe set (the work at the start is kept) is forward invariant; Lean also states the barrier h = |work kept| - |work at the start| non-negative on the safe set and never falling, the work-kept case of learning.barrier_forward_invariant",
+   "lean": {
+    "name": "UMST.WorkKept.route_barrier_invariant",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "route_barrier_invariant",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "route-barrier-invariant",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "route_barrier_invariant",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
+   "id": "work_kept.route_account_one_inequality",
+   "statement": "the account of a route step (dF the work newly kept, D the work redone, W_in their sum) has dF + D = W_in with D >= 0, so dF <= W_in; accounts add under sequential composition and the work kept never falls below the start; Lean instantiates a route's account by cardinalities (|s with t added| = |s| + |t minus s| and |t minus s| + |s meet t| = |t|) and proves its step at any bath a step of OneInequalitySecondLaw.oneInequality with I = 0, slack the work redone, chained by oneInequality_chain (route_step_oneInequality), the form the transition case of SecondLaw takes",
+   "lean": {
+    "name": "UMST.WorkKept.route_account_one_inequality",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "route_account_one_inequality",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "route-account-one-inequality",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "route_account_one_inequality",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
+   "id": "work_kept.hodge_gradient_consistent",
+   "statement": "a comparison flow Y on attempts that is curl-free on every triangle (Y i j + Y j k = Y i k) is skew (Y i i = 0, Y i j + Y j i = 0) and equals the gradient of its potential from any base attempt o (Y i j = Y o j - Y o i), so its HodgeRank curl and harmonic parts vanish and the gradient part is the whole flow; when Y is non-negative along dominance (positive along strict dominance) the potential orders attempts consistently with dominance (strictly); Lean also proves the flow of work kept curl-free and non-negative along dominance (workFlow_curl_free_and_monotone)",
+   "lean": {
+    "name": "UMST.WorkKept.hodge_gradient_consistent",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "hodge_gradient_consistent",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "hodge-gradient-consistent",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "hodge_gradient_consistent",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
   }
  ]
 }

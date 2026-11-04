@@ -86,6 +86,14 @@ THEOREMS=(
   "AdaptiveSeamLensLaws.generic_step_secondLaw AdaptiveSeamLensLaws"
   # Law L-E (FORMAL-UNFOLD-TERMINATION-LANDAUER).
   "UnfoldTermination.unfold_terminates_of_secondLaw UnfoldTermination"
+  # The family sort of failed attempts (FORMAL-WORK-KEPT-BARRIER-AND-HODGE-RANK-CONSISTENCY).
+  "WorkKept.dominance_partial_order WorkKept"
+  "WorkKept.family_join_semilattice WorkKept"
+  "WorkKept.route_barrier_invariant WorkKept"
+  "WorkKept.route_account_one_inequality WorkKept"
+  "WorkKept.route_step_oneInequality WorkKept"
+  "WorkKept.hodge_gradient_consistent WorkKept"
+  "WorkKept.workFlow_curl_free_and_monotone WorkKept"
 )
 
 for entry in "${THEOREMS[@]}"; do
