@@ -4,6 +4,29 @@
 # Statement-level drift gate for cross-repo shared Lean modules.
 set -euo pipefail
 
+# Non-Lean single-source files: umst-formal owns them and the sibling imports them (FORMAL-KNOWING-TWIN-LAW-IMPORT,
+# double-slit 2a1f467 moved its copies to superseded/). A copy in the sibling is a second statement and fails; a missing
+# owner file fails; otherwise the sibling imports it.
+single_source_file_check() {
+  local owner="$1" sibling="$2" f fail=0
+  shift 2
+  for f in "$@"; do
+    if [[ -e "$sibling/$f" ]]; then
+      echo "FAIL: $f has a copy in the sibling; import it from umst-formal (single source)" >&2
+      fail=1
+    elif [[ ! -f "$owner/$f" ]]; then
+      echo "FAIL: single-source file $f missing from umst-formal" >&2
+      fail=1
+    else
+      echo "OK $f: single source in umst-formal; sibling imports it"
+    fi
+  done
+  return "$fail"
+}
+SINGLE_SOURCE_FILES=(Coq/Constants/SI.v Agda/Constants/SI.agda)
+# Sourced by tests/check_shared_drift_single_source.sh for the function alone.
+if [[ -n "${CHECK_SHARED_DRIFT_LIB:-}" ]]; then return 0; fi
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 case "$(basename "$ROOT")" in
   umst-formal-double-slit) DEFAULT_SIBLING=umst-formal ;;
@@ -22,7 +45,6 @@ SINGLE_SOURCE=(
 SHARED_FILES=(
   constants/constants.json scripts/gen_constants.py scripts/formal_census.py scripts/theatre_census.py \
   scripts/check_formal_parity.py
-  Coq/Constants/SI.v Agda/Constants/SI.agda
 )
 
 if [[ ! -d "$SIBLING/Lean" ]]; then
@@ -65,6 +87,9 @@ for f in "${SHARED_FILES[@]}"; do
     exit 1
   fi
 done
+OTHER_DIR="$SIBLING"
+if [[ "$FORMAL_DIR" == "$SIBLING" ]]; then OTHER_DIR="$ROOT"; fi
+single_source_file_check "$FORMAL_DIR" "$OTHER_DIR" "${SINGLE_SOURCE_FILES[@]}" || exit 1
 # Haskell modules both repositories build, byte-identical, at their paths here (umst-formal) and in double-slit.
 HS_PAIRS=(
   "Haskell/UMST/Constants/SI.hs:Haskell/src/UMST/Constants/SI.hs"
