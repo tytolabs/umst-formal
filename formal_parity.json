@@ -12394,6 +12394,62 @@
     "crate": "umst-math",
     "item": "memory_tier::MemoryTier"
    }
+  },
+  {
+   "id": "memory_tier.ephemeral_federated_refused",
+   "statement": "an ephemeral memory entry has no promotion edge to the federated tier, attested or not",
+   "lean": {
+    "name": "Memory.ephemeral_federated_refused",
+    "file": "Lean/Memory/TierDisjoint.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "tier_ephemeral_federated_refused",
+    "file": "Coq/Memory/TierDisjoint.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "tier-ephemeral-federated-refused",
+    "file": "Agda/Memory/TierDisjoint.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "ephemeralFederatedRefused",
+    "file": "Haskell/UMST/Memory/TierDisjoint.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-math",
+    "item": "memory_tier::promote"
+   }
+  },
+  {
+   "id": "memory_tier.device_federated_needs_attestation",
+   "statement": "a device memory entry has no promotion edge to the federated tier without an operator attestation",
+   "lean": {
+    "name": "Memory.device_federated_needs_attestation",
+    "file": "Lean/Memory/TierDisjoint.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "tier_device_federated_needs_attestation",
+    "file": "Coq/Memory/TierDisjoint.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "tier-device-federated-needs-attestation",
+    "file": "Agda/Memory/TierDisjoint.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "deviceFederatedNeedsAttestation",
+    "file": "Haskell/UMST/Memory/TierDisjoint.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-math",
+    "item": "memory_tier::promote"
+   }
   }
  ]
 }

@@ -4015,7 +4015,7 @@
     },
     {
       "path": "Memory/TierDisjoint.lean",
-      "content_sha256": "0fbedf4a01e754418d016dfdc53bd376effdf6c6b84322e76641f26f8df0bbde",
+      "content_sha256": "404c999981c6ce101bc0e5768da1413e3446c8efb0793a51ffb81df03cc51ccc",
       "declarations": {
         "inductive": [
           "MemoryTier"
@@ -4033,8 +4033,7 @@
           "PairwiseDisjoint",
           "local_shared_disjoint_under_promotion",
           "ephemeral_federated_refused",
-          "device_federated_needs_attestation",
-          "operator_attested_promotion_inhabited"
+          "device_federated_needs_attestation"
         ]
       },
       "import_lines": [
@@ -10851,5 +10850,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "a1f4e4b63e932da6c4faa0f4d5805b8c1180b3be7b7de05146e0893e554abbcf"
+  "digest": "78b888c717d41b0b97d556bc41c82fc89be777b19353aada4bb24e3c8b0d5790"
 }

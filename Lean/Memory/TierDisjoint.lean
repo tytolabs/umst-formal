@@ -73,8 +73,4 @@ theorem ephemeral_federated_refused (a : Bool) :
 theorem device_federated_needs_attestation :
     promotes MemoryTier.device false MemoryTier.federated = false := rfl
 
-/-- The attested device entry has the edge, so the restated predicate is inhabited. -/
-theorem operator_attested_promotion_inhabited (e : MemoryEntry) (h : e.tier = MemoryTier.device) :
-    operator_attested_promotion_from_local e := ⟨h, rfl⟩
-
 end Memory
