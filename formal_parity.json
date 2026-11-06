@@ -12366,6 +12366,34 @@
      "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
     }
    }
+  },
+  {
+   "id": "memory_tier.tier_disjoint",
+   "statement": "the entry sets of two distinct memory tiers (ephemeral, device, federated) share no entry, an ephemeral entry has no promotion edge to the federated tier whatever the attestation, a device entry has none to the federated tier without an operator attestation and has one under it, and an ephemeral entry persists to the device tier",
+   "lean": {
+    "name": "Memory.MemoryTier.PairwiseDisjoint",
+    "file": "Lean/Memory/TierDisjoint.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "tier_pairwise_disjoint",
+    "file": "Coq/Memory/TierDisjoint.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "tier-pairwise-disjoint",
+    "file": "Agda/Memory/TierDisjoint.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "tierDisjoint",
+    "file": "Haskell/UMST/Memory/TierDisjoint.hs",
+    "twin_kind": "Proved"
+   },
+   "consumer": {
+    "crate": "umst-math",
+    "item": "memory_tier::MemoryTier"
+   }
   }
  ]
 }
