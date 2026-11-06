@@ -118,14 +118,14 @@
     "Web.WebMat"
   ],
   "roots_only": {
-    "theorem": 896,
+    "theorem": 899,
     "lemma": 62,
-    "total": 958
+    "total": 961
   },
   "all_lean_glob": {
-    "theorem": 1753,
+    "theorem": 1756,
     "lemma": 62,
-    "total": 1815
+    "total": 1818
   },
   "per_root": {
     "Core.Scalar": {
@@ -521,7 +521,7 @@
       "lemma": 0
     },
     "Memory.TierDisjoint": {
-      "theorem": 2,
+      "theorem": 5,
       "lemma": 0
     },
     "DEC": {
