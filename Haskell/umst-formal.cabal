@@ -43,6 +43,7 @@ library
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
+    UMST.Memory.TierDisjoint
     UMST.FluctuationTheorem
     UMST.UncertaintyRelation
     UMST.CoarseGraining
