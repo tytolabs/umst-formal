@@ -119,86 +119,62 @@
     "Web.WebMat"
   ],
   "roots_only": {
-    "theorem": 907,
+    "theorem": 901,
     "lemma": 62,
-    "total": 969
+    "total": 963
   },
   "all_lean_glob": {
-    "theorem": 1764,
+    "theorem": 1759,
     "lemma": 62,
-    "total": 1826
+    "total": 1821
   },
   "per_root": {
-    "Core.Scalar": {
-      "theorem": 0,
+    "AdaptiveSeamLensLaws": {
+      "theorem": 11,
       "lemma": 0
     },
-    "Core.State": {
-      "theorem": 0,
-      "lemma": 0
-    },
-    "Core.Gate": {
-      "theorem": 4,
-      "lemma": 0
-    },
-    "Core.Constitutional": {
-      "theorem": 10,
-      "lemma": 0
-    },
-    "Concrete.State": {
-      "theorem": 0,
-      "lemma": 0
-    },
-    "Concrete.Gate": {
-      "theorem": 16,
-      "lemma": 0
-    },
-    "Real.State": {
-      "theorem": 0,
-      "lemma": 0
-    },
-    "Real.Gate": {
+    "Adjoint": {
       "theorem": 1,
       "lemma": 0
     },
-    "Concrete.Helmholtz": {
-      "theorem": 6,
-      "lemma": 0
-    },
-    "Concrete.Powers": {
-      "theorem": 4,
-      "lemma": 5
-    },
-    "Concrete.PowersVolume": {
-      "theorem": 10,
-      "lemma": 0
-    },
-    "Concrete.PowersCapillary": {
-      "theorem": 6,
-      "lemma": 0
-    },
-    "Concrete.SecondLaw": {
+    "BacklogRatchet": {
       "theorem": 5,
       "lemma": 0
     },
-    "Concrete.StiffnessTransition": {
-      "theorem": 24,
-      "lemma": 2
+    "ClassicalDPI": {
+      "theorem": 11,
+      "lemma": 0
     },
-    "Concrete.MicroMechanics": {
-      "theorem": 19,
-      "lemma": 5
+    "ClassicalMeasurementCost": {
+      "theorem": 1,
+      "lemma": 0
     },
-    "Concrete.Convergence": {
+    "CoarseGraining": {
       "theorem": 8,
       "lemma": 0
     },
-    "Concrete.GraphProperties": {
+    "Compat.Constitutional": {
       "theorem": 10,
+      "lemma": 0
+    },
+    "Compat.Gate": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "Composite.Sandwich": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "Composition.GsmMonoid": {
+      "theorem": 21,
       "lemma": 0
     },
     "Concrete.Activation": {
       "theorem": 11,
+      "lemma": 0
+    },
+    "Concrete.Convergence": {
+      "theorem": 8,
       "lemma": 0
     },
     "Concrete.EndConditions": {
@@ -209,151 +185,151 @@
       "theorem": 12,
       "lemma": 0
     },
+    "Concrete.FractureAT2": {
+      "theorem": 10,
+      "lemma": 0
+    },
     "Concrete.GaloisGate": {
       "theorem": 6,
       "lemma": 0
     },
-    "Compat.Gate": {
-      "theorem": 5,
+    "Concrete.Gate": {
+      "theorem": 16,
       "lemma": 0
     },
-    "Compat.Constitutional": {
+    "Concrete.GraphProperties": {
       "theorem": 10,
       "lemma": 0
     },
-    "MaterialClass": {
-      "theorem": 0,
-      "lemma": 0
-    },
-    "DIBKleisli": {
-      "theorem": 9,
-      "lemma": 0
-    },
-    "FormalFoundations": {
-      "theorem": 0,
-      "lemma": 0
-    },
-    "LandauerEinsteinBridge": {
-      "theorem": 5,
-      "lemma": 5
-    },
-    "LandauerLaw": {
-      "theorem": 14,
-      "lemma": 3
-    },
-    "Process": {
-      "theorem": 14,
-      "lemma": 0
-    },
-    "OneInequalitySecondLaw": {
-      "theorem": 14,
-      "lemma": 1
-    },
-    "Convex.PassiveRoute": {
-      "theorem": 7,
-      "lemma": 0
-    },
-    "FluctuationTheorem": {
-      "theorem": 19,
-      "lemma": 0
-    },
-    "UncertaintyRelation": {
-      "theorem": 5,
-      "lemma": 0
-    },
-    "ConvexPhiDissipation": {
+    "Concrete.Helmholtz": {
       "theorem": 6,
       "lemma": 0
     },
-    "ConvexPhiChannels": {
+    "Concrete.MicroMechanics": {
+      "theorem": 19,
+      "lemma": 5
+    },
+    "Concrete.PoromechanicsB3": {
+      "theorem": 15,
+      "lemma": 12
+    },
+    "Concrete.Powers": {
+      "theorem": 4,
+      "lemma": 5
+    },
+    "Concrete.PowersCapillary": {
+      "theorem": 6,
+      "lemma": 0
+    },
+    "Concrete.PowersVolume": {
+      "theorem": 10,
+      "lemma": 0
+    },
+    "Concrete.SecondLaw": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "Concrete.ShrinkageB4": {
+      "theorem": 14,
+      "lemma": 18
+    },
+    "Concrete.State": {
+      "theorem": 0,
+      "lemma": 0
+    },
+    "Concrete.StiffnessTransition": {
+      "theorem": 24,
+      "lemma": 2
+    },
+    "ConditionalInformation": {
       "theorem": 9,
       "lemma": 0
     },
-    "FreeFall": {
-      "theorem": 4,
+    "Convex.PassiveRoute": {
+      "theorem": 7,
       "lemma": 0
     },
     "Convex.PhiGrammar": {
       "theorem": 12,
       "lemma": 0
     },
-    "FreeEnergyLandscape": {
-      "theorem": 14,
+    "ConvexPhiChannels": {
+      "theorem": 9,
       "lemma": 0
     },
-    "Generic.EntropyProduction": {
-      "theorem": 12,
-      "lemma": 0
-    },
-    "Composition.GsmMonoid": {
-      "theorem": 21,
-      "lemma": 0
-    },
-    "CostOfInformation": {
-      "theorem": 7,
-      "lemma": 1
-    },
-    "CoarseGraining": {
-      "theorem": 8,
-      "lemma": 0
-    },
-    "InfoTheory": {
-      "theorem": 5,
-      "lemma": 0
-    },
-    "SemanticSecondLaw": {
-      "theorem": 12,
-      "lemma": 0
-    },
-    "MeaningState": {
-      "theorem": 10,
-      "lemma": 0
-    },
-    "SemanticFormal": {
-      "theorem": 0,
-      "lemma": 0
-    },
-    "InterpretationFunctor": {
-      "theorem": 1,
-      "lemma": 0
-    },
-    "SemanticEconomicModules": {
+    "ConvexPhiDissipation": {
       "theorem": 6,
-      "lemma": 0
-    },
-    "ClassicalMeasurementCost": {
-      "theorem": 1,
-      "lemma": 0
-    },
-    "CoordinationCost": {
-      "theorem": 39,
       "lemma": 0
     },
     "CoordinationContract": {
       "theorem": 9,
       "lemma": 0
     },
-    "LandauerExtension": {
-      "theorem": 5,
+    "CoordinationCost": {
+      "theorem": 39,
       "lemma": 0
     },
-    "FiberedActivation": {
-      "theorem": 8,
+    "Core.Constitutional": {
+      "theorem": 10,
       "lemma": 0
     },
-    "MonoidalState": {
+    "Core.Gate": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "Core.Scalar": {
+      "theorem": 0,
+      "lemma": 0
+    },
+    "Core.State": {
+      "theorem": 0,
+      "lemma": 0
+    },
+    "CostOfInformation": {
+      "theorem": 7,
+      "lemma": 1
+    },
+    "CreditGreedyOptimal": {
+      "theorem": 7,
+      "lemma": 0
+    },
+    "Culture.CarryingCapacity": {
+      "theorem": 7,
+      "lemma": 0
+    },
+    "DEC": {
+      "theorem": 4,
+      "lemma": 2
+    },
+    "DIBKleisli": {
+      "theorem": 9,
+      "lemma": 0
+    },
+    "Dignity": {
+      "theorem": 12,
+      "lemma": 1
+    },
+    "DualLedger": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "Economic.BurdenRecursionIsAdmissible": {
       "theorem": 6,
       "lemma": 0
     },
-    "PrimeSpectralGuidance": {
-      "theorem": 16,
+    "Economic.CollectiveCoherenceCost": {
+      "theorem": 0,
       "lemma": 0
     },
-    "PrimeSpectralCategory": {
-      "theorem": 6,
+    "Economic.CreativeExplorationTolerance": {
+      "theorem": 0,
       "lemma": 0
     },
-    "SeparationBound": {
+    "Economic.CreativityBudget": {
+      "theorem": 2,
+      "lemma": 0
+    },
+    "Economic.DynamicEpsilonCalibration": {
       "theorem": 2,
       "lemma": 0
     },
@@ -365,55 +341,11 @@
       "theorem": 3,
       "lemma": 0
     },
-    "Economic.BurdenRecursionIsAdmissible": {
-      "theorem": 6,
-      "lemma": 0
-    },
-    "Economic.StochasticBurdenExpectation": {
-      "theorem": 4,
-      "lemma": 0
-    },
-    "Economic.DynamicEpsilonCalibration": {
-      "theorem": 2,
-      "lemma": 0
-    },
-    "Economic.SelfReferentialEconomicTensor": {
-      "theorem": 2,
-      "lemma": 0
-    },
-    "Economic.NPVIsSpecialCaseOfThermodynamicBurden": {
-      "theorem": 2,
-      "lemma": 0
-    },
-    "Economic.HallucinationDetector": {
-      "theorem": 1,
-      "lemma": 0
-    },
-    "Economic.LowEntropyLieDetector": {
-      "theorem": 1,
-      "lemma": 0
-    },
-    "Economic.CreativityBudget": {
-      "theorem": 2,
-      "lemma": 0
-    },
-    "Economic.ThermodynamicUncertaintyCertificate": {
-      "theorem": 1,
-      "lemma": 0
-    },
-    "Economic.PhysicsConstrainedAI": {
-      "theorem": 0,
-      "lemma": 0
-    },
     "Economic.EpistemicSensingModule": {
       "theorem": 1,
       "lemma": 0
     },
-    "Economic.KleisliAdmissibilityComposition": {
-      "theorem": 0,
-      "lemma": 0
-    },
-    "Economic.NuanceIsolator": {
+    "Economic.HallucinationDetector": {
       "theorem": 1,
       "lemma": 0
     },
@@ -421,140 +353,48 @@
       "theorem": 1,
       "lemma": 0
     },
-    "Economic.CollectiveCoherenceCost": {
+    "Economic.KleisliAdmissibilityComposition": {
       "theorem": 0,
       "lemma": 0
     },
-    "Economic.CreativeExplorationTolerance": {
+    "Economic.LowEntropyLieDetector": {
+      "theorem": 1,
+      "lemma": 0
+    },
+    "Economic.NPVIsSpecialCaseOfThermodynamicBurden": {
+      "theorem": 2,
+      "lemma": 0
+    },
+    "Economic.NuanceIsolator": {
+      "theorem": 1,
+      "lemma": 0
+    },
+    "Economic.PhysicsConstrainedAI": {
       "theorem": 0,
       "lemma": 0
     },
-    "CreditGreedyOptimal": {
-      "theorem": 7,
+    "Economic.SelfReferentialEconomicTensor": {
+      "theorem": 2,
       "lemma": 0
     },
-    "Dignity": {
-      "theorem": 12,
-      "lemma": 1
+    "Economic.StochasticBurdenExpectation": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "Economic.ThermodynamicUncertaintyCertificate": {
+      "theorem": 1,
+      "lemma": 0
     },
     "EtaCog": {
       "theorem": 8,
       "lemma": 1
     },
-    "LearningLoopLaws": {
-      "theorem": 42,
-      "lemma": 0
-    },
-    "SelfHealingLaws": {
-      "theorem": 8,
-      "lemma": 0
-    },
-    "UMST.GateSoundnessBounds": {
-      "theorem": 5,
-      "lemma": 0
-    },
-    "GSetFold": {
-      "theorem": 7,
-      "lemma": 0
-    },
-    "OwnershipFlow": {
-      "theorem": 27,
-      "lemma": 0
-    },
     "EvidenceFormMeet": {
       "theorem": 6,
       "lemma": 0
     },
-    "WorkKept": {
-      "theorem": 15,
-      "lemma": 0
-    },
-    "BacklogRatchet": {
-      "theorem": 5,
-      "lemma": 0
-    },
-    "PredictionFeedback": {
-      "theorem": 8,
-      "lemma": 0
-    },
-    "ClassicalDPI": {
-      "theorem": 11,
-      "lemma": 0
-    },
-    "ConditionalInformation": {
-      "theorem": 9,
-      "lemma": 0
-    },
-    "Culture.CarryingCapacity": {
-      "theorem": 7,
-      "lemma": 0
-    },
-    "Composite.Sandwich": {
-      "theorem": 9,
-      "lemma": 0
-    },
-    "UnfoldKleisli": {
-      "theorem": 23,
-      "lemma": 0
-    },
-    "UnfoldProxStepLaws": {
-      "theorem": 7,
-      "lemma": 0
-    },
-    "AdaptiveSeamLensLaws": {
-      "theorem": 11,
-      "lemma": 0
-    },
-    "UnfoldTermination": {
-      "theorem": 7,
-      "lemma": 0
-    },
-    "RhoEstimator": {
-      "theorem": 8,
-      "lemma": 0
-    },
-    "MedianConvergence": {
-      "theorem": 5,
-      "lemma": 1
-    },
-    "OrderStatisticsBand": {
-      "theorem": 3,
-      "lemma": 0
-    },
-    "Memory.MergeSafe": {
-      "theorem": 2,
-      "lemma": 0
-    },
-    "Memory.TierDisjoint": {
-      "theorem": 4,
-      "lemma": 0
-    },
-    "DEC": {
-      "theorem": 4,
-      "lemma": 2
-    },
-    "Adjoint": {
-      "theorem": 1,
-      "lemma": 0
-    },
-    "RegimeSoundness": {
-      "theorem": 2,
-      "lemma": 0
-    },
-    "JenningsGelSpace": {
-      "theorem": 3,
-      "lemma": 5
-    },
-    "DualLedger": {
-      "theorem": 4,
-      "lemma": 0
-    },
     "Excitement": {
       "theorem": 0,
-      "lemma": 0
-    },
-    "ExcitementProofs": {
-      "theorem": 19,
       "lemma": 0
     },
     "ExcitementBy": {
@@ -565,20 +405,176 @@
       "theorem": 22,
       "lemma": 0
     },
-    "WaveShape": {
+    "ExcitementProofs": {
+      "theorem": 19,
+      "lemma": 0
+    },
+    "FiberedActivation": {
       "theorem": 8,
       "lemma": 0
     },
-    "Concrete.PoromechanicsB3": {
-      "theorem": 15,
-      "lemma": 12
+    "FluctuationTheorem": {
+      "theorem": 19,
+      "lemma": 0
     },
-    "Concrete.ShrinkageB4": {
+    "FormalFoundations": {
+      "theorem": 0,
+      "lemma": 0
+    },
+    "FreeEnergyLandscape": {
       "theorem": 14,
-      "lemma": 18
+      "lemma": 0
     },
-    "Concrete.FractureAT2": {
+    "FreeFall": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "GSetFold": {
+      "theorem": 7,
+      "lemma": 0
+    },
+    "Generic.EntropyProduction": {
+      "theorem": 12,
+      "lemma": 0
+    },
+    "InfoTheory": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "InterpretationFunctor": {
+      "theorem": 1,
+      "lemma": 0
+    },
+    "JenningsGelSpace": {
+      "theorem": 3,
+      "lemma": 5
+    },
+    "LandauerEinsteinBridge": {
+      "theorem": 5,
+      "lemma": 5
+    },
+    "LandauerExtension": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "LandauerLaw": {
+      "theorem": 14,
+      "lemma": 3
+    },
+    "LearningLoopLaws": {
+      "theorem": 42,
+      "lemma": 0
+    },
+    "MaterialClass": {
+      "theorem": 0,
+      "lemma": 0
+    },
+    "MeaningState": {
       "theorem": 10,
+      "lemma": 0
+    },
+    "MedianConvergence": {
+      "theorem": 5,
+      "lemma": 1
+    },
+    "Memory.MergeSafe": {
+      "theorem": 2,
+      "lemma": 0
+    },
+    "Memory.TierDisjoint": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "MonoidalState": {
+      "theorem": 6,
+      "lemma": 0
+    },
+    "OneInequalitySecondLaw": {
+      "theorem": 14,
+      "lemma": 1
+    },
+    "OrderStatisticsBand": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "OwnershipFlow": {
+      "theorem": 27,
+      "lemma": 0
+    },
+    "PredictionFeedback": {
+      "theorem": 8,
+      "lemma": 0
+    },
+    "PrimeSpectralCategory": {
+      "theorem": 6,
+      "lemma": 0
+    },
+    "PrimeSpectralGuidance": {
+      "theorem": 16,
+      "lemma": 0
+    },
+    "Process": {
+      "theorem": 14,
+      "lemma": 0
+    },
+    "Real.Gate": {
+      "theorem": 1,
+      "lemma": 0
+    },
+    "Real.State": {
+      "theorem": 0,
+      "lemma": 0
+    },
+    "RegimeSoundness": {
+      "theorem": 2,
+      "lemma": 0
+    },
+    "RhoEstimator": {
+      "theorem": 8,
+      "lemma": 0
+    },
+    "SelfHealingLaws": {
+      "theorem": 8,
+      "lemma": 0
+    },
+    "SemanticEconomicModules": {
+      "theorem": 6,
+      "lemma": 0
+    },
+    "SemanticFormal": {
+      "theorem": 0,
+      "lemma": 0
+    },
+    "SemanticSecondLaw": {
+      "theorem": 12,
+      "lemma": 0
+    },
+    "SeparationBound": {
+      "theorem": 2,
+      "lemma": 0
+    },
+    "UMST.GateSoundnessBounds": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "UncertaintyRelation": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "UnfoldKleisli": {
+      "theorem": 23,
+      "lemma": 0
+    },
+    "UnfoldProxStepLaws": {
+      "theorem": 7,
+      "lemma": 0
+    },
+    "UnfoldTermination": {
+      "theorem": 7,
+      "lemma": 0
+    },
+    "WaveShape": {
+      "theorem": 8,
       "lemma": 0
     },
     "Web": {
@@ -587,6 +583,10 @@
     },
     "Web.WebMat": {
       "theorem": 20,
+      "lemma": 0
+    },
+    "WorkKept": {
+      "theorem": 15,
       "lemma": 0
     }
   },

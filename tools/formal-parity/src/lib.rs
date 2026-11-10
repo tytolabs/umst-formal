@@ -2376,6 +2376,12 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     } else {
         None
     };
+    let research_path = root.join(coverage::RESEARCH_FILE);
+    let research = if research_path.exists() {
+        coverage::parse_research(&read_json(&research_path)?).map_err(refuse)?
+    } else {
+        Vec::new()
+    };
     let base_rev = base.clone().unwrap_or_else(|| "HEAD".to_string());
     let base_debt = match git_out(&root, &["show", &format!("{base_rev}:{}", coverage::DEBT_FILE)]) {
         Ok(text) => Some(
@@ -2422,6 +2428,7 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         debt: existing.as_ref(),
         base_debt: base_debt.as_ref(),
         diff: diff.as_ref(),
+        research: &research,
         require_clean: clean.as_deref(),
         read: &reader,
     })

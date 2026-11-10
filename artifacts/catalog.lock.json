@@ -2,7 +2,7 @@
   "version": 1,
   "role": "lean_catalog_lock",
   "catalog_path": "artifacts/catalog.json",
-  "catalog_digest_hex": "8b2bc00042a44a67dc413edc4ca2a00bfc026fb851f028d471793442c96e71dd",
-  "module_count": 212,
+  "catalog_digest_hex": "a87a8d366fb5ed8915eafc6cfc0998ab097d4692757b2b2accdb07f2817496fc",
+  "module_count": 213,
   "notes": "Canonical digest from tools/lean_export/export_catalog.py (SHA-256 of JSON body before the digest key). Regenerate with: make lean-catalog-export"
 }

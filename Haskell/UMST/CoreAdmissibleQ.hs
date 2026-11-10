@@ -21,6 +21,7 @@ module UMST.CoreAdmissibleQ
   ( QNum
   , QState (..)
   , ratQ
+  , ratQ_zero
   , deltaMassQ
   , absQ
   , massDensityQ
@@ -32,6 +33,7 @@ module UMST.CoreAdmissibleQ
   , passive_secondLawQ_iff
   , passive_balance_secondLawQ_iff
   , relaxation_secondLawQ_iff
+  , admissible_relaxation_nonnegQ
   ) where
 
 import Data.Ratio (Ratio)
@@ -138,3 +140,12 @@ passive_balance_secondLawQ_iff _ _ _ = ()
            => (coreAdmissibleQ (QState rho psi) (relaxedStateQ rho') <=> psi >= ratQ 0) } @-}
 relaxation_secondLawQ_iff :: Rational -> Rational -> Rational -> ()
 relaxation_secondLawQ_iff rho rho' _ = case relaxedFields rho' of () -> case ratQ_zero of () -> case ratQ_hundred of () -> absQ_le (rho' - rho) deltaMassQ
+
+-- | The direction of relaxation_secondLawQ_iff that needs no mass hypothesis: an admissible relaxation of a stored
+-- free energy @psi@ to the natural state has psi >= 0 (the mass condition is a conjunct of admissibility).
+{-@ admissible_relaxation_nonnegQ
+      :: rho:QNum -> rho':QNum -> psi:QNum
+      -> { coreAdmissibleQ (QState rho psi) (relaxedStateQ rho') => psi >= ratQ 0 } @-}
+admissible_relaxation_nonnegQ :: QNum -> QNum -> QNum -> ()
+admissible_relaxation_nonnegQ rho rho' psi = case relaxedFields rho' of
+  () -> case ratQ_zero of () -> case relaxation_secondLawQ_iff rho rho' psi of () -> ()

@@ -279,6 +279,7 @@ library liquid-twins
     UMST.EvidenceFormMeet
     UMST.OwnershipFlow
     UMST.CoreAdmissibleQ
+    Composite.Sandwich
     WorkKept
   hs-source-dirs:   .
   build-depends:

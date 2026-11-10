@@ -1,12 +1,18 @@
 {
-  "checked_at_wall": "2026-11-10T19:06:36Z",
-  "count": 18,
+  "checked_at_wall": "2026-11-10T20:12:08Z",
+  "count": 19,
   "entries": [
+    {
+      "file": "Haskell/Composite/Sandwich.hs",
+      "module": "Composite.Sandwich",
+      "result": "SAFE",
+      "sha256": "db283a0c42da89e5b4bc7c8fecf922b49375f180d005609df01acf624148b902"
+    },
     {
       "file": "Haskell/UMST/CoreAdmissibleQ.hs",
       "module": "UMST.CoreAdmissibleQ",
       "result": "SAFE",
-      "sha256": "1cd25f2f6c2df6311c965edca1812f3dd13949c63c1f25f75a711911f4e19dc5"
+      "sha256": "ef10f6dfdd237829e8a682b2fd8f6f9ae642d7695332411754bb3c1997daa856"
     },
     {
       "file": "Haskell/UMST/EvidenceFormMeet.hs",

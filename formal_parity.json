@@ -12470,9 +12470,13 @@
     "twin_kind": "Proved"
    },
    "haskell": {
-    "name": "prop_face_integral",
-    "file": "Haskell/test/SandwichProps.hs",
-    "twin_kind": "Property"
+    "name": "face_integral",
+    "file": "Haskell/Composite/Sandwich.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-algebra",
+    "item": "bending_rigidity"
    }
   },
   {
@@ -12494,33 +12498,41 @@
     "twin_kind": "Proved"
    },
    "haskell": {
-    "name": "prop_shear_energy_equivalent",
-    "file": "Haskell/test/SandwichProps.hs",
-    "twin_kind": "Property"
+    "name": "shear_energy_equivalent",
+    "file": "Haskell/Composite/Sandwich.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-algebra",
+    "item": "shear_stiffness"
    }
   },
   {
    "id": "sandwich.passive_bounds",
    "statement": "a panel storing ψ = ½·D·κ² + ½·S·γ² whose passive relaxation to the natural state obeys the second law (transition case) from every curvature and shear strain has D ≥ 0 and S ≥ 0, a Bound by SecondLaw through the passive route; for E, G ≥ 0 the energy is convex with ψ(0) = 0 and D, S ≥ 0 (Agda: S·t_c = G·d² in place of the quotient, and 12·D ≥ 0)",
    "lean": {
-    "name": "UMST.Composite.Sandwich.bending_shear_nonneg_of_secondLaw",
+    "name": "UMST.Composite.Sandwich.passive_bounds",
     "file": "Lean/Composite/Sandwich.lean",
     "twin_kind": "Proved"
    },
    "coq": {
-    "name": "bending_shear_nonneg_of_secondLaw",
+    "name": "passive_bounds",
     "file": "Coq/Composite/Sandwich.v",
     "twin_kind": "Proved"
    },
    "agda": {
-    "name": "bending-shear-nonneg-of-secondLaw",
+    "name": "passive-bounds",
     "file": "Agda/Composite/Sandwich.agda",
     "twin_kind": "Proved"
    },
    "haskell": {
-    "name": "prop_passive_bounds",
-    "file": "Haskell/test/SandwichProps.hs",
-    "twin_kind": "Property"
+    "name": "passive_bounds",
+    "file": "Haskell/Composite/Sandwich.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-algebra",
+    "item": "bending_rigidity"
    }
   }
  ]

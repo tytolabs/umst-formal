@@ -25,6 +25,10 @@ use std::fmt;
 /// The file name of a repository's Lean-only debt list.
 pub const DEBT_FILE: &str = "lean_only_debt.json";
 
+/// The document that lists the research paths of the repository: Lean libraries that state a result of a
+/// different regime (an interval integral over the reals, say) beside the four-language contract.
+pub const RESEARCH_FILE: &str = "research_libraries.json";
+
 /// The schema tag of the debt list.
 pub const DEBT_SCHEMA: &str = "umst_lean_only_debt_v1";
 
@@ -182,6 +186,8 @@ pub enum CoverageFault {
         language: &'static str,
         twin: TwinKind,
     },
+    /// A row names a declaration under a research path: the research class is not part of the contract.
+    ResearchDeclarationUsed { file: String, name: String, row: String },
     /// A declaration under a `--require-clean` path is not fully twinned with a consumer.
     NotClean { file: String, name: String, detail: String },
     /// A `--require-clean` path holds no declaration of a default target.
@@ -213,6 +219,10 @@ impl fmt::Display for CoverageFault {
                 language,
                 twin,
             } => write!(f, "TwinNotProving: {file}: {name}: the {language} twin is {twin}"),
+            Self::ResearchDeclarationUsed { file, name, row } => write!(
+                f,
+                "ResearchDeclarationUsed: {file}: {name} is under a research path of {RESEARCH_FILE} and row {row} names it"
+            ),
             Self::NotClean { file, name, detail } => write!(f, "NotClean: {file}: {name}: {detail}"),
             Self::RequireCleanEmpty { path } => {
                 write!(
@@ -237,6 +247,8 @@ pub enum CoverageRefusal {
     LiquidLedgerMalformed { detail: String },
     /// The parity document does not have the shape the check reads.
     ParityMalformed { detail: String },
+    /// The research list is present and is not a research list.
+    ResearchMalformed { detail: String },
     /// A scanner pattern does not compile.
     Pattern { detail: String },
 }
@@ -251,6 +263,7 @@ impl fmt::Display for CoverageRefusal {
             Self::DebtMalformed { detail } => write!(f, "{DEBT_FILE} is malformed: {detail}"),
             Self::LiquidLedgerMalformed { detail } => write!(f, "LiquidLedgerMalformed: {LIQUID_LEDGER}: {detail}"),
             Self::ParityMalformed { detail } => write!(f, "formal_parity.json is malformed: {detail}"),
+            Self::ResearchMalformed { detail } => write!(f, "{RESEARCH_FILE} is malformed: {detail}"),
             Self::Pattern { detail } => write!(f, "a scanner pattern does not compile: {detail}"),
         }
     }
@@ -948,6 +961,8 @@ pub struct CoverageInput<'a> {
     /// The debt list at the base (`--diff BASE`, else HEAD); `None` when the base has none.
     pub base_debt: Option<&'a BTreeSet<DebtKey>>,
     pub diff: Option<&'a DiffInput>,
+    /// The research paths ([`RESEARCH_FILE`]); a declaration under one is class Research.
+    pub research: &'a [String],
     /// Paths (files or directories) whose every declaration must be fully twinned with a consumer.
     /// `None` when no `--require-clean` path is named.
     pub require_clean: Option<&'a [String]>,
@@ -962,6 +977,8 @@ pub struct CoverageReport {
     /// The declarations of each kind, every kind present (a kind with no declaration counts 0).
     pub by_kind: BTreeMap<DeclKind, usize>,
     pub admitted: usize,
+    /// The declarations under a research path (class Research, counted apart from the contract).
+    pub research: usize,
     /// Debt declarations with no row.
     pub debt_no_row: usize,
     /// Debt declarations whose row has a twin that does not carry them.
@@ -985,10 +1002,11 @@ impl CoverageReport {
             .map(|(k, n)| format!("{} {n}", k.as_str()))
             .collect();
         format!(
-            "lean coverage: {repo}: {} declarations ({}); admitted by a proving four-language row {}; Lean-only debt {} (no row {}, twin not proving {}); paid debt entries {}; refused {}",
+            "lean coverage: {repo}: {} declarations ({}); admitted by a proving four-language row {}; research class {}; Lean-only debt {} (no row {}, twin not proving {}); paid debt entries {}; refused {}",
             self.declarations,
             kinds.join(", "),
             self.admitted,
+            self.research,
             self.debt_no_row + self.debt_twin_short,
             self.debt_no_row,
             self.debt_twin_short,
@@ -1091,6 +1109,17 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
     for d in input.decls {
         *report.by_kind.entry(d.kind).or_insert(0) += 1;
         let row = rows.get(&(d.file.clone(), d.name.clone())).copied();
+        if input.research.iter().any(|p| under(&d.file, p)) {
+            report.research += 1;
+            if let Some(id) = row.and_then(|r| r.get("id")).and_then(Value::as_str) {
+                report.faults.push(CoverageFault::ResearchDeclarationUsed {
+                    file: d.file.clone(),
+                    name: d.name.clone(),
+                    row: id.to_string(),
+                });
+            }
+            continue;
+        }
         let s = standing(d, row, input.read, &ledger)?;
         let key = d.key();
         let listed = listed_in(&key);
@@ -1199,6 +1228,27 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
         }
     }
     Ok(report)
+}
+
+/// The research paths of the research list.
+///
+/// # Errors
+///
+/// [`CoverageRefusal::ResearchMalformed`] when the document has no `paths` array of strings.
+pub fn parse_research(doc: &Value) -> Result<Vec<String>, CoverageRefusal> {
+    let bad = |detail: String| CoverageRefusal::ResearchMalformed { detail };
+    let paths = doc
+        .get("paths")
+        .and_then(Value::as_array)
+        .ok_or_else(|| bad("no `paths` array".to_string()))?;
+    paths
+        .iter()
+        .map(|p| {
+            p.as_str()
+                .map(str::to_string)
+                .ok_or_else(|| bad(format!("a path is not a string: {p}")))
+        })
+        .collect()
 }
 
 /// The debt list `--write-debt` writes: with no existing list, every declaration not admitted; with one, the

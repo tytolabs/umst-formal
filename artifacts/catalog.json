@@ -950,7 +950,7 @@
     },
     {
       "path": "Composite/Sandwich.lean",
-      "content_sha256": "629c3e835d8b021ca42d78ea03d6d68d37dfd155f2a2930896054d12360dd0bc",
+      "content_sha256": "572392804dd5953dac7f102256ce4b2df9d77041990d3330c75a38564d2963ea",
       "declarations": {
         "def": [
           "antiderivSq",
@@ -960,20 +960,13 @@
         ],
         "theorem": [
           "face_integral",
-          "face_integral_interval",
           "shear_energy_equivalent",
-          "psi_zero",
-          "psi_convex_gap",
-          "psi_convex",
-          "bending_shear_nonneg",
-          "relaxation_secondLaw",
-          "bending_shear_nonneg_of_secondLaw"
+          "passive_bounds"
         ]
       },
       "import_lines": [
         "Constants.SecondLawElastic",
-        "Convex.PassiveRoute",
-        "Mathlib.Analysis.SpecialFunctions.Integrals"
+        "Convex.PassiveRoute"
       ],
       "module": "Composite.Sandwich"
     },
@@ -4448,6 +4441,20 @@
         "Mathlib.Tactic"
       ],
       "module": "RegimeSoundness"
+    },
+    {
+      "path": "Research/SandwichFaceIntegral.lean",
+      "content_sha256": "a79a8e6a8892be957c0a58ba0bf93cbe7eff393ef62cadd749de01bede819767",
+      "declarations": {
+        "theorem": [
+          "face_integral_interval"
+        ]
+      },
+      "import_lines": [
+        "Composite.Sandwich",
+        "Mathlib.Analysis.SpecialFunctions.Integrals"
+      ],
+      "module": "Research.SandwichFaceIntegral"
     },
     {
       "path": "RhoEstimator.lean",
@@ -8014,7 +8021,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "b9e5d3b1ad9bd0fedb4f8c6bfd757aaac404919adca9f52e4112bfb0efc4fc45",
+      "content_sha256": "c334e6746d4adec479ad89b4e49f682c07bd4bf62952ac9c19a02391a11241a0",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8322,11 +8329,6 @@
       "from": "Composite.Sandwich",
       "import": "Convex.PassiveRoute",
       "to_approx": "Convex.PassiveRoute"
-    },
-    {
-      "from": "Composite.Sandwich",
-      "import": "Mathlib.Analysis.SpecialFunctions.Integrals",
-      "to_approx": "Mathlib.Analysis.SpecialFunctions.Integrals"
     },
     {
       "from": "Composition.GsmMonoid",
@@ -9597,6 +9599,16 @@
       "from": "RegimeSoundness",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "Research.SandwichFaceIntegral",
+      "import": "Composite.Sandwich",
+      "to_approx": "Composite.Sandwich"
+    },
+    {
+      "from": "Research.SandwichFaceIntegral",
+      "import": "Mathlib.Analysis.SpecialFunctions.Integrals",
+      "to_approx": "Mathlib.Analysis.SpecialFunctions.Integrals"
     },
     {
       "from": "RhoEstimator",
@@ -10894,5 +10906,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "8b2bc00042a44a67dc413edc4ca2a00bfc026fb851f028d471793442c96e71dd"
+  "digest": "a87a8d366fb5ed8915eafc6cfc0998ab097d4692757b2b2accdb07f2817496fc"
 }

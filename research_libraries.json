@@ -1,0 +1,7 @@
+{
+ "schema": "umst_research_libraries_v1",
+ "rule": "Lean libraries that state a result of a different regime beside the four-language contract (an interval integral over the reals, a Mathlib corollary). A declaration under a path here is class Research: formal-parity coverage counts it apart, never lists it as Lean-only debt, and refuses a formal_parity.json row that names it (ResearchDeclarationUsed). The Research lean_lib in Lean/lakefile.lean builds them.",
+ "paths": [
+  "Lean/Research"
+ ]
+}
