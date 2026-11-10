@@ -28,6 +28,9 @@ open import Relation.Binary using (tri<; tri≈; tri>)
 open import Relation.Binary.PropositionalEquality using (_≡_; refl; sym; trans; cong; cong₂; subst)
 
 open import Process using (SecondLaw; transition)
+open import Concrete.Gate using (mkState)
+open import Function.Bundles using (Equivalence)
+open import Convex.PassiveRoute using (MassBall; passive-secondLaw-⇔; passiveBalance-released)
 open import Constants.SecondLawElastic using (relaxation; twoMode-stiffness-nonneg)
 
 open +-*-Solver
@@ -139,3 +142,40 @@ shear-nonneg G d tc S hG hS = cancelʳ S tc (subst (0ℚ ≤_) (sym hS) (mul-non
 bending-shear-nonneg-of-secondLaw : ∀ ρ ρ' D S →
   (∀ k g → SecondLaw transition (relaxation ρ ρ' (psi D S k g))) → (0ℚ ≤ D) × (0ℚ ≤ S)
 bending-shear-nonneg-of-secondLaw ρ ρ' D S h = twoMode-stiffness-nonneg ρ ρ' D S h
+
+-- Forward (sandwich.passive_bounds): inside the mass ball the relaxation of ψ to the natural state is a SecondLaw
+-- step when D, S ≥ 0 (the passive route).
+relaxation-secondLaw : ∀ ρ ρ' D S k g → 0ℚ ≤ D → 0ℚ ≤ S →
+  MassBall (mkState ρ (psi D S k g) 0ℚ 0ℚ) (mkState ρ' 0ℚ 0ℚ 0ℚ) →
+  SecondLaw transition (relaxation ρ ρ' (psi D S k g))
+relaxation-secondLaw ρ ρ' D S k g hD hS m =
+  Equivalence.from (passive-secondLaw-⇔ (passiveBalance-released m)) (subst (0ℚ ≤_) (sym (e (psi D S k g))) hψ)
+  where
+    e : ∀ x → x - 0ℚ ≡ x
+    e = solve 1 (λ x → x :- con 0ℚ := x) refl
+    half≥0 : 0ℚ ≤ ½
+    half≥0 = <⇒≤ (positive⁻¹ ½)
+    hψ : 0ℚ ≤ psi D S k g
+    hψ = nonneg-sum _ _ (mul-nonneg (½ * D) (k * k) (mul-nonneg ½ D half≥0 hD) (sq-nonneg k))
+                        (mul-nonneg (½ * S) (g * g) (mul-nonneg ½ S half≥0 hS) (sq-nonneg g))
+
+-- Passive bounds (sandwich.passive_bounds), the six statements in one: ψ(0, 0) = 0; for D, S ≥ 0 and l(1−l) ≥ 0, ψ
+-- lies below its chords; E, G ≥ 0, t ≥ 0 and S·t_c = G·d² give 12·D ≥ 0 and S ≥ 0; inside the mass ball the
+-- relaxation of ψ is a SecondLaw step when D, S ≥ 0; and a panel whose energy relaxes passively from every curvature
+-- and shear strain has D ≥ 0 and S ≥ 0.
+passive-bounds : ∀ ρ ρ' D S →
+  (psi D S 0ℚ 0ℚ ≡ 0ℚ)
+  × ((0ℚ ≤ D → 0ℚ ≤ S → ∀ l k1 g1 k2 g2 → 0ℚ ≤ l * (1ℚ - l) →
+      psi D S (l * k1 + (1ℚ - l) * k2) (l * g1 + (1ℚ - l) * g2) ≤ l * psi D S k1 g1 + (1ℚ - l) * psi D S k2 g2)
+  × ((∀ E t d → 0ℚ ≤ E → 0ℚ ≤ t → 0ℚ ≤ twelveBending E t d)
+  × ((∀ G d tc S' .{{_ : Positive tc}} → 0ℚ ≤ G → S' * tc ≡ G * (d * d) → 0ℚ ≤ S')
+  × ((0ℚ ≤ D → 0ℚ ≤ S → ∀ k g → MassBall (mkState ρ (psi D S k g) 0ℚ 0ℚ) (mkState ρ' 0ℚ 0ℚ 0ℚ) →
+      SecondLaw transition (relaxation ρ ρ' (psi D S k g)))
+  × ((∀ k g → SecondLaw transition (relaxation ρ ρ' (psi D S k g))) → (0ℚ ≤ D) × (0ℚ ≤ S))))))
+passive-bounds ρ ρ' D S =
+  psi-zero D S
+  , (λ hD hS l k1 g1 k2 g2 hl → psi-convex D S l k1 g1 k2 g2 hD hS hl)
+  , bending-nonneg
+  , (λ G d tc S' hG hS → shear-nonneg G d tc S' hG hS)
+  , (λ hD hS k g m → relaxation-secondLaw ρ ρ' D S k g hD hS m)
+  , bending-shear-nonneg-of-secondLaw ρ ρ' D S

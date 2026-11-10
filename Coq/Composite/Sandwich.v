@@ -109,3 +109,24 @@ Proof.
   assert (0 <= S * (g * g)) by (apply mul_nonneg; [assumption | apply sq_nonneg]).
   lra.
 Qed.
+
+(** Passive bounds (sandwich.passive_bounds): psi vanishes at the natural state; for D, S >= 0 it lies below its
+    chords; E, G >= 0, t >= 0 and tc > 0 give D, S >= 0; inside the mass ball the relaxation of psi is a SecondLaw
+    step when D, S >= 0; and a panel whose energy relaxes passively from every curvature and shear strain has
+    D >= 0 and S >= 0. *)
+Theorem passive_bounds (rho rho' D S : Q) :
+  psi D S 0 0 == 0 /\
+  (0 <= D -> 0 <= S -> forall l k1 g1 k2 g2, 0 <= l -> l <= 1 ->
+    psi D S (l * k1 + (1 - l) * k2) (l * g1 + (1 - l) * g2) <= l * psi D S k1 g1 + (1 - l) * psi D S k2 g2) /\
+  (forall E G t d tc, 0 <= E -> 0 <= G -> 0 <= t -> 0 < tc ->
+    0 <= bendingRigidity E t d /\ 0 <= shearStiffness G d tc) /\
+  (0 <= D -> 0 <= S -> forall k g, rho' - rho <= delta_mass -> rho - rho' <= delta_mass ->
+    SecondLaw transition (relaxation rho rho' (psi D S k g))) /\
+  ((forall k g, SecondLaw transition (relaxation rho rho' (psi D S k g))) -> 0 <= D /\ 0 <= S).
+Proof.
+  refine (conj (psi_zero D S) (conj _ (conj _ (conj _ _)))).
+  - intros hD hS l k1 g1 k2 g2 hl0 hl1. exact (psi_convex D S l k1 g1 k2 g2 hD hS hl0 hl1).
+  - intros E G t d tc hE hG ht htc. exact (bending_shear_nonneg E G t d tc hE hG ht htc).
+  - intros hD hS k g h1 h2. exact (relaxation_secondLaw rho rho' D S k g hD hS h1 h2).
+  - intros h. exact (bending_shear_nonneg_of_secondLaw rho rho' D S h).
+Qed.

@@ -23,7 +23,7 @@ require mathlib from git
   `python3 scripts/lean_declaration_stats.py`.
 -/
 /-
-  Every `lean_lib` is a `@[default_target]`: `lake build` (and CI) compiles all of them, experiments included.
+  Every `lean_lib` is a `@[default_target]`: `lake build` (and CI) compiles all of them, experiments and the Research library included.
   A tracked Lean file outside every library must be listed in `lean-unchecked.txt` with its reason
   (`scripts/check_lean_ci_closure.py` enforces this).
 -/
@@ -206,6 +206,16 @@ lean_lib «Crypto.Composability» where
 @[default_target]
 lean_lib «Crypto.SanitizePatternCoverage» where
   roots := #[`Crypto.SanitizePatternCoverage]
+  srcDir := "."
+
+/-!
+  Research (`lake build Research`): Mathlib-only bridge lemmas that no mechanism relies on and that sit outside the
+  four-language core; `research_libraries.json` names each such library with its reason, and formal-parity coverage
+  counts its declarations as the class Research. A default target, so CI builds it.
+-/
+@[default_target]
+lean_lib Research where
+  globs := #[`Research.+]
   srcDir := "."
 
 /-- Experiments: proofs outside the constitutional core that CI still checks (Track R obligations, experiment
