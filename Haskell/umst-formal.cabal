@@ -89,6 +89,7 @@ library
     ConditionalInformation
     FractureAT2
     Culture.CarryingCapacity
+    Composite.Sandwich
     UnfoldKleisli
     UnfoldProxStepLaws
     AdaptiveSeamLensLaws
@@ -136,6 +137,19 @@ test-suite conditional-information
     QuickCheck >= 2.14 && < 2.16,
     umst-formal
   ghc-options:      -Wall -main-is ConditionalInformationProps
+  default-language: Haskell2010
+
+-- The sandwich panel face integral, shear energy equivalent and passive bounds, on random exact rationals
+-- (FORMAL-SANDWICH-STIFFNESS-IDENTITIES-AND-PASSIVE-BOUNDS; proof authority remains Lean, Coq and Agda).
+test-suite sandwich-props
+  type:             exitcode-stdio-1.0
+  main-is:          SandwichProps.hs
+  hs-source-dirs:   test
+  build-depends:
+    base       >= 4.18 && < 5,
+    QuickCheck >= 2.14 && < 2.16,
+    umst-formal
+  ghc-options:      -Wall -main-is SandwichProps
   default-language: Haskell2010
 
 -- The zero-recurrence bound, the concordance bound and Ville's inequality of the gate-soundness monitor, decided on

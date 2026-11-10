@@ -12450,6 +12450,78 @@
     "crate": "umst-math",
     "item": "memory_tier::promote"
    }
+  },
+  {
+   "id": "sandwich.face_integral",
+   "statement": "two faces of thickness t centred at ±d/2 give D = E·t·d²/2 + E·t³/6 as the identity 2·E·(F(d/2 + t/2) − F(d/2 − t/2)) = D of exact polynomial antiderivatives F(z) = z³/3 over the rationals, a proved Definition (Agda: the denominators cleared, E·((d + t)³ − (d − t)³) = 12·D; Lean also carries the Mathlib interval integral as a corollary)",
+   "lean": {
+    "name": "UMST.Composite.Sandwich.face_integral",
+    "file": "Lean/Composite/Sandwich.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "face_integral",
+    "file": "Coq/Composite/Sandwich.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "face-integral",
+    "file": "Agda/Composite/Sandwich.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "prop_face_integral",
+    "file": "Haskell/test/SandwichProps.hs",
+    "twin_kind": "Property"
+   }
+  },
+  {
+   "id": "sandwich.shear_energy_equivalent",
+   "statement": "a core of thickness t_c and shear modulus G sheared uniformly by the stress τ = Q/d between faces d apart stores τ²·t_c/(2G) per unit length, which equals Q²/(2S) for S = G·d²/t_c, a proved Definition (Agda: S·t_c = G·d² and τ·d = Q give τ²·t_c·S = G·Q²)",
+   "lean": {
+    "name": "UMST.Composite.Sandwich.shear_energy_equivalent",
+    "file": "Lean/Composite/Sandwich.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "shear_energy_equivalent",
+    "file": "Coq/Composite/Sandwich.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "shear-energy-equivalent",
+    "file": "Agda/Composite/Sandwich.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "prop_shear_energy_equivalent",
+    "file": "Haskell/test/SandwichProps.hs",
+    "twin_kind": "Property"
+   }
+  },
+  {
+   "id": "sandwich.passive_bounds",
+   "statement": "a panel storing ψ = ½·D·κ² + ½·S·γ² whose passive relaxation to the natural state obeys the second law (transition case) from every curvature and shear strain has D ≥ 0 and S ≥ 0, a Bound by SecondLaw through the passive route; for E, G ≥ 0 the energy is convex with ψ(0) = 0 and D, S ≥ 0 (Agda: S·t_c = G·d² in place of the quotient, and 12·D ≥ 0)",
+   "lean": {
+    "name": "UMST.Composite.Sandwich.bending_shear_nonneg_of_secondLaw",
+    "file": "Lean/Composite/Sandwich.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "bending_shear_nonneg_of_secondLaw",
+    "file": "Coq/Composite/Sandwich.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "bending-shear-nonneg-of-secondLaw",
+    "file": "Agda/Composite/Sandwich.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "prop_passive_bounds",
+    "file": "Haskell/test/SandwichProps.hs",
+    "twin_kind": "Property"
+   }
   }
  ]
 }

@@ -129,6 +129,8 @@ lean_lib «UMST» where
     `ConditionalInformation,
     -- The culture carrying-capacity bound (FORMAL-CULTURE-CARRYING-CAPACITY).
     `Culture.CarryingCapacity,
+    -- The sandwich panel stiffness identities and their passive bounds (FORMAL-SANDWICH-STIFFNESS-IDENTITIES-AND-PASSIVE-BOUNDS).
+    `Composite.Sandwich,
     -- The laws nested-solve composition relies on: Kleisli, the spend monoid, interval error propagation (FORMAL-UNFOLD-KLEISLI-LAWS).
     `UnfoldKleisli,
     -- Law L3: a proximal or minimising-movement step satisfies the discrete inequality (UNFOLD-PROX-STEP-LAWS).
