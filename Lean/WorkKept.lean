@@ -41,6 +41,11 @@ namespace UMST.WorkKept
 open UMST.EvidenceFormMeet
 open UMST.OwnershipFlow (evidenceJoin)
 
+/-! ## The grade order of the evidence meet -/
+
+/-- Grade `b` lies below grade `a` when their meet is `b`. -/
+def gradeLe (b a : EvidenceForm) : Prop := meet b a = b
+
 /-! ## Attempts and dominance -/
 
 /-- An attempt: the obligations it covers, its evidence grade and the landed work it kept. -/
@@ -49,12 +54,9 @@ structure Attempt where
   grade : EvidenceForm
   landed : GSetFold.State
 
-/-- `a` dominates `b`: it covers `b`'s obligations, its grade is at least `b`'s (their meet is `b`'s grade) and its
-    landed work contains `b`'s. -/
-structure Dominates (a b : Attempt) : Prop where
-  obligations : b.obligations ⊆ a.obligations
-  grade : meet b.grade a.grade = b.grade
-  landed : b.landed ⊆ a.landed
+/-- `a` dominates `b`: it covers `b`'s obligations, its grade is at least `b`'s and its landed work contains `b`'s. -/
+def Dominates (a b : Attempt) : Prop :=
+  b.obligations ⊆ a.obligations ∧ gradeLe b.grade a.grade ∧ b.landed ⊆ a.landed
 
 /-- **Law 1**: dominance is a partial order. The grade part composes `meet_idempotent`, `meet_associative` and
     `meet_commutative`. -/
@@ -65,12 +67,14 @@ theorem dominance_partial_order :
   refine ⟨fun a => ⟨subset_rfl, meet_idempotent _, subset_rfl⟩, ?_, ?_⟩
   · rintro a b c ⟨o₁, g₁, l₁⟩ ⟨o₂, g₂, l₂⟩
     refine ⟨o₂.trans o₁, ?_, l₂.trans l₁⟩
+    unfold gradeLe at *
     calc meet c.grade a.grade = meet (meet c.grade b.grade) a.grade := by rw [g₂]
       _ = meet c.grade (meet b.grade a.grade) := meet_associative _ _ _
       _ = meet c.grade b.grade := by rw [g₁]
       _ = c.grade := g₂
   · rintro ⟨oa, ga, la⟩ ⟨ob, gb, lb⟩ ⟨o₁, g₁, l₁⟩ ⟨o₂, g₂, l₂⟩
     simp only [Attempt.mk.injEq]
+    unfold gradeLe at *
     refine ⟨Finset.Subset.antisymm o₂ o₁, ?_, Finset.Subset.antisymm l₂ l₁⟩
     calc ga = meet ga gb := g₂.symm
       _ = meet gb ga := meet_commutative ga gb
@@ -89,15 +93,15 @@ theorem family_join_semilattice :
       (∀ (a b : Attempt) (xs ys : List GSetFold.Row), a.landed = GSetFold.fold xs → b.landed = GSetFold.fold ys →
         (join a b).landed = GSetFold.fold (xs ++ ys)) := by
   -- the join of two grades is the stronger form, `OwnershipFlow.evidenceJoin`
-  have gub : ∀ a b : EvidenceForm, meet a (evidenceJoin a b) = a ∧ meet b (evidenceJoin a b) = b := by
-    intro a b; cases a <;> cases b <;> decide
-  have glub : ∀ {a b c : EvidenceForm}, meet a c = a → meet b c = b → meet (evidenceJoin a b) c = evidenceJoin a b := by
+  have gub : ∀ a b : EvidenceForm, gradeLe a (evidenceJoin a b) ∧ gradeLe b (evidenceJoin a b) := by
+    intro a b; unfold gradeLe; cases a <;> cases b <;> decide
+  have glub : ∀ {a b c : EvidenceForm}, gradeLe a c → gradeLe b c → gradeLe (evidenceJoin a b) c := by
     intro a b c ha hb; unfold evidenceJoin; split <;> assumption
   have jub : ∀ a b : Attempt, Dominates (join a b) a ∧ Dominates (join a b) b := fun a b =>
     ⟨⟨Finset.subset_union_left, (gub _ _).1, Finset.subset_union_left⟩,
       ⟨Finset.subset_union_right, (gub _ _).2, Finset.subset_union_right⟩⟩
   have jlub : ∀ {a b c : Attempt}, Dominates c a → Dominates c b → Dominates c (join a b) := fun ha hb =>
-    ⟨Finset.union_subset ha.obligations hb.obligations, glub ha.grade hb.grade, Finset.union_subset ha.landed hb.landed⟩
+    ⟨Finset.union_subset ha.1 hb.1, glub ha.2.1 hb.2.1, Finset.union_subset ha.2.2 hb.2.2⟩
   refine ⟨jub, fun _ _ _ => jlub, fun a a' b h => ?_, fun a b xs ys ha hb => ?_⟩
   · have := dominance_partial_order.2.1
     exact jlub (this _ _ _ (jub a' b).1 h) (jub a' b).2
@@ -243,7 +247,7 @@ theorem workFlow_curl_free_and_monotone :
         (k.landed.card : ℤ) - i.landed.card) ∧
       (∀ a b : Attempt, Dominates b a → 0 ≤ (b.landed.card : ℤ) - a.landed.card) := by
   refine ⟨fun i j k => by ring, fun a b h => ?_⟩
-  have := Finset.card_le_card h.landed
+  have := Finset.card_le_card h.2.2
   omega
 
 end UMST.WorkKept

@@ -12223,6 +12223,64 @@
    }
   },
   {
+   "id": "work_kept.grade_order",
+   "statement": "grade b lies below grade a when the meet of b and a is b (the meet order of the evidence_form.* rows), a Definition",
+   "lean": {
+    "name": "UMST.WorkKept.gradeLe",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "gradeLe",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "gradeLe",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "gradeLe",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
+   "id": "work_kept.dominates",
+   "statement": "attempt a dominates attempt b when a covers b's obligations, a's evidence grade is at least b's in the grade order and a's landed work contains b's, a Definition",
+   "lean": {
+    "name": "UMST.WorkKept.Dominates",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Spec"
+   },
+   "coq": {
+    "name": "Dominates",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Spec"
+   },
+   "agda": {
+    "name": "Dominates",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "dominates",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "Spec"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
    "id": "work_kept.dominance_partial_order",
    "statement": "attempt a dominates attempt b when a covers b's obligations, a's evidence grade is at least b's in the meet order of the evidence_form.* rows (meet b a = b) and a's landed work contains b's; dominance is reflexive, transitive and antisymmetric, its grade part composing evidence_form.meet_idempotent, evidence_form.meet_associative and evidence_form.meet_commutative (Lean over finite sets with equality of attempts, Coq and Agda over membership of lists with the same members and the same grade, Haskell over Data.Set with equal fields)",
    "lean": {
