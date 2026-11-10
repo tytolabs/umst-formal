@@ -949,6 +949,35 @@
       "module": "Compat.Gate"
     },
     {
+      "path": "Composite/Sandwich.lean",
+      "content_sha256": "629c3e835d8b021ca42d78ea03d6d68d37dfd155f2a2930896054d12360dd0bc",
+      "declarations": {
+        "def": [
+          "antiderivSq",
+          "bendingRigidity",
+          "shearStiffness",
+          "psi"
+        ],
+        "theorem": [
+          "face_integral",
+          "face_integral_interval",
+          "shear_energy_equivalent",
+          "psi_zero",
+          "psi_convex_gap",
+          "psi_convex",
+          "bending_shear_nonneg",
+          "relaxation_secondLaw",
+          "bending_shear_nonneg_of_secondLaw"
+        ]
+      },
+      "import_lines": [
+        "Constants.SecondLawElastic",
+        "Convex.PassiveRoute",
+        "Mathlib.Analysis.SpecialFunctions.Integrals"
+      ],
+      "module": "Composite.Sandwich"
+    },
+    {
       "path": "Composition/GsmMonoid.lean",
       "content_sha256": "768abb2fa822ae7c982593ae7b911e7377e3a0860f531da419d4284e254ad7cb",
       "declarations": {
@@ -7985,7 +8014,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "76e7dd28a496fd7830aa8c76b8c50c98233f3e15f52b03704af5d9f5be848812",
+      "content_sha256": "b9e5d3b1ad9bd0fedb4f8c6bfd757aaac404919adca9f52e4112bfb0efc4fc45",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8283,6 +8312,21 @@
       "from": "Compat.Gate",
       "import": "Core.Gate",
       "to_approx": "Core.Gate"
+    },
+    {
+      "from": "Composite.Sandwich",
+      "import": "Constants.SecondLawElastic",
+      "to_approx": "Constants.SecondLawElastic"
+    },
+    {
+      "from": "Composite.Sandwich",
+      "import": "Convex.PassiveRoute",
+      "to_approx": "Convex.PassiveRoute"
+    },
+    {
+      "from": "Composite.Sandwich",
+      "import": "Mathlib.Analysis.SpecialFunctions.Integrals",
+      "to_approx": "Mathlib.Analysis.SpecialFunctions.Integrals"
     },
     {
       "from": "Composition.GsmMonoid",
@@ -10850,5 +10894,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "78b888c717d41b0b97d556bc41c82fc89be777b19353aada4bb24e3c8b0d5790"
+  "digest": "8b2bc00042a44a67dc413edc4ca2a00bfc026fb851f028d471793442c96e71dd"
 }
