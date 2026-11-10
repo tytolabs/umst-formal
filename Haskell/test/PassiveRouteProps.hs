@@ -12,6 +12,8 @@ module PassiveRouteProps
   , prop_passive_dissipation_nonneg_of_secondLaw
   , prop_passive_inequality_secondLaw
   , prop_passive_double_agrees_with_exact
+  , prop_delta_mass_is_the_core_constant
+  , prop_mass_ball_edge
   , prop_passive_refused_of_neg
   , prop_passive_relaxation_stored_nonneg
   , prop_convex_phi_dissipation_nonneg
@@ -22,6 +24,8 @@ module PassiveRouteProps
 import Test.QuickCheck
 
 import UMST.Concrete (ThermodynamicState (..))
+import UMST.Core (massTolerance)
+import UMST.CoreAdmissibleQ (QState (..), coreAdmissibleQ, deltaMassQ)
 import UMST.GsmMonoid (GsmPotential (..), power, quadAbsPotential)
 import UMST.PassiveRoute
 
@@ -61,6 +65,20 @@ prop_passive_double_agrees_with_exact :: Property
 prop_passive_double_agrees_with_exact = forAll genQ $ \psi -> forAll genQ $ \d ->
   passiveSecondLaw (st psi) (fromRational d) === passiveSecondLawQ 2400 psi d
 
+-- | The mass tolerance of the exact twin is the delta-mass of Lean/Core/Gate.lean (δMass_def_rat: 100) as
+-- "UMST.Core" holds it, so widening the ball of "UMST.CoreAdmissibleQ" to 101 fails this property.
+prop_delta_mass_is_the_core_constant :: Property
+prop_delta_mass_is_the_core_constant = deltaMassQ === toRational massTolerance .&&. deltaMassQ === 100
+
+-- | The edge of the mass ball: a density change of exactly 100 is admitted, one of 100 + 1/100 is refused, in both
+-- directions, whatever the free energy does not rise.
+prop_mass_ball_edge :: Property
+prop_mass_ball_edge = forAll genNonNeg $ \psi -> forAll genNonNeg $ \rho ->
+  let old = QState rho psi
+   in coreAdmissibleQ old (QState (rho + 100) psi) .&&. coreAdmissibleQ old (QState (rho - 100) psi)
+        .&&. not (coreAdmissibleQ old (QState (rho + 100 + 1 / 100) psi))
+        .&&. not (coreAdmissibleQ old (QState (rho - 100 - 1 / 100) psi))
+
 -- | Inequality form: a step with Δψ + d ≤ 0 and d ≥ 0 passes the second law (twin of passive_inequality_secondLaw).
 prop_passive_inequality_secondLaw :: Property
 prop_passive_inequality_secondLaw = forAll genQ $ \psi -> forAll genNonNeg $ \d -> forAll genNonNeg $ \slack ->
@@ -95,6 +113,8 @@ passiveRouteProps =
   , ("passive_dissipation_nonneg_of_secondLaw", prop_passive_dissipation_nonneg_of_secondLaw)
   , ("passive_inequality_secondLaw", prop_passive_inequality_secondLaw)
   , ("passive_double_agrees_with_exact", prop_passive_double_agrees_with_exact)
+  , ("delta_mass_is_the_core_constant", prop_delta_mass_is_the_core_constant)
+  , ("mass_ball_edge", prop_mass_ball_edge)
   , ("passive_refused_of_neg", prop_passive_refused_of_neg)
   , ("passive_relaxation_stored_nonneg", prop_passive_relaxation_stored_nonneg)
   , ("convex_phi_dissipation_nonneg", prop_convex_phi_dissipation_nonneg)
