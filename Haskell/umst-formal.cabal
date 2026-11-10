@@ -38,6 +38,7 @@ library
     UMST.GSetFold
     UMST.GsmMonoid
     UMST.PassiveRoute
+    UMST.CoreAdmissibleQ
     UMST.Coordination.AgentColimit
     UMST.Process
     UMST.Excitement
@@ -277,6 +278,7 @@ library liquid-twins
     UMST.Web.WebMat
     UMST.EvidenceFormMeet
     UMST.OwnershipFlow
+    UMST.CoreAdmissibleQ
     WorkKept
   hs-source-dirs:   .
   build-depends:

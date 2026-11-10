@@ -11,6 +11,7 @@ module PassiveRouteProps
   ( prop_passive_secondLaw_iff
   , prop_passive_dissipation_nonneg_of_secondLaw
   , prop_passive_inequality_secondLaw
+  , prop_passive_double_agrees_with_exact
   , prop_passive_refused_of_neg
   , prop_passive_relaxation_stored_nonneg
   , prop_convex_phi_dissipation_nonneg
@@ -54,6 +55,12 @@ prop_passive_dissipation_nonneg_of_secondLaw = forAll genQ $ \psi0 -> forAll gen
       new = st psi1
    in stepSecondLaw old new === (releasedFreeEnergy old new >= 0)
 
+-- | The Double runtime edge agrees with the exact rational twin (UMST.CoreAdmissibleQ, proved by LiquidHaskell)
+-- whenever the dissipation is zero or at least 1/100 in magnitude, at the density 2400 of 'st'.
+prop_passive_double_agrees_with_exact :: Property
+prop_passive_double_agrees_with_exact = forAll genQ $ \psi -> forAll genQ $ \d ->
+  passiveSecondLaw (st psi) (fromRational d) === passiveSecondLawQ 2400 psi d
+
 -- | Inequality form: a step with Δψ + d ≤ 0 and d ≥ 0 passes the second law (twin of passive_inequality_secondLaw).
 prop_passive_inequality_secondLaw :: Property
 prop_passive_inequality_secondLaw = forAll genQ $ \psi -> forAll genNonNeg $ \d -> forAll genNonNeg $ \slack ->
@@ -87,6 +94,7 @@ passiveRouteProps =
   [ ("passive_secondLaw_iff", prop_passive_secondLaw_iff)
   , ("passive_dissipation_nonneg_of_secondLaw", prop_passive_dissipation_nonneg_of_secondLaw)
   , ("passive_inequality_secondLaw", prop_passive_inequality_secondLaw)
+  , ("passive_double_agrees_with_exact", prop_passive_double_agrees_with_exact)
   , ("passive_refused_of_neg", prop_passive_refused_of_neg)
   , ("passive_relaxation_stored_nonneg", prop_passive_relaxation_stored_nonneg)
   , ("convex_phi_dissipation_nonneg", prop_convex_phi_dissipation_nonneg)

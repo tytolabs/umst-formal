@@ -18,10 +18,12 @@ module UMST.PassiveRoute
   , releasedFreeEnergy
   , passiveSecondLaw
   , relaxationSecondLaw
+  , passiveSecondLawQ
     -- * The convex cartridge law
   , gsmCartridgePassiveSecondLaw
   ) where
 
+import UMST.CoreAdmissibleQ (QState (..), coreAdmissibleQ, dissipatingStepQ)
 import UMST.Concrete (ThermodynamicState (..))
 import UMST.GsmMonoid (GsmPotential, power)
 import qualified UMST.Process as P
@@ -43,6 +45,13 @@ releasedFreeEnergy old new = freeEnergy old - freeEnergy new
 -- passive_secondLaw_iff, which states that it holds exactly when d ≥ 0).
 passiveSecondLaw :: ThermodynamicState -> Double -> Bool
 passiveSecondLaw old d = stepSecondLaw old (dissipatingStep old d)
+
+-- | The exact twin of 'passiveSecondLaw': the transition case over the rationals ("UMST.CoreAdmissibleQ", proved there
+-- by LiquidHaskell to hold exactly when d >= 0) on the passive step from density @rho@ and free energy @psi@
+-- dissipating @d@. The Double runtime edge above agrees with it whenever the dissipation is zero or has magnitude at
+-- least 1/100 and the density lies in [1, 10^4] (test/PassiveRouteProps.hs, prop_passive_double_agrees_with_exact).
+passiveSecondLawQ :: Rational -> Rational -> Rational -> Bool
+passiveSecondLawQ rho psi d = let old = QState rho psi in coreAdmissibleQ old (dissipatingStepQ old d)
 
 -- | The passive relaxation of @old@ to the natural state (free energy zero) dissipates its stored free energy (twin
 -- of relaxation_stored_nonneg).
