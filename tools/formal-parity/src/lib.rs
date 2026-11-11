@@ -1721,7 +1721,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write | --require-ledger]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -2205,10 +2205,11 @@ fn program_line(program: &str, args: &[&str]) -> Result<String, liquid::LiquidRe
 
 /// `liquid-check [--root DIR] [--write]`: build the cabal library liquid-twins of `DIR/Haskell` under the
 /// LiquidHaskell plugin, offline in the project's build directory with the component rebuilt, require a SAFE verdict for each of its modules, and either write
-/// the liquid ledger (`--write`) or refuse a committed ledger that differs from this check.
+/// the liquid ledger (`--write`) or print each module's verdict beside a note of the ledger files that differ (`--require-ledger` refuses them).
 fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
     let (root, args) = take_flag(args, "--root")?;
     let (write, rest) = take_switch(&args, "--write");
+    let (require_ledger, rest) = take_switch(&rest, "--require-ledger");
     if let Some(extra) = rest.first() {
         return Err(CommandRefusal::Usage(format!("liquid-check takes no argument {extra}; {USAGE}")));
     }
@@ -2279,6 +2280,16 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
     let plan = std::fs::read_to_string(builddir.join("cache").join("plan.json"));
     if !out.status.success() {
+        // A read-only check answers the question it was asked: a build LiquidHaskell failed on prints each module's
+        // verdict and the failing refinement, and only a build that printed no verdict is a BuildFailed.
+        let seen = liquid::module_verdicts(&text).map_err(CommandRefusal::Liquid)?;
+        if !write && !seen.is_empty() && !liquid::all_safe(&component, &seen) {
+            return Ok(CommandOutput {
+                code: 1,
+                stdout: liquid::verdict_report(&component, &seen, &text, &[]),
+                stderr: String::new(),
+            });
+        }
         return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::BuildFailed {
             status: out.status.to_string(),
             tail: liquid::failure_tail(&text, 40),
@@ -2307,6 +2318,13 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
                 verdict: format!("its source file is unread under every source directory ({})", unread.join("; ")),
             }));
         }
+    }
+    if !write && !liquid::all_safe(&component, &verdicts) {
+        return Ok(CommandOutput {
+            code: 1,
+            stdout: liquid::verdict_report(&component, &verdicts, &text, &[]),
+            stderr: String::new(),
+        });
     }
     let entries = liquid::ledger_entries(&component, &verdicts, &files).map_err(CommandRefusal::Liquid)?;
     let plan: Value = plan
@@ -2346,10 +2364,20 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         CommandRefusal::Liquid(liquid::LiquidRefusal::LedgerMalformed { detail: e.to_string() })
     })?;
     let stale = liquid::stale_entries(&ledger, &entries);
-    if !stale.is_empty() {
-        return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::LedgerStale { files: stale }));
+    let report = liquid::verdict_report(&component, &verdicts, &text, &stale);
+    if stale.is_empty() {
+        return Ok(CommandOutput::ok(format!("{report}{summary}{} matches the check\n", coverage::LIQUID_LEDGER)));
     }
-    Ok(CommandOutput::ok(format!("{summary}{} matches the check\n", coverage::LIQUID_LEDGER)))
+    // The verdicts stand beside the note; the preflight's step asks for the ledger as well (`--require-ledger`).
+    Ok(CommandOutput {
+        code: i32::from(require_ledger),
+        stdout: format!("{report}{summary}"),
+        stderr: if require_ledger {
+            format!("{}\n", liquid::LiquidRefusal::LedgerStale { files: stale })
+        } else {
+            String::new()
+        },
+    })
 }
 
 fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {

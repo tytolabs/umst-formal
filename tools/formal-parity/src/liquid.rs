@@ -341,6 +341,61 @@ pub fn module_verdicts(output: &str) -> Result<BTreeMap<String, String>, LiquidR
     Ok(out)
 }
 
+/// The lines LiquidHaskell printed for `module` in a build's `output` (the lines between its `Compiling` line and the
+/// next module's, colour escapes removed, blank lines dropped), at most `keep` of them: the failing refinement of an
+/// UNSAFE module.
+#[must_use]
+pub fn module_diagnostics(output: &str, module: &str, keep: usize) -> Vec<String> {
+    let plain = strip_colour(output);
+    let mut inside = false;
+    let mut lines: Vec<String> = Vec::new();
+    for line in plain.lines() {
+        let head = line.trim_start().starts_with('[') && line.contains(" Compiling ");
+        if head {
+            inside = line.contains(&format!("Compiling {module} ")) || line.trim_end().ends_with(&format!("Compiling {module}"));
+        } else if inside && !line.trim().is_empty() {
+            lines.push(line.trim_end().to_string());
+        }
+    }
+    lines.truncate(keep);
+    lines
+}
+
+/// The read-only report of a check: one line per module of `component` with its verdict (`SAFE`, `UNSAFE`, `ERROR` or
+/// `NO-VERDICT`), the failing refinement beneath each module that is not SAFE, and the stale ledger files as a note
+/// beside the verdicts, never in their place.
+#[must_use]
+pub fn verdict_report(
+    component: &LiquidComponent,
+    verdicts: &BTreeMap<String, String>,
+    build_output: &str,
+    stale: &[String],
+) -> String {
+    let mut out = String::new();
+    for module in &component.modules {
+        let v = verdicts.get(module).map_or("NO-VERDICT", String::as_str);
+        out.push_str(&format!("{v} {module}\n"));
+        if v != "SAFE" {
+            for l in module_diagnostics(build_output, module, 30) {
+                out.push_str(&format!("    {l}\n"));
+            }
+        }
+    }
+    if !stale.is_empty() {
+        out.push_str(&format!(
+            "note: LiquidLedgerStale: {LIQUID_LEDGER} differs from this check at {}; `formal-parity liquid-check --write` records it\n",
+            stale.join(", ")
+        ));
+    }
+    out
+}
+
+/// True when every module of `component` carries a SAFE verdict in `verdicts`.
+#[must_use]
+pub fn all_safe(component: &LiquidComponent, verdicts: &BTreeMap<String, String>) -> bool {
+    component.modules.iter().all(|m| verdicts.get(m).is_some_and(|v| v == "SAFE"))
+}
+
 /// One checked file: its repository path, module and SHA-256.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct LiquidEntry {

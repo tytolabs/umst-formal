@@ -10,7 +10,7 @@ use formal_parity::coverage::{
 };
 use formal_parity::liquid::{
     failure_tail, find_on_path, ledger_entries, liquid_component, liquid_component_dist_dir,
-    module_verdicts, package_name, pinned_compiler, stale_entries, LiquidComponent, LiquidRefusal,
+    all_safe, module_verdicts, package_name, pinned_compiler, stale_entries, verdict_report, LiquidComponent, LiquidRefusal,
 };
 use std::collections::BTreeMap;
 
@@ -226,4 +226,27 @@ fn the_component_build_directory_is_read_from_the_plan() {
         liquid_component_dist_dir(&plan, "umst-formal-double-slit"),
         None
     );
+}
+
+#[test]
+fn a_read_only_check_prints_each_verdict_beside_the_staleness_note() {
+    let component = LiquidComponent {
+        source_dirs: vec![".".to_string()],
+        modules: vec!["UMST.A".to_string(), "UMST.B".to_string()],
+    };
+    let build = "[1 of 2] Compiling UMST.A ( A.hs )\nLIQUID: SAFE\n[2 of 2] Compiling UMST.B ( B.hs )\n\
+                 B.hs:9:3-20: Error: Liquid Type Mismatch\n    massDensityQ old new <=> d <= 101\nLIQUID: UNSAFE\n";
+    let verdicts = module_verdicts(build).expect("verdict patterns compile");
+    let stale = vec!["Haskell/UMST/A.hs".to_string()];
+    let report = verdict_report(&component, &verdicts, build, &stale);
+    assert!(report.contains("SAFE UMST.A\n"), "{report}");
+    assert!(report.contains("UNSAFE UMST.B\n"), "{report}");
+    assert!(report.contains("Liquid Type Mismatch"), "the failing refinement is printed: {report}");
+    assert!(report.contains("note: LiquidLedgerStale") && report.contains("Haskell/UMST/A.hs"), "{report}");
+    assert!(!all_safe(&component, &verdicts));
+    let safe = module_verdicts("[1 of 1] Compiling UMST.A ( A.hs )\nLIQUID: SAFE\n").expect("patterns");
+    let one = LiquidComponent { source_dirs: vec![".".to_string()], modules: vec!["UMST.A".to_string()] };
+    let only = verdict_report(&one, &safe, "", &stale);
+    assert!(only.starts_with("SAFE UMST.A\n") && only.contains("note: LiquidLedgerStale"), "the verdict stands beside the note: {only}");
+    assert!(all_safe(&one, &safe));
 }
