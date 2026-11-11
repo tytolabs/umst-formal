@@ -12426,6 +12426,64 @@
    }
   },
   {
+   "id": "work_kept.route_step_oneInequality",
+   "statement": "a route step, with dF the growth of the count of distinct kept rows, W_in the count of distinct rows the route brings and I = 0, satisfies the one inequality dF <= W_in + k_B T I with slack W_in - dF the work redone (the count of brought rows already kept), and two route steps at one bath (one k_B T) chain into a step that satisfies it; the count is the Lean Finset card, and in Coq, Agda and Haskell the number of distinct rows of a list by the decidable equality of rows (Coq over R at a HeatBath, Agda and Haskell over the rationals at k_B T)",
+   "lean": {
+    "name": "UMST.WorkKept.route_step_oneInequality",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "route_step_oneInequality",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "route-step-oneInequality",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "route_step_oneInequality",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
+   "id": "work_kept.workFlow_curl_free_and_monotone",
+   "statement": "the flow of work kept between attempts, Y a b = |landed b| - |landed a| with |.| the count of distinct kept rows, is curl-free on every triangle (Y i j + Y j k = Y i k) and non-negative along dominance (b dominates a gives 0 <= Y a b), so the HodgeRank law ranks attempts by it consistently with dominance",
+   "lean": {
+    "name": "UMST.WorkKept.workFlow_curl_free_and_monotone",
+    "file": "Lean/WorkKept.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "workFlow_curl_free_and_monotone",
+    "file": "Coq/WorkKept.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "workFlow-curl-free-and-monotone",
+    "file": "Agda/WorkKept.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "workFlow_curl_free_and_monotone",
+    "file": "Haskell/WorkKept.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FAILED-ATTEMPT-FAMILIES-BY-COUPLING-AND-DOMINANCE"
+    }
+   }
+  },
+  {
    "id": "memory_tier.tier_disjoint",
    "statement": "the entry sets of two distinct memory tiers (ephemeral, device, federated) share no entry, an ephemeral entry has no promotion edge to the federated tier whatever the attestation, a device entry has none to the federated tier without an operator attestation and has one under it, and an ephemeral entry persists to the device tier",
    "lean": {

@@ -1,5 +1,5 @@
 {
-  "checked_at_wall": "2026-11-10T20:12:08Z",
+  "checked_at_wall": "2026-11-11T19:24:06Z",
   "count": 19,
   "entries": [
     {
@@ -114,7 +114,7 @@
       "file": "Haskell/WorkKept.hs",
       "module": "WorkKept",
       "result": "SAFE",
-      "sha256": "2fcf1d2834d9ab3ae208e51e7e0c3eda0b08ad0fa53d16a081f571f6ad5f2a42"
+      "sha256": "34a446ba8e9cb5151761d5d9d0cebcaa83f992270c7887821804b861a9fc6b3b"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",

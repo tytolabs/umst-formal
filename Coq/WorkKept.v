@@ -15,13 +15,19 @@
 (*  account has dF + D = W_in with D >= 0, accounts add under             *)
 (*  composition and the work kept stays above the start. (5) A curl-free  *)
 (*  comparison flow is skew and the gradient of its potential, which      *)
-(*  orders attempts consistently with dominance.                          *)
+(*  orders attempts consistently with dominance. The work kept is counted *)
+(*  by card, the number of distinct rows (nodup by the decidable equality *)
+(*  of rows), which is the Lean Finset card of the same rows: a route     *)
+(*  step satisfies the one inequality with slack the work redone, and the *)
+(*  flow of work kept is curl-free and non-negative along dominance.      *)
 (* ===================================================================== *)
 
-From Stdlib Require Import List PeanoNat ZArith Lia.
+From Stdlib Require Import List PeanoNat ZArith Lia Reals Lra.
 Require Import UMSTFormal.EvidenceFormMeet.
 Require UMSTFormal.GSetFold.
 Require UMSTFormal.OwnershipFlow.
+Require UMSTFormal.Process.
+Require UMSTFormal.OneInequalitySecondLaw.
 Import ListNotations.
 
 (** * The grade order of the evidence meet *)
@@ -171,6 +177,124 @@ Proof.
     induction accs as [| a accs IH]; intros kept h; simpl; [exact h |]. apply IH. lia.
 Qed.
 
+(** * The count of distinct kept rows *)
+
+(** Rows have a decidable equality. *)
+Definition Row_eq_dec (x y : Row) : {x = y} + {x <> y}.
+Proof. unfold Row, GSetFold.Row in *. decide equality; first [apply (list_eq_dec Nat.eq_dec) | apply Nat.eq_dec]. Defined.
+
+(** The number of distinct rows of a list: the Lean Finset card of the same rows. *)
+Definition card (s : list Row) : nat := length (nodup Row_eq_dec s).
+
+(** Membership as a boolean. *)
+Definition memb (x : Row) (s : list Row) : bool := if in_dec Row_eq_dec x s then true else false.
+
+Lemma memb_true (x : Row) (s : list Row) : memb x s = true <-> In x s.
+Proof. unfold memb. destruct (in_dec Row_eq_dec x s); split; congruence || tauto. Qed.
+
+Lemma memb_false (x : Row) (s : list Row) : negb (memb x s) = true <-> ~ In x s.
+Proof. rewrite Bool.negb_true_iff. unfold memb. destruct (in_dec Row_eq_dec x s); split; congruence || tauto. Qed.
+
+(** The rows of t not in s (Lean t \ s) and the rows of s in t (Lean s ∩ t). *)
+Definition sdiff (t s : list Row) : list Row := filter (fun x => negb (memb x s)) t.
+Definition inter (s t : list Row) : list Row := filter (fun x => memb x t) s.
+
+(** A list whose rows lie in another has no more distinct rows. *)
+Lemma card_sub (s t : list Row) : sub s t -> card s <= card t.
+Proof.
+  intro h. unfold card. apply NoDup_incl_length; [apply NoDup_nodup |].
+  intros x hx. apply nodup_In. apply h. exact (proj1 (nodup_In _ _ _) hx).
+Qed.
+
+(** Lists with the same rows have the same count. *)
+Lemma card_same (s t : list Row) : (forall x, In x s <-> In x t) -> card s = card t.
+Proof.
+  intro h. apply Nat.le_antisymm; apply card_sub; intros x hx; apply h; exact hx.
+Qed.
+
+Lemma nodup_filter (f : Row -> bool) (l : list Row) :
+  nodup Row_eq_dec (filter f l) = filter f (nodup Row_eq_dec l).
+Proof.
+  induction l as [| x l IH]; [reflexivity |].
+  simpl. destruct (f x) eqn:fx.
+  - simpl. destruct (in_dec Row_eq_dec x (filter f l)) as [h | h];
+      destruct (in_dec Row_eq_dec x l) as [h' | h'].
+    + exact IH.
+    + exfalso. apply h'. exact (proj1 (proj1 (filter_In f x l) h)).
+    + exfalso. apply h. apply filter_In. split; assumption.
+    + simpl. rewrite fx, IH. reflexivity.
+  - destruct (in_dec Row_eq_dec x l); simpl; [exact IH | rewrite fx; exact IH].
+Qed.
+
+Lemma length_filter_partition (f : Row -> bool) (l : list Row) :
+  length (filter f l) + length (filter (fun x => negb (f x)) l) = length l.
+Proof. induction l as [| x l IH]; [reflexivity |]. simpl. destruct (f x); simpl; lia. Qed.
+
+(** A filter splits the distinct rows into those it keeps and those it drops. *)
+Lemma card_partition (f : Row -> bool) (l : list Row) :
+  card l = card (filter f l) + card (filter (fun x => negb (f x)) l).
+Proof. unfold card. rewrite !nodup_filter. symmetry. apply length_filter_partition. Qed.
+
+(** |s ++ t| = |s| + |t \ s|. *)
+Lemma card_app (s t : list Row) : card (s ++ t) = card s + card (sdiff t s).
+Proof.
+  rewrite (card_partition (fun x => memb x s) (s ++ t)). f_equal; apply card_same; intro x.
+  - rewrite filter_In, in_app_iff, memb_true. tauto.
+  - unfold sdiff. rewrite !filter_In, in_app_iff, memb_false. tauto.
+Qed.
+
+(** |t| = |t \ s| + |s ∩ t|. *)
+Lemma card_sdiff_inter (s t : list Row) : card t = card (sdiff t s) + card (inter s t).
+Proof.
+  rewrite (card_partition (fun x => memb x s) t), Nat.add_comm. f_equal. apply card_same; intro x.
+  unfold inter. rewrite !filter_In, !memb_true. tauto.
+Qed.
+
+(** Fixture: three rows with one repeated count two, as the Lean Finset of the same rows. *)
+Example card_fixture : card [(1, []); (2, [1]); (1, [])] = 2.
+Proof. reflexivity. Qed.
+
+(** The account of a route on the work kept: the work it brings that was not kept, and the work it brings that was. *)
+Definition account (r : Route) (s : list Row) : Account := mkAccount (card (sdiff (added r) s)) (card (inter s (added r))).
+
+(** A route's account is its cardinality identity: dF is the growth of the work kept and W_in the work it brings. *)
+Lemma route_account_card (r : Route) (s : list Row) :
+  card (apply r s) = card s + deltaF (account r s) /\ workIn (account r s) = card (added r).
+Proof.
+  split.
+  - unfold apply, account, deltaF; simpl. apply card_app.
+  - unfold account, workIn; simpl. symmetry. apply card_sdiff_inter.
+Qed.
+
+(** * The one inequality of a route step *)
+
+(** A route's step of the one inequality at a bath: dF the growth of the work kept, W_in the work brought, I = 0. *)
+Definition step (bath : Process.HeatBath) (r : Route) (s : list Row) : OneInequalitySecondLaw.Step :=
+  OneInequalitySecondLaw.mkStep bath (INR (card (apply r s)) - INR (card s))%R (INR (card (added r))) 0%R.
+
+(** A route's step satisfies the one inequality dF <= W_in + k_B T I at I = 0, with slack the work redone, and two
+    route steps at one bath chain by oneInequality_chain. *)
+Theorem route_step_oneInequality (bath : Process.HeatBath) :
+  (forall r s, OneInequalitySecondLaw.oneInequality (step bath r s) /\
+     (OneInequalitySecondLaw.wIn (step bath r s) - OneInequalitySecondLaw.deltaF (step bath r s)
+        = INR (dissipation (account r s)))%R) /\
+  (forall r1 r2 s1 s2,
+     OneInequalitySecondLaw.oneInequality (OneInequalitySecondLaw.chain (step bath r1 s1) (step bath r2 s2))).
+Proof.
+  assert (one : forall r s, OneInequalitySecondLaw.oneInequality (step bath r s) /\
+     (OneInequalitySecondLaw.wIn (step bath r s) - OneInequalitySecondLaw.deltaF (step bath r s)
+        = INR (dissipation (account r s)))%R).
+  { intros r s. destruct (route_account_card r s) as [hk hw].
+    remember (account r s) as a eqn:ha. clear ha.
+    unfold workIn, deltaF, dissipation in *.
+    unfold OneInequalitySecondLaw.oneInequality, step; simpl.
+    rewrite hk, <- hw, !plus_INR.
+    pose proof (pos_INR (redone a)).
+    split; [rewrite Rmult_0_r; lra | lra]. }
+  split; [exact one |].
+  intros r1 r2 s1 s2. apply OneInequalitySecondLaw.oneInequality_chain; [reflexivity | apply one | apply one].
+Qed.
+
 (** * HodgeRank on a curl-free family *)
 
 (** Law 5: a comparison flow curl-free on every triangle is skew, equals the gradient of its potential from any
@@ -188,4 +312,17 @@ Proof.
   - intros i j. pose proof (curl o i j). lia.
   - intros hm a b hd. pose proof (curl o a b). pose proof (hm a b hd). lia.
   - intros hs a b hd hn. pose proof (curl o a b). pose proof (hs a b hd hn). lia.
+Qed.
+
+(** The flow of work kept, Y a b = |landed b| - |landed a|, is curl-free and non-negative along dominance, so Law 5
+    ranks attempts by it consistently with dominance. *)
+Theorem workFlow_curl_free_and_monotone :
+  (forall i j k : Attempt,
+     ((Z.of_nat (card (landed j)) - Z.of_nat (card (landed i))) + (Z.of_nat (card (landed k)) - Z.of_nat (card (landed j)))
+      = Z.of_nat (card (landed k)) - Z.of_nat (card (landed i)))%Z) /\
+  (forall a b : Attempt, Dominates b a -> (0 <= Z.of_nat (card (landed b)) - Z.of_nat (card (landed a)))%Z).
+Proof.
+  split.
+  - intros i j k. lia.
+  - intros a b [_ [_ hl]]. pose proof (card_sub _ _ hl). lia.
 Qed.
