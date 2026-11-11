@@ -341,18 +341,34 @@ pub fn module_verdicts(output: &str) -> Result<BTreeMap<String, String>, LiquidR
     Ok(out)
 }
 
-/// The lines LiquidHaskell printed for `module` in a build's `output` (the lines between its `Compiling` line and the
-/// next module's, colour escapes removed, blank lines dropped), at most `keep` of them: the failing refinement of an
-/// UNSAFE module.
+/// The lines LiquidHaskell printed for `module` in a build's `output`, at most `keep` of them: the lines between its
+/// `Compiling` line and the next module's, and its error blocks (a line `<path of the module>.hs:L:C: error:` and the
+/// indented lines that follow it, which cabal prints on the error stream after the whole output), colour escapes
+/// removed and blank lines dropped: the failing refinement of an UNSAFE module.
 #[must_use]
 pub fn module_diagnostics(output: &str, module: &str, keep: usize) -> Vec<String> {
     let plain = strip_colour(output);
+    let file = format!("{}.hs:", module.replace('.', "/"));
     let mut inside = false;
+    let mut in_block = false;
     let mut lines: Vec<String> = Vec::new();
     for line in plain.lines() {
         let head = line.trim_start().starts_with('[') && line.contains(" Compiling ");
+        let error_head = line.contains(&file) && line.trim_end().ends_with("error:");
         if head {
             inside = line.contains(&format!("Compiling {module} ")) || line.trim_end().ends_with(&format!("Compiling {module}"));
+            in_block = false;
+        } else if error_head {
+            in_block = true;
+            lines.push(line.trim_end().to_string());
+        } else if in_block {
+            if line.trim().is_empty() || line.starts_with(' ') {
+                if !line.trim().is_empty() {
+                    lines.push(line.trim_end().to_string());
+                }
+            } else {
+                in_block = false;
+            }
         } else if inside && !line.trim().is_empty() {
             lines.push(line.trim_end().to_string());
         }

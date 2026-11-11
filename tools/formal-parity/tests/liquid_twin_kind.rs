@@ -234,8 +234,8 @@ fn a_read_only_check_prints_each_verdict_beside_the_staleness_note() {
         source_dirs: vec![".".to_string()],
         modules: vec!["UMST.A".to_string(), "UMST.B".to_string()],
     };
-    let build = "[1 of 2] Compiling UMST.A ( A.hs )\nLIQUID: SAFE\n[2 of 2] Compiling UMST.B ( B.hs )\n\
-                 B.hs:9:3-20: Error: Liquid Type Mismatch\n    massDensityQ old new <=> d <= 101\nLIQUID: UNSAFE\n";
+    let build = "[1 of 2] Compiling UMST.A ( A.hs )\nLIQUID: SAFE\n[2 of 2] Compiling UMST.B ( B.hs )\nLIQUID: UNSAFE\n\
+                 Building done\nUMST/B.hs:9:3: error:\n    Liquid Type Mismatch\n    massDensityQ old new <=> d <= 101\n\nError: cabal: Failed\n";
     let verdicts = module_verdicts(build).expect("verdict patterns compile");
     let stale = vec!["Haskell/UMST/A.hs".to_string()];
     let report = verdict_report(&component, &verdicts, build, &stale);
