@@ -109,8 +109,9 @@ fn fixture(tag: &str) -> PathBuf {
     write(&root, "formal_parity.json", &parity(false));
     write(&root, "lean_only_debt.json", &debt(&BASE_DEBT));
     // The fixture is its own workspace, so a consumer crate resolves against it whatever directory holds the
-    // temporary root (a host scratch directory above may hold a `workspace/ops` and no crates).
-    write(&root, "workspace/ops/.keep", "");
+    // temporary root (a host scratch directory above may hold a `workspace/ops` and no crates; the workspace is the git toplevel holding
+    // `umst.toml`).
+    write(&root, "umst.toml", "name = \"fixture/workspace\"\n");
     write(&root, "umst/fixture-rt/Cargo.toml", "[package]\nname = \"fixture-rt\"\nversion = \"0.0.0\"\nedition = \"2021\"\n");
     write(&root, "umst/fixture-rt/src/fixture_rt.rs", "pub const TWIN_OK: u8 = 1;\n");
     git(&root, &["init", "-q"]);

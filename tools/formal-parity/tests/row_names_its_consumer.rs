@@ -395,7 +395,7 @@ fn the_law_table_is_read_by_default_and_a_gone_key_is_refused() {
     );
 }
 
-/// A fixture workspace: `workspace/ops`, a kernel crate under `umst/`, and a formal repository whose one row names a
+/// A fixture workspace: `umst.toml` and a git toplevel, a kernel crate under `umst/`, and a formal repository whose one row names a
 /// consumer item of the kernel; the coverage command runs with no flag.
 fn fixture_workspace(tag: &str, item: &str) -> std::path::PathBuf {
     let ws = std::env::temp_dir().join(format!("row-consumer-{tag}-{}", std::process::id()));
@@ -404,7 +404,8 @@ fn fixture_workspace(tag: &str, item: &str) -> std::path::PathBuf {
         std::fs::create_dir_all(p.parent().expect("a fixture path has a parent")).expect("fixture directory");
         std::fs::write(p, text).expect("fixture file");
     };
-    put("workspace/ops/README", "fixture workspace\n");
+    put("umst.toml", "name = \"fixture/workspace\"\n");
+    put(".git/HEAD", "ref: refs/heads/main\n");
     put(
         "umst/kernel/Cargo.toml",
         "[package]\nname = \"fixture-kernel\"\nversion = \"0.0.0\"\n",
@@ -455,4 +456,49 @@ fn the_command_refuses_a_consumer_naming_a_gone_item_with_no_flag() {
         "{}",
         gone.stderr
     );
+}
+
+/// A stray marker: a scratch directory that holds `workspace/ops` and a decoy kernel crate above a copy of the formal
+/// repository, the shape of a build-root TMPDIR above the preflight's temporary tree.
+fn stray_tree(tag: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+    let ws = fixture_workspace(tag, "LAW_B_BOUND");
+    let stray = std::env::temp_dir().join(format!("row-consumer-stray-{tag}-{}", std::process::id()));
+    let put = |rel: &str, text: &str| {
+        let p = stray.join(rel);
+        std::fs::create_dir_all(p.parent().expect("a fixture path has a parent")).expect("fixture directory");
+        std::fs::write(p, text).expect("fixture file");
+    };
+    put("workspace/ops/README", "a scratch directory with an ops marker\n");
+    put("umst/kernel/Cargo.toml", "[package]\nname = \"fixture-kernel\"\nversion = \"0.0.0\"\n");
+    for (path, text) in kernel_sources() {
+        put(&format!("umst/kernel/{path}"), &text);
+    }
+    let tree = stray.join("tree");
+    let copied = std::process::Command::new("cp")
+        .arg("-R")
+        .arg(ws.join(""))
+        .arg(&tree)
+        .status()
+        .expect("cp runs");
+    assert!(copied.success());
+    (ws, tree)
+}
+
+#[test]
+fn a_stray_workspace_ops_directory_above_the_tree_is_no_workspace() {
+    let (ws, tree) = stray_tree("ignored");
+    let out = coverage(&tree);
+    assert!(
+        out.stdout.contains("consumers resolved against nothing"),
+        "the decoy crate of the stray marker must not be read as the workspace: {}{}",
+        out.stdout,
+        out.stderr
+    );
+    let args: Vec<String> = ["coverage", "--root", &tree.display().to_string(), "--workspace", &ws.parent().expect("parent").parent().expect("root").display().to_string()]
+        .iter()
+        .map(|s| (*s).to_string())
+        .collect();
+    let named = run(&args, std::path::Path::new("/"));
+    assert_eq!(named.code, 0, "--workspace names the workspace that resolves the consumer: {}{}", named.stdout, named.stderr);
+    assert!(named.stdout.contains("consumers resolved against 1 workspace crates"), "{}", named.stdout);
 }

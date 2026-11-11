@@ -815,13 +815,22 @@ fn lean_files(lean_root: &Path) -> Vec<PathBuf> {
         .collect()
 }
 
-/// The monorepo root above `start` (the nearest ancestor holding `workspace/ops`), else `fallback`.
+/// The workspace root above `start`, resolved by identity: the nearest ancestor that is a git toplevel (holds `.git`),
+/// holds `umst.toml`, the self-description, and holds the `umst/` directory of its repositories (each nested repository
+/// carries a `umst.toml` and a `.git` of its own and is no workspace). A directory that merely holds `workspace/ops` is no workspace: a
+/// scratch directory above a temporary tree can hold one and no crates, which read as 196 absent consumers.
 #[must_use]
-pub fn workspace_root(start: &Path, fallback: &Path) -> PathBuf {
+pub fn workspace_identity_root(start: &Path) -> Option<PathBuf> {
     start
         .ancestors()
-        .find(|c| c.join("workspace").join("ops").is_dir())
-        .map_or_else(|| fallback.to_path_buf(), Path::to_path_buf)
+        .find(|c| c.join("umst.toml").is_file() && c.join(".git").exists() && c.join("umst").is_dir())
+        .map(Path::to_path_buf)
+}
+
+/// The monorepo root above `start` by identity ('workspace_identity_root'), else `fallback`.
+#[must_use]
+pub fn workspace_root(start: &Path, fallback: &Path) -> PathBuf {
+    workspace_identity_root(start).unwrap_or_else(|| fallback.to_path_buf())
 }
 
 /// What the Lean axiom gate measured.
@@ -1712,7 +1721,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] | liquid-check [--root DIR] [--write]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -2355,6 +2364,7 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     let (rebaseline, args) = take_flag(&args, "--rebaseline")?;
     let (ucrs_seq, args) = take_flag(&args, "--ucrs-seq")?;
     let (census, args) = take_flag(&args, "--consumers-from")?;
+    let (workspace, args) = take_flag(&args, "--workspace")?;
     let rest = args;
     if let Some(extra) = rest.first() {
         return Err(CommandRefusal::Usage(format!("coverage takes no argument {extra}; {USAGE}")));
@@ -2444,7 +2454,7 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     })
     .map_err(refuse)?;
     let mut stdout = format!("{}\n", report.summary(&repo));
-    let rows = run_rows(&root, &repo, &base_rev, census.as_deref().map(|c| cwd.join(c)), write_rows)?;
+    let rows = run_rows(&root, &repo, &base_rev, census.as_deref().map(|c| cwd.join(c)), write_rows, workspace.as_deref().map(|w| cwd.join(w)).as_deref())?;
     stdout.push_str(&rows.0);
     let _ = writeln!(
         stdout,
@@ -2504,13 +2514,18 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
 
 const CRATE_WALK_PRUNE: [&str; 8] = [".lake", ".git", "target", "node_modules", "_build", "dist-newstyle", ".venv", "_superseded"];
 
-/// The crates of the workspace above `root` (the ancestor holding `workspace/ops`), by package name: the directory
-/// of each `Cargo.toml` under its `umst/` with a `[package]` name, the shortest path first when two declare one name
-/// (a worktree copy of a repository lies deeper than or beside it); `None` when no workspace holds `root`.
-fn workspace_crates(root: &Path) -> Result<Option<BTreeMap<String, PathBuf>>, CommandRefusal> {
-    let Some(ws) = root.ancestors().find(|c| c.join("workspace").join("ops").is_dir()) else {
+/// The crates of the workspace named by `explicit` (`coverage --workspace DIR`), else the workspace above `root` by
+/// identity ('workspace_identity_root'), by package name: the directory of each `Cargo.toml` under its `umst/` with a
+/// `[package]` name, the shortest path first when two declare one name (a worktree copy of a repository lies deeper
+/// than or beside it); `None` when no workspace holds `root`.
+fn workspace_crates(root: &Path, explicit: Option<&Path>) -> Result<Option<BTreeMap<String, PathBuf>>, CommandRefusal> {
+    let found = explicit.map(Path::to_path_buf).or_else(|| workspace_identity_root(root));
+    let Some(ws) = found.as_deref() else {
         return Ok(None);
     };
+    if !ws.join("umst").is_dir() {
+        return Err(CommandRefusal::Usage(format!("the workspace {} holds no umst directory; {USAGE}", ws.display())));
+    }
     let name = Regex::new(r#"(?ms)^\[package\][^\[]*?^name\s*=\s*"([^"]+)""#)
         .map_err(|e| CommandRefusal::Usage(format!("the package pattern does not compile: {e}")))?;
     let mut manifests: Vec<PathBuf> = Vec::new();
@@ -2650,13 +2665,14 @@ fn run_rows(
     base_rev: &str,
     census: Option<PathBuf>,
     write_rows: bool,
+    workspace: Option<&Path>,
 ) -> Result<(String, consumer::RowReport), CommandRefusal> {
     let parity = root.join("formal_parity.json");
     let unwired_path = root.join(consumer::UNWIRED_FILE);
     let twin_path = root.join(consumer::TWIN_DEBT_FILE);
     let reader = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
     let mut out = String::new();
-    let crates = workspace_crates(root)?;
+    let crates = workspace_crates(root, workspace)?;
     let sources_of = |krate: &str| crates.as_ref().and_then(|c| c.get(krate)).map(|d| crate_sources(d));
     let resolve = |doc: &Value| {
         consumer::resolve_consumers(doc, &sources_of).map_err(|detail| CommandRefusal::Catalog {
