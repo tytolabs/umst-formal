@@ -1,5 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 -- SPDX-License-Identifier: Apache-2.0
+{-@ LIQUID "--reflection" @-}
+{-@ LIQUID "--ple" @-}
 -- |
 -- Laws L-A, L-D and L-I on exact rationals; twin of Lean/AdaptiveSeamLensLaws.lean, Coq/AdaptiveSeamLensLaws.v and
 -- Agda/AdaptiveSeamLensLaws.agda. The transfer lens restricts a fine state of 2n values to n coarse values by pairwise
@@ -16,7 +18,13 @@ module AdaptiveSeamLensLaws
   , orthTo
   , SeamStep (..)
   , oneIneq
+  , seam_oneInequality
+  , seam_refused
   ) where
+
+import Data.Ratio (Ratio)
+
+{-@ embed Ratio * as real @-}
 
 -- | The restriction: pairwise means.
 restrict :: [Rational] -> [Rational]
@@ -53,6 +61,24 @@ orthTo g u = let gg = dot g g in if gg == 0 then u else zipWith (\ui gi -> ui - 
 data SeamStep = SeamStep { sdF :: Rational, sW :: Rational, sI :: Rational }
   deriving (Show)
 
+{-@ data SeamStep = SeamStep { sdF :: Rational, sW :: Rational, sI :: Rational } @-}
+
 -- | The one inequality with c = k_B T.
+{-@ reflect oneIneq @-}
 oneIneq :: Rational -> SeamStep -> Bool
 oneIneq c s = sdF s <= sW s + c * sI s
+
+-- | L-D: two admissible subsystems at one k_B T = c joined by a power-preserving interconnection (W1 + W2 = 0)
+-- satisfy the one inequality with no supplied work (LiquidHaskell proof; twin of Lean seam_oneInequality).
+{-@ seam_oneInequality :: c:Rational -> s1:SeamStep -> s2:SeamStep
+      -> { oneIneq c s1 && oneIneq c s2 && sW s1 + sW s2 == 0 => sdF s1 + sdF s2 <= c * (sI s1 + sI s2) } @-}
+seam_oneInequality :: Ratio Integer -> SeamStep -> SeamStep -> ()
+seam_oneInequality _ _ _ = ()
+
+-- | L-D refusal: a composite whose free energy rises under a power-preserving seam without information breaks one
+-- subsystem's inequality (LiquidHaskell proof; twin of Lean seam_refused).
+{-@ seam_refused :: c:Rational -> s1:SeamStep -> s2:SeamStep
+      -> { sW s1 + sW s2 == 0 && sI s1 + sI s2 == 0 && 0 < sdF s1 + sdF s2
+           => not (oneIneq c s1 && oneIneq c s2) } @-}
+seam_refused :: Ratio Integer -> SeamStep -> SeamStep -> ()
+seam_refused c s1 s2 = seam_oneInequality c s1 s2

@@ -1,5 +1,5 @@
 {
-  "count": 1958,
+  "count": 1937,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -45,16 +45,6 @@
       "file": "Lean/AdaptiveSeamLensLaws.lean",
       "kind": "theorem",
       "name": "seam_creates_no_energy"
-    },
-    {
-      "file": "Lean/AdaptiveSeamLensLaws.lean",
-      "kind": "theorem",
-      "name": "seam_oneInequality"
-    },
-    {
-      "file": "Lean/AdaptiveSeamLensLaws.lean",
-      "kind": "theorem",
-      "name": "seam_refused"
     },
     {
       "file": "Lean/Adjoint.lean",
@@ -165,11 +155,6 @@
       "file": "Lean/Chem/Constants/ConstantsSheaf.lean",
       "kind": "theorem",
       "name": "constantsSheaf_linear_conservation_zero"
-    },
-    {
-      "file": "Lean/Chem/Constants/ConstantsSheaf.lean",
-      "kind": "theorem",
-      "name": "dotList_zero_map"
     },
     {
       "file": "Lean/Chem/Constants/ConstantsSheaf.lean",
@@ -600,11 +585,6 @@
       "file": "Lean/Chem/Environment/EnvSampleSections.lean",
       "kind": "theorem",
       "name": "sampleSectionAtRegimeMatchesTriple"
-    },
-    {
-      "file": "Lean/Chem/Environment/EnvironmentContinuum.lean",
-      "kind": "theorem",
-      "name": "dotList_zero_map"
     },
     {
       "file": "Lean/Chem/Environment/EnvironmentContinuum.lean",
@@ -3894,32 +3874,7 @@
     {
       "file": "Lean/CoordinationContract.lean",
       "kind": "theorem",
-      "name": "admitted_budget_nonneg"
-    },
-    {
-      "file": "Lean/CoordinationContract.lean",
-      "kind": "theorem",
-      "name": "admitted_cost_bounded"
-    },
-    {
-      "file": "Lean/CoordinationContract.lean",
-      "kind": "theorem",
-      "name": "clockRun_monotone"
-    },
-    {
-      "file": "Lean/CoordinationContract.lean",
-      "kind": "theorem",
       "name": "gatedSync_second_law"
-    },
-    {
-      "file": "Lean/CoordinationContract.lean",
-      "kind": "theorem",
-      "name": "honestCredits_append_faulty"
-    },
-    {
-      "file": "Lean/CoordinationContract.lean",
-      "kind": "theorem",
-      "name": "honestCredits_faulty_only"
     },
     {
       "file": "Lean/CoordinationContract.lean",
@@ -5819,11 +5774,6 @@
     {
       "file": "Lean/LearningLoopLaws.lean",
       "kind": "theorem",
-      "name": "apportion_sum"
-    },
-    {
-      "file": "Lean/LearningLoopLaws.lean",
-      "kind": "theorem",
       "name": "barrier_floor"
     },
     {
@@ -5839,17 +5789,7 @@
     {
       "file": "Lean/LearningLoopLaws.lean",
       "kind": "theorem",
-      "name": "barrier_step_nonneg"
-    },
-    {
-      "file": "Lean/LearningLoopLaws.lean",
-      "kind": "theorem",
       "name": "binomial_enclosure_contains_bound"
-    },
-    {
-      "file": "Lean/LearningLoopLaws.lean",
-      "kind": "theorem",
-      "name": "clamp_mem"
     },
     {
       "file": "Lean/LearningLoopLaws.lean",
@@ -5980,11 +5920,6 @@
       "file": "Lean/LearningLoopLaws.lean",
       "kind": "theorem",
       "name": "scaled_move"
-    },
-    {
-      "file": "Lean/LearningLoopLaws.lean",
-      "kind": "theorem",
-      "name": "sumScaled_mem"
     },
     {
       "file": "Lean/LearningLoopLaws.lean",
@@ -6340,16 +6275,6 @@
       "file": "Lean/PredictionFeedback.lean",
       "kind": "theorem",
       "name": "gated_error_sum_le"
-    },
-    {
-      "file": "Lean/PredictionFeedback.lean",
-      "kind": "theorem",
-      "name": "receipts_refused_summary"
-    },
-    {
-      "file": "Lean/PredictionFeedback.lean",
-      "kind": "theorem",
-      "name": "summary_admitted_receipts"
     },
     {
       "file": "Lean/PredictionFeedback.lean",
@@ -6959,11 +6884,6 @@
     {
       "file": "Lean/UnfoldKleisli.lean",
       "kind": "theorem",
-      "name": "honest_add"
-    },
-    {
-      "file": "Lean/UnfoldKleisli.lean",
-      "kind": "theorem",
       "name": "honest_add_of_chain"
     },
     {
@@ -6974,32 +6894,12 @@
     {
       "file": "Lean/UnfoldKleisli.lean",
       "kind": "theorem",
-      "name": "honest_sum"
-    },
-    {
-      "file": "Lean/UnfoldKleisli.lean",
-      "kind": "theorem",
-      "name": "honest_zero"
-    },
-    {
-      "file": "Lean/UnfoldKleisli.lean",
-      "kind": "theorem",
       "name": "kcomp_assoc"
     },
     {
       "file": "Lean/UnfoldKleisli.lean",
       "kind": "theorem",
       "name": "landauerSpend_honest"
-    },
-    {
-      "file": "Lean/UnfoldKleisli.lean",
-      "kind": "theorem",
-      "name": "mem_add"
-    },
-    {
-      "file": "Lean/UnfoldKleisli.lean",
-      "kind": "theorem",
-      "name": "mem_sum_sym"
     },
     {
       "file": "Lean/UnfoldKleisli.lean",
@@ -7020,11 +6920,6 @@
       "file": "Lean/UnfoldProxStepLaws.lean",
       "kind": "def_prop",
       "name": "IsProxStep"
-    },
-    {
-      "file": "Lean/UnfoldProxStepLaws.lean",
-      "kind": "theorem",
-      "name": "prox_dissipation_rate_nonneg"
     },
     {
       "file": "Lean/UnfoldProxStepLaws.lean",
@@ -9792,7 +9687,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "47e27171de487ea17ee4034d202bf08f95a4bc03",
+  "generated_from": "absent: fatal: not a git repository (or any of the parent directories): .git",
   "rebaselines": [
     {
       "count": 14,

@@ -12650,6 +12650,615 @@
     "crate": "umst-algebra",
     "item": "bending_rigidity"
    }
+  },
+  {
+   "id": "adaptive.seam_oneInequality",
+   "statement": "two subsystems each satisfying the one inequality at one k_B T = c, joined by a power-preserving interconnection (W1 + W2 = 0), satisfy dF1 + dF2 <= c (I1 + I2): the composite needs no supplied work (Lean at the bath's k_B T with the chained step; Coq, Agda and Haskell over the rationals with c)",
+   "lean": {
+    "name": "UMST.AdaptiveSeamLensLaws.seam_oneInequality",
+    "file": "Lean/AdaptiveSeamLensLaws.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "seam_oneInequality",
+    "file": "Coq/AdaptiveSeamLensLaws.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "seam-oneInequality",
+    "file": "Agda/AdaptiveSeamLensLaws.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "seam_oneInequality",
+    "file": "Haskell/AdaptiveSeamLensLaws.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "adaptive.seam_refused",
+   "statement": "under a power-preserving seam (W1 + W2 = 0) with no information (I1 + I2 = 0), a composite whose free energy rises (0 < dF1 + dF2) breaks the one inequality of one subsystem",
+   "lean": {
+    "name": "UMST.AdaptiveSeamLensLaws.seam_refused",
+    "file": "Lean/AdaptiveSeamLensLaws.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "seam_refused",
+    "file": "Coq/AdaptiveSeamLensLaws.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "seam-refused",
+    "file": "Agda/AdaptiveSeamLensLaws.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "seam_refused",
+    "file": "Haskell/AdaptiveSeamLensLaws.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "unfold.honest_zero",
+   "statement": "the zero spend is honest (its floor 0 is at most its measured 0); Lean over a linear ordered field, the twins over the rationals",
+   "lean": {
+    "name": "UMST.UnfoldKleisli.Spend.honest_zero",
+    "file": "Lean/UnfoldKleisli.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "honest_zero",
+    "file": "Coq/UnfoldKleisli.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "honest-zero",
+    "file": "Agda/UnfoldKleisli.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "honest_zero",
+    "file": "Haskell/UnfoldKleisli.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "unfold.honest_add",
+   "statement": "honesty of a spend (floor <= measured) is closed under componentwise addition",
+   "lean": {
+    "name": "UMST.UnfoldKleisli.Spend.honest_add",
+    "file": "Lean/UnfoldKleisli.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "honest_add",
+    "file": "Coq/UnfoldKleisli.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "honest-add",
+    "file": "Agda/UnfoldKleisli.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "honest_add",
+    "file": "Haskell/UnfoldKleisli.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "unfold.honest_sum",
+   "statement": "the right fold of spend addition from the zero spend over a list of honest spends is honest",
+   "lean": {
+    "name": "UMST.UnfoldKleisli.honest_sum",
+    "file": "Lean/UnfoldKleisli.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "honest_sum",
+    "file": "Coq/UnfoldKleisli.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "honest-sum",
+    "file": "Agda/UnfoldKleisli.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "honest_sum",
+    "file": "Haskell/UnfoldKleisli.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "unfold.mem_add",
+   "statement": "interval addition encloses sums: x in I and y in J give x + y in I + J",
+   "lean": {
+    "name": "UMST.UnfoldKleisli.Interval.mem_add",
+    "file": "Lean/UnfoldKleisli.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "mem_add",
+    "file": "Coq/UnfoldKleisli.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "mem-add",
+    "file": "Agda/UnfoldKleisli.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "mem_add",
+    "file": "Haskell/UnfoldKleisli.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "unfold.mem_sum_sym",
+   "statement": "for a list of pairs (x, tau) with each x in the symmetric interval [-tau, tau], the sum of the x lies in the symmetric interval of the sum of the tau",
+   "lean": {
+    "name": "UMST.UnfoldKleisli.mem_sum_sym",
+    "file": "Lean/UnfoldKleisli.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "mem_sum_sym",
+    "file": "Coq/UnfoldKleisli.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "mem-sum-sym",
+    "file": "Agda/UnfoldKleisli.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "mem_sum_sym",
+    "file": "Haskell/UnfoldKleisli.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "prox.prox_dissipation_rate_nonneg",
+   "statement": "for a dissipation potential phi with phi 0 = 0 and phi v >= 0, the subgradient inequality phi 0 >= phi v + b (0 - v) gives phi v <= b v and 0 <= b v: the prox step's dissipation rate is nonnegative",
+   "lean": {
+    "name": "UMST.UnfoldProxStepLaws.prox_dissipation_rate_nonneg",
+    "file": "Lean/UnfoldProxStepLaws.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "prox_dissipation_rate_nonneg",
+    "file": "Coq/UnfoldProxStepLaws.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "prox-dissipation-rate-nonneg",
+    "file": "Agda/UnfoldProxStepLaws.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "prox_dissipation_rate_nonneg",
+    "file": "Haskell/ProxDissipationRate.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "prediction.summary_admitted_receipts_by_information",
+   "statement": "at a nonnegative k_B T, a turn admitted against a summary's information is admitted against any receipts carrying at least that information (Lean takes the inequality from the data-processing inequality of the two joints)",
+   "lean": {
+    "name": "UMST.PredictionFeedback.summary_admitted_receipts",
+    "file": "Lean/PredictionFeedback.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "summary_admitted_receipts",
+    "file": "Coq/PredictionFeedback.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "summary-admitted-receipts",
+    "file": "Agda/PredictionFeedback.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "summary_admitted_receipts",
+    "file": "Haskell/PredictionFeedback.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "prediction.receipts_refused_summary",
+   "statement": "at a nonnegative k_B T, a turn refused against the receipts' information is refused against any summary carrying no more information",
+   "lean": {
+    "name": "UMST.PredictionFeedback.receipts_refused_summary",
+    "file": "Lean/PredictionFeedback.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "receipts_refused_summary",
+    "file": "Coq/PredictionFeedback.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "receipts-refused-summary",
+    "file": "Agda/PredictionFeedback.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "receipts_refused_summary",
+    "file": "Haskell/PredictionFeedback.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "loop.barrier_step_nonneg",
+   "statement": "a barrier step (1 - g) x <= y with g <= 1 from a nonnegative x leaves y nonnegative",
+   "lean": {
+    "name": "UMST.LearningLoop.barrier_step_nonneg",
+    "file": "Lean/LearningLoopLaws.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "barrier_step_nonneg",
+    "file": "Coq/LearningLoopLaws.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "barrier-step-nonneg",
+    "file": "Agda/LearningLoopLaws.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "barrier_step_nonneg",
+    "file": "Haskell/LearningLoopBounds.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "loop.clamp_mem",
+   "statement": "for lo <= hi the clamp of any v into [lo, hi] lies in [lo, hi]",
+   "lean": {
+    "name": "UMST.LearningLoop.clamp_mem",
+    "file": "Lean/LearningLoopLaws.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "clamp_mem",
+    "file": "Coq/LearningLoopLaws.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "clamp-mem",
+    "file": "Agda/LearningLoopLaws.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "clamp_mem",
+    "file": "Haskell/LearningLoopBounds.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "loop.sumScaled_mem",
+   "statement": "for arms with nonnegative weights and moves within [-clip, clip], the sum of the scaled weights w (1 + c) lies between (1 - clip) and (1 + clip) times the sum of the weights",
+   "lean": {
+    "name": "UMST.LearningLoop.sumScaled_mem",
+    "file": "Lean/LearningLoopLaws.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "sumScaled_mem",
+    "file": "Coq/LearningLoopLaws.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "sumScaled-mem",
+    "file": "Agda/LearningLoopLaws.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "sumScaled_mem",
+    "file": "Haskell/LearningLoopBounds.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "loop.apportion_sum",
+   "statement": "the apportioned total (each part's floor plus its bump) is the floors' total plus the number of bumped parts",
+   "lean": {
+    "name": "UMST.LearningLoop.apportion_sum",
+    "file": "Lean/LearningLoopLaws.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "apportion_sum",
+    "file": "Coq/LearningLoopLaws.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "apportion-sum",
+    "file": "Agda/LearningLoopLaws.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "apportion_sum",
+    "file": "Haskell/LearningLoopBounds.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "coordination.admitted_cost_bounded",
+   "statement": "an admitted sync of a nonnegative number of bits pays a Landauer cost in [0, min budget desync] (Lean at landauerBitEnergy T with T > 0; Agda and Haskell at a bit energy e >= 0; Coq at E_Landauer_bit T)",
+   "lean": {
+    "name": "UMST.CoordinationContract.admitted_cost_bounded",
+    "file": "Lean/CoordinationContract.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "admitted_cost_bounded",
+    "file": "Coq/CoordinationContract.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "admitted-cost-bounded",
+    "file": "Agda/CoordinationContract.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admitted_cost_bounded",
+    "file": "Haskell/UMST/CoordinationContractLaws.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "coordination.admitted_budget_nonneg",
+   "statement": "a state that admits a sync of a nonnegative number of bits has a nonnegative budget",
+   "lean": {
+    "name": "UMST.CoordinationContract.admitted_budget_nonneg",
+    "file": "Lean/CoordinationContract.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "admitted_budget_nonneg",
+    "file": "Coq/CoordinationContract.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "admitted-budget-nonneg",
+    "file": "Agda/CoordinationContract.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "admitted_budget_nonneg",
+    "file": "Haskell/UMST/CoordinationContractLaws.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "coordination.clockRun_monotone",
+   "statement": "along a trace of nonnegative increments the clock's drift never decreases and its tick advances by the trace length",
+   "lean": {
+    "name": "UMST.CoordinationContract.clockRun_monotone",
+    "file": "Lean/CoordinationContract.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "clock_run_monotone",
+    "file": "Coq/CoordinationContract.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "clockRun-monotone",
+    "file": "Agda/CoordinationContract.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "clockRun_monotone",
+    "file": "Haskell/UMST/CoordinationContractLaws.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "coordination.honestCredits_append_faulty",
+   "statement": "appending a cohort of faulty participants leaves the honest credit projection unchanged",
+   "lean": {
+    "name": "UMST.CoordinationContract.honestCredits_append_faulty",
+    "file": "Lean/CoordinationContract.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "honest_credits_append_faulty",
+    "file": "Coq/CoordinationContract.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "honestCredits-append-faulty",
+    "file": "Agda/CoordinationContract.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "honestCredits_append_faulty",
+    "file": "Haskell/UMST/CoordinationContractLaws.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "coordination.honestCredits_faulty_only",
+   "statement": "a cohort of faulty participants only has no honest credits",
+   "lean": {
+    "name": "UMST.CoordinationContract.honestCredits_faulty_only",
+    "file": "Lean/CoordinationContract.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "honest_credits_faulty_only",
+    "file": "Coq/CoordinationContract.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "honestCredits-faulty-only",
+    "file": "Agda/CoordinationContract.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "honestCredits_faulty_only",
+    "file": "Haskell/UMST/CoordinationContractLaws.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "chem.constants_sheaf.dotList_zero_map",
+   "statement": "the dot product of a list of rationals with the zero list of its length is zero",
+   "lean": {
+    "name": "UMST.Chem.Constants.ConstantsSheaf.dotList_zero_map",
+    "file": "Lean/Chem/Constants/ConstantsSheaf.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "dot_list_zero_map",
+    "file": "Coq/Chem/Constants/ConstantsSheaf.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "dotList-zero-map",
+    "file": "Agda/Chem/Constants/ConstantsSheaf.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "dotList_zero_map",
+    "file": "Haskell/UMST/Chem/DotList.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
+  },
+  {
+   "id": "chem.environment_continuum.dotList_zero_map",
+   "statement": "the dot product of a list of rationals with the zero list of its length is zero (EnvironmentContinuum states the same dotList as ConstantsSheaf; Agda states it once, in ConstantsSheaf)",
+   "lean": {
+    "name": "UMST.Chem.Environment.EnvironmentContinuum.dotList_zero_map",
+    "file": "Lean/Chem/Environment/EnvironmentContinuum.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "dot_list_zero_map",
+    "file": "Coq/Chem/Environment/EnvironmentContinuum.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "dotList-zero-map",
+    "file": "Agda/Chem/Constants/ConstantsSheaf.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "dotList_zero_map",
+    "file": "Haskell/UMST/Chem/DotList.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "absent": {
+     "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
+    }
+   }
   }
  ]
 }

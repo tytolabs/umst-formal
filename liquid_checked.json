@@ -1,12 +1,48 @@
 {
-  "checked_at_wall": "2026-11-11T19:24:06Z",
-  "count": 19,
+  "checked_at_wall": "2026-11-11T19:47:47Z",
+  "count": 26,
   "entries": [
+    {
+      "file": "Haskell/AdaptiveSeamLensLaws.hs",
+      "module": "AdaptiveSeamLensLaws",
+      "result": "SAFE",
+      "sha256": "e09fd7ebab30c625dfa004831e24bc3880e4f57b6b62391c6305d5b490f0d554"
+    },
     {
       "file": "Haskell/Composite/Sandwich.hs",
       "module": "Composite.Sandwich",
       "result": "SAFE",
       "sha256": "db283a0c42da89e5b4bc7c8fecf922b49375f180d005609df01acf624148b902"
+    },
+    {
+      "file": "Haskell/LearningLoopBounds.hs",
+      "module": "LearningLoopBounds",
+      "result": "SAFE",
+      "sha256": "b1ed936cccd13d9c3f3c9efafb48c22ebcc298ed21f6a89534d71d175ac54262"
+    },
+    {
+      "file": "Haskell/PredictionFeedback.hs",
+      "module": "PredictionFeedback",
+      "result": "SAFE",
+      "sha256": "ef92bc51265cc0f6168f6ddaadb08602e212ad45a5f3b229b5bd238a02b179da"
+    },
+    {
+      "file": "Haskell/ProxDissipationRate.hs",
+      "module": "ProxDissipationRate",
+      "result": "SAFE",
+      "sha256": "aa1fb0d6903f46b3211d225e701884a614f10b2f9c95258eb4f7836f57e0438a"
+    },
+    {
+      "file": "Haskell/UMST/Chem/DotList.hs",
+      "module": "UMST.Chem.DotList",
+      "result": "SAFE",
+      "sha256": "d650b229f69540419a9229a48a8bf1ceb3ed883392ab72b7a61f293cfca4c392"
+    },
+    {
+      "file": "Haskell/UMST/CoordinationContractLaws.hs",
+      "module": "UMST.CoordinationContractLaws",
+      "result": "SAFE",
+      "sha256": "3c74c1a7fd04fcd5df84d4e5a0c5efdca5a25dc4c94578097744a77c5b908e92"
     },
     {
       "file": "Haskell/UMST/CoreAdmissibleQ.hs",
@@ -109,6 +145,12 @@
       "module": "UMST.Web.WebMat",
       "result": "SAFE",
       "sha256": "856e722efc2cd0f9088a5e24ced6c4a13151c8f24d44503d0f1ffa2f8ee779e1"
+    },
+    {
+      "file": "Haskell/UnfoldKleisli.hs",
+      "module": "UnfoldKleisli",
+      "result": "SAFE",
+      "sha256": "a610e0e10c5200ac0e093384151835736b10db354e546edd69a051a5325e4f1c"
     },
     {
       "file": "Haskell/WorkKept.hs",
