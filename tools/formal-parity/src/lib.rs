@@ -38,7 +38,7 @@ pub mod consumer;
 pub mod coverage;
 pub mod liquid;
 pub mod require;
-pub use coverage::{coverage, CoverageFault, CoverageRefusal, DeclKind, LeanDecl, TwinKind};
+pub use coverage::{coverage, CoverageFault, CoverageRefusal, DeclKind, LeanDecl, Rebaseline, TwinKind};
 pub use require::{require_rows, RequireFault};
 
 /// The four proof languages of a statement, in the order the checker visits them.
