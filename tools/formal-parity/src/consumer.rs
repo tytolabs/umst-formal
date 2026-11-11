@@ -488,7 +488,7 @@ pub fn lean_twin_kind(name: &str, text: &str) -> Result<Option<TwinKind>, String
         DeclKind::Axiom => TwinKind::AxiomBacked {
             axioms: vec![short.to_string()],
         },
-        DeclKind::DefProp | DeclKind::AbbrevProp => TwinKind::Spec,
+        DeclKind::DefProp | DeclKind::AbbrevProp | DeclKind::StructureProp => TwinKind::Spec,
         DeclKind::Theorem | DeclKind::Lemma | DeclKind::Example | DeclKind::Instance => {
             let lines = crate::lean_scan::comment_free_lines(text);
             let head = regex::Regex::new(&format!(

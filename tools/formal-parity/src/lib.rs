@@ -1712,7 +1712,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt] [--consumers-from CENSUS] [--write-rows] | liquid-check [--root DIR] [--write]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] | liquid-check [--root DIR] [--write]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -2352,6 +2352,8 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     };
     let (write_debt, args) = take_switch(&args, "--write-debt");
     let (write_rows, args) = take_switch(&args, "--write-rows");
+    let (rebaseline, args) = take_flag(&args, "--rebaseline")?;
+    let (ucrs_seq, args) = take_flag(&args, "--ucrs-seq")?;
     let (census, args) = take_flag(&args, "--consumers-from")?;
     let rest = args;
     if let Some(extra) = rest.first() {
@@ -2371,10 +2373,14 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     let decls = coverage_decls(&files, &read_opt)?;
     let doc = read_json(&root.join("formal_parity.json"))?;
     let debt_path = root.join(coverage::DEBT_FILE);
-    let existing = if debt_path.exists() {
-        Some(coverage::parse_debt(&read_json(&debt_path)?).map_err(refuse)?)
-    } else {
-        None
+    let debt_doc = if debt_path.exists() { Some(read_json(&debt_path)?) } else { None };
+    let existing = match &debt_doc {
+        Some(d) => Some(coverage::parse_debt(d).map_err(refuse)?),
+        None => None,
+    };
+    let rebaselines = match &debt_doc {
+        Some(d) => coverage::parse_rebaselines(d).map_err(refuse)?,
+        None => Vec::new(),
     };
     let research_path = root.join(coverage::RESEARCH_FILE);
     let research = if research_path.exists() {
@@ -2383,16 +2389,18 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         Vec::new()
     };
     let base_rev = base.clone().unwrap_or_else(|| "HEAD".to_string());
-    let base_debt = match git_out(&root, &["show", &format!("{base_rev}:{}", coverage::DEBT_FILE)]) {
-        Ok(text) => Some(
-            serde_json::from_str::<Value>(&text)
-                .map_err(|e| CommandRefusal::NotJson {
-                    path: format!("{base_rev}:{}", coverage::DEBT_FILE),
-                    detail: e.to_string(),
-                })
-                .and_then(|v| coverage::parse_debt(&v).map_err(refuse))?,
-        ),
-        Err(_) => None,
+    let (base_debt, base_rebaselines) = match git_out(&root, &["show", &format!("{base_rev}:{}", coverage::DEBT_FILE)]) {
+        Ok(text) => {
+            let v = serde_json::from_str::<Value>(&text).map_err(|e| CommandRefusal::NotJson {
+                path: format!("{base_rev}:{}", coverage::DEBT_FILE),
+                detail: e.to_string(),
+            })?;
+            (
+                Some(coverage::parse_debt(&v).map_err(refuse)?),
+                coverage::parse_rebaselines(&v).map_err(refuse)?,
+            )
+        }
+        Err(_) => (None, Vec::new()),
     };
     let diff = match &base {
         None => None,
@@ -2427,6 +2435,8 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         doc: &doc,
         debt: existing.as_ref(),
         base_debt: base_debt.as_ref(),
+        rebaselines: &rebaselines,
+        base_rebaselines: &base_rebaselines,
         diff: diff.as_ref(),
         research: &research,
         require_clean: clean.as_deref(),
@@ -2445,11 +2455,28 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         )
     );
     if write_debt {
-        let next = coverage::next_debt(&report, existing.as_ref(), &decls);
+        let (next, rows) = match (&rebaseline, &existing) {
+            (Some(kind), Some(old)) => {
+                let kind = coverage::DeclKind::parse(kind)
+                    .ok_or_else(|| CommandRefusal::Usage(format!("--rebaseline names an unknown kind {kind}; {USAGE}")))?;
+                let seq = ucrs_seq
+                    .as_deref()
+                    .and_then(|n| n.parse::<u64>().ok())
+                    .filter(|n| *n > 0)
+                    .ok_or_else(|| CommandRefusal::Usage(format!("--rebaseline needs --ucrs-seq N, the ucrs stamp of the widening; {USAGE}")))?;
+                coverage::rebaselined_debt(&report, old, &rebaselines, &decls, kind, seq).ok_or_else(|| {
+                    CommandRefusal::Usage(format!("the kind {} was re-baselined already: the widening is admitted once", kind.as_str()))
+                })?
+            }
+            (Some(_), None) => {
+                return Err(CommandRefusal::Usage(format!("--rebaseline needs an existing debt list; {USAGE}")))
+            }
+            (None, _) => (coverage::next_debt(&report, existing.as_ref(), &decls), rebaselines.clone()),
+        };
         let head = git_out(&root, &["rev-parse", "HEAD"])
             .map(|h| h.trim().to_string())
             .unwrap_or_else(|e| format!("absent: {e}"));
-        let text = serde_json::to_string_pretty(&coverage::debt_document(&next, &head)).map_err(|e| {
+        let text = serde_json::to_string_pretty(&coverage::debt_document(&next, &head, &rows)).map_err(|e| {
             CommandRefusal::NotJson {
                 path: debt_path.display().to_string(),
                 detail: e.to_string(),

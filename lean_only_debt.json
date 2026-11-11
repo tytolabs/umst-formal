@@ -1,5 +1,5 @@
 {
-  "count": 1944,
+  "count": 1958,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -1328,6 +1328,11 @@
     },
     {
       "file": "Lean/CoarseGraining.lean",
+      "kind": "structure_prop",
+      "name": "EspositoCoarseGrainingConditions"
+    },
+    {
+      "file": "Lean/CoarseGraining.lean",
       "kind": "theorem",
       "name": "coarse_graining_p0_12_satisfiable"
     },
@@ -1873,6 +1878,11 @@
     },
     {
       "file": "Lean/Concrete/EnrichedAdmissibility.lean",
+      "kind": "structure_prop",
+      "name": "OrderAdmissible"
+    },
+    {
+      "file": "Lean/Concrete/EnrichedAdmissibility.lean",
       "kind": "theorem",
       "name": "admissibleN_decomp"
     },
@@ -2025,6 +2035,16 @@
       "file": "Lean/Concrete/GaloisGate.lean",
       "kind": "theorem",
       "name": "mass_condition_independent"
+    },
+    {
+      "file": "Lean/Concrete/Gate.lean",
+      "kind": "structure_prop",
+      "name": "ConcreteAdmissible"
+    },
+    {
+      "file": "Lean/Concrete/Gate.lean",
+      "kind": "structure_prop",
+      "name": "ConcreteAdmissibleN"
     },
     {
       "file": "Lean/Concrete/Gate.lean",
@@ -3613,6 +3633,11 @@
     },
     {
       "file": "Lean/Convex/PassiveRoute.lean",
+      "kind": "structure_prop",
+      "name": "PassiveBalance"
+    },
+    {
+      "file": "Lean/Convex/PassiveRoute.lean",
       "kind": "theorem",
       "name": "dissipation_nonneg_of_secondLaw"
     },
@@ -3718,6 +3743,11 @@
     },
     {
       "file": "Lean/ConvexPhiChannels.lean",
+      "kind": "structure_prop",
+      "name": "PassiveGsmEnergyInequality"
+    },
+    {
+      "file": "Lean/ConvexPhiChannels.lean",
       "kind": "theorem",
       "name": "inequality_secondLaw"
     },
@@ -3760,6 +3790,11 @@
       "file": "Lean/ConvexPhiChannels.lean",
       "kind": "theorem",
       "name": "supplied_inequality_secondLaw"
+    },
+    {
+      "file": "Lean/ConvexPhiDissipation.lean",
+      "kind": "structure_prop",
+      "name": "PassiveGsmEnergyBalance"
     },
     {
       "file": "Lean/ConvexPhiDissipation.lean",
@@ -4308,6 +4343,11 @@
     },
     {
       "file": "Lean/Core/Constitutional.lean",
+      "kind": "structure_prop",
+      "name": "ConstitutionalSeq"
+    },
+    {
+      "file": "Lean/Core/Constitutional.lean",
       "kind": "def_prop",
       "name": "WellTyped"
     },
@@ -4365,6 +4405,16 @@
       "file": "Lean/Core/Constitutional.lean",
       "kind": "theorem",
       "name": "wellTyped_iff_wellTypedN1"
+    },
+    {
+      "file": "Lean/Core/Gate.lean",
+      "kind": "structure_prop",
+      "name": "CoreAdmissible"
+    },
+    {
+      "file": "Lean/Core/Gate.lean",
+      "kind": "structure_prop",
+      "name": "CoreAdmissibleN"
     },
     {
       "file": "Lean/Core/Gate.lean",
@@ -5383,6 +5433,11 @@
     },
     {
       "file": "Lean/Generic/EntropyProduction.lean",
+      "kind": "structure_prop",
+      "name": "GenericAt"
+    },
+    {
+      "file": "Lean/Generic/EntropyProduction.lean",
       "kind": "theorem",
       "name": "antisymm_pair_self"
     },
@@ -5973,6 +6028,11 @@
     },
     {
       "file": "Lean/MeaningState.lean",
+      "kind": "structure_prop",
+      "name": "MeaningAdmissibleSteps"
+    },
+    {
+      "file": "Lean/MeaningState.lean",
       "kind": "def_prop",
       "name": "MeaningWellTyped"
     },
@@ -6260,6 +6320,16 @@
       "file": "Lean/OrderStatisticsBand.lean",
       "kind": "theorem",
       "name": "quantile_separation_preserved"
+    },
+    {
+      "file": "Lean/OwnershipFlow.lean",
+      "kind": "structure_prop",
+      "name": "HasLabel"
+    },
+    {
+      "file": "Lean/OwnershipFlow.lean",
+      "kind": "structure_prop",
+      "name": "WitnessEdge"
     },
     {
       "file": "Lean/PredictionFeedback.lean",
@@ -9722,7 +9792,14 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "8d356906496708d6846528b3c9d5e926e3ce8dfc",
+  "generated_from": "47e27171de487ea17ee4034d202bf08f95a4bc03",
+  "rebaselines": [
+    {
+      "count": 14,
+      "kind": "structure_prop",
+      "ucrs_seq": 417990
+    }
+  ],
   "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
   "schema": "umst_lean_only_debt_v1"
 }

@@ -46,18 +46,21 @@ pub enum DeclKind {
     DefProp,
     /// An `abbrev` whose type is `Prop`.
     AbbrevProp,
+    /// A `structure`, `class` or `inductive` whose type is `Prop`.
+    StructureProp,
     Example,
 }
 
 impl DeclKind {
     /// Every kind, in the order the report counts them.
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Theorem,
         Self::Lemma,
         Self::Axiom,
         Self::Instance,
         Self::DefProp,
         Self::AbbrevProp,
+        Self::StructureProp,
         Self::Example,
     ];
 
@@ -71,6 +74,7 @@ impl DeclKind {
             Self::Instance => "instance",
             Self::DefProp => "def_prop",
             Self::AbbrevProp => "abbrev_prop",
+            Self::StructureProp => "structure_prop",
             Self::Example => "example",
         }
     }
@@ -84,7 +88,7 @@ impl DeclKind {
     /// A definition of a proposition: its twin is a definition, never a proof.
     #[must_use]
     pub const fn is_definition(self) -> bool {
-        matches!(self, Self::DefProp | Self::AbbrevProp)
+        matches!(self, Self::DefProp | Self::AbbrevProp | Self::StructureProp)
     }
 }
 
@@ -466,7 +470,7 @@ pub fn default_target_files(
 const MODIFIERS: &str = r"(?:(?:private|protected|noncomputable|nonrec|unsafe|partial|scoped|local)\s+)*";
 
 /// The declarations of `text` (the file `file`) that can state a proposition: every `theorem`, `lemma`, `axiom`,
-/// `instance` and `example`, and each `def` or `abbrev` whose type is `Prop`. Comments are removed first, so a
+/// `instance` and `example`, and each `def`, `abbrev`, `structure`, `class` or `inductive` whose type is `Prop`. Comments are removed first, so a
 /// commented-out theorem is not a declaration.
 ///
 /// # Errors
@@ -474,7 +478,7 @@ const MODIFIERS: &str = r"(?:(?:private|protected|noncomputable|nonrec|unsafe|pa
 /// [`CoverageRefusal::Pattern`] when a scanner pattern does not compile.
 pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, CoverageRefusal> {
     let head = pattern(&format!(
-        r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(theorem|lemma|axiom|instance|def|abbrev|example)(?:\s+|$)(.*)$"
+        r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(theorem|lemma|axiom|instance|def|abbrev|example|structure|class|inductive)(?:\s+|$)(.*)$"
     ))?;
     let any_head = pattern(&format!(
         r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(?:theorem|lemma|axiom|instance|def|abbrev|example|structure|inductive|class|namespace|section|end|open|variable|universe|mutual|attribute|set_option|deriving|#\w+)\b"
@@ -513,6 +517,7 @@ pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, Covera
             "axiom" => DeclKind::Axiom,
             "instance" => DeclKind::Instance,
             "example" => DeclKind::Example,
+            "structure" | "class" | "inductive" if prop_type.is_match(&statement) => DeclKind::StructureProp,
             "def" | "abbrev" if prop_type.is_match(&statement) => {
                 if keyword == "def" {
                     DeclKind::DefProp
@@ -883,6 +888,49 @@ pub fn liquid_ledger(read: &dyn Fn(&str) -> Result<String, String>) -> Result<Li
 // The debt list.
 // ---------------------------------------------------------------------------------------------------------------
 
+/// One recorded re-baseline of the debt list: the census definition widened to count the declarations of `kind`, and
+/// the debt list gained `count` entries of that kind once, at the ucrs stamp `ucrs_seq`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Rebaseline {
+    pub kind: DeclKind,
+    pub count: usize,
+    pub ucrs_seq: u64,
+}
+
+/// The re-baseline rows of a debt-list document (none when the document has no `rebaselines` array).
+///
+/// # Errors
+///
+/// [`CoverageRefusal::DebtMalformed`] when a row lacks its kind, its count or its ucrs stamp, or two rows name one kind.
+pub fn parse_rebaselines(doc: &Value) -> Result<Vec<Rebaseline>, CoverageRefusal> {
+    let bad = |detail: String| CoverageRefusal::DebtMalformed { detail };
+    let Some(rows) = doc.get("rebaselines") else { return Ok(Vec::new()) };
+    let rows = rows.as_array().ok_or_else(|| bad("`rebaselines` is not an array".to_string()))?;
+    let mut out: Vec<Rebaseline> = Vec::new();
+    for r in rows {
+        let kind = r
+            .get("kind")
+            .and_then(Value::as_str)
+            .and_then(DeclKind::parse)
+            .ok_or_else(|| bad(format!("re-baseline {r} has no known `kind`")))?;
+        let count = r
+            .get("count")
+            .and_then(Value::as_u64)
+            .and_then(|c| usize::try_from(c).ok())
+            .ok_or_else(|| bad(format!("re-baseline {r} has no integer `count`")))?;
+        let ucrs_seq = r
+            .get("ucrs_seq")
+            .and_then(Value::as_u64)
+            .filter(|n| *n > 0)
+            .ok_or_else(|| bad(format!("re-baseline {r} has no `ucrs_seq` stamp")))?;
+        if out.iter().any(|o| o.kind == kind) {
+            return Err(bad(format!("two re-baselines name the kind {}", kind.as_str())));
+        }
+        out.push(Rebaseline { kind, count, ucrs_seq });
+    }
+    Ok(out)
+}
+
 /// The entries of a debt-list document.
 ///
 /// # Errors
@@ -918,11 +966,14 @@ pub fn parse_debt(doc: &Value) -> Result<BTreeSet<DebtKey>, CoverageRefusal> {
 
 /// The debt-list document of `entries`, generated from the commit `generated_from`.
 #[must_use]
-pub fn debt_document(entries: &BTreeSet<DebtKey>, generated_from: &str) -> Value {
+pub fn debt_document(entries: &BTreeSet<DebtKey>, generated_from: &str, rebaselines: &[Rebaseline]) -> Value {
     serde_json::json!({
         "schema": DEBT_SCHEMA,
         "rule": "Every Lean declaration of a default lake target that can state a proposition (theorem, lemma, axiom, instance, def or abbrev of a Prop, example) has a formal_parity.json row whose Coq, Agda and Haskell twins prove it, or is listed here. The list was generated once from the Lean sources and may only shrink: `formal-parity coverage` refuses an entry the base list does not hold (DebtGrew), and `formal-parity coverage --write-debt` only removes paid entries.",
         "generated_from": generated_from,
+        "rebaselines": rebaselines.iter().map(|r| serde_json::json!({
+            "kind": r.kind.as_str(), "count": r.count, "ucrs_seq": r.ucrs_seq
+        })).collect::<Vec<_>>(),
         "count": entries.len(),
         "entries": entries.iter().map(|k| serde_json::json!({
             "file": k.file, "name": k.name, "kind": k.kind.as_str()
@@ -960,6 +1011,10 @@ pub struct CoverageInput<'a> {
     pub debt: Option<&'a BTreeSet<DebtKey>>,
     /// The debt list at the base (`--diff BASE`, else HEAD); `None` when the base has none.
     pub base_debt: Option<&'a BTreeSet<DebtKey>>,
+    /// The re-baseline rows of the repository's debt list.
+    pub rebaselines: &'a [Rebaseline],
+    /// The re-baseline rows of the debt list at the base.
+    pub base_rebaselines: &'a [Rebaseline],
     pub diff: Option<&'a DiffInput>,
     /// The research paths ([`RESEARCH_FILE`]); a declaration under one is class Research.
     pub research: &'a [String],
@@ -1153,13 +1208,20 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
         .filter(|k| !current.contains(k) || report.admitted_keys.contains(k))
         .count();
     if let (Some(base), Some(debt)) = (input.base_debt, input.debt) {
-        report
-            .faults
-            .extend(debt.difference(base).map(|k| CoverageFault::DebtGrew {
-                file: k.file.clone(),
-                name: k.name.clone(),
-                kind: k.kind,
-            }));
+        let grown: Vec<&DebtKey> = debt.difference(base).collect();
+        // A kind's growth is admitted only by a re-baseline row this diff adds (the base holds none for the kind)
+        // whose count is the number of entries of that kind the list gained.
+        let admitted = |kind: DeclKind| {
+            let gained = grown.iter().filter(|k| k.kind == kind).count();
+            input.rebaselines.iter().any(|r| {
+                r.kind == kind && r.count == gained && !input.base_rebaselines.iter().any(|b| b.kind == kind)
+            })
+        };
+        report.faults.extend(grown.iter().filter(|k| !admitted(k.kind)).map(|k| CoverageFault::DebtGrew {
+            file: k.file.clone(),
+            name: k.name.clone(),
+            kind: k.kind,
+        }));
     }
     if let Some(diff) = input.diff {
         let base: BTreeMap<DebtKey, &str> = diff
@@ -1281,4 +1343,28 @@ pub fn declarations_of(files: &BTreeMap<String, String>) -> Result<Vec<LeanDecl>
         out.extend(lean_declarations(file, text)?);
     }
     Ok(out)
+}
+
+/// The debt list `--write-debt --rebaseline KIND` writes when the census definition widens to count `kind`: the
+/// still-declared, unadmitted existing entries plus every unlisted declaration of `kind`, with the re-baseline row
+/// that records how many entries of that kind it added, stamped `ucrs_seq`. A kind already re-baselined is refused
+/// (`None`): the widening is admitted once.
+#[must_use]
+pub fn rebaselined_debt(
+    report: &CoverageReport,
+    existing: &BTreeSet<DebtKey>,
+    prior: &[Rebaseline],
+    decls: &[LeanDecl],
+    kind: DeclKind,
+    ucrs_seq: u64,
+) -> Option<(BTreeSet<DebtKey>, Vec<Rebaseline>)> {
+    if prior.iter().any(|r| r.kind == kind) {
+        return None;
+    }
+    let mut next = next_debt(report, Some(existing), decls);
+    let before = next.len();
+    next.extend(report.unlisted.iter().filter(|k| k.kind == kind).cloned());
+    let mut rows = prior.to_vec();
+    rows.push(Rebaseline { kind, count: next.len() - before, ucrs_seq });
+    Some((next, rows))
 }
