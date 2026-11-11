@@ -1688,6 +1688,9 @@ pub enum CommandRefusal {
     Constant(String),
     /// The liquid step refused.
     Liquid(liquid::LiquidRefusal),
+    /// The formal repository at `root` declares no `path` in its committed `umst.toml`, so its name is unknown: the
+    /// name a law table keys its entries by is never read from the directory a checkout happens to sit in.
+    RepoIdentityUndeclared { root: String },
 }
 
 impl fmt::Display for CommandRefusal {
@@ -1699,6 +1702,9 @@ impl fmt::Display for CommandRefusal {
             Self::Catalog { path, detail } => write!(f, "{path}: catalog entry refused: {detail}"),
             Self::Constant(detail) => write!(f, "{detail}"),
             Self::Liquid(r) => write!(f, "{r}"),
+            Self::RepoIdentityUndeclared { root } => {
+                write!(f, "RepoIdentityUndeclared: {root} has no umst.toml declaring its path")
+            }
         }
     }
 }
@@ -2380,6 +2386,23 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     })
 }
 
+/// The name of the formal repository at `root`: the last segment of the `path` its committed `umst.toml` declares
+/// (`path = "umst/umst-formal"` gives `umst-formal`), the name law tables key their entries by. A checkout, a lane
+/// worktree, the preflight's temporary `tree` and close-guard's `git archive` layout all carry the file, whatever their
+/// directory is called; a root without the declaration is refused [`CommandRefusal::RepoIdentityUndeclared`].
+pub fn repo_identity(root: &Path) -> Result<String, CommandRefusal> {
+    let undeclared = || CommandRefusal::RepoIdentityUndeclared { root: root.display().to_string() };
+    let text = read_lossy(&root.join("umst.toml")).ok_or_else(undeclared)?;
+    text.lines()
+        .filter_map(|line| line.split_once('='))
+        .find(|(key, _)| key.trim() == "path")
+        .map(|(_, value)| value.trim().trim_matches('"'))
+        .and_then(|path| path.rsplit('/').next())
+        .filter(|name| !name.is_empty())
+        .map(str::to_string)
+        .ok_or_else(undeclared)
+}
+
 fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
     let (root, args) = take_flag(args, "--root")?;
     let (base, args) = take_flag(&args, "--diff")?;
@@ -2398,9 +2421,7 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         return Err(CommandRefusal::Usage(format!("coverage takes no argument {extra}; {USAGE}")));
     }
     let root = root.map_or_else(formal_root, |r| cwd.join(r));
-    let repo = root
-        .file_name()
-        .map_or_else(|| root.display().to_string(), |n| n.to_string_lossy().into_owned());
+    let repo = repo_identity(&root)?;
     let refuse = |r: coverage::CoverageRefusal| CommandRefusal::Usage(r.to_string());
     let files: BTreeSet<String> = walk_files(&root, &|n| LEAN_WALK_PRUNE.contains(&n))
         .into_iter()

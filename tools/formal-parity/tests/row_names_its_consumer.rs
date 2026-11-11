@@ -414,6 +414,7 @@ fn fixture_workspace(tag: &str, item: &str) -> std::path::PathBuf {
         put(&format!("umst/kernel/{path}"), &text);
     }
     let repo = "umst/umst-formal";
+    put(&format!("{repo}/umst.toml"), "name = \"fixture/umst-formal\"\npath = \"umst/umst-formal\"\n");
     put(
         &format!("{repo}/Lean/lakefile.lean"),
         "@[default_target]\nlean_lib Fix where\n  roots := #[`L]\n  srcDir := \".\"\n",
@@ -501,4 +502,55 @@ fn a_stray_workspace_ops_directory_above_the_tree_is_no_workspace() {
     let named = run(&args, std::path::Path::new("/"));
     assert_eq!(named.code, 0, "--workspace names the workspace that resolves the consumer: {}{}", named.stdout, named.stderr);
     assert!(named.stdout.contains("consumers resolved against 1 workspace crates"), "{}", named.stdout);
+}
+
+/// A copy of the formal repository under a directory of another name, as the preflight's temporary `tree` and
+/// close-guard's `git archive` layout are, with a row whose consumer is a law-table entry keyed by the repository.
+fn renamed_copy(tag: &str, declared: bool) -> (std::path::PathBuf, std::path::PathBuf) {
+    let repo = fixture_workspace(tag, "LAW_B_BOUND");
+    let doc = json!({"schema": "umst_formal_parity_v1", "contract_modules": [], "max_absent": 0,
+        "statements": [row("laws.a", "law_a", Some(table_consumer("laws.a"))),
+                       row("laws.b", "law_b", Some(json!({"crate": "fixture-kernel", "item": "LAW_B_BOUND"})))]});
+    std::fs::write(repo.join("formal_parity.json"), serde_json::to_string_pretty(&doc).expect("JSON renders"))
+        .expect("fixture file");
+    std::fs::write(repo.join("lean_only_debt.json"), r#"{"schema": "umst_lean_only_debt_v1", "entries": []}"#)
+        .expect("fixture file");
+    if !declared {
+        std::fs::remove_file(repo.join("umst.toml")).expect("the fixture declares its identity");
+    }
+    let tree = std::env::temp_dir().join(format!("row-consumer-renamed-{tag}-{}", std::process::id())).join("tree");
+    let _ = std::fs::remove_dir_all(&tree);
+    std::fs::create_dir_all(tree.parent().expect("parent")).expect("fixture directory");
+    let copied = std::process::Command::new("cp").arg("-R").arg(repo.join("")).arg(&tree).status().expect("cp runs");
+    assert!(copied.success());
+    let ws = repo.parent().expect("umst").parent().expect("workspace").to_path_buf();
+    (ws, tree)
+}
+
+fn coverage_in(tree: &Path, ws: &Path) -> formal_parity::CommandOutput {
+    let args: Vec<String> = ["coverage", "--root", &tree.display().to_string(), "--workspace", &ws.display().to_string()]
+        .iter()
+        .map(|s| (*s).to_string())
+        .collect();
+    run(&args, Path::new("/"))
+}
+
+#[test]
+fn a_law_table_entry_is_found_from_a_copy_under_any_directory_name() {
+    let (ws, tree) = renamed_copy("named", true);
+    let out = coverage_in(&tree, &ws);
+    assert!(
+        !out.stderr.contains("ConsumerNamesNoTableEntry") && out.stdout.contains("parity rows: umst-formal:"),
+        "the repository is named by its umst.toml, not by the directory `tree`: {}{}",
+        out.stdout,
+        out.stderr
+    );
+}
+
+#[test]
+fn a_copy_that_declares_no_identity_is_refused_by_name() {
+    let (ws, tree) = renamed_copy("undeclared", false);
+    let out = coverage_in(&tree, &ws);
+    assert_ne!(out.code, 0, "{}{}", out.stdout, out.stderr);
+    assert!(out.stderr.contains("RepoIdentityUndeclared"), "{}{}", out.stdout, out.stderr);
 }

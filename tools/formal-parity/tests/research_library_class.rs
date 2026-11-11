@@ -52,6 +52,7 @@ fn git(root: &Path, args: &[&str]) {
 fn fixture(tag: &str, parity: &str) -> PathBuf {
     let root = std::env::temp_dir().join(format!("lean-research-{tag}-{}", std::process::id()));
     assert!(!root.exists(), "fixture {} already exists", root.display());
+    write(&root, "umst.toml", "path = \"umst/umst-formal\"\n");
     write(&root, "Lean/lakefile.lean", LAKEFILE);
     write(&root, "Lean/Main.lean", MAIN);
     write(&root, "Lean/Laws/Research/R.lean", RESEARCH);
