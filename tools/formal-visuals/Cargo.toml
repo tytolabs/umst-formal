@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "formal-visuals"
+version = "0.1.0"
+edition = "2021"
+authors = ["Santhosh Shyamsundar", "Santosh Prabhu Shenbagamoorthy"]
+description = "The illustrative visual assets of umst-formal in Rust: the burden-decay PNG, the entropy-split pie PNG and the animated decay GIF of the meso-scale economic layer."
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "formal_visuals"
+path = "src/lib.rs"
+
+[[bin]]
+name = "generate_visuals"
+path = "src/bin/generate_visuals.rs"
+
+[dependencies]
+serde_json = "1"

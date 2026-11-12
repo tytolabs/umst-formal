@@ -6,6 +6,7 @@ members = [
     "ffi-bridge",
     "constants-rs",
     "tools/formal-parity",
+    "tools/formal-visuals",
     "tools/constants-gen",
     "tools/formal-census",
 ]
