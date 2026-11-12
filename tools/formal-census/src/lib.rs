@@ -1832,7 +1832,7 @@ pub fn run_formal_census(args: &[String], cwd: &Path) -> CommandOutput {
         let table = formal_census_markdown(&census);
         if block != table.trim() {
             let mut err = format!(
-                "FAIL: {readme} census block is stale; regenerate with scripts/formal_census.py --markdown\n"
+                "FAIL: {readme} census block is stale; regenerate with formal_census --write {readme}\n"
             );
             err.push_str(&table);
             err.push('\n');

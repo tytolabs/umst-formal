@@ -184,7 +184,10 @@ jobs:
       - name: Wording matches the formal state (no axiom; physicalSecondLaw is the erase instance)
         run: python3 scripts/check_stale_wording.py
 
-      - name: README census and four-language matrix match the sources
+      - name: README census matches the sources (its one writer, the Rust formal-census)
+        run: cargo run --locked -q -p formal-census --bin formal_census -- --check README.md
+
+      - name: README four-language parity block matches formal_parity.json
         run: python3 scripts/gen_readme_blocks.py --check
 
       - name: Lean catalog describes the tracked sources (pins check against it)

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 # SPDX-License-Identifier: MIT
-# Superseded by FORMAL-CENSUS-IN-RUST
+# Superseded by FORMAL-CENSUS-IN-RUST: the README census block's one writer is umst-formal's Rust formal-census
+# (`cargo run -q -p formal-census --bin formal_census -- --write README.md`, `--check README.md` in CI); this script
+# stays as its frozen oracle (tools/formal-census/tests/matches_the_frozen_scripts.rs) and as the census check of
+# umst-formal-double-slit, which has no Rust tool.
 """Machine-checked content of this repository, per language, measured on tracked files.
 
 Byte-identical in umst-formal and umst-formal-double-slit (scripts/check_shared_lean_drift.sh compares them).
