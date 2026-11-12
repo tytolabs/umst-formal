@@ -1691,6 +1691,9 @@ pub enum CommandRefusal {
     /// The formal repository at `root` declares no `path` in its committed `umst.toml`, so its name is unknown: the
     /// name a law table keys its entries by is never read from the directory a checkout happens to sit in.
     RepoIdentityUndeclared { root: String },
+    /// `--write-debt` records the commit its debt list is generated from; a tree whose HEAD does not read (no git
+    /// repository, no commit) is refused and nothing is written, never recorded with git's error as the commit.
+    HeadUnreadable { root: String, detail: String },
 }
 
 impl fmt::Display for CommandRefusal {
@@ -1704,6 +1707,9 @@ impl fmt::Display for CommandRefusal {
             Self::Liquid(r) => write!(f, "{r}"),
             Self::RepoIdentityUndeclared { root } => {
                 write!(f, "RepoIdentityUndeclared: {root} has no umst.toml declaring its path")
+            }
+            Self::HeadUnreadable { root, detail } => {
+                write!(f, "HeadUnreadable: {root}: the debt list's generated_from does not read: {detail}")
             }
         }
     }
@@ -2502,6 +2508,17 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
         read: &reader,
     })
     .map_err(refuse)?;
+    // The commit the debt list is generated from is read before anything is written, so a tree whose HEAD does not
+    // read writes nothing.
+    let head = if write_debt {
+        let read = git_out(&root, &["rev-parse", "--verify", "HEAD"]).map_err(|detail| CommandRefusal::HeadUnreadable {
+            root: root.display().to_string(),
+            detail,
+        })?;
+        Some(read.trim().to_string())
+    } else {
+        None
+    };
     let mut stdout = format!("{}\n", report.summary(&repo));
     let rows = run_rows(&root, &repo, &base_rev, census.as_deref().map(|c| cwd.join(c)), write_rows, workspace.as_deref().map(|w| cwd.join(w)).as_deref())?;
     stdout.push_str(&rows.0);
@@ -2513,7 +2530,7 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
             |b| format!("{} entries at {base_rev}", b.len())
         )
     );
-    if write_debt {
+    if let Some(head) = head.as_deref() {
         let (next, rows) = match (&rebaseline, &existing) {
             (Some(kind), Some(old)) => {
                 let kind = coverage::DeclKind::parse(kind)
@@ -2532,10 +2549,7 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
             }
             (None, _) => (coverage::next_debt(&report, existing.as_ref(), &decls), rebaselines.clone()),
         };
-        let head = git_out(&root, &["rev-parse", "HEAD"])
-            .map(|h| h.trim().to_string())
-            .unwrap_or_else(|e| format!("absent: {e}"));
-        let text = serde_json::to_string_pretty(&coverage::debt_document(&next, &head, &rows)).map_err(|e| {
+        let text = serde_json::to_string_pretty(&coverage::debt_document(&next, head, &rows)).map_err(|e| {
             CommandRefusal::NotJson {
                 path: debt_path.display().to_string(),
                 detail: e.to_string(),
@@ -2750,10 +2764,15 @@ fn run_rows(
                 detail,
             }
         })?;
-        write_text(&parity, &doc.render())?;
-        let head = git_out(root, &["rev-parse", "HEAD"])
+        // The id lists record the commit they are generated from; it is read before the first write, so a tree whose
+        // HEAD does not read writes nothing.
+        let head = git_out(root, &["rev-parse", "--verify", "HEAD"])
             .map(|h| h.trim().to_string())
-            .unwrap_or_else(|e| format!("absent: {e}"));
+            .map_err(|detail| CommandRefusal::HeadUnreadable {
+                root: root.display().to_string(),
+                detail,
+            })?;
+        write_text(&parity, &doc.render())?;
         let unwired = consumer::shrink(id_list_file(&unwired_path, consumer::UNWIRED_SCHEMA)?.as_ref(), &unwired);
         let short = consumer::shrink(id_list_file(&twin_path, consumer::TWIN_DEBT_SCHEMA)?.as_ref(), &short);
         write_text(
