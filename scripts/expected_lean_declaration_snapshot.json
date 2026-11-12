@@ -119,14 +119,14 @@
     "Web.WebMat"
   ],
   "roots_only": {
-    "theorem": 901,
+    "theorem": 893,
     "lemma": 62,
-    "total": 963
+    "total": 955
   },
   "all_lean_glob": {
-    "theorem": 1759,
+    "theorem": 1751,
     "lemma": 62,
-    "total": 1821
+    "total": 1813
   },
   "per_root": {
     "AdaptiveSeamLensLaws": {
@@ -586,7 +586,7 @@
       "lemma": 0
     },
     "WorkKept": {
-      "theorem": 15,
+      "theorem": 7,
       "lemma": 0
     }
   },

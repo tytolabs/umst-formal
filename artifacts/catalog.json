@@ -7943,7 +7943,7 @@
     },
     {
       "path": "WorkKept.lean",
-      "content_sha256": "46962ceb62c1d7f570e28a5e9e1b9aa2c88290cc0871486c8d52de983ec18e93",
+      "content_sha256": "ea3cc74eb4e21ff0271a3bb5b24e1adc85a152e04818d8ca437f4d976ef232ee",
       "declarations": {
         "def": [
           "gradeLe",
@@ -7960,26 +7960,18 @@
           "Route.account",
           "Route.step"
         ],
+        "structure": [
+          "Attempt",
+          "Account"
+        ],
         "theorem": [
-          "gradeLe_refl",
-          "gradeLe_trans",
-          "gradeLe_antisymm",
-          "evidenceJoin_ub",
-          "evidenceJoin_lub",
           "dominance_partial_order",
-          "join_ub",
-          "join_lub",
           "family_join_semilattice",
-          "applyAll_inflationary",
           "route_barrier_invariant",
           "route_account_one_inequality",
           "route_step_oneInequality",
           "hodge_gradient_consistent",
           "workFlow_curl_free_and_monotone"
-        ],
-        "structure": [
-          "Attempt",
-          "Account"
         ],
         "inductive": [
           "Route"
@@ -10906,5 +10898,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "a87a8d366fb5ed8915eafc6cfc0998ab097d4692757b2b2accdb07f2817496fc"
+  "digest": "1a41634c9286dfbced29de6b8fa3671101fcf7f2c19b752e4b9c136f7458706a"
 }
