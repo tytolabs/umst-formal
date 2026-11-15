@@ -1733,7 +1733,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write | --require-ledger]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--json OUT] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write | --require-ledger]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -2409,7 +2409,32 @@ pub fn repo_identity(root: &Path) -> Result<String, CommandRefusal> {
         .ok_or_else(undeclared)
 }
 
+/// The name of a typed refusal or fault: the variant its `Debug` form opens with.
+fn variant_name<T: fmt::Debug>(value: &T) -> String {
+    format!("{value:?}").chars().take_while(|c| c.is_alphanumeric() || *c == '_').collect()
+}
+
+/// `coverage` with `--json OUT`: the counts and every refusal as typed fields, so a caller reads the refusals from the
+/// file and never from the printed text. A command refusal is written before the refusal is returned.
 fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    let (json, args) = take_flag(args, "--json")?;
+    let out = json.map(|j| cwd.join(j));
+    let result = run_coverage_report(&args, cwd, out.as_deref());
+    if let (Err(refusal), Some(path)) = (&result, out.as_deref()) {
+        let doc = serde_json::json!({
+            "declarations": 0, "admitted": 0, "debt": 0, "paid": 0, "refusals": [],
+            "command_refusal": {"kind": variant_name(refusal), "detail": refusal.to_string()},
+        });
+        let text = serde_json::to_string_pretty(&doc).map_err(|e| CommandRefusal::NotJson {
+            path: path.display().to_string(),
+            detail: e.to_string(),
+        })? + "\n";
+        std::fs::write(path, text).map_err(|e| CommandRefusal::Io { path: path.display().to_string(), detail: e.to_string() })?;
+    }
+    result
+}
+
+fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> Result<CommandOutput, CommandRefusal> {
     let (root, args) = take_flag(args, "--root")?;
     let (base, args) = take_flag(&args, "--diff")?;
     let (clean, args) = match take_list(&args, "--require-clean") {
@@ -2563,6 +2588,25 @@ fn run_coverage(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRef
     }
     let mut stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
     stderr.extend(rows.1.faults.iter().map(|f| format!("FAIL: {f}\n")));
+    if let Some(path) = json_out {
+        let entry = |kind: String, detail: String| serde_json::json!({"kind": kind, "detail": detail});
+        let refusals: Vec<Value> = report
+            .faults
+            .iter()
+            .map(|f| entry(variant_name(f), f.to_string()))
+            .chain(rows.1.faults.iter().map(|f| entry(variant_name(f), f.to_string())))
+            .collect();
+        let doc = serde_json::json!({
+            "declarations": report.declarations, "admitted": report.admitted,
+            "debt": existing.as_ref().map_or(0, BTreeSet::len), "paid": report.debt_paid,
+            "refusals": refusals, "command_refusal": Value::Null,
+        });
+        let text = serde_json::to_string_pretty(&doc).map_err(|e| CommandRefusal::NotJson {
+            path: path.display().to_string(),
+            detail: e.to_string(),
+        })? + "\n";
+        std::fs::write(path, text).map_err(|e| CommandRefusal::Io { path: path.display().to_string(), detail: e.to_string() })?;
+    }
     let written_initial = write_debt && existing.is_none();
     let failing = report
         .faults

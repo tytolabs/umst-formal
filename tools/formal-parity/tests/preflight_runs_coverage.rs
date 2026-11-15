@@ -80,6 +80,9 @@ const DEBT_FIXTURE: &str = r#"{"schema": "umst_lean_only_debt_v1", "generated_fr
 fn fixture(tag: &str, extra_theorem: bool) -> PathBuf {
     let root = std::env::temp_dir().join(format!("preflight-coverage-{tag}-{}", std::process::id()));
     assert!(!root.exists(), "fixture {} already exists", root.display());
+    // formal-parity names a formal repository by the path its committed umst.toml declares and refuses a root
+    // without one (RepoIdentityUndeclared), so the fixture declares the path of the repository it stands for.
+    write(&root, "umst.toml", "name = \"fixture/umst-formal\"\npath = \"umst/umst-formal\"\n");
     write(&root, "Lean/lakefile.lean", LAKEFILE);
     write(&root, "Lean/Main.lean", MAIN);
     write(&root, "Lean/Fix/Sub.lean", SUB);
@@ -125,4 +128,15 @@ fn a_repository_whose_declarations_are_admitted_or_listed_passes_the_lane() {
     assert_eq!(code, 0, "{text}");
     assert!(text.contains("-- coverage (formal-parity coverage)"), "{text}");
     assert!(text.contains("PASS Repository"), "{text}");
+}
+
+#[test]
+fn a_repository_without_its_identity_fails_the_lane_printing_the_refusal() {
+    let root = fixture("undeclared", false);
+    std::fs::remove_file(root.join("umst.toml")).expect("the fixture declares its identity");
+    git(&root, &["commit", "-q", "-a", "-m", "the identity removed"]);
+    let (code, text) = preflight(&root);
+    assert_eq!(code, 1, "{text}");
+    assert!(text.contains("formal-parity: RepoIdentityUndeclared"), "{text}");
+    assert!(text.contains("FAIL Repository"), "{text}");
 }
