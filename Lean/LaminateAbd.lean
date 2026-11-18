@@ -19,11 +19,23 @@
   3. `abd_symmetric_odd_B_zero`: with a middle ply of half-thickness `m`, the upper half laid from `m` and its mirror
      cancel, and the middle ply contributes `q (m² − (−m)²) = 0`.
 
-  Second law: `B = 0` decouples membrane and bending energy, so the laminate's strain energy
-  `ψ = ½ εᵀ A ε + ½ κᵀ D κ` is a sum of two quadratic forms, each convex when `A` and `D` are positive definite (the
-  passive route, `ConvexPhiDissipation`); the coupling term it removes is the only sign-indefinite cross term.
+  Second law (the passive route): the laminate's strain energy is `ψ(x) = xᵀ K x / 2` with `x = (ε⁰, κ)` and
+  `K = [[A, B], [Bᵀ, D]]`, and no dissipation is stored (φ ≡ 0, convex with φ(0) = 0), so the elastic laminate is a
+  `ConvexPhiDissipation.GsmCartridge` with zero potential once ψ is convex. Section `Energy` proves that convexity:
+
+  4. `twicePsi_chord_gap`: for symmetric `K`, `t ψ(x) + (1 − t) ψ(y) − ψ(t x + (1 − t) y) = t (1 − t) ψ(x − y)`
+     over any commutative ring (stated for `2ψ = xᵀ K x`, so no division enters).
+  5. `abd_chord_convex`: over a linearly ordered field, a symmetric `K` with `xᵀ K x ≥ 0` for every `x` gives the
+     chord inequality for `t ∈ [0, 1]`; `twicePsi_zero` gives `ψ(0) = 0`.
+  6. `abd_block_symm` and `laminate_psi_chord_convex`: the block matrix `[[A, B], [Bᵀ, D]]` of symmetric `A`, `D` is
+     symmetric, so the laminate energy is chord-convex whenever it is positive semi-definite, which the runtime
+     (`umst-cartridge-continuum::ply_psi::LaminatePsi::try_new`) checks by a Cholesky factorisation.
 -/
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Matrix.Block
+import Mathlib.Algebra.Order.Field.Basic
 
 namespace UMST.LaminateAbd
 
@@ -75,5 +87,86 @@ theorem abd_symmetric_odd_B_zero (half : List (HalfPly R)) (qMid m : R) :
     twiceBUpper half m + qMid * (m ^ 2 - (-m) ^ 2) + twiceBLower half m
         = (twiceBUpper half m + twiceBLower half m) + qMid * (m ^ 2 - (-m) ^ 2) := by ring
     _ = 0 := by rw [h]; ring
+
+section Energy
+
+open Matrix
+
+variable {S : Type _} [CommRing S] {ι : Type _} [Fintype ι]
+
+/-- Twice the quadratic energy of the stiffness `K` at `x`: `2ψ(x) = xᵀ K x`. -/
+def twicePsi (K : Matrix ι ι S) (x : ι → S) : S :=
+  x ⬝ᵥ (K *ᵥ x)
+
+/-- The energy vanishes at zero strain. -/
+theorem twicePsi_zero (K : Matrix ι ι S) : twicePsi K 0 = 0 := by
+  simp [twicePsi]
+
+/-- A symmetric stiffness pairs `x` with `y` as it pairs `y` with `x`. -/
+theorem cross_symm (K : Matrix ι ι S) (hK : Kᵀ = K) (x y : ι → S) :
+    y ⬝ᵥ (K *ᵥ x) = x ⬝ᵥ (K *ᵥ y) := by
+  calc
+    y ⬝ᵥ (K *ᵥ x) = (y ᵥ* K) ⬝ᵥ x := dotProduct_mulVec y K x
+    _ = (y ᵥ* Kᵀ) ⬝ᵥ x := by rw [hK]
+    _ = (K *ᵥ y) ⬝ᵥ x := by rw [vecMul_transpose]
+    _ = x ⬝ᵥ (K *ᵥ y) := dotProduct_comm _ _
+
+theorem twicePsi_add (K : Matrix ι ι S) (hK : Kᵀ = K) (x y : ι → S) :
+    twicePsi K (x + y) = twicePsi K x + twicePsi K y + 2 * (x ⬝ᵥ (K *ᵥ y)) := by
+  unfold twicePsi
+  rw [mulVec_add, dotProduct_add, add_dotProduct, add_dotProduct, cross_symm K hK x y]
+  ring
+
+theorem cross_smul (K : Matrix ι ι S) (a b : S) (x y : ι → S) :
+    (a • x) ⬝ᵥ (K *ᵥ (b • y)) = a * b * (x ⬝ᵥ (K *ᵥ y)) := by
+  rw [mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul]
+  ring
+
+theorem twicePsi_smul (K : Matrix ι ι S) (a : S) (x : ι → S) :
+    twicePsi K (a • x) = a * a * twicePsi K x := by
+  unfold twicePsi
+  exact cross_smul K a a x x
+
+/-- The chord gap of a symmetric quadratic energy is `t (1 − t)` times the energy of the chord. -/
+theorem twicePsi_chord_gap (K : Matrix ι ι S) (hK : Kᵀ = K) (t : S) (x y : ι → S) :
+    t * twicePsi K x + (1 - t) * twicePsi K y - twicePsi K (t • x + (1 - t) • y) =
+      t * (1 - t) * twicePsi K (x - y) := by
+  have hxy : x - y = (1 : S) • x + (-1 : S) • y := by
+    rw [one_smul, neg_one_smul, sub_eq_add_neg]
+  rw [twicePsi_add K hK, twicePsi_smul, twicePsi_smul, cross_smul, hxy, twicePsi_add K hK, twicePsi_smul,
+    twicePsi_smul, cross_smul]
+  ring
+
+omit [CommRing S] [Fintype ι] in
+/-- The laminate stiffness `[[A, B], [Bᵀ, D]]` of symmetric `A` and `D` is symmetric. -/
+theorem abd_block_symm {n : Type _} (A B D : Matrix n n S) (hA : Aᵀ = A) (hD : Dᵀ = D) :
+    (fromBlocks A B Bᵀ D)ᵀ = fromBlocks A B Bᵀ D := by
+  rw [fromBlocks_transpose, hA, hD, transpose_transpose]
+
+end Energy
+
+section Convex
+
+open Matrix
+
+variable {F : Type _} [LinearOrderedField F] {ι : Type _} [Fintype ι]
+
+/-- A symmetric, positive semi-definite stiffness has a chord-convex energy. -/
+theorem abd_chord_convex (K : Matrix ι ι F) (hK : Kᵀ = K) (hpsd : ∀ v, 0 ≤ twicePsi K v) (t : F) (h0 : 0 ≤ t)
+    (h1 : t ≤ 1) (x y : ι → F) :
+    twicePsi K (t • x + (1 - t) • y) ≤ t * twicePsi K x + (1 - t) * twicePsi K y := by
+  have hg := twicePsi_chord_gap K hK t x y
+  have hn : 0 ≤ t * (1 - t) * twicePsi K (x - y) :=
+    mul_nonneg (mul_nonneg h0 (sub_nonneg.2 h1)) (hpsd _)
+  linarith
+
+/-- The laminate energy `ψ(ε⁰, κ)` is chord-convex whenever its stiffness is positive semi-definite. -/
+theorem laminate_psi_chord_convex {n : Type _} [Fintype n] (A B D : Matrix n n F) (hA : Aᵀ = A) (hD : Dᵀ = D)
+    (hpsd : ∀ v, 0 ≤ twicePsi (fromBlocks A B Bᵀ D) v) (t : F) (h0 : 0 ≤ t) (h1 : t ≤ 1) (x y : n ⊕ n → F) :
+    twicePsi (fromBlocks A B Bᵀ D) (t • x + (1 - t) • y) ≤
+      t * twicePsi (fromBlocks A B Bᵀ D) x + (1 - t) * twicePsi (fromBlocks A B Bᵀ D) y :=
+  abd_chord_convex _ (abd_block_symm A B D hA hD) hpsd t h0 h1 x y
+
+end Convex
 
 end UMST.LaminateAbd
