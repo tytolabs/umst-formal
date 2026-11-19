@@ -12,6 +12,10 @@ module PassiveRouteProps
   , prop_passive_dissipation_nonneg_of_secondLaw
   , prop_passive_inequality_secondLaw
   , prop_passive_double_agrees_with_exact
+  , prop_relaxation_double_agrees_with_exact
+  , prop_step_double_agrees_with_exact
+  , prop_core_mass_ok_agrees_with_exact
+  , prop_core_dissipation_ok_agrees_with_exact
   , prop_delta_mass_is_the_core_constant
   , prop_mass_ball_edge
   , prop_passive_refused_of_neg
@@ -24,7 +28,7 @@ module PassiveRouteProps
 import Test.QuickCheck
 
 import UMST.Concrete (ThermodynamicState (..))
-import UMST.Core (massTolerance)
+import UMST.Core (coreDissipationOk, coreMassOk, massTolerance)
 import UMST.CoreAdmissibleQ (QState (..), coreAdmissibleQ, deltaMassQ)
 import UMST.GsmMonoid (GsmPotential (..), power, quadAbsPotential)
 import UMST.PassiveRoute
@@ -64,6 +68,44 @@ prop_passive_dissipation_nonneg_of_secondLaw = forAll genQ $ \psi0 -> forAll gen
 prop_passive_double_agrees_with_exact :: Property
 prop_passive_double_agrees_with_exact = forAll genQ $ \psi -> forAll genQ $ \d ->
   passiveSecondLaw (st psi) (fromRational d) === passiveSecondLawQ 2400 psi d
+
+-- | A state of density @rho@ and free energy @f@.
+stAt :: Integer -> Rational -> ThermodynamicState
+stAt rho f = (st f) {density = fromIntegral rho}
+
+-- | A density of the stated range [1, 10^4] (the range 'passiveSecondLawQ' documents).
+genDensity :: Gen Integer
+genDensity = choose (1, 10000)
+
+-- | The Double relaxation agrees with its exact twin ('relaxationSecondLawQ') at every density of [1, 10^4], for a
+-- stored free energy that is zero or of magnitude at least 1/100 (the gate tolerance is 1e-6).
+prop_relaxation_double_agrees_with_exact :: Property
+prop_relaxation_double_agrees_with_exact = forAll genDensity $ \rho -> forAll genQ $ \psi ->
+  relaxationSecondLaw (stAt rho psi) === relaxationSecondLawQ (fromIntegral rho) psi
+
+-- | The Double step agrees with the exact transition case ('stepSecondLawQ') for every pair of densities of
+-- [1, 10^4] within 150 of each other (the mass ball and 50 beyond it) and free energies whose change is zero or at
+-- least 1/100 in magnitude.
+prop_step_double_agrees_with_exact :: Property
+prop_step_double_agrees_with_exact =
+  forAll genDensity $ \rho0 -> forAll (choose (max 1 (rho0 - 150), min 10000 (rho0 + 150))) $ \rho1 ->
+    forAll genQ $ \psi0 -> forAll genQ $ \psi1 ->
+      stepSecondLaw (stAt rho0 psi0) (stAt rho1 psi1)
+        === stepSecondLawQ (QState (fromIntegral rho0) psi0) (QState (fromIntegral rho1) psi1)
+
+-- | 'coreMassOk' at the gate tolerance 1e-6 agrees with the exact mass ball |rho_new - rho_old| <= 100 for densities
+-- in eighths of [1, 10^4], the edge included.
+prop_core_mass_ok_agrees_with_exact :: Property
+prop_core_mass_ok_agrees_with_exact = forAll (choose (8, 80000)) $ \a -> forAll (choose (8, 80000)) $ \b ->
+  let rho0 = fromIntegral (a :: Integer) / 8 :: Rational
+      rho1 = fromIntegral (b :: Integer) / 8 :: Rational
+   in coreMassOk 1e-6 (fromRational rho0) (fromRational rho1) === (abs (rho1 - rho0) <= 100)
+
+-- | 'coreDissipationOk' at the gate tolerance 1e-6 agrees with d >= 0 for a dissipation that is zero or of magnitude
+-- at least 1/100.
+prop_core_dissipation_ok_agrees_with_exact :: Property
+prop_core_dissipation_ok_agrees_with_exact = forAll genQ $ \d ->
+  coreDissipationOk 1e-6 (fromRational d) === (d >= 0)
 
 -- | The mass tolerance of the exact twin is the delta-mass of Lean/Core/Gate.lean (δMass_def_rat: 100) as
 -- "UMST.Core" holds it, so widening the ball of "UMST.CoreAdmissibleQ" to 101 fails this property.
@@ -113,6 +155,10 @@ passiveRouteProps =
   , ("passive_dissipation_nonneg_of_secondLaw", prop_passive_dissipation_nonneg_of_secondLaw)
   , ("passive_inequality_secondLaw", prop_passive_inequality_secondLaw)
   , ("passive_double_agrees_with_exact", prop_passive_double_agrees_with_exact)
+  , ("relaxation_double_agrees_with_exact", prop_relaxation_double_agrees_with_exact)
+  , ("step_double_agrees_with_exact", prop_step_double_agrees_with_exact)
+  , ("core_mass_ok_agrees_with_exact", prop_core_mass_ok_agrees_with_exact)
+  , ("core_dissipation_ok_agrees_with_exact", prop_core_dissipation_ok_agrees_with_exact)
   , ("delta_mass_is_the_core_constant", prop_delta_mass_is_the_core_constant)
   , ("mass_ball_edge", prop_mass_ball_edge)
   , ("passive_refused_of_neg", prop_passive_refused_of_neg)
