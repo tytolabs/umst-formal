@@ -34,6 +34,11 @@ module UMST.CoreAdmissibleQ
   , passive_balance_secondLawQ_iff
   , relaxation_secondLawQ_iff
   , admissible_relaxation_nonnegQ
+  , deltaMassQ_is_the_core_constant
+  , massDensityQ_iff
+  , mass_ball_edge_admitted
+  , mass_ball_outside_refused
+  , coreAdmissibleQ_outside_ball_refused
   ) where
 
 import Data.Ratio (Ratio)
@@ -149,3 +154,35 @@ relaxation_secondLawQ_iff rho rho' _ = case relaxedFields rho' of () -> case rat
 admissible_relaxation_nonnegQ :: QNum -> QNum -> QNum -> ()
 admissible_relaxation_nonnegQ rho rho' psi = case relaxedFields rho' of
   () -> case ratQ_zero of () -> case relaxation_secondLawQ_iff rho rho' psi of () -> ()
+
+-- | The mass tolerance is the exact 100 of the SSOT delta-mass: a proof, so a tolerance edited in 'deltaMassQ' is a
+-- Liquid Type Mismatch here (the property prop_delta_mass_is_the_core_constant reads the same constant in Double).
+{-@ deltaMassQ_is_the_core_constant :: { deltaMassQ == ratQ 100 } @-}
+deltaMassQ_is_the_core_constant :: ()
+deltaMassQ_is_the_core_constant = ()
+
+-- | The mass ball is exactly |rho_new - rho_old| <= 100, the two one-sided bounds: a ball widened by one, narrowed or
+-- shifted fails this refinement (the planted faults of HASKELL-SECONDLAW-TRANSITION-OVER-RATIONAL).
+{-@ massDensityQ_iff
+      :: old:QState -> new:QState
+      -> { massDensityQ old new <=> (qDensity new - qDensity old <= ratQ 100 && qDensity old - qDensity new <= ratQ 100) } @-}
+massDensityQ_iff :: QState -> QState -> ()
+massDensityQ_iff old new = case ratQ_zero of () -> case ratQ_hundred of () -> absQ_le (qDensity new - qDensity old) deltaMassQ
+
+-- | The edge of the ball is admitted: a density change of exactly 100 passes the mass condition.
+{-@ mass_ball_edge_admitted
+      :: old:QState -> new:QState -> { qDensity new - qDensity old == ratQ 100 => massDensityQ old new } @-}
+mass_ball_edge_admitted :: QState -> QState -> ()
+mass_ball_edge_admitted old new = massDensityQ_iff old new
+
+-- | Outside the ball is refused: any density change above 100 (100 + 1/100 included) fails the mass condition.
+{-@ mass_ball_outside_refused
+      :: old:QState -> new:QState -> { qDensity new - qDensity old > ratQ 100 => not (massDensityQ old new) } @-}
+mass_ball_outside_refused :: QState -> QState -> ()
+mass_ball_outside_refused old new = massDensityQ_iff old new
+
+-- | The transition case refuses a step outside the ball whatever the free energy does.
+{-@ coreAdmissibleQ_outside_ball_refused
+      :: old:QState -> new:QState -> { qDensity new - qDensity old > ratQ 100 => not (coreAdmissibleQ old new) } @-}
+coreAdmissibleQ_outside_ball_refused :: QState -> QState -> ()
+coreAdmissibleQ_outside_ball_refused old new = massDensityQ_iff old new

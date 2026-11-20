@@ -1,5 +1,5 @@
 {
-  "checked_at_wall": "2026-11-11T19:47:47Z",
+  "checked_at_wall": "2026-11-19T07:57:11Z",
   "count": 26,
   "entries": [
     {
@@ -48,7 +48,7 @@
       "file": "Haskell/UMST/CoreAdmissibleQ.hs",
       "module": "UMST.CoreAdmissibleQ",
       "result": "SAFE",
-      "sha256": "ef10f6dfdd237829e8a682b2fd8f6f9ae642d7695332411754bb3c1997daa856"
+      "sha256": "51f85a0eb8f724d5f30b2180d14aa8ebfa35ef8b3647d8d09ea6f74b7a4341a4"
     },
     {
       "file": "Haskell/UMST/EvidenceFormMeet.hs",
