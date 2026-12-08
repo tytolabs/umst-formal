@@ -73,6 +73,11 @@ library
     UMST.UrgeAppendOnly
     UMST.UrgeHilbertPersist
     UMST.UrgeMergeSafe
+    UMST.UrgeCompactionAsArrow
+    UMST.UrgeCompactionComposite
+    UMST.UrgeSupervision
+    UMST.UrgeKleisliRecover
+    UMST.UrgeNoWorkLost
     UMST.PrimeSpectralCategory
     UMST.OwnershipFlowTyped
     UMST.BacklogRatchet
@@ -311,6 +316,11 @@ library liquid-twins
     UMST.UrgeHilbertPersist
     UMST.Memory.MergeSafe
     UMST.UrgeMergeSafe
+    UMST.UrgeCompactionAsArrow
+    UMST.UrgeCompactionComposite
+    UMST.UrgeSupervision
+    UMST.UrgeKleisliRecover
+    UMST.UrgeNoWorkLost
     UMST.PrimeSpectralCategory
     UMST.Web
     UMST.Web.WebMat

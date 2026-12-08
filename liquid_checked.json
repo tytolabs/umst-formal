@@ -1,6 +1,6 @@
 {
   "checked_at_wall": "2026-12-08T13:03:39Z",
-  "count": 36,
+  "count": 41,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -217,6 +217,36 @@
       "module": "Core.RealBridge",
       "result": "SAFE",
       "sha256": "c468c58bbd0f652a45c7ed00fbde69ed5c9f281cfab3a94f4262450b029e8bf2"
+    },
+    {
+      "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+      "module": "UMST.UrgeCompactionAsArrow",
+      "result": "SAFE",
+      "sha256": "97c43e714480f1aa36f69588cd676335e02ebc2eaa538d28a3ded1ca8e736b88"
+    },
+    {
+      "file": "Haskell/UMST/UrgeCompactionComposite.hs",
+      "module": "UMST.UrgeCompactionComposite",
+      "result": "SAFE",
+      "sha256": "e589477b9a06c7c27cd73f82dcd136cc9ae0ebeb195ed486cd901afa9b05bfd1"
+    },
+    {
+      "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+      "module": "UMST.UrgeKleisliRecover",
+      "result": "SAFE",
+      "sha256": "2e9a53d7713f957b175e643baeb80455cb838afd6e389b834d2e28cfb97f56dd"
+    },
+    {
+      "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+      "module": "UMST.UrgeNoWorkLost",
+      "result": "SAFE",
+      "sha256": "254ae0fec6ad7bed8cd4ee0da12df8f972715738d4c140adf386a6680fe4f92c"
+    },
+    {
+      "file": "Haskell/UMST/UrgeSupervision.hs",
+      "module": "UMST.UrgeSupervision",
+      "result": "SAFE",
+      "sha256": "789808ffa3bdfa47bab78264778b8aaac1baccc503a9ee8e02c7569f5d9f807c"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",

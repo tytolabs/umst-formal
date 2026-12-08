@@ -51,6 +51,11 @@ UrgeBackupRecovery.v
 UrgeAppendOnly.v
 UrgeHilbertPersist.v
 UrgeMergeSafe.v
+UrgeCompactionAsArrow.v
+UrgeCompactionComposite.v
+UrgeSupervision.v
+UrgeKleisliRecover.v
+UrgeNoWorkLost.v
 BacklogRatchet.v
 UrgeAdmitKleisli.v
 UrgeProvenancePreserve.v

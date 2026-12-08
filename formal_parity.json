@@ -15335,6 +15335,1434 @@
           "cell": "FFU-L1-UNIT-LEAN"
         }
       }
+    },
+    {
+      "id": "urge.compaction_as_arrow.retains_chain",
+      "statement": "derivation-chain retention predicate: the chain is non-empty",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.retainsChain",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "retainsChain",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "RetainsChain",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "retainsChain",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::compaction_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.retains_chain_bool_iff",
+      "statement": "retainsChainBool returns true iff the derivation chain is non-empty",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.retainsChainBool_true_iff",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "retainsChainBool_true_iff",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "retainsChainBool-true-iff",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "retainsChainBool_true_iff",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::compaction_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.mi_paid",
+      "statement": "MI payment predicate: paid bits are positive and at least the required bits",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.miPaid",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "miPaid",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "MiPaid",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "miPaid",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::evaluate_compaction_attempt"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.mi_paid_bool_iff",
+      "statement": "miPaidBool returns true iff MI payment satisfies positive and sufficient bits",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.miPaidBool_true_iff",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "miPaidBool_true_iff",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "miPaidBool-true-iff",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "miPaidBool_true_iff",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::evaluate_compaction_attempt"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.refuse_agrees",
+      "statement": "evaluateCompactionAttemptRefuse accepts iff evaluateCompactionAttempt returns accept",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.evaluateCompactionAttemptRefuse_agrees",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "evaluateCompactionAttemptRefuse_agrees",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "evaluateCompactionAttemptRefuse-agrees",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "evaluateCompactionAttemptRefuse_agrees",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::compaction_attempt_refusal"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.landauer_bridge_mi_paid",
+      "statement": "any nonzero Landauer erasure bit count yields a satisfied MI payment witness",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.landauerBridgeMiPaidWhenNonzero",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "landauerBridgeMiPaidWhenNonzero",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "landauerBridgeMiPaidWhenNonzero",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "landauerBridgeMiPaidWhenNonzero",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::evaluate_compaction_attempt"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.compose_assoc_inherited",
+      "statement": "compaction Kleisli composition inherits associativity pointwise",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.compactionComposeAssocInherited",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "compactionComposeAssocInherited",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "compactionComposeAssocInherited",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "compactionComposeAssocInherited",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::compaction_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.fixture_admissible_accept",
+      "statement": "admissible compaction fixture with paid MI and non-empty chain is accepted",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.fixtureAdmissibleAccept",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureAdmissibleAccept",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureAdmissibleAccept",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureAdmissibleAccept",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::evaluate_compaction_attempt"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.fixture_delete_old_commits_reject",
+      "statement": "delete-old-commits theater fixture is rejected",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.fixtureDeleteOldCommitsReject",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureDeleteOldCommitsReject",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureDeleteOldCommitsReject",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureDeleteOldCommitsReject",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::refuse_delete_old_commits_theater"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.fixture_mi_unpaid_reject",
+      "statement": "unpaid-MI compaction fixture is rejected",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.fixtureMiUnpaidReject",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureMiUnpaidReject",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureMiUnpaidReject",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureMiUnpaidReject",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::evaluate_compaction_attempt"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.fixture_arrow_from_chain_ok",
+      "statement": "constructing a compaction arrow from a non-empty derivation chain succeeds",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.fixtureArrowFromChainOk",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureArrowFromChainOk",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureArrowFromChainOk",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureArrowFromChainOk",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::compaction_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.fixture_arrow_from_empty_chain_refused",
+      "statement": "constructing a compaction arrow from an empty derivation chain is refused with missingDerivationWitness",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.fixtureArrowFromEmptyChainRefused",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureArrowFromEmptyChainRefused",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureArrowFromEmptyChainRefused",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureArrowFromEmptyChainRefused",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::compaction_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.positive_refuse_not_silent",
+      "statement": "delete-old-commits theater never evaluates to accept",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.positiveRefuseNotSilent",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "positiveRefuseNotSilent",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "positiveRefuseNotSilent",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "positiveRefuseNotSilent",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::refuse_delete_old_commits_theater"
+      }
+    },
+    {
+      "id": "urge.compaction_as_arrow.delete_old_commits_refused",
+      "statement": "delete-old-commits theater returns typed refusal deleteOldCommitsTheater",
+      "lean": {
+        "name": "UMST.Urge.CompactionAsArrow.deleteOldCommitsRefused",
+        "file": "Lean/Urge/CompactionAsArrow.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "deleteOldCommitsRefused",
+        "file": "Coq/UrgeCompactionAsArrow.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "deleteOldCommitsRefused",
+        "file": "Agda/UrgeCompactionAsArrow.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "deleteOldCommitsRefused",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_as_arrow::refuse_delete_old_commits_theater"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.retains_chain",
+      "statement": "composite compaction derivation-chain retention predicate: non-empty chain",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.retainsChain",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "retainsChain",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "RetainsChain",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "retainsChain",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::composite_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.retains_chain_bool_iff",
+      "statement": "composite retainsChainBool returns true iff derivation chain is non-empty",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.retainsChainBool_true_iff",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "retainsChainBool_true_iff",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "retainsChainBool-true-iff",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "retainsChainBool_true_iff",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::composite_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.mi_paid",
+      "statement": "composite MI payment predicate: positive and sufficient bits",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.miPaid",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "miPaid",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "MiPaid",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "miPaid",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::classify_compaction"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.mi_paid_bool_iff",
+      "statement": "composite miPaidBool returns true iff MI payment is satisfied",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.miPaidBool_true_iff",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "miPaidBool_true_iff",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "miPaidBool-true-iff",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "miPaidBool_true_iff",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::classify_compaction"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.mi_paid_intro",
+      "statement": "introduction rule for composite miPaid from positivity and bound",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.miPaid_intro",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "miPaid_intro",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "miPaid-intro",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "miPaid_intro",
+        "file": "Haskell/UMST/UrgeCompactionComposite.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::classify_compaction"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.gate_mi_refuse_delete",
+      "statement": "composite compaction gate refuses delete-old-commits theater with deleteOldCommitsTheater",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.gateCompactionMiRefuseDelete",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gateCompactionMiRefuseDelete",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gateCompactionMiRefuseDelete",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gateCompactionMiRefuseDelete",
+        "file": "Haskell/UMST/UrgeCompactionComposite.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::classify_compaction"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.landauer_bridge_mi_paid",
+      "statement": "nonzero Landauer erasure bits satisfy composite MI payment",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.landauerBridgeMiPaidWhenNonzero",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "landauerBridgeMiPaidWhenNonzero",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "landauerBridgeMiPaidWhenNonzero",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "landauerBridgeMiPaidWhenNonzero",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::classify_compaction"
+      }
+    },
+    {
+      "id": "urge.compaction_composite.compose_assoc_inherited",
+      "statement": "composite compaction Kleisli composition inherits associativity pointwise",
+      "lean": {
+        "name": "UMST.Urge.CompactionComposite.compactionComposeAssocInherited",
+        "file": "Lean/Urge/CompactionComposite.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "compactionComposeAssocInherited",
+        "file": "Coq/UrgeCompactionComposite.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "compactionComposeAssocInherited",
+        "file": "Agda/UrgeCompactionComposite.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "compactionComposeAssocInherited",
+        "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "compaction_composite::composite_arrow_from_chain"
+      }
+    },
+    {
+      "id": "urge.supervision.phase_order_len",
+      "statement": "supervision phase order has exactly 4 canonical phases",
+      "lean": {
+        "name": "UMST.Urge.Supervision.phaseOrder_len",
+        "file": "Lean/Urge/Supervision.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "phaseOrder_len",
+        "file": "Coq/UrgeSupervision.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "phaseOrder-len",
+        "file": "Agda/UrgeSupervision.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "phaseOrder_len",
+        "file": "Haskell/UMST/UrgeSupervision.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "supervision::run_local_cycle"
+      }
+    },
+    {
+      "id": "urge.supervision.local_admissible",
+      "statement": "local replica supervision cycle is admissible when the gate approves",
+      "lean": {
+        "name": "UMST.Urge.Supervision.local_admissible",
+        "file": "Lean/Urge/Supervision.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "local_admissible",
+        "file": "Coq/UrgeSupervision.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "local-admissible",
+        "file": "Agda/UrgeSupervision.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "local_admissible",
+        "file": "Haskell/UMST/UrgeSupervision.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "supervision::run_local_cycle"
+      }
+    },
+    {
+      "id": "urge.supervision.offline_inadmissible",
+      "statement": "offline LUKS replica is never admissible for a live local supervision cycle",
+      "lean": {
+        "name": "UMST.Urge.Supervision.offline_inadmissible",
+        "file": "Lean/Urge/Supervision.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "offline_inadmissible",
+        "file": "Coq/UrgeSupervision.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "offline-inadmissible",
+        "file": "Agda/UrgeSupervision.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "offline_inadmissible",
+        "file": "Haskell/UMST/UrgeSupervision.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "supervision::run_local_cycle"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.verb_row_merge_safe_required",
+      "statement": "recover operator verb row requires MergeSafe verification",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverVerbRowMergeSafeRequired",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverVerbRowMergeSafeRequired",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverVerbRowMergeSafeRequired",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverVerbRowMergeSafeRequired",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.verb_row_excitement_required",
+      "statement": "recover operator verb row requires Excitement argmin selection",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverVerbRowExcitementRequired",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverVerbRowExcitementRequired",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverVerbRowExcitementRequired",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverVerbRowExcitementRequired",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.verb_row_entity_check_egress",
+      "statement": "recover operator verb row requires network egress entity check",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverVerbRowEntityCheckEgress",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverVerbRowEntityCheckEgress",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverVerbRowEntityCheckEgress",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverVerbRowEntityCheckEgress",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.fixture_apply_morphism_ok",
+      "statement": "admissible recovery fixture constructs a typed recovery morphism preserving witness",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverFixtureApplyMorphismOk",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverFixtureApplyMorphismOk",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverFixtureApplyMorphismOk",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverFixtureApplyMorphismOk",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::run_recover_kleisli_arrow"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.fixture_admitted_ok",
+      "statement": "admissible recover Kleisli arrow evaluates to admitted",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverFixtureAdmittedOk",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverFixtureAdmittedOk",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverFixtureAdmittedOk",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverFixtureAdmittedOk",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.fixture_merge_safe_refused",
+      "statement": "recover Kleisli arrow with failed MergeSafe witness is refused with mergeSafeRefused",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverFixtureMergeSafeRefused",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverFixtureMergeSafeRefused",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverFixtureMergeSafeRefused",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverFixtureMergeSafeRefused",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.fixture_egress_refused",
+      "statement": "recover Kleisli arrow with undeclared egress is refused with networkEgressRefused",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverFixtureEgressRefused",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverFixtureEgressRefused",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverFixtureEgressRefused",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverFixtureEgressRefused",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.classify_offline_luks_egress",
+      "statement": "offline LUKS replica classifies to empty network egress",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverClassifyOfflineLuksEgress",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverClassifyOfflineLuksEgress",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverClassifyOfflineLuksEgress",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverClassifyOfflineLuksEgress",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.fixture_witness_preserves_ucrs",
+      "statement": "witness extracted from recovery snapshot preserves its UCRS stamp",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverFixtureWitnessPreservesUcrs",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverFixtureWitnessPreservesUcrs",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverFixtureWitnessPreservesUcrs",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverFixtureWitnessPreservesUcrs",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::run_recover_kleisli_arrow"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.arrow_admissible_fixture",
+      "statement": "admissible recover Kleisli arrow satisfies recoverArrowAdmissible",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.recoverArrowAdmissibleFixture",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "recoverArrowAdmissibleFixture",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "recoverArrowAdmissibleFixture",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "recoverArrowAdmissibleFixture",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::evaluate_recover_kleisli"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.admissible_history_move",
+      "statement": "admissible recover history move predicate: gate-checked, merge-safe, and provenance-intact",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.admissibleRecoverHistoryMove",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "admissibleRecoverHistoryMove",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "admissibleRecoverHistoryMove",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleRecoverHistoryMove",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::run_recover_kleisli_arrow"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.admissible_history_move_intro",
+      "statement": "introduction rule for admissibleRecoverHistoryMove from gate, merge-safety, and provenance witnesses",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.admissibleRecoverHistoryMove_intro",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admissibleRecoverHistoryMove_intro",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admissibleRecoverHistoryMove_intro",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleRecoverHistoryMove_intro",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::run_recover_kleisli_arrow"
+      }
+    },
+    {
+      "id": "urge.kleisli_recover.positive_refuse_not_silent",
+      "statement": "rsync theater recovery never evaluates to admitted",
+      "lean": {
+        "name": "UMST.Urge.KleisliRecover.kleisliRecoverPositiveRefuseNotSilent",
+        "file": "Lean/Urge/KleisliRecover.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "kleisliRecoverPositiveRefuseNotSilent",
+        "file": "Coq/UrgeKleisliRecover.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "kleisliRecoverPositiveRefuseNotSilent",
+        "file": "Agda/UrgeKleisliRecover.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "kleisliRecoverPositiveRefuseNotSilent",
+        "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "kleisli_recover::refuse_rsync_theater_recover"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.reachable_from_some_replica",
+      "statement": "replica reachability predicate: admitted change id is present in at least one replica",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.reachableFromSomeReplica",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "reachableFromSomeReplica",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "reachableFromSomeReplica",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "reachableFromSomeReplica",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::reachability"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.orphans_admitted_change",
+      "statement": "orphan predicate: admitted change is not reachable from any replica",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.orphansAdmittedChange",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "orphansAdmittedChange",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "orphansAdmittedChange",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "orphansAdmittedChange",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.predicate",
+      "statement": "NO-WORK-LOST predicate: pre-reachability implies post-reachability across an operation",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.noWorkLost",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "noWorkLost",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "noWorkLost",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "noWorkLost",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.invariant",
+      "statement": "NO-WORK-LOST invariant specialized to applyOperation on a replica catalog",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.noWorkLostInvariant",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "noWorkLostInvariant",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "noWorkLostInvariant",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "noWorkLostInvariant",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.refuse_orphan_positive",
+      "statement": "refuseOrphan preserves the exact orphaned changeId in its refusal witness",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.refuseOrphan_positive",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "refuseOrphan_positive",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "refuseOrphan_positive",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "refuseOrphan_positive",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.preserving_op_identity",
+      "statement": "a reachability-preserving operation leaves the replica catalog unchanged",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.preservingOp_identity",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "preservingOp_identity",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "preservingOp_identity",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "preservingOp_identity",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::reachability"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.preserving_op_reachable",
+      "statement": "a reachability-preserving operation preserves reachability of every admitted change",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.noWorkLost_preservingOp",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "noWorkLost_preservingOp",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "noWorkLost_preservingOp",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "noWorkLost_preservingOp",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.audit_complete",
+      "statement": "every reachability-preserving operation satisfies the NO-WORK-LOST invariant",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.noWorkLostInvariant_preservingOp",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "noWorkLostInvariant_preservingOp",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "noWorkLostInvariant_preservingOp",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "noWorkLostInvariant_preservingOp",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.iff_not_orphan",
+      "statement": "NO-WORK-LOST holds iff pre-reachability implies the admitted change is not orphaned post-operation",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.noWorkLost_iff_not_orphan",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "noWorkLost_iff_not_orphan",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "noWorkLost_iff_not_orphan",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "noWorkLost_iff_not_orphan",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.fixture_reachable",
+      "statement": "fixture admitted change is reachable from the initial replica catalog",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.fixture_reachable",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixture_reachable",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixture_reachable",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixture_reachable",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::reachability"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.fixture_preserving",
+      "statement": "fixture sync operation satisfies the NO-WORK-LOST invariant",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.fixture_noWorkLost_preserving",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixture_noWorkLost_preserving",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixture_noWorkLost_preserving",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixture_noWorkLost_preserving",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.fixture_orphaning_clears",
+      "statement": "non-preserving fixture operation clears reachability across all replicas",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.fixture_orphaning_clears_catalog",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixture_orphaning_clears_catalog",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixture_orphaning_clears_catalog",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixture_orphaning_clears_catalog",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
+    },
+    {
+      "id": "urge.no_work_lost.fixture_orphan_after_bad_op",
+      "statement": "non-preserving fixture operation orphans the admitted change",
+      "lean": {
+        "name": "UMST.Urge.NoWorkLost.fixture_orphan_after_bad_op",
+        "file": "Lean/Urge/NoWorkLost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixture_orphan_after_bad_op",
+        "file": "Coq/UrgeNoWorkLost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixture_orphan_after_bad_op",
+        "file": "Agda/UrgeNoWorkLost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixture_orphan_after_bad_op",
+        "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "no_work_lost::audit"
+      }
     }
   ]
 }
