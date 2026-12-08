@@ -18,11 +18,11 @@ pub const RECEIPT_PATH: &str = "outputs/.tmp/COMPOSER_Z122_1232.md";
 /// Prior Y-wave L-6 crosswalk deepen receipt (absorbed; no blind redo).
 pub const PRIOR_Y_RECEIPT_PATH: &str = "outputs/.tmp/COMPOSER_Y78_0808.md";
 
-/// Operator gate script in egoff (cross-ref only; not executed here).
-pub const L6_GATE_SCRIPT_REL: &str = "egoff/scripts/check_theorem_constant_crosswalk.sh";
+/// Operator gate script in private app (typed Absent in public formal repo).
+pub const L6_GATE_SCRIPT_REL: Option<&str> = None;
 
-/// Operator dump script in egoff (cross-ref only).
-pub const L6_DUMP_SCRIPT_REL: &str = "egoff/scripts/dump_theorem_constant_crosswalk.sh";
+/// Operator dump script in private app (typed Absent in public formal repo).
+pub const L6_DUMP_SCRIPT_REL: Option<&str> = None;
 
 /// Honest partial gate exit when crosswalk witnesses pass.
 pub const L6_EXPECTED_GATE_EXIT: i32 = 0;
@@ -53,10 +53,12 @@ pub fn l6_probe_detail() -> String {
     let l5_factor_closed = l5_lcert_factor_closed();
     let l7_capstone = l7_capstone_wired();
     let lcert_factor_count = lcert_prereq_factor_rows().len();
+    let gate_script = L6_GATE_SCRIPT_REL.unwrap_or("Absent");
+    let dump_script = L6_DUMP_SCRIPT_REL.unwrap_or("Absent");
     format!(
         "L-6 probe (umst-formal): map_rows={} mapped_constants={} \
          derived_rows={} covered_derived={} expected_gate_exit={} \
-         gate_script={L6_GATE_SCRIPT_REL} dump_script={L6_DUMP_SCRIPT_REL} \
+         gate_script={gate_script} dump_script={dump_script} \
          crosswalk_wired={} l5_lcert_factor_closed={l5_factor_closed} \
          l7_capstone_wired={l7_capstone} lcert_prereq_factors={lcert_factor_count}",
         stats.map_rows,

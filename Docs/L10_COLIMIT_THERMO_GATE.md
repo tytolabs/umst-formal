@@ -222,4 +222,4 @@ sections 1–9 above.
 
 ---
 
-*Register: `egoff/umst-formal/Docs/L10_COLIMIT_THERMO_GATE.md` · F25-M6-05 · research only · M6 binary **0** · no push*
+*Register: `umst/umst-formal/Docs/L10_COLIMIT_THERMO_GATE.md` · F25-M6-05 · research only · M6 binary **0** · no push*

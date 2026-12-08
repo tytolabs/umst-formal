@@ -68,7 +68,7 @@ pub const HAL_FENCE_HOP_COUNT: u8 = 5;
 /// Bench consumer wire map hop count @ Z94.
 pub const BENCH_FENCE_HOP_COUNT: u8 = 4;
 
-/// Open hardware-tier residue count @ AC152 — EGOFF-H10 + POSTH-01.
+/// Open hardware-tier residue count @ AC152 — PRIVATE-APP-H10 + POSTH-01.
 pub const OPEN_RESIDUE_COUNT: u8 = 2;
 
 /// Open residue ledger entry.
@@ -84,15 +84,15 @@ pub struct Pbm011SubstrateResidue {
 pub const PBM011_SUBSTRATE_RESIDUE_LEDGER: [Pbm011SubstrateResidue; OPEN_RESIDUE_COUNT as usize] =
     [
         Pbm011SubstrateResidue {
-            residue_id: "egoff_h10_paired_backends",
+            residue_id: "private_app_h10_paired_backends",
             blocker: "umst-hal/crates/umst-hal/src/substrate/discover.rs::probe_substrate_unit \
-                      Unchecked→honest delegate via EGOFF-H10",
+                      Unchecked→honest delegate via PRIVATE-APP-H10",
             owner: "operator",
             closed: false,
         },
         Pbm011SubstrateResidue {
             residue_id: "posth_01_hw_cert_paired",
-            blocker: "egoff-cli POSTH-01 `:hw-cert --strict --paired` exit 0 ceremony",
+            blocker: "private-app-cli POSTH-01 `:hw-cert --strict --paired` exit 0 ceremony",
             owner: "operator",
             closed: false,
         },

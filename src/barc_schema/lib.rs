@@ -81,7 +81,7 @@ pub const FORMAL_WITNESS_RELPATH: &str = "umst-formal/src/barc_schema/lib.rs";
 /// Honest `:barc-cert --strict` exit code on prep tree.
 pub const BARC_CERT_EXIT_HONEST: i32 = 2;
 
-/// Embedded workload catalog pin — mirrors bench Z66 + egoff B-2 subset.
+/// Embedded workload catalog pin — mirrors bench Z66 + private app B-2 subset.
 pub const PINNED_EMBEDDED_WORKLOAD_IDS: &[&str] = &[
     "cpu_power_law",
     "ram_stream",
@@ -141,7 +141,7 @@ pub const BARC_SCHEMA_FORMAL_WIRE_HOPS: [BarcSchemaFormalWireHop; WIRE_HOP_COUNT
     BarcSchemaFormalWireHop {
         hop: 4,
         wire_id: "production_issuance",
-        surface: "egoff::slices::run_barc_cert",
+        surface: "private_app::slices::run_barc_cert",
         delegate: ":barc-cert --strict capstone — exit 2 honest @ prep tree",
         status: "OPEN",
         wired: false,

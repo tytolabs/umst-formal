@@ -6,13 +6,13 @@
 # Track 7 / LEAN-BRIDGE-RDI round-2 · tier: witnessed-not-proved · EXPECTED_PROVED_COUNT=0
 #
 # Default path (no lake required):
-#   bash egoff/umst-formal/scripts/lean_bridge_coordination_cost_ci.sh
+#   bash umst/umst-formal/scripts/lean_bridge_coordination_cost_ci.sh
 #
 # Regenerate fixture from Lean SI constants (optional):
-#   LEAN_BRIDGE_REGEN_FIXTURE=1 bash egoff/umst-formal/scripts/lean_bridge_coordination_cost_ci.sh
+#   LEAN_BRIDGE_REGEN_FIXTURE=1 bash umst/umst-formal/scripts/lean_bridge_coordination_cost_ci.sh
 #
 # Witness receipt (optional):
-#   LEAN_BRIDGE_WRITE_RECEIPT=1 bash egoff/umst-formal/scripts/lean_bridge_coordination_cost_ci.sh
+#   LEAN_BRIDGE_WRITE_RECEIPT=1 bash umst/umst-formal/scripts/lean_bridge_coordination_cost_ci.sh
 #
 # Non-claims: fixture GREEN ≠ cert Proved · 42 thm ≠ runtime Proved · INV4 stays 3/4
 

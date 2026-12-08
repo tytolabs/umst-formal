@@ -7499,7 +7499,7 @@
     {
       "file": "Lean/Urge/CryptoCompose.lean",
       "kind": "theorem",
-      "name": "cryptoComposeEgoffCopyPasteRefused"
+      "name": "cryptoComposeCopyPasteRefused"
     },
     {
       "file": "Lean/Urge/CryptoCompose.lean",
@@ -7509,7 +7509,7 @@
     {
       "file": "Lean/Urge/CryptoCompose.lean",
       "kind": "theorem",
-      "name": "cryptoComposeFixtureEgoffCopyPasteRefused"
+      "name": "cryptoComposeFixtureCopyPasteRefused"
     },
     {
       "file": "Lean/Urge/CryptoCompose.lean",

@@ -5,7 +5,7 @@
 
   Meso acting Urge — §5.4 cryptographic safety lifted by composition, not copied.
   Content-addressed DID+RID, signed transitions, threshold canonicalization —
-  **is** an Excitement-selected admissible state transition, not egoff copy-paste theater.
+  **is** an Excitement-selected admissible state transition, not private app copy-paste theater.
   Composes `Excitement.select` — no second argmin.
 
   Sole physical law: the `SecondLaw` predicate; `LandauerLaw.physicalSecondLaw` is its erase instance (imported, not re-declared; no project `axiom`).
@@ -81,7 +81,7 @@ structure CryptoComposeMorphism where
 
 /-- Fail-closed crypto compose errors — positive refuse, not silent no-op. -/
 inductive CryptoComposeRefusal where
-  | egoffCopyPasteRefused (snapshotId : Nat)
+  | copyPasteRefused (snapshotId : Nat)
   | gateRejected (seq : Nat)
   | unsignedTransition (snapshotId : Nat)
   | hostIdAsRid (hostId : Nat)
@@ -93,19 +93,19 @@ inductive CryptoComposeRefusal where
 /-- Verdict of a crypto compose operation class. -/
 inductive CryptoComposeVerdict where
   | morphismOk
-  | egoffCopyPasteRefused
+  | copyPasteRefused
   | inadmissible
   deriving DecidableEq, Repr
 
 /-- Compose-pin refusal tags (no second ℚ argmin). -/
 inductive CryptoComposePinRefusal where
-  | egoffCopyPaste
+  | copyPaste
   | secondArgmin
   | hostIdAsRid
   | unsignedTransition
   deriving DecidableEq, Repr
 
-def refuseEgoffCopyPasteTag : CryptoComposePinRefusal := .egoffCopyPaste
+def refuseCopyPasteTag : CryptoComposePinRefusal := .copyPaste
 
 def refuseSecondArgmin : CryptoComposePinRefusal := .secondArgmin
 
@@ -123,13 +123,13 @@ structure CryptoAdmissibilityConjunct where
 def cryptoConjunctAdmits (c : CryptoAdmissibilityConjunct) : Bool :=
   c.gateOk && c.thresholdMet && c.excitementPreserves
 
-/-- Classify egoff copy-paste vs typed morphism without performing I/O. -/
-def evaluateCryptoComposeOperation (isEgoffCopyPaste : Bool) : CryptoComposeVerdict :=
-  if isEgoffCopyPaste then .egoffCopyPasteRefused else .morphismOk
+/-- Classify private app copy-paste vs typed morphism without performing I/O. -/
+def evaluateCryptoComposeOperation (isCopyPaste : Bool) : CryptoComposeVerdict :=
+  if isCopyPaste then .copyPasteRefused else .morphismOk
 
-/-- Positive refuse: egoff crypto inventory copy-paste is inadmissible. -/
-def refuseEgoffCopyPaste (snapshotId : Nat) : CryptoComposeRefusal :=
-  .egoffCopyPasteRefused snapshotId
+/-- Positive refuse: private app crypto inventory copy-paste is inadmissible. -/
+def refuseCopyPaste (snapshotId : Nat) : CryptoComposeRefusal :=
+  .copyPasteRefused snapshotId
 
 /-- Positive refuse: host id cannot serve as content-addressed RID. -/
 def refuseHostIdAsRid (hostId : Nat) : CryptoComposeRefusal :=
@@ -166,8 +166,8 @@ def applyCryptoComposeMorphism (snapshot : CryptoComposeSnapshot)
         morphismWitness := witnessFromCryptoSnapshot snapshot
         morphismExcitementSelected := excitementSelected }
 
-theorem cryptoComposeEgoffCopyPasteRefused (_snapshotId : Nat) :
-    evaluateCryptoComposeOperation true = .egoffCopyPasteRefused := rfl
+theorem cryptoComposeCopyPasteRefused (_snapshotId : Nat) :
+    evaluateCryptoComposeOperation true = .copyPasteRefused := rfl
 
 theorem cryptoComposeMorphismOkWhenNotCopyPaste :
     evaluateCryptoComposeOperation false = .morphismOk := rfl
@@ -209,9 +209,9 @@ def cryptoComposeFixtureConjunct : CryptoAdmissibilityConjunct :=
     thresholdMet := true
     excitementPreserves := true }
 
-theorem cryptoComposeFixtureEgoffCopyPasteRefused :
-    refuseEgoffCopyPaste cryptoComposeFixtureSnapshot.snapshotId =
-      .egoffCopyPasteRefused 1 :=
+theorem cryptoComposeFixtureCopyPasteRefused :
+    refuseCopyPaste cryptoComposeFixtureSnapshot.snapshotId =
+      .copyPasteRefused 1 :=
   rfl
 
 theorem cryptoComposeFixtureApplyMorphismOk :

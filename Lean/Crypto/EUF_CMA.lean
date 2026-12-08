@@ -4,7 +4,7 @@
   UMST-Formal — L-S1 ML-DSA EUF-CMA (NIST FIPS 204).
 
   Layer: **CryptoHypothesis** (NOT `PhysicsAxiom`).
-  Warrant: egoff §14bis.f-S-0 Measurement — `s0_crypto_sig_kat`, `s0_crypto_sig_roundtrip`,
+  Warrant: private app §14bis.f-S-0 Measurement — `s0_crypto_sig_kat`, `s0_crypto_sig_roundtrip`,
     `s0_crypto_sig_constant_time`, `s0_crypto_hash_kat`, `s0_crypto_malformed_input`
     (umst-algebra/tests).
   Physics stack: unchanged — the one predicate `SecondLaw`, a hypothesis (erase-instance anchor `LandauerLaw.physicalSecondLaw`).

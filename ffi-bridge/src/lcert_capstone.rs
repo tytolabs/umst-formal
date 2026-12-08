@@ -63,7 +63,7 @@ pub fn l6_crosswalk_partial() -> bool {
     stats.map_rows >= 5 && stats.covered_derived_rows >= 4
 }
 
-/// L-6 crosswalk fully wired (mirrors egoff `l6_crosswalk_wired`; stays false).
+/// L-6 crosswalk fully wired (mirrors private app `l6_crosswalk_wired`; stays false).
 #[must_use]
 pub const fn l6_crosswalk_wired() -> bool {
     false
@@ -89,12 +89,12 @@ pub fn lcert_prereq_factor_rows() -> [LcertFactorRow; 6] {
         LcertFactorRow {
             slice_id: "L-3",
             probe_wired: false,
-            detail: "explain enrichment (egoff-owned)",
+            detail: "explain enrichment (private-app-owned)",
         },
         LcertFactorRow {
             slice_id: "L-4",
             probe_wired: false,
-            detail: "ci coverage (egoff-owned)",
+            detail: "ci coverage (private-app-owned)",
         },
         LcertFactorRow {
             slice_id: "L-5",

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //
 // AGAP-2350-L-1 — theorem FFI binding inventory census (FLEET-COMPOSER-Y Y76).
-// Cross-links umst-formal C-ABI exports with egoff L-1 scaffold cluster rows.
+// Cross-links umst-formal C-ABI exports with private app L-1 scaffold cluster rows.
 
 /// AGAP-2350 L-Arc L-1 slot id.
 pub const JOB_ID: &str = "AGAP-2350-L-1";
@@ -13,7 +13,7 @@ pub const RECEIPT_PATH: &str = "outputs/.tmp/COMPOSER_Y76_0808.md";
 /// Prior H24 prep wire receipt (REGISTRY → FFI → L-1 scaffold).
 pub const PRIOR_H24_RECEIPT_PATH: &str = "outputs/.tmp/COMPOSER_H24_2242.md";
 
-/// Expected ABI-9 material-agnostic cluster count (synced with egoff L-1 scaffold).
+/// Expected ABI-9 material-agnostic cluster count (synced with private app L-1 scaffold).
 pub const L1_EXPECTED_CLUSTER_COUNT: u8 = 10;
 
 /// One L-1 FFI cluster row for operator census.
@@ -24,7 +24,7 @@ pub struct L1InventoryRow {
     pub qc_bisim: bool,
 }
 
-/// Canonical 10-cluster inventory (synced with `egoff::slice_14bis_h_L_1_ffi_scaffold`).
+/// Canonical 10-cluster inventory (synced with `private_app::slice_14bis_h_L_1_ffi_scaffold`).
 #[must_use]
 pub const fn l1_cluster_inventory() -> [L1InventoryRow; 10] {
     [

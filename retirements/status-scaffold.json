@@ -5,7 +5,7 @@
  "date": "2026-10-01",
  "classification": "Every declaration was read and classified by content with scripts/theatre_census.py (literal, reflexive, alias, duplicate, definitional, trivial, table and bundle statements) and by name for status vocabulary (modality, wired, green, authority, cell id, non-claim, posture, catalog pins), closed under use. Aliases, duplicates and definitional restatements were removed and their uses repointed to the theorem or definition they restated.",
  "groups": {
-  "Lean status and theatre": "Status flags and enums, string identity pins, theorems restating them, rfl aliases and restatements of definitions, True-valued witnesses, read-backs of literal tables, conjunctions that only pair theorems; MoriTanaka, MoriTanakaPosture, RSBridge/ColdPath and Chem/Constants/EgoffHarnessAdversarial consisted of these. Naturality.lean (x = x and a naturality square over a discrete category) becomes MaterialClass.lean, which keeps the binder type its users need.",
+  "Lean status and theatre": "Status flags and enums, string identity pins, theorems restating them, rfl aliases and restatements of definitions, True-valued witnesses, read-backs of literal tables, conjunctions that only pair theorems; MoriTanaka, MoriTanakaPosture, RSBridge/ColdPath and Chem/Constants/ProductHarnessAdversarial consisted of these. Naturality.lean (x = x and a naturality square over a discrete category) becomes MaterialClass.lean, which keeps the binder type its users need.",
   "per-module second laws (Lean/Urge)": "31 Urge modules each defined their own copy of the Clausius inequality with a bridge record restating LandauerLaw.eraseSecondLaw; they are removed. A history move is now admissible when its erasure is an instance of the one predicate UMST.ProcessFamily.SecondLaw (Urge/AdmitKleisli.admissibleHistoryTransition), and provenance preservation is a theorem that consumes that hypothesis (Urge/ProvenancePreserve.postProvenance_preserves). Bridges that took a second-law proof and ignored it are removed.",
   "Urge twins (Coq, Agda, Haskell)": "The twins of the Urge modules selected the head of the candidate list under the name excitement_select and defined their own second laws; they are retired and Urge is Lean-primary until a twin states the same propositions as Lean.",
   "Agda second-law assumption": "Agda Chem.SecondLaw carried a record SecondLawPhysics whose field asserted PhysicalSecondLaw for every process and every entropy drop, an uninhabited type: results derived under it were vacuous. The record, the modules' parameter on it and the derived witnesses are removed; Agda/Process.agda states the one predicate.",
@@ -41,7 +41,7 @@
     "constantsSheafModuleWitness"
    ]
   },
-  "Agda/Chem/Constants/EgoffHarnessAdversarial.agda": {
+  "Agda/Chem/Constants/ProductHarnessAdversarial.agda": {
    "status": "deleted",
    "removed": [
     "soleAxiomCount",
@@ -952,14 +952,14 @@
     "crypto-admissibility-conjunct",
     "crypto-conjunct-admits",
     "evaluate-crypto-compose-operation",
-    "refuse-egoff-copy-paste",
+    "refuse-copy-paste",
     "refuse-host-id-as-rid",
     "refuse-unsigned-transition",
     "witness-from-crypto-snapshot",
     "apply-crypto-compose-morphism",
-    "crypto-compose-egoff-copy-paste-refused",
+    "crypto-compose-copy-paste-refused",
     "crypto-compose-morphism-ok-when-not-copy-paste",
-    "refuse-egoff-copy-paste-positive",
+    "refuse-copy-paste-positive",
     "refuse-host-id-as-rid-positive",
     "refuse-unsigned-transition-positive",
     "excitement-residue",
@@ -974,7 +974,7 @@
     "crypto-compose-no-local-argmin",
     "crypto-compose-empty",
     "CryptoComposeRefusal",
-    "refuse-egoff-copy-paste-tag",
+    "refuse-copy-paste-tag",
     "refuse-second-argmin",
     "excitement-compose-pin",
     "excitement-compose-pin-marker",
@@ -985,7 +985,7 @@
     "crypto-compose-fixture-ssot",
     "crypto-compose-fixture-snapshot",
     "crypto-compose-fixture-conjunct",
-    "crypto-compose-fixture-egoff-copy-paste-refused",
+    "crypto-compose-fixture-copy-paste-refused",
     "crypto-compose-fixture-apply-morphism-ok",
     "crypto-compose-content-addressed-identity",
     "crypto-compose-decentralized-did-identity",
@@ -3600,7 +3600,7 @@
     "constants_sheaf_module_witness"
    ]
   },
-  "Coq/Chem/Constants/EgoffHarnessAdversarial.v": {
+  "Coq/Chem/Constants/ProductHarnessAdversarial.v": {
    "status": "deleted",
    "removed": [
     "sole_axiom_count",
@@ -4309,14 +4309,14 @@
     "crypto_admissibility_conjunct",
     "crypto_conjunct_admits",
     "evaluate_crypto_compose_operation",
-    "refuse_egoff_copy_paste",
+    "refuse_copy_paste",
     "refuse_host_id_as_rid",
     "refuse_unsigned_transition",
     "witness_from_crypto_snapshot",
     "apply_crypto_compose_morphism",
-    "crypto_compose_egoff_copy_paste_refused",
+    "crypto_compose_copy_paste_refused",
     "crypto_compose_morphism_ok_when_not_copy_paste",
-    "refuse_egoff_copy_paste_positive",
+    "refuse_copy_paste_positive",
     "refuse_host_id_as_rid_positive",
     "refuse_unsigned_transition_positive",
     "crypto_compose_ctx",
@@ -4331,7 +4331,7 @@
     "crypto_compose_fixture_ssot",
     "crypto_compose_fixture_snapshot",
     "crypto_compose_fixture_conjunct",
-    "crypto_compose_fixture_egoff_copy_paste_refused",
+    "crypto_compose_fixture_copy_paste_refused",
     "crypto_compose_fixture_apply_morphism_ok",
     "crypto_compose_content_addressed_identity",
     "crypto_compose_decentralized_did_identity",
@@ -6559,7 +6559,7 @@
     "constantsSheafModuleWitness"
    ]
   },
-  "Haskell/UMST/Chem/Constants/EgoffHarnessAdversarial.hs": {
+  "Haskell/UMST/Chem/Constants/ProductHarnessAdversarial.hs": {
    "status": "deleted",
    "removed": [
     "soleAxiomCount",
@@ -7329,14 +7329,14 @@
     "CryptoAdmissibilityConjunct",
     "cryptoConjunctAdmits",
     "evaluateCryptoComposeOperation",
-    "refuseEgoffCopyPaste",
+    "refuseCopyPaste",
     "refuseHostIdAsRid",
     "refuseUnsignedTransition",
     "witnessFromCryptoSnapshot",
     "applyCryptoComposeMorphism",
-    "cryptoComposeEgoffCopyPasteRefused",
+    "cryptoComposeCopyPasteRefused",
     "cryptoComposeMorphismOkWhenNotCopyPaste",
-    "refuseEgoffCopyPastePositive",
+    "refuseCopyPastePositive",
     "refuseHostIdAsRidPositive",
     "refuseUnsignedTransitionPositive",
     "CryptoComposeCtx",
@@ -7351,7 +7351,7 @@
     "cryptoComposeFixtureSsot",
     "cryptoComposeFixtureSnapshot",
     "cryptoComposeFixtureConjunct",
-    "cryptoComposeFixtureEgoffCopyPasteRefused",
+    "cryptoComposeFixtureCopyPasteRefused",
     "cryptoComposeFixtureApplyMorphismOk",
     "cryptoComposeContentAddressedIdentity",
     "cryptoComposeDecentralizedDidIdentity",
@@ -9906,7 +9906,7 @@
     "constantsSheafModuleWitness"
    ]
   },
-  "Lean/Chem/Constants/EgoffHarnessAdversarial.lean": {
+  "Lean/Chem/Constants/ProductHarnessAdversarial.lean": {
    "status": "deleted",
    "removed": [
     "soleAxiomCount",
@@ -10709,7 +10709,7 @@
   "Lean/Urge/CryptoCompose.lean": {
    "status": "pruned",
    "removed": [
-    "refuseEgoffCopyPastePositive",
+    "refuseCopyPastePositive",
     "refuseHostIdAsRidPositive",
     "refuseUnsignedTransitionPositive",
     "refuseSecondArgminIsTag",

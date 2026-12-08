@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //
 // AGAP-2350-L-2 — attestation token / `:bind` deepen census (FLEET-COMPOSER-Y Y77).
-// Cross-links umst-math THEOREM_REGISTRY rows with egoff L-2 metric bindings.
+// Cross-links umst-math THEOREM_REGISTRY rows with private app L-2 metric bindings.
 
 use umst_math::theorem_registry::THEOREM_REGISTRY;
 
@@ -16,7 +16,7 @@ pub const RECEIPT_PATH: &str = "outputs/.tmp/COMPOSER_Y77_0808.md";
 pub const PRIOR_SWARM_RECEIPT_PATH: &str =
     "outputs/.tmp/COMPLETION_SWARM_SWARM-C25-0831-50_0831.md";
 
-/// L-2 metric-path → theorem hint rows (synced with `egoff::cockpit::attestation`).
+/// L-2 metric-path → theorem hint rows (synced with `private_app::cockpit::attestation`).
 pub const L2_METRIC_THEOREM_BINDINGS: &[(&str, &str)] = &[
     ("frugality", "UMST.Formal.EtaCog::eta_cog_nonneg"),
     ("frugality.eta_cog", "UMST.Formal.EtaCog::eta_cog_nonneg"),
@@ -50,7 +50,7 @@ pub const L2_METRIC_THEOREM_BINDINGS: &[(&str, &str)] = &[
     ),
 ];
 
-/// THEOREM-BOUND CockpitSnapshot scalars (synced with egoff L-2 census table).
+/// THEOREM-BOUND CockpitSnapshot scalars (synced with private app L-2 census table).
 pub const L2_SNAPSHOT_BOUND_FIELDS: &[(&str, &str)] = &[
     ("eta_cog", "frugality.eta_cog"),
     ("eta_cog_band", "frugality.eta_cog_band"),

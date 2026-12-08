@@ -171,7 +171,7 @@ pub fn root_cargo_member_count(root: &Path) -> usize {
             t.starts_with('"') && !t.starts_with("\"umst-manifold")
         })
         .take_while(|_| true)
-        .filter(|l| l.contains('/') || l.contains("umst-") || l.contains("egoff"))
+        .filter(|l| l.contains('/') || l.contains("umst-"))
         .count()
 }
 

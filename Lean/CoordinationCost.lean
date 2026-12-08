@@ -59,7 +59,7 @@ noncomputable def landauerCostJoules (bits T : ℝ) : ℝ :=
   coordinationSavingJoules bits T
 
 /-- Mass equivalent [kg] of the coordination saving at temperature `T` [K].
-    Matches egoff `CoordinationReport.mass_equiv_kg` (`cost_j / c²`). -/
+    Matches private app `CoordinationReport.mass_equiv_kg` (`cost_j / c²`). -/
 noncomputable def coordinationMassEquivalentKg (miBits T : ℝ) : ℝ :=
   massEquivalent T * miBits
 
@@ -115,7 +115,7 @@ structure PhysicalMiChannel (n m : ℕ) where
   joint : JointDist n m
 
 /-- Epistemic MI draft — **not** a thermodynamic witness without an explicit bridge.
-    Mirrors egoff `ClosedLoop.cumulative_mi_bits` policy (reporting only). -/
+    Mirrors private app `ClosedLoop.cumulative_mi_bits` policy (reporting only). -/
 structure EpistemicMiDraft where
   cumulativeBits : ℝ
 

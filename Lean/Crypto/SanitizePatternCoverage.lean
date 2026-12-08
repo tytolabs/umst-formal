@@ -5,7 +5,7 @@
 
   `K_v1` is opaque (enumerated GMD-7 + GSD-6 set). Exhaustive coverage for fixed `K_v1` is a
   named Tier-2 hypothesis (versioned `K_vN` bumps), not a deferred proof.
-  Runtime witness: egoff `sanitize::scan_for_serials_redact` + privacy fuzz (S-4 slice).
+  Runtime witness: private app `sanitize::scan_for_serials_redact` + privacy fuzz (S-4 slice).
 
   **No axiom.** Coverage is a field of `Spec`, so supplying a sanitize set states the claim at the
   point of supply. This is the one hypothesis in the crypto layer that a newly discovered attack

@@ -28,7 +28,7 @@ performance accounting — **not**:
 - a business or decision outcome.
 
 Label every UI / cert string that surfaces this number as **projection** or **floor**, never
-**witness** (egoff `CoordinationReport` policy).
+**witness** (private app `CoordinationReport` policy).
 
 ---
 
@@ -61,7 +61,7 @@ All of the following are machine-checked without new axioms or `sorry` (42 theor
 - `coordinationSaving_one_bit` — one bit = `landauerBitEnergy T`
 - `coordinationSaving_temp_scaling` — linear in \(T\)
 - `coordinationSaving_nonneg` / `coordinationSaving_pos` — sign witnesses (hypothesised MI, T)
-- `coordinationMassEquivalent_eq_div` / `coordinationMassEquivalent_temp_scaling` — egoff `mass_equiv_kg` bridge
+- `coordinationMassEquivalent_eq_div` / `coordinationMassEquivalent_temp_scaling` — private app `mass_equiv_kg` bridge
 - `independent_minus_joint_eq_mi_delta` — independent−joint parity identity
 - `globalCoordinationSaving_eq_pairwise` — A7-4 global alias reduces to pairwise
 - `multiInformationBits_pair_eq_mutualInformationBits` — n=2 total correlation = pairwise MI
@@ -100,7 +100,7 @@ Indexed in Lean; **not** discharged with placeholder proofs.
 ## 6. Verify
 
 ```bash
-cd egoff/umst-formal/Lean && lake build UMST.CoordinationCost
+cd umst/umst-formal/Lean && lake build UMST.CoordinationCost
 ```
 
 Full closure: `lake build` (module registered in `lakefile.lean` roots).

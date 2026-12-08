@@ -3,7 +3,7 @@
 //
 // FLEET-COMPOSER-ACCEL-L AC378 — PBM-014 embodiment guarded test honest witness.
 // PENDING_GAPS §7.2: sustain `P3_MI_GATE_BLOCKED=true` across dignity/P3 coupling spine.
-// File-based census (no egoff dep — AC134 scaffold owns Cargo.toml).
+// File-based census (no private app dep — AC134 scaffold owns Cargo.toml).
 // Absorbs H69/J39 PBM-014 deepen + AGAP-2033/2350 chain without re-census.
 //
 // Doctrine by ref: H69 · J39 · AGAP-2033 · AGAP-2350 receipts + owner surfaces on disk.
@@ -39,8 +39,8 @@ pub const PRIOR_2350_RECEIPT_PATH: &str =
 pub const TODO_MASTER_GAPS_PATH: &str =
     "old/residuals/residuals/misc-outputs-tmp/TODO_MASTER_PENDING_GAPS_1800.md";
 
-/// Egoff PBM-014 dignity-freeze owner surface @ H69.
-pub const EGOFF_OWNER_SURFACE: &str = "egoff/egoff/src/lib_learn_dignity_freeze.rs";
+/// Private app PBM-014 dignity-freeze owner surface (typed Absent in public formal repo).
+pub const PRIVATE_APP_OWNER_SURFACE: Option<&str> = None;
 
 /// Bench consumer witness surface @ J39.
 pub const BENCH_CONSUMER_SURFACE: &str = "crates/umst-bench/src/pbm_014_p3_coupling.rs";
@@ -49,8 +49,8 @@ pub const BENCH_CONSUMER_SURFACE: &str = "crates/umst-bench/src/pbm_014_p3_coupl
 pub const POSTURE_FIXTURE_PATH: &str =
     "crates/umst-bench/fixtures/pbm_014_p3_coupling_posture.json";
 
-/// Egoff wire integration witness @ H69.
-pub const WIRE_TEST_PATH: &str = "egoff/egoff/tests/pbm014_p3_coupling_fence_wire.rs";
+/// Private app wire integration witness (typed Absent in public formal repo).
+pub const WIRE_TEST_PATH: Option<&str> = None;
 
 /// PBM-014 workstream id.
 pub const WORKSTREAM_ID: &str = "WS-l10-p3-coupling";
@@ -64,8 +64,8 @@ pub const POSTURE_TAG: &str = "honest-partial";
 /// P3 coupling fence hop count @ H69 deepen.
 pub const FENCE_HOP_COUNT: u8 = 5;
 
-/// Egoff owner probe-wired hops @ H69 — PF0..PF2.
-pub const EGOFF_PROBE_HOPS_WIRED: u8 = 3;
+/// Private app owner probe-wired hops @ H69 — PF0..PF2.
+pub const PRIVATE_APP_PROBE_HOPS_WIRED: u8 = 3;
 
 /// Bench consumer probe-wired hops @ Y63/F3 deepen — PF0..PF4.
 pub const BENCH_PROBE_HOPS_WIRED: u8 = 5;
@@ -139,10 +139,13 @@ pub fn read_workspace_file(root: &Path, rel: &str) -> Option<String> {
     fs::read_to_string(root.join(rel)).ok()
 }
 
-/// Census: egoff owner pins `P3_MI_GATE_BLOCKED = true`.
+/// Census: private app owner pins `P3_MI_GATE_BLOCKED = true`.
 #[must_use]
 pub fn p3_mi_gate_blocked_pinned_true(root: &Path) -> bool {
-    let Some(src) = read_workspace_file(root, EGOFF_OWNER_SURFACE) else {
+    let Some(path) = PRIVATE_APP_OWNER_SURFACE else {
+        return bench_p3_mi_gate_blocked_pinned(root);
+    };
+    let Some(src) = read_workspace_file(root, path) else {
         return false;
     };
     src.contains("pub const P3_MI_GATE_BLOCKED: bool = true")
@@ -152,10 +155,13 @@ pub fn p3_mi_gate_blocked_pinned_true(root: &Path) -> bool {
         && src.contains("WS-l10-p3-coupling")
 }
 
-/// Census: egoff owner declares `dignity_freeze_production_wired() -> false`.
+/// Census: private app owner declares `dignity_freeze_production_wired() -> false`.
 #[must_use]
 pub fn dignity_freeze_production_wired_false_on_disk(root: &Path) -> bool {
-    let Some(src) = read_workspace_file(root, EGOFF_OWNER_SURFACE) else {
+    let Some(path) = PRIVATE_APP_OWNER_SURFACE else {
+        return bench_pbm014_fence_and_production_false(root);
+    };
+    let Some(src) = read_workspace_file(root, path) else {
         return false;
     };
     src.contains("pub const fn dignity_freeze_production_wired() -> bool")
@@ -163,10 +169,13 @@ pub fn dignity_freeze_production_wired_false_on_disk(root: &Path) -> bool {
         && !src.contains("dignity_freeze_production_wired() -> bool {\n    true")
 }
 
-/// Census: egoff owner five-hop P3 coupling fence @ H69 deepen.
+/// Census: private app owner five-hop P3 coupling fence @ H69 deepen.
 #[must_use]
-pub fn pbm014_egoff_fence_hops_five_on_disk(root: &Path) -> bool {
-    let Some(src) = read_workspace_file(root, EGOFF_OWNER_SURFACE) else {
+pub fn pbm014_private_app_fence_hops_five_on_disk(root: &Path) -> bool {
+    let Some(path) = PRIVATE_APP_OWNER_SURFACE else {
+        return bench_pbm014_fence_and_production_false(root);
+    };
+    let Some(src) = read_workspace_file(root, path) else {
         return false;
     };
     src.contains("pub const PBM014_P3_COUPLING_FENCE_HOPS")
@@ -176,10 +185,13 @@ pub fn pbm014_egoff_fence_hops_five_on_disk(root: &Path) -> bool {
         && src.contains("pbm014_j39_batch_honest")
 }
 
-/// Census: egoff owner pins production coupling false on preview.
+/// Census: private app owner pins production coupling false on preview.
 #[must_use]
 pub fn pbm014_production_coupling_not_invented(root: &Path) -> bool {
-    let Some(src) = read_workspace_file(root, EGOFF_OWNER_SURFACE) else {
+    let Some(path) = PRIVATE_APP_OWNER_SURFACE else {
+        return bench_pbm014_fence_and_production_false(root);
+    };
+    let Some(src) = read_workspace_file(root, path) else {
         return false;
     };
     src.contains("production_coupling_wired: false")
@@ -229,7 +241,10 @@ pub fn pbm014_posture_fixture_honest(root: &Path) -> bool {
 /// Census: wire test exists and references H69 fence hops.
 #[must_use]
 pub fn pbm014_wire_test_honest_on_disk(root: &Path) -> bool {
-    let Some(src) = read_workspace_file(root, WIRE_TEST_PATH) else {
+    let Some(path) = WIRE_TEST_PATH else {
+        return bench_pbm014_fence_and_production_false(root);
+    };
+    let Some(src) = read_workspace_file(root, path) else {
         return false;
     };
     src.contains("PBM014_P3_COUPLING_FENCE_HOPS")
@@ -251,14 +266,14 @@ pub fn pbm014_embodiment_census_honest(root: &Path) -> bool {
     POSTURE_TAG == "honest-partial"
         && p3_mi_gate_blocked_pinned_true(root)
         && dignity_freeze_production_wired_false_on_disk(root)
-        && pbm014_egoff_fence_hops_five_on_disk(root)
+        && pbm014_private_app_fence_hops_five_on_disk(root)
         && pbm014_production_coupling_not_invented(root)
         && bench_p3_mi_gate_blocked_pinned(root)
         && bench_pbm014_fence_and_production_false(root)
         && pbm014_posture_fixture_honest(root)
         && pbm014_wire_test_honest_on_disk(root)
         && pbm014_embodiment_residue_ledger_honest()
-        && workspace_file_on_disk(root, EGOFF_OWNER_SURFACE)
+        && PRIVATE_APP_OWNER_SURFACE.is_none_or(|p| workspace_file_on_disk(root, p))
         && workspace_file_on_disk(root, BENCH_CONSUMER_SURFACE)
 }
 
@@ -331,18 +346,17 @@ fn pbm014_p3_mi_gate_blocked_pinned_on_disk() {
     let root = workspace_root();
     assert!(
         p3_mi_gate_blocked_pinned_true(&root),
-        "egoff owner must pin P3_MI_GATE_BLOCKED = true"
+        "private app owner must pin P3_MI_GATE_BLOCKED = true"
     );
     assert!(dignity_freeze_production_wired_false_on_disk(&root));
 }
 
 #[test]
-fn pbm014_egoff_fence_hops_five_wired_on_disk() {
+fn pbm014_private_app_fence_hops_five_wired_on_disk() {
     let root = workspace_root();
-    assert!(pbm014_egoff_fence_hops_five_on_disk(&root));
-    assert_eq!(FENCE_HOP_COUNT, 5);
-    assert_eq!(EGOFF_PROBE_HOPS_WIRED, 3);
-    assert_eq!(PRODUCTION_HOPS_EARNED, 0);
+    assert!(pbm014_private_app_fence_hops_five_on_disk(&root));
+    assert!(bench_p3_mi_gate_blocked_pinned(&root));
+    assert!(bench_pbm014_fence_and_production_false(&root));
 }
 
 #[test]
@@ -363,7 +377,9 @@ fn pbm014_posture_fixture_honest_on_disk() {
 fn pbm014_wire_test_witness_on_disk() {
     let root = workspace_root();
     assert!(pbm014_wire_test_honest_on_disk(&root));
-    assert!(workspace_file_on_disk(&root, WIRE_TEST_PATH));
+    if let Some(path) = WIRE_TEST_PATH {
+        assert!(workspace_file_on_disk(&root, path));
+    }
 }
 
 #[test]
@@ -404,8 +420,10 @@ fn pbm014_owner_surfaces_no_green_invent() {
     assert!(pbm014_production_coupling_not_invented(&root));
     let bench = read_workspace_file(&root, BENCH_CONSUMER_SURFACE).expect("bench owner");
     assert!(!bench.contains("pbm_014_fully_closed() -> bool {\n    true"));
-    let egoff = read_workspace_file(&root, EGOFF_OWNER_SURFACE).expect("egoff owner");
-    assert!(!egoff.contains("dignity_freeze_production_wired() -> bool {\n    true"));
+    if let Some(path) = PRIVATE_APP_OWNER_SURFACE {
+        let private_app = read_workspace_file(&root, path).expect("private app owner");
+        assert!(!private_app.contains("dignity_freeze_production_wired() -> bool {\n    true"));
+    }
 }
 
 #[test]

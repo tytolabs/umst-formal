@@ -4,7 +4,7 @@
   UMST-Formal — L-S4 categorical trust algebra.
 
   Associativity and revocation absorption are Tier-1 structural assumptions; `TrustAlgebra` is
-  proved from them. Runtime consumer: egoff `Trust` ADT + `TrustGate` (S-1/S-2 slices).
+  proved from them. Runtime consumer: private app `Trust` ADT + `TrustGate` (S-1/S-2 slices).
   Agda mirror: priority residue `R-LS4-agda-priority`.
 
   **No axiom.** Both laws are fields of `Spec`, discharged wherever a trust algebra is constructed.

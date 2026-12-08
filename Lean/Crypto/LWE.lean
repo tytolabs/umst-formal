@@ -4,7 +4,7 @@
   UMST-Formal — L-S0 Module-LWE hardness (ML-KEM-768 / NIST FIPS 203).
 
   Layer: **CryptoHypothesis** (NOT `PhysicsAxiom`).
-  Warrant: egoff §14bis.f-S-0 Measurement — `s0_crypto_kem_kat`, `s0_crypto_kem_roundtrip`,
+  Warrant: private app §14bis.f-S-0 Measurement — `s0_crypto_kem_kat`, `s0_crypto_kem_roundtrip`,
     `s0_crypto_kem_constant_time`, `s0_crypto_registry_constants`, `s0_crypto_malformed_input`
     (umst-algebra/tests).
   Physics stack: unchanged — the one predicate `SecondLaw`, a hypothesis (erase-instance anchor `LandauerLaw.physicalSecondLaw`).

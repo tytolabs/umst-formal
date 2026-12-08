@@ -10,7 +10,7 @@
   Does **not** import `Gate.lean` or discharge epistemic→thermo bridge or `gate<SemanticResponse>`.
 
   Build standalone (not in default `lake build` roots):
-    cd egoff/umst-formal/Lean && lake build CoordinationCostP6
+    cd umst/umst-formal/Lean && lake build CoordinationCostP6
 
   Design: `Docs/COORDINATION_COST_P6_SPINE.md`
 -/

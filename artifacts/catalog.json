@@ -5541,11 +5541,11 @@
         ],
         "def": [
           "identityContentAddressed",
-          "refuseEgoffCopyPasteTag",
+          "refuseCopyPasteTag",
           "refuseSecondArgmin",
           "cryptoConjunctAdmits",
           "evaluateCryptoComposeOperation",
-          "refuseEgoffCopyPaste",
+          "refuseCopyPaste",
           "refuseHostIdAsRid",
           "refuseUnsignedTransition",
           "witnessFromCryptoSnapshot",
@@ -5569,9 +5569,9 @@
           "CryptoHistoryMove"
         ],
         "theorem": [
-          "cryptoComposeEgoffCopyPasteRefused",
+          "cryptoComposeCopyPasteRefused",
           "cryptoComposeMorphismOkWhenNotCopyPaste",
-          "cryptoComposeFixtureEgoffCopyPasteRefused",
+          "cryptoComposeFixtureCopyPasteRefused",
           "cryptoComposeFixtureApplyMorphismOk",
           "cryptoComposeFixtureWitnessPreservesUcrs",
           "cryptoComposePositiveRefuseNotSilent",

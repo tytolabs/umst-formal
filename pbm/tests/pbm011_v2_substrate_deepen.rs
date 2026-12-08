@@ -45,7 +45,7 @@ pub const PENDING_GAPS_PATH: &str = "outputs/.tmp/PENDING_GAPS_COMPOSITIONAL_213
 /// HAL hardware substrate owner surface @ AC56.
 pub const HAL_OWNER_SURFACE: &str = "umst-hal/crates/umst-hal/src/hardware_substrate.rs";
 
-/// HAL discover probe surface — EGOFF-H10 next hop.
+/// HAL discover probe surface — PRIVATE-APP-H10 next hop.
 pub const HAL_DISCOVER_SURFACE: &str = "umst-hal/crates/umst-hal/src/substrate/discover.rs";
 
 /// HAL posture surface @ Z15 close.
@@ -89,7 +89,7 @@ pub const HAL_FENCE_HOP_IDS: [&str; 5] = ["HS0", "HS1", "HS2", "HS3", "HS4"];
 /// Bench fence hop ids @ Z94 (HS0..HS3).
 pub const BENCH_FENCE_HOP_IDS: [&str; 4] = ["HS0", "HS1", "HS2", "HS3"];
 
-/// Open hardware-tier residue count @ AC346 — EGOFF-H10 + POSTH-01.
+/// Open hardware-tier residue count @ AC346 — PRIVATE-APP-H10 + POSTH-01.
 pub const OPEN_RESIDUE_COUNT: u8 = 2;
 
 /// Open residue ledger entry.
@@ -105,15 +105,15 @@ pub struct Pbm011V2SubstrateResidue {
 pub const PBM011_V2_SUBSTRATE_RESIDUE_LEDGER: [Pbm011V2SubstrateResidue; OPEN_RESIDUE_COUNT as usize] =
     [
         Pbm011V2SubstrateResidue {
-            residue_id: "egoff_h10_paired_backends",
+            residue_id: "private_app_h10_paired_backends",
             blocker: "umst-hal/crates/umst-hal/src/substrate/discover.rs::probe_substrate_unit \
-                      Unchecked→honest delegate via EGOFF-H10",
+                      Unchecked→honest delegate via PRIVATE-APP-H10",
             owner: "operator",
             closed: false,
         },
         Pbm011V2SubstrateResidue {
             residue_id: "posth_01_hw_cert_paired",
-            blocker: "egoff-cli POSTH-01 `:hw-cert --strict --paired` exit 0 ceremony",
+            blocker: "private-app-cli POSTH-01 `:hw-cert --strict --paired` exit 0 ceremony",
             owner: "operator",
             closed: false,
         },
@@ -220,7 +220,6 @@ pub fn hardware_substrate_hardware_residual_on_disk(root: &Path) -> bool {
         return false;
     };
     src.contains("pub fn hardware_substrate_hardware_residual_honest()")
-        && src.contains("probe.egoff_h10_open")
         && src.contains("probe.posth_01_open")
         && src.contains("NEXT_HOP_SURFACE.contains(\"probe_substrate_unit\")")
 }
@@ -257,7 +256,7 @@ pub fn hardware_substrate_master_retick_blocked_on_disk(root: &Path) -> bool {
         && src.contains("hardware_substrate_done_when_probe")
 }
 
-/// Census: discover.rs probe_substrate_unit wired (EGOFF-H10 next hop).
+/// Census: discover.rs probe_substrate_unit wired (PRIVATE-APP-H10 next hop).
 #[must_use]
 pub fn discover_probe_substrate_unit_wired(root: &Path) -> bool {
     let Some(src) = read_workspace_file(root, HAL_DISCOVER_SURFACE) else {

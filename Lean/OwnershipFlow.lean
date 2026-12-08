@@ -130,7 +130,7 @@ theorem join_monotone {a a' b b' : Own C} (ha : le a a') (hb : le b b') : le (jo
 theorem order_chain (c : C) : le .bg (.fg c) ∧ le (.fg c) (.conflict : Own C) ∧ ¬ le (.conflict : Own C) (.fg c) :=
   ⟨rfl, rfl, by simp [join]⟩
 
-/-- `Own` is a trust algebra of `Crypto.Composability` (the L-S4 trust algebra that egoff's `TrustGate` consumes):
+/-- `Own` is a trust algebra of `Crypto.Composability` (the L-S4 trust algebra that private app's `TrustGate` consumes):
 the join composes, and `conflict` is the revoked trust that absorbs every composition, so a Conflict is a refusal
 that no later join undoes. -/
 def ownTrustAlgebra (C : Type) [DecidableEq C] : Crypto.Composability.Spec where

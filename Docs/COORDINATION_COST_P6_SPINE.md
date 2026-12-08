@@ -53,7 +53,7 @@ plus thinnest type split — not a finished colimit proof.
 | Pairwise MI floor [J] | `coordination_saving_joules` | `coordinationSavingJoules` | `physicalUnderstandingFloorJoules` | `understanding_cost` (hypothesis) |
 | Honest perf export | `CoordinationSavingPerf` | `CoordinationReport` | `SemanticFloorReport` | `SemanticResponse` field |
 | Physical MI fixture | `coordination_cost_identity` tests | `PhysicalMiChannel` | re-export | cert fixture |
-| Epistemic MI | egoff `cumulative_mi_bits` (reporting) | `EpistemicMiDraft` | `EpistemicMiDeficitDraft` · `EpistemicOnlyFloorReport` | `mi_deficit` |
+| Epistemic MI | private app `cumulative_mi_bits` (reporting) | `EpistemicMiDraft` | `EpistemicMiDeficitDraft` · `EpistemicOnlyFloorReport` | `mi_deficit` |
 | Fixture grid pin | `lean_bridge_coordination_cost_grid.json` | `mkReport` | `FixtureGridRow` | cert differential witness |
 | Semantic cost legs | M6 `SemanticResponse` scaffold | — | `SemanticCostLegDraft` · `SemanticResponseDraft` | `power_input()` legs |
 | n-ary global floor | `coordination_saving_global_joules` | `coordinationSavingGlobalJoules` | — | multi-agent P6 |
@@ -66,7 +66,7 @@ plus thinnest type split — not a finished colimit proof.
 ## 4. Theorem inventory (A7 — witnessed)
 
 ```bash
-cd egoff/umst-formal/Lean && lake build CoordinationCost
+cd umst/umst-formal/Lean && lake build CoordinationCost
 rg '^theorem' CoordinationCost.lean | wc -l   # → 42
 rg 'sorry' CoordinationCost.lean              # → 0 (comments only)
 ```
@@ -91,7 +91,7 @@ Indexed in [`CoordinationCostP6.lean`](../Lean/CoordinationCostP6.lean); **not**
 fixture witnesses `consistentResponse` / `miShortfallResponse` · `understandingFloorFromResponse?` chain.
 
 ```bash
-cd egoff/umst-formal/Lean && lake build CoordinationCostP6
+cd umst/umst-formal/Lean && lake build CoordinationCostP6
 rg '^theorem' CoordinationCostP6.lean | wc -l   # → 24
 rg 'sorry' CoordinationCostP6.lean              # → 0 (comments only)
 ```
@@ -125,10 +125,10 @@ Inherited obligations mirror `UMST.CoordinationCost.OpenObligation` — P6 stub 
 
 ```bash
 # A7 closure (default roots)
-cd egoff/umst-formal/Lean && lake build CoordinationCost
+cd umst/umst-formal/Lean && lake build CoordinationCost
 
 # P6 stub (standalone — not in default roots)
-cd egoff/umst-formal/Lean && lake build CoordinationCostP6
+cd umst/umst-formal/Lean && lake build CoordinationCostP6
 
 # Rust parity (when fleet window allows)
 cargo test -p umst-arcs coordination_cost_identity

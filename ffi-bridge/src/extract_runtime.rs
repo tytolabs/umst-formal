@@ -26,8 +26,8 @@ pub const PRIOR_SWARM_RECEIPT_PATH: &str =
 /// Upstream Lean→Haskell extraction workflow (relative to umst-formal root).
 pub const L5_WORKFLOW_REL: &str = ".github/workflows/extract-haskell-from-lean.yml";
 
-/// Operator gate script in egoff (cross-ref only; not executed here).
-pub const L5_GATE_SCRIPT_REL: &str = "egoff/scripts/check_lean_haskell_extract.sh";
+/// Operator gate script in private app (typed Absent in public formal repo).
+pub const L5_GATE_SCRIPT_REL: Option<&str> = None;
 
 /// Honest gate exit when workflow + ABI + Haskell inventory pass.
 pub const L5_EXPECTED_GATE_EXIT: i32 = 0;
@@ -47,7 +47,7 @@ pub fn l5_workflow_path() -> PathBuf {
     formal_root().join(L5_WORKFLOW_REL)
 }
 
-/// Sorted-basename fingerprint of `Haskell/*.hs` (mirrors egoff `l5_runtime_inventory`).
+/// Sorted-basename fingerprint of `Haskell/*.hs` (mirrors private app `l5_runtime_inventory`).
 #[must_use]
 pub fn haskell_module_inventory() -> (usize, String) {
     let dir = formal_root().join("Haskell");
@@ -99,7 +99,7 @@ pub fn l5_runtime_inventory() -> L5RuntimeInventory {
     }
 }
 
-/// Receipt status label matching egoff `L5_RECEIPT` posture.
+/// Receipt status label matching private app `L5_RECEIPT` posture.
 #[must_use]
 pub fn l5_receipt_status_label() -> &'static str {
     if l5_workflow_path().is_file() {
