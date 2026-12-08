@@ -1,5 +1,5 @@
 {
-  "count": 1919,
+  "count": 1819,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -1323,11 +1323,6 @@
     },
     {
       "file": "Lean/CoarseGraining.lean",
-      "kind": "lemma",
-      "name": "eraseSecondLaw_of_entropy_drop_le"
-    },
-    {
-      "file": "Lean/CoarseGraining.lean",
       "kind": "theorem",
       "name": "espositoConditions_id"
     },
@@ -2313,11 +2308,6 @@
     },
     {
       "file": "Lean/Concrete/MicroMechanics.lean",
-      "kind": "lemma",
-      "name": "one_sub_sq_antitone"
-    },
-    {
-      "file": "Lean/Concrete/MicroMechanics.lean",
       "kind": "theorem",
       "name": "psi_elastic_base_antitone_in_d"
     },
@@ -2330,11 +2320,6 @@
       "file": "Lean/Concrete/MicroMechanics.lean",
       "kind": "theorem",
       "name": "psi_elastic_base_eq_zero_at_zero_strain"
-    },
-    {
-      "file": "Lean/Concrete/MicroMechanics.lean",
-      "kind": "lemma",
-      "name": "psi_elastic_base_factor_nonneg"
     },
     {
       "file": "Lean/Concrete/MicroMechanics.lean",
@@ -2365,11 +2350,6 @@
       "file": "Lean/Concrete/PoromechanicsB3.lean",
       "kind": "def_prop",
       "name": "capillaryPorosityAdmissible"
-    },
-    {
-      "file": "Lean/Concrete/PoromechanicsB3.lean",
-      "kind": "lemma",
-      "name": "capillaryPorosityRaw_mono_in_alpha"
     },
     {
       "file": "Lean/Concrete/PoromechanicsB3.lean",
@@ -2518,11 +2498,6 @@
     },
     {
       "file": "Lean/Concrete/PoromechanicsB3.lean",
-      "kind": "lemma",
-      "name": "psiTransport_factor_nonneg"
-    },
-    {
-      "file": "Lean/Concrete/PoromechanicsB3.lean",
       "kind": "theorem",
       "name": "psiTransport_nonneg"
     },
@@ -2663,11 +2638,6 @@
     },
     {
       "file": "Lean/Concrete/PowersVolume.lean",
-      "kind": "lemma",
-      "name": "denom_pos"
-    },
-    {
-      "file": "Lean/Concrete/PowersVolume.lean",
       "kind": "theorem",
       "name": "spacePerCement_nonneg_iff"
     },
@@ -2768,118 +2738,13 @@
     },
     {
       "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_branch_critical"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_branch_hi"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_branch_lo"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_branch_mid"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_cross_critical_hi"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_cross_critical_mid"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_cross_lo_critical"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_cross_lo_hi"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_cross_lo_mid"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_cross_mid_hi"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_from_critical_knot"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_from_lo_knot"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_from_mid_knot"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_on_critical_closed"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
       "kind": "theorem",
       "name": "b4UltimateEnvelope_mono_on_hi"
     },
     {
       "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_on_hi_closed"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_on_mid_closed"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_mono_to_lo_knot"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
       "kind": "theorem",
       "name": "b4UltimateEnvelope_nonpos"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_nonpos_branch_critical"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_nonpos_branch_hi"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_nonpos_branch_lo"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "b4UltimateEnvelope_nonpos_branch_mid"
     },
     {
       "file": "Lean/Concrete/ShrinkageB4.lean",
@@ -2924,11 +2789,6 @@
     {
       "file": "Lean/Concrete/ShrinkageB4.lean",
       "kind": "lemma",
-      "name": "criticalWcChemPin_value"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
       "name": "critical_le_b4WcMid"
     },
     {
@@ -2940,11 +2800,6 @@
       "file": "Lean/Concrete/ShrinkageB4.lean",
       "kind": "theorem",
       "name": "envelope_global_mono_cross_knot"
-    },
-    {
-      "file": "Lean/Concrete/ShrinkageB4.lean",
-      "kind": "lemma",
-      "name": "one_sub_exp_neg_three_div_mono"
     },
     {
       "file": "Lean/Concrete/ShrinkageB4.lean",
@@ -3020,11 +2875,6 @@
       "file": "Lean/Concrete/StiffnessTransition.lean",
       "kind": "theorem",
       "name": "psi_stiffness_alpha_eq_zero_below_threshold"
-    },
-    {
-      "file": "Lean/Concrete/StiffnessTransition.lean",
-      "kind": "lemma",
-      "name": "psi_stiffness_alpha_factor_nonneg"
     },
     {
       "file": "Lean/Concrete/StiffnessTransition.lean",
@@ -5453,11 +5303,6 @@
     },
     {
       "file": "Lean/InfoTheory.lean",
-      "kind": "lemma",
-      "name": "entropy_term_product"
-    },
-    {
-      "file": "Lean/InfoTheory.lean",
       "kind": "theorem",
       "name": "jointEntropy_product"
     },
@@ -5479,17 +5324,7 @@
     {
       "file": "Lean/InfoTheory.lean",
       "kind": "theorem",
-      "name": "prob_mass_le_one"
-    },
-    {
-      "file": "Lean/InfoTheory.lean",
-      "kind": "theorem",
       "name": "shannonEntropy_marginalX_le_jointEntropy_product"
-    },
-    {
-      "file": "Lean/InfoTheory.lean",
-      "kind": "theorem",
-      "name": "shannonEntropy_nonneg"
     },
     {
       "file": "Lean/InterpretationFunctor.lean",
@@ -5539,47 +5374,12 @@
     {
       "file": "Lean/LandauerEinsteinBridge.lean",
       "kind": "lemma",
-      "name": "kB_mul_three_hundred_nonneg"
-    },
-    {
-      "file": "Lean/LandauerEinsteinBridge.lean",
-      "kind": "lemma",
       "name": "kBoltzmannSI_pos"
     },
     {
       "file": "Lean/LandauerEinsteinBridge.lean",
       "kind": "lemma",
       "name": "landauerBitEnergy_pos"
-    },
-    {
-      "file": "Lean/LandauerEinsteinBridge.lean",
-      "kind": "lemma",
-      "name": "log_two_ge_r_sub_eps"
-    },
-    {
-      "file": "Lean/LandauerEinsteinBridge.lean",
-      "kind": "lemma",
-      "name": "log_two_hi_lt"
-    },
-    {
-      "file": "Lean/LandauerEinsteinBridge.lean",
-      "kind": "lemma",
-      "name": "log_two_hi_val"
-    },
-    {
-      "file": "Lean/LandauerEinsteinBridge.lean",
-      "kind": "lemma",
-      "name": "log_two_le_r_add_eps"
-    },
-    {
-      "file": "Lean/LandauerEinsteinBridge.lean",
-      "kind": "lemma",
-      "name": "log_two_lo_lt"
-    },
-    {
-      "file": "Lean/LandauerEinsteinBridge.lean",
-      "kind": "lemma",
-      "name": "log_two_lo_val"
     },
     {
       "file": "Lean/LandauerEinsteinBridge.lean",
@@ -6039,32 +5839,12 @@
     {
       "file": "Lean/MedianConvergence.lean",
       "kind": "lemma",
-      "name": "ceil_sqrt_32"
-    },
-    {
-      "file": "Lean/MedianConvergence.lean",
-      "kind": "lemma",
       "name": "empirical_cdf_tail_nonneg"
-    },
-    {
-      "file": "Lean/MedianConvergence.lean",
-      "kind": "lemma",
-      "name": "log_two_div_delta_pos"
     },
     {
       "file": "Lean/MedianConvergence.lean",
       "kind": "theorem",
       "name": "median_convergence_sample_size"
-    },
-    {
-      "file": "Lean/MedianConvergence.lean",
-      "kind": "lemma",
-      "name": "nWarmupBound_pos"
-    },
-    {
-      "file": "Lean/MedianConvergence.lean",
-      "kind": "lemma",
-      "name": "nWarmup_one_half_one_eq_three"
     },
     {
       "file": "Lean/MedianConvergence.lean",
@@ -6080,11 +5860,6 @@
       "file": "Lean/MedianConvergence.lean",
       "kind": "theorem",
       "name": "n_warmup_positive"
-    },
-    {
-      "file": "Lean/MedianConvergence.lean",
-      "kind": "lemma",
-      "name": "sqrt_32_bounds"
     },
     {
       "file": "Lean/MedianConvergence.lean",
@@ -6475,11 +6250,6 @@
       "file": "Lean/RhoEstimator.lean",
       "kind": "def_prop",
       "name": "ValidRho"
-    },
-    {
-      "file": "Lean/RhoEstimator.lean",
-      "kind": "lemma",
-      "name": "logb_two_nonpos_of_mem_unit_interval"
     },
     {
       "file": "Lean/RhoEstimator.lean",
@@ -7230,116 +7000,6 @@
       "file": "Lean/Urge/CollaborativeObject.lean",
       "kind": "theorem",
       "name": "linkTypedEdge_untyped_refused"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "compactionComposeAssocInherited"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "deleteOldCommitsRefused"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "evaluateCompactionAttemptRefuse_agrees"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "fixtureAdmissibleAccept"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "fixtureArrowFromChainOk"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "fixtureArrowFromEmptyChainRefused"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "fixtureDeleteOldCommitsReject"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "fixtureMiUnpaidReject"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "landauerBridgeMiPaidWhenNonzero"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "def_prop",
-      "name": "miPaid"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "miPaidBool_true_iff"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "positiveRefuseNotSilent"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "def_prop",
-      "name": "retainsChain"
-    },
-    {
-      "file": "Lean/Urge/CompactionAsArrow.lean",
-      "kind": "theorem",
-      "name": "retainsChainBool_true_iff"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "theorem",
-      "name": "compactionComposeAssocInherited"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "theorem",
-      "name": "gateCompactionMiRefuseDelete"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "theorem",
-      "name": "landauerBridgeMiPaidWhenNonzero"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "def_prop",
-      "name": "miPaid"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "theorem",
-      "name": "miPaidBool_true_iff"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "theorem",
-      "name": "miPaid_intro"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "def_prop",
-      "name": "retainsChain"
-    },
-    {
-      "file": "Lean/Urge/CompactionComposite.lean",
-      "kind": "theorem",
-      "name": "retainsChainBool_true_iff"
     },
     {
       "file": "Lean/Urge/ContentAddressed.lean",
@@ -8372,71 +8032,6 @@
       "name": "pushFixtureGateRefused"
     },
     {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "def_prop",
-      "name": "admissibleRecoverHistoryMove"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "admissibleRecoverHistoryMove_intro"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "kleisliRecoverPositiveRefuseNotSilent"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverArrowAdmissibleFixture"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverClassifyOfflineLuksEgress"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverFixtureAdmittedOk"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverFixtureApplyMorphismOk"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverFixtureEgressRefused"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverFixtureMergeSafeRefused"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverFixtureWitnessPreservesUcrs"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverVerbRowEntityCheckEgress"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverVerbRowExcitementRequired"
-    },
-    {
-      "file": "Lean/Urge/KleisliRecover.lean",
-      "kind": "theorem",
-      "name": "recoverVerbRowMergeSafeRequired"
-    },
-    {
       "file": "Lean/Urge/KleisliStatus.lean",
       "kind": "theorem",
       "name": "statusFixture_arrowOk"
@@ -8620,71 +8215,6 @@
       "file": "Lean/Urge/MetaReflexive.lean",
       "kind": "theorem",
       "name": "metaReflexivePositiveRefuseNotSilent"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "fixture_noWorkLost_preserving"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "fixture_orphan_after_bad_op"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "fixture_orphaning_clears_catalog"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "fixture_reachable"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "def_prop",
-      "name": "noWorkLost"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "def_prop",
-      "name": "noWorkLostInvariant"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "noWorkLostInvariant_preservingOp"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "noWorkLost_iff_not_orphan"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "noWorkLost_preservingOp"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "def_prop",
-      "name": "orphansAdmittedChange"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "preservingOp_identity"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "def_prop",
-      "name": "reachableFromSomeReplica"
-    },
-    {
-      "file": "Lean/Urge/NoWorkLost.lean",
-      "kind": "theorem",
-      "name": "refuseOrphan_positive"
     },
     {
       "file": "Lean/Urge/OriginRefuse.lean",
@@ -9272,21 +8802,6 @@
       "name": "signedPropagateUnsignedRefused"
     },
     {
-      "file": "Lean/Urge/Supervision.lean",
-      "kind": "theorem",
-      "name": "local_admissible"
-    },
-    {
-      "file": "Lean/Urge/Supervision.lean",
-      "kind": "theorem",
-      "name": "offline_inadmissible"
-    },
-    {
-      "file": "Lean/Urge/Supervision.lean",
-      "kind": "theorem",
-      "name": "phaseOrder_len"
-    },
-    {
       "file": "Lean/Urge/ThreeDagSeparate.lean",
       "kind": "def_prop",
       "name": "admissibleThreeDagWalk"
@@ -9539,17 +9054,7 @@
     {
       "file": "Lean/WaveShape.lean",
       "kind": "theorem",
-      "name": "foldl_add_pos"
-    },
-    {
-      "file": "Lean/WaveShape.lean",
-      "kind": "theorem",
       "name": "missingWeightList_antimono"
-    },
-    {
-      "file": "Lean/WaveShape.lean",
-      "kind": "theorem",
-      "name": "missingWeightList_zero_iff_list"
     },
     {
       "file": "Lean/WaveShape.lean",
@@ -9560,11 +9065,6 @@
       "file": "Lean/WaveShape.lean",
       "kind": "theorem",
       "name": "missingWeight_zero_iff"
-    },
-    {
-      "file": "Lean/WaveShape.lean",
-      "kind": "theorem",
-      "name": "totalWeight_pos"
     },
     {
       "file": "Lean/WaveShape.lean",
@@ -9597,7 +9097,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "4a58bb15a6da8700a6b241bc6a779a568175badb",
+  "generated_from": "83074ecaf3fdd16b50523710f96c2fd0ef2263d8",
   "rebaselines": [
     {
       "count": 14,

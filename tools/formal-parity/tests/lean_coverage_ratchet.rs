@@ -235,7 +235,7 @@ fn a_planted_axiom_is_enumerated_and_refused() {
 
 #[test]
 fn every_kind_that_can_state_a_proposition_is_enumerated() {
-    let text = "@[simp] private theorem a : True := trivial\nlemma b : True := trivial\ninstance inst : Inhabited Nat := ⟨0⟩\ninstance : Inhabited Bool := ⟨true⟩\nexample : 1 = 1 := rfl\ndef P (n : Nat) : Prop := True\nabbrev Q : Nat → Prop := fun _ => True\ndef notProp (n : Nat) : Nat := n\nstructure S where\n  x : Nat\n";
+    let text = "@[simp] protected theorem a : True := trivial\nlemma b : True := trivial\ninstance inst : Inhabited Nat := ⟨0⟩\ninstance : Inhabited Bool := ⟨true⟩\nexample : 1 = 1 := rfl\ndef P (n : Nat) : Prop := True\nabbrev Q : Nat → Prop := fun _ => True\ndef notProp (n : Nat) : Nat := n\nstructure S where\n  x : Nat\n";
     let kinds: Vec<(DeclKind, String)> = lean_declarations("F.lean", text)
         .expect("the scanner compiles")
         .into_iter()

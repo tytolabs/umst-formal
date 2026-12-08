@@ -469,16 +469,18 @@ pub fn default_target_files(
 
 const MODIFIERS: &str = r"(?:(?:private|protected|noncomputable|nonrec|unsafe|partial|scoped|local)\s+)*";
 
-/// The declarations of `text` (the file `file`) that can state a proposition: every `theorem`, `lemma`, `axiom`,
-/// `instance` and `example`, and each `def`, `abbrev`, `structure`, `class` or `inductive` whose type is `Prop`. Comments are removed first, so a
-/// commented-out theorem is not a declaration.
+/// The public declarations of `text` (the file `file`) that can state a proposition: every non-`private`
+/// `theorem`, `lemma`, `instance` and `example`, every `axiom` (including `private axiom`, which is never
+/// skipped), and each non-`private` `def`, `abbrev`, `structure`, `class` or `inductive` whose type is `Prop`.
+/// `private` non-axiom declarations are internal proof steps, not public contract statements. Comments are
+/// removed first, so a commented-out theorem is not a declaration.
 ///
 /// # Errors
 ///
 /// [`CoverageRefusal::Pattern`] when a scanner pattern does not compile.
 pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, CoverageRefusal> {
     let head = pattern(&format!(
-        r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(theorem|lemma|axiom|instance|def|abbrev|example|structure|class|inductive)(?:\s+|$)(.*)$"
+        r"^\s*(?:@\[[^\]]*\]\s*)*({MODIFIERS})(theorem|lemma|axiom|instance|def|abbrev|example|structure|class|inductive)(?:\s+|$)(.*)$"
     ))?;
     let any_head = pattern(&format!(
         r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(?:theorem|lemma|axiom|instance|def|abbrev|example|structure|inductive|class|namespace|section|end|open|variable|universe|mutual|attribute|set_option|deriving|#\w+)\b"
@@ -490,8 +492,12 @@ pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, Covera
     let mut out = Vec::new();
     for (i, line) in lines.iter().enumerate() {
         let Some(cap) = head.captures(line) else { continue };
-        let keyword = cap.get(1).map_or("", |m| m.as_str());
-        let mut statement = cap.get(2).map_or("", |m| m.as_str()).to_string();
+        let modifiers = cap.get(1).map_or("", |m| m.as_str());
+        let keyword = cap.get(2).map_or("", |m| m.as_str());
+        if keyword != "axiom" && modifiers.split_whitespace().any(|tok| tok == "private") {
+            continue;
+        }
+        let mut statement = cap.get(3).map_or("", |m| m.as_str()).to_string();
         for next in lines.iter().skip(i + 1) {
             if statement.contains(":=") || any_head.is_match(next) || next.trim_start().starts_with('|') {
                 break;
