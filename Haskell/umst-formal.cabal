@@ -40,6 +40,7 @@ library
     UMST.PassiveRoute
     UMST.CoreAdmissibleQ
     UMST.Coordination.AgentColimit
+    Coordination.CooperationSaving
     UMST.Process
     UMST.Excitement
     UMST.OneInequality
@@ -138,6 +139,18 @@ test-suite conditional-information
     QuickCheck >= 2.14 && < 2.16,
     umst-formal
   ghc-options:      -Wall -main-is ConditionalInformationProps
+
+-- Cooperation saving from the erase case of SecondLaw (FORMAL-COOPERATION-SAVING-FROM-THE-ERASE-CASE;
+-- executable QuickCheck properties and planted-fault test beside the Lean, Coq, Agda and LiquidHaskell proofs).
+test-suite cooperation-saving
+  type:             exitcode-stdio-1.0
+  main-is:          CooperationSavingProps.hs
+  hs-source-dirs:   test
+  build-depends:
+    base       >= 4.18 && < 5,
+    QuickCheck >= 2.14 && < 2.16,
+    umst-formal
+  ghc-options:      -Wall -main-is CooperationSavingProps
   default-language: Haskell2010
 
 -- The sandwich panel face integral, shear energy equivalent and passive bounds, on random exact rationals
@@ -287,6 +300,7 @@ library liquid-twins
     PredictionFeedback
     LearningLoopBounds
     UMST.CoordinationContractLaws
+    Coordination.CooperationSaving
     UMST.Chem.DotList
   hs-source-dirs:   .
   build-depends:

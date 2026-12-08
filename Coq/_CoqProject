@@ -58,6 +58,7 @@ SemanticSecondLaw.v
 CostOfInformation.v
 InfoTheory.v
 Coordination/AgentColimit.v
+Coordination/CooperationSaving.v
 LearningLoopLaws.v
 GSetFold.v
 EvidenceFormMeet.v

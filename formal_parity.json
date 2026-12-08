@@ -13259,6 +13259,202 @@
      "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
     }
    }
+  },
+  {
+   "id": "coordination.joint_erasure_sub_additive",
+   "statement": "classical subadditivity H(A, B) <= H(A) + H(B) derived from mutualInformation_nonneg, discharging OpenObligation.joint_erasure_sub_additive",
+   "lean": {
+    "name": "UMST.Coordination.CooperationSaving.joint_erasure_sub_additive",
+    "file": "Lean/Coordination/CooperationSaving.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "joint_erasure_sub_additive",
+    "file": "Coq/Coordination/CooperationSaving.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "joint-erasure-sub-additive",
+    "file": "Agda/Coordination/CooperationSaving.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "joint_erasure_sub_additive",
+    "file": "Haskell/Coordination/CooperationSaving.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "coordination_meter::coordination_saving"
+   }
+  },
+  {
+   "id": "coordination.mutualInformation_le_entropyY",
+   "statement": "symmetric upper bound I(A; B) <= H(B) on a finite joint distribution",
+   "lean": {
+    "name": "UMST.Coordination.CooperationSaving.mutualInformation_le_entropyY",
+    "file": "Lean/Coordination/CooperationSaving.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "mutualInformation_le_entropyY",
+    "file": "Coq/Coordination/CooperationSaving.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "mutualInformation-le-entropyY",
+    "file": "Agda/Coordination/CooperationSaving.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "mutualInformation_le_entropyY",
+    "file": "Haskell/Coordination/CooperationSaving.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "coordination_meter::coordination_saving"
+   }
+  },
+  {
+   "id": "coordination.savingFloor_pos_iff",
+   "statement": "at positive bath temperature T > 0, the cooperation saving floor k_B T I(A; B) is strictly positive if and only if I(A; B) > 0",
+   "lean": {
+    "name": "UMST.Coordination.CooperationSaving.savingFloor_pos_iff",
+    "file": "Lean/Coordination/CooperationSaving.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "savingFloor_pos_iff",
+    "file": "Coq/Coordination/CooperationSaving.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "savingFloor-pos-iff",
+    "file": "Agda/Coordination/CooperationSaving.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "savingFloor_pos_iff",
+    "file": "Haskell/Coordination/CooperationSaving.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "coordination_meter::coordination_saving"
+   }
+  },
+  {
+   "id": "coordination.glued_floor_saving",
+   "statement": "the glued erasure floor equals the separate floor sum minus k_B T I(A; B), and the saving lies in [0, k_B T min(H(A), H(B))]",
+   "lean": {
+    "name": "UMST.Coordination.CooperationSaving.glued_floor_saving",
+    "file": "Lean/Coordination/CooperationSaving.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "glued_floor_saving",
+    "file": "Coq/Coordination/CooperationSaving.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "glued-floor-saving",
+    "file": "Agda/Coordination/CooperationSaving.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "glued_floor_saving",
+    "file": "Haskell/Coordination/CooperationSaving.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "coordination_meter::coordination_saving"
+   }
+  },
+  {
+   "id": "coordination.joint_erasure_secondLaw",
+   "statement": "erasing the flattened joint distribution (A, B) to a point under SecondLaw (.erase _) dissipates at least gluedFloor T J joules",
+   "lean": {
+    "name": "UMST.Coordination.CooperationSaving.joint_erasure_secondLaw",
+    "file": "Lean/Coordination/CooperationSaving.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "joint_erasure_secondLaw",
+    "file": "Coq/Coordination/CooperationSaving.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "joint-erasure-secondLaw",
+    "file": "Agda/Coordination/CooperationSaving.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "joint_erasure_secondLaw",
+    "file": "Haskell/Coordination/CooperationSaving.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "coordination_meter::coordination_saving"
+   }
+  },
+  {
+   "id": "coordination.coordinationSaving_secondLaw",
+   "statement": "for any separate and glued erasures obeying SecondLaw (.erase _) at the same bath, k_B W_A + k_B W_B - k_B W_AB <= excess_A + excess_B + k_B T I(A; B) with nonnegative separate excesses (no free lunch)",
+   "lean": {
+    "name": "UMST.Coordination.CooperationSaving.coordinationSaving_secondLaw",
+    "file": "Lean/Coordination/CooperationSaving.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "coordinationSaving_secondLaw",
+    "file": "Coq/Coordination/CooperationSaving.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "coordinationSaving-secondLaw",
+    "file": "Agda/Coordination/CooperationSaving.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "coordinationSaving_secondLaw",
+    "file": "Haskell/Coordination/CooperationSaving.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "coordination_meter::coordination_saving"
+   }
+  },
+  {
+   "id": "coordination.cooperation_amortised",
+   "statement": "at positive bit energy e > 0, net cooperation saving over n uses reusing I bits after exchanging b bits equals e * (n * I - b), is strictly positive iff b < n * I, and is nonpositive at n = 1 whenever I <= b",
+   "lean": {
+    "name": "UMST.Coordination.CooperationSaving.cooperation_amortised",
+    "file": "Lean/Coordination/CooperationSaving.lean",
+    "twin_kind": "Proved"
+   },
+   "coq": {
+    "name": "cooperation_amortised",
+    "file": "Coq/Coordination/CooperationSaving.v",
+    "twin_kind": "Proved"
+   },
+   "agda": {
+    "name": "cooperation-amortised",
+    "file": "Agda/Coordination/CooperationSaving.agda",
+    "twin_kind": "Proved"
+   },
+   "haskell": {
+    "name": "cooperation_amortised",
+    "file": "Haskell/Coordination/CooperationSaving.hs",
+    "twin_kind": "LiquidChecked"
+   },
+   "consumer": {
+    "crate": "umst-arcs",
+    "item": "coordination_meter::coordination_saving"
+   }
   }
  ]
 }
