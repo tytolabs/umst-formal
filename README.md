@@ -570,7 +570,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `uncertainty` | 1 | 1 | 1 | 1 | 1 |
 | `free_fall` | 1 | 1 | 1 | 1 | 1 |
 | `coordination` | 16 | 16 | 16 | 16 | 16 |
-| `learning` | 15 | 15 | 15 | 15 | 15 |
+| `learning` | 17 | 17 | 17 | 17 | 17 |
 | `prediction` | 6 | 6 | 6 | 6 | 6 |
 | `dpi` | 2 | 2 | 2 | 2 | 2 |
 | `conditionalInformation` | 6 | 6 | 6 | 6 | 6 |
@@ -604,7 +604,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `prime_log` | 4 | 4 | 4 | 4 | 4 |
 | `real_bridge` | 6 | 6 | 6 | 6 | 6 |
 | `prime_spectral_guidance` | 8 | 8 | 8 | 8 | 8 |
-| **all** | **672** | **672** | **672** | **672** | **672** |
+| **all** | **674** | **674** | **674** | **674** | **674** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

@@ -18107,6 +18107,62 @@
         "crate": "umst-manifold",
         "item": "physics::prime_spectral_filter::apply"
       }
+    },
+    {
+      "id": "learning.evidence_le",
+      "statement": "evidence order: every rung held by e is also held by f",
+      "lean": {
+        "name": "UMST.LearningLoop.Evidence.le",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "evidence_le",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "EvidenceLe",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "evidenceLe",
+        "file": "Haskell/LearningLoopLaws.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::EvidenceFlags"
+      }
+    },
+    {
+      "id": "learning.outcome_le",
+      "statement": "outcome order: refused only below itself and levels ordered by rank",
+      "lean": {
+        "name": "UMST.LearningLoop.Outcome.le",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "outcome_le",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "OutcomeLe",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "outcomeLe",
+        "file": "Haskell/LearningLoopLaws.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
     }
   ]
 }

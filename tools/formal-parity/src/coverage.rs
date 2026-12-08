@@ -535,6 +535,9 @@ pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, Covera
     let head = pattern(&format!(
         r"^\s*(?:@\[[^\]]*\]\s*)*({MODIFIERS})(theorem|lemma|axiom|instance|def|abbrev|example|structure|class|inductive)(?:\s+|$)(.*)$"
     ))?;
+    let scope_ns = pattern(r"^\s*namespace\s+([^\s]+)\s*$")?;
+    let scope_sec = pattern(r"^\s*section(?:\s+([^\s]+))?\s*$")?;
+    let scope_end = pattern(r"^\s*end(?:\s+([^\s]+))?\s*$")?;
     let any_head = pattern(&format!(
         r"^\s*(?:@\[[^\]]*\]\s*)*{MODIFIERS}(?:theorem|lemma|axiom|instance|def|abbrev|example|structure|inductive|class|namespace|section|end|open|variable|universe|mutual|attribute|set_option|deriving|#\w+)\b"
     ))?;
@@ -542,8 +545,33 @@ pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, Covera
     let name_re = pattern(r"^([^\s:(){}\[\]⦃⦄]+)")?;
     let prop_type = pattern(r"(?::|→|->)\s*Prop$")?;
     let lines = comment_free_lines(text);
-    let mut out = Vec::new();
+    let mut scopes: Vec<(bool, String)> = Vec::new();
+    let mut raw_decls: Vec<(String, String, DeclKind, String)> = Vec::new();
     for (i, line) in lines.iter().enumerate() {
+        if let Some(cap) = scope_ns.captures(line) {
+            scopes.push((true, cap[1].to_string()));
+            continue;
+        }
+        if let Some(cap) = scope_sec.captures(line) {
+            let sec = cap.get(1).map_or_else(String::new, |m| m.as_str().to_string());
+            scopes.push((false, sec));
+            continue;
+        }
+        if let Some(cap) = scope_end.captures(line) {
+            match cap.get(1).map(|m| m.as_str()) {
+                Some(target) => {
+                    if let Some(pos) = scopes.iter().rposition(|(_, n)| n == target) {
+                        scopes.truncate(pos);
+                    } else {
+                        scopes.pop();
+                    }
+                }
+                None => {
+                    scopes.pop();
+                }
+            }
+            continue;
+        }
         let Some(cap) = head.captures(line) else { continue };
         let modifiers = cap.get(1).map_or("", |m| m.as_str());
         let keyword = cap.get(2).map_or("", |m| m.as_str());
@@ -589,17 +617,45 @@ pub fn lean_declarations(file: &str, text: &str) -> Result<Vec<LeanDecl>, Covera
         let named = (kind != DeclKind::Example)
             .then(|| name_re.captures(&statement).map(|c| c[1].to_string()))
             .flatten();
-        let name = match named {
-            Some(full) => full.rsplit_once('.').map_or(full.clone(), |(_, s)| s.to_string()),
-            None => format!("{} {}", kind.as_str(), statement),
+        let (qualified, short) = match named {
+            Some(raw) => {
+                let ns: Vec<&str> = scopes
+                    .iter()
+                    .filter(|(is_ns, _)| *is_ns)
+                    .map(|(_, n)| n.as_str())
+                    .collect();
+                let qualified = if ns.is_empty() {
+                    raw.clone()
+                } else {
+                    format!("{}.{raw}", ns.join("."))
+                };
+                let short = raw.rsplit_once('.').map_or_else(|| raw.clone(), |(_, s)| s.to_string());
+                (qualified, short)
+            }
+            None => {
+                let anon = format!("{} {}", kind.as_str(), statement);
+                (anon.clone(), anon)
+            }
         };
-        out.push(LeanDecl {
-            file: file.to_string(),
-            name,
-            kind,
-            statement,
-        });
+        raw_decls.push((qualified, short, kind, statement));
     }
+    let mut short_counts: BTreeMap<String, usize> = BTreeMap::new();
+    for (_, short, _, _) in &raw_decls {
+        *short_counts.entry(short.clone()).or_insert(0) += 1;
+    }
+    let out = raw_decls
+        .into_iter()
+        .map(|(qualified, short, kind, statement)| {
+            let collides = matches!(short_counts.get(&short), Some(&n) if n > 1);
+            let name = if collides { qualified } else { short };
+            LeanDecl {
+                file: file.to_string(),
+                name,
+                kind,
+                statement,
+            }
+        })
+        .collect();
     Ok(out)
 }
 
@@ -1137,11 +1193,19 @@ fn row_index(doc: &Value) -> Result<BTreeMap<(String, String), &Value>, Coverage
             .ok_or_else(|| CoverageRefusal::ParityMalformed {
                 detail: "no `statements` array".to_string(),
             })?;
-    let mut index = BTreeMap::new();
+    let mut short_counts: BTreeMap<(String, String), usize> = BTreeMap::new();
+    let mut named_rows = Vec::new();
     for st in statements {
         if let Ok(Entry::Named { name, file }) = entry_of(st, "lean") {
             let short = name.rsplit_once('.').map_or(name.clone(), |(_, s)| s.to_string());
-            index.insert((file.clone(), name), st);
+            *short_counts.entry((file.clone(), short.clone())).or_insert(0) += 1;
+            named_rows.push((file, name, short, st));
+        }
+    }
+    let mut index = BTreeMap::new();
+    for (file, name, short, st) in named_rows {
+        index.insert((file.clone(), name), st);
+        if short_counts.get(&(file.clone(), short.clone())).copied() == Some(1) {
             index.entry((file, short)).or_insert(st);
         }
     }
@@ -1220,6 +1284,26 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
     let ledger = liquid_ledger(input.read)?;
     let listed_in = |k: &DebtKey| input.debt.is_some_and(|d| d.contains(k));
     let mut standings: BTreeMap<DebtKey, (Standing, Option<&Value>)> = BTreeMap::new();
+    let mut claimed_legacy: BTreeSet<DebtKey> = BTreeSet::new();
+    let mut is_listed = |key: &DebtKey| -> bool {
+        if let Some(set) = input.debt {
+            if set.contains(key) {
+                return true;
+            }
+            if let Some((_, short)) = key.name.rsplit_once('.') {
+                let legacy = DebtKey {
+                    file: key.file.clone(),
+                    name: short.to_string(),
+                    kind: key.kind,
+                };
+                if set.contains(&legacy) && !claimed_legacy.contains(&legacy) {
+                    claimed_legacy.insert(legacy);
+                    return true;
+                }
+            }
+        }
+        false
+    };
     for d in input.decls {
         *report.by_kind.entry(d.kind).or_insert(0) += 1;
         let row = rows.get(&(d.file.clone(), d.name.clone())).copied();
@@ -1236,7 +1320,7 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
         }
         let s = standing(d, row, input.read, &ledger)?;
         let key = d.key();
-        let listed = listed_in(&key);
+        let listed = is_listed(&key);
         match (&s, listed) {
             (Standing::Admitted { .. }, _) => {
                 report.admitted += 1;

@@ -5663,11 +5663,6 @@
     },
     {
       "file": "Lean/LearningLoopLaws.lean",
-      "kind": "def_prop",
-      "name": "le"
-    },
-    {
-      "file": "Lean/LearningLoopLaws.lean",
       "kind": "theorem",
       "name": "le_lastKey"
     },
