@@ -140,6 +140,8 @@ lean_lib «UMST» where
     `AdaptiveSeamLensLaws,
     -- Law L-E: the plain unfold stops within floor(B / (k_B T ln2_lo b)) steps (FORMAL-UNFOLD-TERMINATION-LANDAUER).
     `UnfoldTermination,
+    -- Laws L4, L5, F9: costed lax discretisation functor D_h (UNFOLD-LAX-DISCRETISATION).
+    `UnfoldLaxDiscretisation,
     `RhoEstimator,
     `MedianConvergence,
     `OrderStatisticsBand,

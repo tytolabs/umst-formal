@@ -14588,6 +14588,202 @@
           "cell": "WIRE-HAD-ORIGIN"
         }
       }
+    },
+    {
+      "id": "unfold_lax.honest_grade",
+      "statement": "a discretisation grade is honest when approximation error, Landauer floor and info bits are nonnegative and measured energy meets the Landauer floor",
+      "lean": {
+        "name": "UMST.UnfoldLaxDiscretisation.HonestGrade",
+        "file": "Lean/UnfoldLaxDiscretisation.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "HonestGrade",
+        "file": "Coq/UnfoldLaxDiscretisation.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "HonestGrade",
+        "file": "Agda/UnfoldLaxDiscretisation.agda",
+        "twin_kind": "Spec"
+      },
+      "haskell": {
+        "name": "honestGrade",
+        "file": "Haskell/UnfoldLaxDiscretisation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "solve_lax_discretisation::DiscretisationGrade::new"
+      }
+    },
+    {
+      "id": "unfold_lax.lax_compose_assoc",
+      "statement": "lax graded composition composeGrade is associative when composition defects sum, so composition defect travels as a typed grade",
+      "lean": {
+        "name": "UMST.UnfoldLaxDiscretisation.lax_compose_assoc",
+        "file": "Lean/UnfoldLaxDiscretisation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lax_compose_assoc",
+        "file": "Coq/UnfoldLaxDiscretisation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lax-compose-assoc",
+        "file": "Agda/UnfoldLaxDiscretisation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lax_compose_assoc",
+        "file": "Haskell/UnfoldLaxDiscretisation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "solve_lax_discretisation::compose_lax"
+      }
+    },
+    {
+      "id": "unfold_lax.lax_grade_honest_compose",
+      "statement": "composing two honest discretised steps (floor <= measured) with a nonnegative composition defect produces an honest composite grade",
+      "lean": {
+        "name": "UMST.UnfoldLaxDiscretisation.lax_grade_honest_compose",
+        "file": "Lean/UnfoldLaxDiscretisation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lax_grade_honest_compose",
+        "file": "Coq/UnfoldLaxDiscretisation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lax-grade-honest-compose",
+        "file": "Agda/UnfoldLaxDiscretisation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lax_grade_honest_compose",
+        "file": "Haskell/UnfoldLaxDiscretisation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "solve_lax_discretisation::compose_lax"
+      }
+    },
+    {
+      "id": "unfold_lax.lax_defect_bound",
+      "statement": "if each discretised step meets its tolerance and the lax defect is at most tol_d, the composite approximation error is at most tol1 + tol2 + tol_d (Law L4)",
+      "lean": {
+        "name": "UMST.UnfoldLaxDiscretisation.lax_defect_bound",
+        "file": "Lean/UnfoldLaxDiscretisation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lax_defect_bound",
+        "file": "Coq/UnfoldLaxDiscretisation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lax-defect-bound",
+        "file": "Agda/UnfoldLaxDiscretisation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lax_defect_bound",
+        "file": "Haskell/UnfoldLaxDiscretisation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "solve_lax_discretisation::compose_lax"
+      }
+    },
+    {
+      "id": "unfold_lax.refinement_commutes_within_tolerance",
+      "statement": "refining h to h/2 commutes with the step within the summed tolerance chain |y_h - y_{h/2}| <= eps_h + eps_{h/2} (Law L5)",
+      "lean": {
+        "name": "UMST.UnfoldLaxDiscretisation.refinement_commutes_within_tolerance",
+        "file": "Lean/UnfoldLaxDiscretisation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "refinement_commutes_within_tolerance",
+        "file": "Coq/UnfoldLaxDiscretisation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "refinement-commutes-within-tolerance",
+        "file": "Agda/UnfoldLaxDiscretisation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "refinement_commutes_within_tolerance",
+        "file": "Haskell/UnfoldLaxDiscretisation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "solve_lax_discretisation::check_refinement"
+      }
+    },
+    {
+      "id": "unfold_lax.discretised_selection_descends",
+      "statement": "selecting a discretised candidate whose free energy plus measured discretisation energy and approximation error lies below F_src strictly lowers free energy",
+      "lean": {
+        "name": "UMST.UnfoldLaxDiscretisation.discretised_selection_descends",
+        "file": "Lean/UnfoldLaxDiscretisation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "discretised_selection_descends",
+        "file": "Coq/UnfoldLaxDiscretisation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "discretised-selection-descends",
+        "file": "Agda/UnfoldLaxDiscretisation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "discretised_selection_descends",
+        "file": "Haskell/UnfoldLaxDiscretisation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "solve_lax_discretisation::compose_lax"
+      }
+    },
+    {
+      "id": "unfold_lax.event_ledger_order_free",
+      "statement": "grade addition is commutative so two linear extensions of one causal order yield one event ledger total (F9)",
+      "lean": {
+        "name": "UMST.UnfoldLaxDiscretisation.event_ledger_order_free",
+        "file": "Lean/UnfoldLaxDiscretisation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "event_ledger_order_free",
+        "file": "Coq/UnfoldLaxDiscretisation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "event-ledger-order-free",
+        "file": "Agda/UnfoldLaxDiscretisation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "event_ledger_order_free",
+        "file": "Haskell/UnfoldLaxDiscretisation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "solve_lax_discretisation::EventLedger::total_grade"
+      }
     }
   ]
 }
