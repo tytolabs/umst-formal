@@ -554,7 +554,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `coarse` | 5 | 5 | 5 | 5 | 5 |
 | `semantic` | 6 | 6 | 6 | 6 | 6 |
 | `cost` | 6 | 6 | 6 | 6 | 6 |
-| `urge` | 105 | 105 | 105 | 105 | 105 |
+| `urge` | 196 | 196 | 196 | 196 | 196 |
 | `second_law_bound` | 35 | 35 | 35 | 35 | 35 |
 | `landauer` | 1 | 1 | 1 | 1 | 1 |
 | `dignity` | 2 | 2 | 2 | 2 | 2 |
@@ -598,7 +598,12 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `memory` | 7 | 7 | 7 | 7 | 7 |
 | `hilbert2` | 11 | 11 | 11 | 11 | 11 |
 | `persist_key` | 2 | 2 | 2 | 2 | 2 |
-| **all** | **534** | **534** | **534** | **534** | **534** |
+| `origin` | 13 | 13 | 13 | 13 | 13 |
+| `unfold_lax` | 7 | 7 | 7 | 7 | 7 |
+| `ffu` | 9 | 9 | 9 | 9 | 9 |
+| `prime_log` | 4 | 4 | 4 | 4 | 4 |
+| `real_bridge` | 6 | 6 | 6 | 6 | 6 |
+| **all** | **664** | **664** | **664** | **664** | **664** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 
@@ -839,9 +844,15 @@ Also cite the sibling observation-cost formal artifact [DOI 10.5281/zenodo.19159
 
 ---
 
-## License
+## Per-layer licences
 
-Released under the [MIT License](LICENSE). © 2026 .
+Copyright 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar. Per-layer licences:
+
+| Path glob | Licence |
+|---|---|
+| `ffi-bridge/**` | `AGPL-3.0-or-later` |
+| `**/*.md` | `CC-BY-SA-4.0` |
+| `**` | `Apache-2.0` |
 
 <!-- AUTO-LATTICE:BEGIN -->
 ## Lattice position
