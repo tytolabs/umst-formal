@@ -25,7 +25,7 @@ _Every proposed transition is a claim on coherence. The gate answers in the nega
 
 </div>
 
-## Acting fiber
+## Economic acting fiber
 Knowing (observation cost) is mechanised in the sibling double-slit fiber. **Acting** is this tree: once you propose a state change, the formal layer asks whether that change is **admissible** under mass and dissipation constraints, and how Shannon/Landauer-style costs compose along Kleisli sequences of gate-checked steps. Optimism is not an axiom.
 
 **Role.** Machine-checked formalizations (Lean 4 · Agda · Coq · Haskell QuickCheck) of the **thermodynamic admissibility gate** for **acts and commitments** — rational state changes, Shannon/Landauer bookkeeping, and Kleisli composition of gate-checked steps. This is a **proof tree**, not a runtime solver and not an MCP host.
@@ -124,7 +124,7 @@ Top-level map
 
 ---
 
-## 1. Economic acting fiber
+## 1. Economic formal layer
 
 Growth can outrun friction in the stories people tell. The formal layer does not endorse those stories. It **binds** them: **`Lean/Economic/`** writes burden and information as **classical** quantities and keeps surrogate alarms explicit — thresholds and margins, not black-box “detectors” ([`SAFETY-LIMITS.md`](SAFETY-LIMITS.md), [`Docs/FALSIFIABILITY_DASHBOARD.md`](Docs/FALSIFIABILITY_DASHBOARD.md)).
 
@@ -367,7 +367,7 @@ From specification through bridge to Rust.
 
 Lean sits beside Agda/Coq as a first-class machine-checked layer (not shown as a sequential “after Haskell” step). This diagram is pedagogical — it does **not** mean Lean proofs run on the inference path.
 
-### Categorical backbone (sketch)
+### Categorical backbone
 
 Objects include `MaterialClass`, `ThermodynamicState`, `Bool`; the gate is a natural transformation on materialised state pairs; mass conservation is monoidal; DIB lives in a Kleisli category over state. See [Docs/OnePager-Categorical.tex](Docs/OnePager-Categorical.tex).
 
@@ -569,7 +569,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `fluctuation` | 5 | 5 | 5 | 5 | 5 |
 | `uncertainty` | 1 | 1 | 1 | 1 | 1 |
 | `free_fall` | 1 | 1 | 1 | 1 | 1 |
-| `coordination` | 9 | 9 | 9 | 9 | 9 |
+| `coordination` | 16 | 16 | 16 | 16 | 16 |
 | `learning` | 15 | 15 | 15 | 15 | 15 |
 | `prediction` | 6 | 6 | 6 | 6 | 6 |
 | `dpi` | 2 | 2 | 2 | 2 | 2 |
@@ -598,7 +598,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `memory` | 7 | 7 | 7 | 7 | 7 |
 | `hilbert2` | 11 | 11 | 11 | 11 | 11 |
 | `persist_key` | 2 | 2 | 2 | 2 | 2 |
-| **all** | **527** | **527** | **527** | **527** | **527** |
+| **all** | **534** | **534** | **534** | **534** | **534** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 
@@ -738,7 +738,7 @@ The census in §7 is written by the Rust `formal-census` (`formal_census --write
 
 **Claim strength:** claims are strengthened, never softened. Economic modules are **parameterised predicates**. They do not see the world. They do not certify moral truth, legal compliance, or factual correctness of natural-language claims ([`SAFETY-LIMITS.md`](SAFETY-LIMITS.md)). Soften none of those limits.
 
-## 11. Conclusion
+## 11. Results and findings
 
 Results, inferences and forward path.
 
