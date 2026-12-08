@@ -25,6 +25,10 @@ pub const LIQUID_COMPONENT: &str = "liquid-twins";
 /// not install).
 pub const LIQUID_FLAG: &str = "liquid";
 
+/// The minimum Z3 version accepted by `liquid-check`: older builds (such as system Z3 4.8.12 on Linux) stall
+/// LiquidHaskell to the 3600s cap on our twin modules, whereas Z3 >= 4.13.0 (e.g. 5.3.2) finishes in seconds.
+pub const MIN_Z3_VERSION: (u32, u32, u32) = (4, 13, 0);
+
 /// A way the liquid step refuses.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum LiquidRefusal {
@@ -46,6 +50,12 @@ pub enum LiquidRefusal {
     LedgerMalformed { detail: String },
     /// A program the check runs (cabal, the pinned compiler, z3) is on no directory of PATH.
     ToolAbsent { program: String, searched: usize },
+    /// Every `z3` found on PATH is older than [`MIN_Z3_VERSION`].
+    Z3TooOld {
+        path: String,
+        found: String,
+        minimum: String,
+    },
     /// The build finished and printed no LiquidHaskell verdict: the plugin did not run on the component.
     PluginSilent,
     /// The check admitted no module, so it vouches for nothing.
@@ -74,6 +84,10 @@ impl fmt::Display for LiquidRefusal {
             Self::ToolAbsent { program, searched } => {
                 write!(f, "LiquidToolAbsent: {program} is on none of the {searched} directories of PATH")
             }
+            Self::Z3TooOld { path, found, minimum } => write!(
+                f,
+                "LiquidZ3TooOld: z3 at {path} reported `{found}`, below the minimum supported version {minimum}; install z3 {minimum} on PATH"
+            ),
             Self::PluginSilent => write!(
                 f,
                 "LiquidPluginSilent: the build of {LIQUID_COMPONENT} printed no LIQUID verdict, so the LiquidHaskell plugin did not run"
@@ -195,6 +209,138 @@ pub fn find_on_path(
             program: program.to_string(),
             searched: dirs.len(),
         })
+}
+
+/// A `z3` binary selected from `PATH` that meets [`MIN_Z3_VERSION`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SelectedZ3 {
+    pub path: std::path::PathBuf,
+    pub version_line: String,
+    pub version: (u32, u32, u32),
+}
+
+/// Parse a `z3 --version` output line (such as `"Z3 version 5.3.2 - 64 bit"` or `"Z3 version 4.8.12 - 64 bit"`)
+/// into `(major, minor, patch)`.
+#[must_use]
+pub fn parse_z3_version(line: &str) -> Option<(u32, u32, u32)> {
+    for token in line.split_whitespace() {
+        let cleaned = token.trim_matches(|c: char| !c.is_ascii_digit() && c != '.');
+        let mut parts = cleaned.split('.');
+        let major = parts.next().and_then(|p| p.parse::<u32>().ok());
+        let minor = parts.next().and_then(|p| p.parse::<u32>().ok());
+        let patch = parts.next().and_then(|p| p.parse::<u32>().ok());
+        if let (Some(maj), Some(min), Some(pat)) = (major, minor, patch) {
+            return Some((maj, min, pat));
+        }
+    }
+    None
+}
+
+/// Scan every `z3` binary candidate along `PATH` in order, returning the first whose parsed version meets
+/// [`MIN_Z3_VERSION`].
+///
+/// # Errors
+///
+/// - [`LiquidRefusal::ToolAbsent`] when no `z3` exists on `PATH`.
+/// - [`LiquidRefusal::Z3TooOld`] when one or more `z3` binaries exist on `PATH` and every readable one is below
+///   [`MIN_Z3_VERSION`].
+/// - [`LiquidRefusal::VersionUnread`] when `z3` exists on `PATH` but its `--version` output cannot be read or parsed.
+pub fn select_z3_on_path(
+    path: Option<&std::ffi::OsStr>,
+    is_file: &dyn Fn(&std::path::Path) -> bool,
+    version_of: &dyn Fn(&std::path::Path) -> Result<String, LiquidRefusal>,
+) -> Result<SelectedZ3, LiquidRefusal> {
+    let dirs: Vec<std::path::PathBuf> = match path {
+        Some(p) => std::env::split_paths(p).filter(|d| !d.as_os_str().is_empty()).collect(),
+        None => Vec::new(),
+    };
+    let mut found_any = false;
+    let mut first_stale: Option<(std::path::PathBuf, String)> = None;
+    let mut first_unread: Option<LiquidRefusal> = None;
+
+    for dir in &dirs {
+        let candidate = dir.join("z3");
+        if !is_file(&candidate) {
+            continue;
+        }
+        found_any = true;
+        match version_of(&candidate) {
+            Ok(line) => match parse_z3_version(&line) {
+                Some(ver) if ver >= MIN_Z3_VERSION => {
+                    return Ok(SelectedZ3 {
+                        path: candidate,
+                        version_line: line,
+                        version: ver,
+                    });
+                }
+                Some(_) => {
+                    if first_stale.is_none() {
+                        first_stale = Some((candidate, line));
+                    }
+                }
+                None => {
+                    if first_unread.is_none() {
+                        first_unread = Some(LiquidRefusal::VersionUnread {
+                            program: candidate.display().to_string(),
+                            detail: format!("unparseable z3 --version output: {line}"),
+                        });
+                    }
+                }
+            },
+            Err(err) => {
+                if first_unread.is_none() {
+                    first_unread = Some(err);
+                }
+            }
+        }
+    }
+
+    if !found_any {
+        return Err(LiquidRefusal::ToolAbsent {
+            program: "z3".to_string(),
+            searched: dirs.len(),
+        });
+    }
+    if let Some((stale_path, found)) = first_stale {
+        return Err(LiquidRefusal::Z3TooOld {
+            path: stale_path.display().to_string(),
+            found,
+            minimum: format!(
+                ">= {}.{}.{}",
+                MIN_Z3_VERSION.0, MIN_Z3_VERSION.1, MIN_Z3_VERSION.2
+            ),
+        });
+    }
+    match first_unread {
+        Some(err) => Err(err),
+        None => Err(LiquidRefusal::ToolAbsent {
+            program: "z3".to_string(),
+            searched: dirs.len(),
+        }),
+    }
+}
+
+/// Prepend `dir` ahead of `path` so child processes (`cabal` / `liquid-fixpoint`) resolve the selected `z3` first.
+///
+/// # Errors
+///
+/// [`LiquidRefusal::VersionUnread`] if `std::env::join_paths` refuses the resulting `PATH`.
+pub fn prepend_dir_to_path(
+    dir: &std::path::Path,
+    path: Option<&std::ffi::OsStr>,
+) -> Result<std::ffi::OsString, LiquidRefusal> {
+    let mut entries = vec![dir.to_path_buf()];
+    if let Some(existing) = path {
+        for d in std::env::split_paths(existing) {
+            if !d.as_os_str().is_empty() && d != dir {
+                entries.push(d);
+            }
+        }
+    }
+    std::env::join_paths(entries).map_err(|e| LiquidRefusal::VersionUnread {
+        program: "z3".to_string(),
+        detail: format!("failed to join PATH: {e}"),
+    })
 }
 
 /// The lines of a build's output to show with its failure: the last `keep` non-blank lines after the colour escapes are

@@ -2247,12 +2247,22 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     let project_path = hdir.join("cabal.project");
     let project = std::fs::read_to_string(&project_path).map_err(|e| io(&project_path, e.to_string()))?;
     let compiler = liquid::pinned_compiler(&project).map_err(CommandRefusal::Liquid)?;
-    // Each program the check runs is found before the build starts, so an absent one is a typed refusal and never a
-    // build that fails or stays silent for another reason.
+    // Each program the check runs is found before the build starts, so an absent or stale one is a typed refusal
+    // and never a build that fails or stalls silently.
     let path = std::env::var_os("PATH");
-    for program in ["cabal", compiler.as_str(), "z3"] {
+    for program in ["cabal", compiler.as_str()] {
         liquid::find_on_path(program, path.as_deref(), &|p| p.is_file()).map_err(CommandRefusal::Liquid)?;
     }
+    let selected_z3 = liquid::select_z3_on_path(
+        path.as_deref(),
+        &|p| p.is_file(),
+        &|p| program_line(&p.to_string_lossy(), &["--version"]),
+    )
+    .map_err(CommandRefusal::Liquid)?;
+    let cabal_path_env = match selected_z3.path.parent() {
+        Some(dir) => Some(liquid::prepend_dir_to_path(dir, path.as_deref()).map_err(CommandRefusal::Liquid)?),
+        None => path.clone(),
+    };
     let started = std::time::SystemTime::now();
     // The check builds in the project's own build directory (dist-newstyle), which already holds every source the
     // project's packages name (a source-repository-package's clone among them), so the offline build fetches nothing;
@@ -2279,14 +2289,19 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
         Err(e) => return Err(io(&plan_path, e.to_string())),
     }
-    let out = std::process::Command::new("cabal")
+    let mut cabal_cmd = std::process::Command::new("cabal");
+    cabal_cmd
         .current_dir(&hdir)
         // Offline: the check never fetches a package or a source repository; a source the cabal store and caches do
         // not hold fails the build, typed as LiquidBuildFailed, and its download waits on the operator.
         // -Werror, as the committed Haskell lane builds: the twin modules recompile on every check, so a warning in one
         // fails the check here and never first in the lane.
         .args(["build", "--offline", "-f", liquid::LIQUID_FLAG, "--ghc-options=-Werror"])
-        .arg(format!("lib:{}", liquid::LIQUID_COMPONENT))
+        .arg(format!("lib:{}", liquid::LIQUID_COMPONENT));
+    if let Some(ref p) = cabal_path_env {
+        cabal_cmd.env("PATH", p);
+    }
+    let out = cabal_cmd
         .output()
         .map_err(|e| io(&hdir, format!("cabal: {e}")))?;
     let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
@@ -2351,7 +2366,7 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         ghc: program_line(&compiler, &["--numeric-version"]).map_err(CommandRefusal::Liquid)?,
         liquidhaskell: liquid::plan_version(&plan, "liquidhaskell").map_err(CommandRefusal::Liquid)?,
         liquid_fixpoint: liquid::plan_version(&plan, "liquid-fixpoint").map_err(CommandRefusal::Liquid)?,
-        z3: program_line("z3", &["--version"]).map_err(CommandRefusal::Liquid)?,
+        z3: selected_z3.version_line,
     };
     let summary = format!(
         "liquid-check: {} of {} modules of {} SAFE under {} (ghc {}, liquidhaskell {}, liquid-fixpoint {}, {})\n",
