@@ -2493,7 +2493,10 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
     } else {
         Vec::new()
     };
-    let base_rev = base.clone().unwrap_or_else(|| "HEAD".to_string());
+    let (base_rev, absent_base_faults) = match &base {
+        Some(explicit) => (explicit.clone(), Vec::new()),
+        None => resolve_default_base_rev(&root),
+    };
     let (base_debt, base_rebaselines) = match git_out(&root, &["show", &format!("{base_rev}:{}", coverage::DEBT_FILE)]) {
         Ok(text) => {
             let v = serde_json::from_str::<Value>(&text).map_err(|e| CommandRefusal::NotJson {
@@ -2548,6 +2551,7 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
         read: &reader,
     })
     .map_err(refuse)?;
+    report.faults.extend(absent_base_faults);
     // The commit the debt list is generated from is read before anything is written, so a tree whose HEAD does not
     // read writes nothing.
     let head = if write_debt {
@@ -2643,6 +2647,78 @@ const CRATE_WALK_PRUNE: [&str; 8] = [".lake", ".git", "target", "node_modules", 
 /// identity ('workspace_identity_root'), by package name: the directory of each `Cargo.toml` under its `umst/` with a
 /// `[package]` name, the shortest path first when two declare one name (a worktree copy of a repository lies deeper
 /// than or beside it); `None` when no workspace holds `root`.
+/// Resolve the default base revision when `--diff` is omitted so committed debt additions at `HEAD` are still
+/// caught by `DebtGrew`, `UnwiredDebtGrew`, and `TwinDebtGrew`:
+/// 1. `git merge-base refs/remotes/origin/main HEAD` when distinct from `HEAD`,
+/// 2. else `git merge-base refs/heads/main HEAD` when distinct from `HEAD`,
+/// 3. else `HEAD~1` when a parent commit exists.
+///
+/// When no ancestor commit exists, checks each non-empty debt file's `generated_from`: if it differs from `HEAD`,
+/// uses it when reachable in git, otherwise emits [`CoverageFault::AbsentBaseForDebtCheck`].
+fn resolve_default_base_rev(root: &Path) -> (String, Vec<CoverageFault>) {
+    let head_sha = match git_out(root, &["rev-parse", "--verify", "HEAD"]) {
+        Ok(s) => Some(s.trim().to_string()),
+        Err(_) => None,
+    };
+    if let Some(ref head) = head_sha {
+        for target in ["refs/remotes/origin/main", "refs/heads/main"] {
+            if let Ok(mb) = git_out(root, &["merge-base", target, "HEAD"]) {
+                let sha = mb.trim();
+                if !sha.is_empty() && sha != head {
+                    return (sha.to_string(), Vec::new());
+                }
+            }
+        }
+        if let Ok(parent) = git_out(root, &["rev-parse", "--verify", "HEAD~1"]) {
+            let sha = parent.trim();
+            if !sha.is_empty() && sha != head {
+                return (sha.to_string(), Vec::new());
+            }
+        }
+    }
+    let mut faults = Vec::new();
+    let mut reachable_base: Option<String> = None;
+    if let Some(ref head) = head_sha {
+        for rel in [coverage::DEBT_FILE, consumer::UNWIRED_FILE, consumer::TWIN_DEBT_FILE] {
+            let path = root.join(rel);
+            let text = match std::fs::read_to_string(&path) {
+                Ok(t) => t,
+                Err(_) => continue,
+            };
+            let val = match serde_json::from_str::<Value>(&text) {
+                Ok(v) => v,
+                Err(_) => continue,
+            };
+            let non_empty = val
+                .get("entries")
+                .and_then(Value::as_array)
+                .is_some_and(|a| !a.is_empty());
+            if !non_empty {
+                continue;
+            }
+            if let Some(gf) = val.get("generated_from").and_then(Value::as_str) {
+                if !gf.is_empty() && gf != head {
+                    if git_out(root, &["rev-parse", "--verify", &format!("{gf}^{{commit}}")]).is_ok() {
+                        if reachable_base.is_none() {
+                            reachable_base = Some(gf.to_string());
+                        }
+                    } else {
+                        faults.push(CoverageFault::AbsentBaseForDebtCheck {
+                            file: rel.to_string(),
+                            generated_from: gf.to_string(),
+                        });
+                    }
+                }
+            }
+        }
+    }
+    let chosen = match reachable_base {
+        Some(b) => b,
+        None => "HEAD".to_string(),
+    };
+    (chosen, faults)
+}
+
 fn workspace_crates(root: &Path, explicit: Option<&Path>) -> Result<Option<BTreeMap<String, PathBuf>>, CommandRefusal> {
     let found = explicit.map(Path::to_path_buf).or_else(|| workspace_identity_root(root));
     let Some(ws) = found.as_deref() else {
@@ -2654,16 +2730,34 @@ fn workspace_crates(root: &Path, explicit: Option<&Path>) -> Result<Option<BTree
     let name = Regex::new(r#"(?ms)^\[package\][^\[]*?^name\s*=\s*"([^"]+)""#)
         .map_err(|e| CommandRefusal::Usage(format!("the package pattern does not compile: {e}")))?;
     let mut manifests: Vec<PathBuf> = Vec::new();
-    let mut stack = vec![ws.join("umst")];
+    let umst_root = ws.join("umst");
+    let mut visited_dirs: BTreeSet<(u64, u64)> = BTreeSet::new();
+    #[cfg(unix)]
+    if let Ok(meta) = std::fs::metadata(&umst_root) {
+        use std::os::unix::fs::MetadataExt as _;
+        visited_dirs.insert((meta.dev(), meta.ino()));
+    }
+    let mut stack = vec![umst_root];
     while let Some(dir) = stack.pop() {
         let Ok(entries) = std::fs::read_dir(&dir) else { continue };
         for e in entries.flatten() {
             let fname = e.file_name().to_string_lossy().into_owned();
-            let Ok(kind) = e.file_type() else { continue };
-            if kind.is_dir() && !CRATE_WALK_PRUNE.contains(&fname.as_str()) {
-                stack.push(e.path());
-            } else if kind.is_file() && fname == "Cargo.toml" {
-                manifests.push(e.path());
+            let path = e.path();
+            let meta = match std::fs::metadata(&path) {
+                Ok(m) => m,
+                Err(_) => continue,
+            };
+            if meta.is_dir() && !CRATE_WALK_PRUNE.contains(&fname.as_str()) {
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::MetadataExt as _;
+                    if !visited_dirs.insert((meta.dev(), meta.ino())) {
+                        continue;
+                    }
+                }
+                stack.push(path);
+            } else if meta.is_file() && fname == "Cargo.toml" {
+                manifests.push(path);
             }
         }
     }

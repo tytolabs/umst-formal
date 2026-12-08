@@ -202,6 +202,12 @@ pub enum CoverageFault {
         count: usize,
         sample_rows: Vec<String>,
     },
+    /// A non-empty debt file records a `generated_from` commit different from `HEAD`, but the repository has no
+    /// readable ancestor base commit to check debt monotonicity against.
+    AbsentBaseForDebtCheck {
+        file: String,
+        generated_from: String,
+    },
 }
 
 impl fmt::Display for CoverageFault {
@@ -244,6 +250,10 @@ impl fmt::Display for CoverageFault {
                 f,
                 "AbsentWorkspaceForConsumerRows: {count} covered parity row(s) declare a consumer crate (e.g. {}), but --workspace was omitted and no ancestor workspace holds the repository; pass --workspace DIR",
                 sample_rows.join(", ")
+            ),
+            Self::AbsentBaseForDebtCheck { file, generated_from } => write!(
+                f,
+                "AbsentBaseForDebtCheck: {file} records generated_from {generated_from} (!= HEAD) with no readable ancestor commit; pass --diff BASE"
             ),
         }
     }
