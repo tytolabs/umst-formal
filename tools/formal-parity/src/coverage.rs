@@ -196,6 +196,12 @@ pub enum CoverageFault {
     NotClean { file: String, name: String, detail: String },
     /// A `--require-clean` path holds no declaration of a default target.
     RequireCleanEmpty { path: String },
+    /// One or more covered parity rows declare a consumer crate, but `--workspace` was omitted and no ancestor
+    /// workspace holds the repository.
+    AbsentWorkspaceForConsumerRows {
+        count: usize,
+        sample_rows: Vec<String>,
+    },
 }
 
 impl fmt::Display for CoverageFault {
@@ -234,7 +240,44 @@ impl fmt::Display for CoverageFault {
                     "RequireCleanEmpty: {path} holds no declaration of a default lake target"
                 )
             }
+            Self::AbsentWorkspaceForConsumerRows { count, sample_rows } => write!(
+                f,
+                "AbsentWorkspaceForConsumerRows: {count} covered parity row(s) declare a consumer crate (e.g. {}), but --workspace was omitted and no ancestor workspace holds the repository; pass --workspace DIR",
+                sample_rows.join(", ")
+            ),
         }
+    }
+}
+
+/// Inspect `doc` when no workspace was resolved (`--workspace` omitted and no ancestor workspace holds the repository).
+/// Returns a typed [`CoverageFault::AbsentWorkspaceForConsumerRows`] whenever any parity row declares a `consumer`
+/// crate (`{"crate": ..., "item": ...}`), so consumer resolution is never silently skipped.
+#[must_use]
+pub fn absent_workspace_consumer_fault(doc: &Value) -> Option<CoverageFault> {
+    let statements = doc.get("statements").and_then(Value::as_array)?;
+    let mut count = 0usize;
+    let mut sample_rows = Vec::new();
+    for row in statements {
+        let has_crate_consumer = row
+            .get("consumer")
+            .and_then(Value::as_object)
+            .and_then(|c| c.get("crate"))
+            .is_some();
+        if has_crate_consumer {
+            count += 1;
+            if sample_rows.len() < 5 {
+                let id = match row.get("id").and_then(Value::as_str) {
+                    Some(s) => s.to_string(),
+                    None => "<unnamed>".to_string(),
+                };
+                sample_rows.push(id);
+            }
+        }
+    }
+    if count > 0 {
+        Some(CoverageFault::AbsentWorkspaceForConsumerRows { count, sample_rows })
+    } else {
+        None
     }
 }
 

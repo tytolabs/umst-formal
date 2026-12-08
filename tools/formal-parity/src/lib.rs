@@ -2520,7 +2520,7 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
         }
     };
     let reader = |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| e.to_string());
-    let report = coverage::coverage(&coverage::CoverageInput {
+    let mut report = coverage::coverage(&coverage::CoverageInput {
         decls: &decls,
         doc: &doc,
         debt: existing.as_ref(),
@@ -2545,8 +2545,11 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
         None
     };
     let mut stdout = format!("{}\n", report.summary(&repo));
-    let rows = run_rows(&root, &repo, &base_rev, census.as_deref().map(|c| cwd.join(c)), write_rows, workspace.as_deref().map(|w| cwd.join(w)).as_deref())?;
-    stdout.push_str(&rows.0);
+    let (rows_out, rows_report, absent_ws_fault) = run_rows(&root, &repo, &base_rev, census.as_deref().map(|c| cwd.join(c)), write_rows, workspace.as_deref().map(|w| cwd.join(w)).as_deref())?;
+    stdout.push_str(&rows_out);
+    if let Some(fault) = absent_ws_fault {
+        report.faults.push(fault);
+    }
     let _ = writeln!(
         stdout,
         "base debt list: {}",
@@ -2587,14 +2590,14 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
         let _ = writeln!(stdout, "wrote {} with {} entries", debt_path.display(), next.len());
     }
     let mut stderr: String = report.faults.iter().map(|f| format!("FAIL: {f}\n")).collect();
-    stderr.extend(rows.1.faults.iter().map(|f| format!("FAIL: {f}\n")));
+    stderr.extend(rows_report.faults.iter().map(|f| format!("FAIL: {f}\n")));
     if let Some(path) = json_out {
         let entry = |kind: String, detail: String| serde_json::json!({"kind": kind, "detail": detail});
         let refusals: Vec<Value> = report
             .faults
             .iter()
             .map(|f| entry(variant_name(f), f.to_string()))
-            .chain(rows.1.faults.iter().map(|f| entry(variant_name(f), f.to_string())))
+            .chain(rows_report.faults.iter().map(|f| entry(variant_name(f), f.to_string())))
             .collect();
         let doc = serde_json::json!({
             "declarations": report.declarations, "admitted": report.admitted,
@@ -2613,7 +2616,7 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
         .iter()
         .any(|f| !(written_initial && matches!(f, CoverageFault::LeanOnlyAdded { .. } | CoverageFault::TwinMissing { .. } | CoverageFault::TwinNotProving { .. })));
     Ok(CommandOutput {
-        code: i32::from(failing || !rows.1.faults.is_empty()),
+        code: i32::from(failing || !rows_report.faults.is_empty()),
         stdout,
         stderr,
     })
@@ -2773,7 +2776,7 @@ fn run_rows(
     census: Option<PathBuf>,
     write_rows: bool,
     workspace: Option<&Path>,
-) -> Result<(String, consumer::RowReport), CommandRefusal> {
+) -> Result<(String, consumer::RowReport, Option<CoverageFault>), CommandRefusal> {
     let parity = root.join("formal_parity.json");
     let unwired_path = root.join(consumer::UNWIRED_FILE);
     let twin_path = root.join(consumer::TWIN_DEBT_FILE);
@@ -2866,6 +2869,11 @@ fn run_rows(
     })?;
     let mut report = report;
     report.faults.extend(resolution_faults);
+    let absent_ws_fault = if crates.is_none() {
+        coverage::absent_workspace_consumer_fault(&doc)
+    } else {
+        None
+    };
     let _ = writeln!(
         out,
         "{}; consumers resolved against {}",
@@ -2875,7 +2883,7 @@ fn run_rows(
             |c| format!("{} workspace crates, {} law tables read", c.len(), tables.len())
         )
     );
-    Ok((out, report))
+    Ok((out, report, absent_ws_fault))
 }
 
 fn workflow_texts(dir: &Path) -> Result<Vec<String>, CommandRefusal> {
