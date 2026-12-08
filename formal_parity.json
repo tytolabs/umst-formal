@@ -15045,6 +15045,122 @@
           "cell": "FFU-1-CLOCK-UNIT"
         }
       }
+    },
+    {
+      "id": "prime_log.prime_exponent_canonical",
+      "statement": "equal positive rationals have identical canonical prime-exponent valuations at every prime p",
+      "lean": {
+        "name": "UMST.Core.PrimeLog.prime_exponent_canonical",
+        "file": "Lean/Core/PrimeLog.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "prime_exponent_canonical",
+        "file": "Coq/Core/PrimeLog.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "prime-exponent-canonical",
+        "file": "Agda/Core/PrimeLog.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "prime_exponent_canonical",
+        "file": "Haskell/Core/PrimeLog.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-LOG-OF-A-RATIONAL-BY-PRIME-EXPONENTS"
+        }
+      }
+    },
+    {
+      "id": "prime_log.log_rat_eq_sum",
+      "statement": "the logarithm of a finite prime-power product equals the exact integer linear combination sum e_p * log p",
+      "lean": {
+        "name": "UMST.Core.PrimeLog.log_rat_eq_sum",
+        "file": "Lean/Core/PrimeLog.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "log_rat_eq_sum",
+        "file": "Coq/Core/PrimeLog.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "log-rat-eq-sum",
+        "file": "Agda/Core/PrimeLog.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "log_rat_eq_sum",
+        "file": "Haskell/Core/PrimeLog.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-LOG-OF-A-RATIONAL-BY-PRIME-EXPONENTS"
+        }
+      }
+    },
+    {
+      "id": "prime_log.log_rat_enclosure",
+      "statement": "per-prime rational enclosures lo_p <= log p <= hi_p yield a rational enclosure of log r whose width equals sum |e_p| * (hi_p - lo_p)",
+      "lean": {
+        "name": "UMST.Core.PrimeLog.log_rat_enclosure",
+        "file": "Lean/Core/PrimeLog.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "log_rat_enclosure_term",
+        "file": "Coq/Core/PrimeLog.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "log-rat-enclosure",
+        "file": "Agda/Core/PrimeLog.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "log_rat_enclosure",
+        "file": "Haskell/Core/PrimeLog.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-LOG-OF-A-RATIONAL-BY-PRIME-EXPONENTS"
+        }
+      }
+    },
+    {
+      "id": "prime_log.decision_sound",
+      "statement": "any comparison decided on a rational enclosure [lo, hi] containing a real value holds for that real value",
+      "lean": {
+        "name": "UMST.Core.PrimeLog.decision_sound",
+        "file": "Lean/Core/PrimeLog.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "decision_sound",
+        "file": "Coq/Core/PrimeLog.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "decision-sound",
+        "file": "Agda/Core/PrimeLog.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "decision_sound",
+        "file": "Haskell/Core/PrimeLog.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-LOG-OF-A-RATIONAL-BY-PRIME-EXPONENTS"
+        }
+      }
     }
   ]
 }

@@ -30,6 +30,7 @@ library
   exposed-modules:
     UMST
     UMST.Core
+    Core.PrimeLog
     UMST.Chem
     UMST.Chem.Kleisli
     UMST.Constants.SI

@@ -2,6 +2,7 @@
 -arg "-abstract-large-number"
 -Q . UMSTFormal
 Core/Gate.v
+Core/PrimeLog.v
 Concrete/Gate.v
 Concrete/Helmholtz.v
 Compat/Gate.v
