@@ -1,6 +1,6 @@
 {
   "checked_at_wall": "2026-12-08T13:03:39Z",
-  "count": 32,
+  "count": 34,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -193,6 +193,18 @@
       "module": "UnfoldLaxDiscretisation",
       "result": "SAFE",
       "sha256": "313fff26ecddc6f3e1feafb6c12016320eb97ec3a218594de7bfcd3b1da1bfa0"
+    },
+    {
+      "file": "Haskell/UMST/FFU/Models.hs",
+      "module": "UMST.FFU.Models",
+      "result": "SAFE",
+      "sha256": "66512124d99ad41a5b7f79fe910b62d0a0301d951d1fa838c6058e246d892e28"
+    },
+    {
+      "file": "Haskell/UMST/FFU/Unit.hs",
+      "module": "UMST.FFU.Unit",
+      "result": "SAFE",
+      "sha256": "4121ea995c6ea13bcccc2686b1af23f0739817be60f4225cf11a466ee78f533c"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",

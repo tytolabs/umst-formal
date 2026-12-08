@@ -40,6 +40,8 @@ library
     UMST.PassiveRoute
     UMST.CoreAdmissibleQ
     UMST.Origin
+    UMST.FFU.Unit
+    UMST.FFU.Models
     UMST.Coordination.AgentColimit
     Coordination.CooperationSaving
     UMST.Process
@@ -314,6 +316,8 @@ library liquid-twins
     UMST.OwnershipFlow
     UMST.CoreAdmissibleQ
     UMST.Origin
+    UMST.FFU.Unit
+    UMST.FFU.Models
     Composite.Sandwich
     WorkKept
     AdaptiveSeamLensLaws

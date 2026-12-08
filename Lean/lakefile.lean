@@ -106,6 +106,8 @@ lean_lib «UMST» where
     `CreditGreedyOptimal,
     `Dignity,
     `Origin,
+    `FFU.Unit,
+    `FFU.Models,
     `EtaCog,
     -- The laws the learning-loop kernel of umst-adk relies on (FORMAL-LEARNING-LOOP-LAWS).
     `LearningLoopLaws,

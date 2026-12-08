@@ -14784,6 +14784,267 @@
         "crate": "umst-math",
         "item": "solve_lax_discretisation::EventLedger::total_grade"
       }
+    },
+    {
+      "id": "ffu.admissible_unit",
+      "statement": "bidirectional evidence return admissibility: every consumed spine receives non-empty evidence",
+      "lean": {
+        "name": "UMST.FFU.admissibleUnit",
+        "file": "Lean/FFU/Unit.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "admissible_unit",
+        "file": "Coq/FFU/Unit.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "AdmissibleUnit",
+        "file": "Agda/FFU/Unit.agda",
+        "twin_kind": "Spec"
+      },
+      "haskell": {
+        "name": "admissibleUnit",
+        "file": "Haskell/UMST/FFU/Unit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.unit_step_descends",
+      "statement": "a selected unit transition strictly lowers global free energy after paying both rails of the dual ledger",
+      "lean": {
+        "name": "UMST.FFU.unit_step_descends",
+        "file": "Lean/FFU/Unit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "unit_step_descends",
+        "file": "Coq/FFU/Unit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "unit-step-descends",
+        "file": "Agda/FFU/Unit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "unit_step_descends",
+        "file": "Haskell/UMST/FFU/Unit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.unit_step_admissible",
+      "statement": "a selected unit transition satisfies Admissible src tgt",
+      "lean": {
+        "name": "UMST.FFU.unit_step_admissible",
+        "file": "Lean/FFU/Unit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "unit_step_admissible",
+        "file": "Coq/FFU/Unit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "unit-step-admissible",
+        "file": "Agda/FFU/Unit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "unit_step_admissible",
+        "file": "Haskell/UMST/FFU/Unit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.unit_dispatch_licensed",
+      "statement": "a body transition of the unit requires both HasRegisteredOrigin and CoreAdmissible",
+      "lean": {
+        "name": "UMST.FFU.unit_dispatch_licensed",
+        "file": "Lean/FFU/Unit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "unit_dispatch_licensed",
+        "file": "Coq/FFU/Unit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "unit-dispatch-licensed",
+        "file": "Agda/FFU/Unit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "unit_dispatch_licensed",
+        "file": "Haskell/UMST/FFU/Unit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.unit_lucky_no_dignity",
+      "statement": "a lucky forecast with zero device spend and positive claimed MI leaves dignity_step unchanged",
+      "lean": {
+        "name": "UMST.FFU.unit_lucky_no_dignity",
+        "file": "Lean/FFU/Unit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "unit_lucky_no_dignity",
+        "file": "Coq/FFU/Unit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "unit-lucky-no-dignity",
+        "file": "Agda/FFU/Unit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "unit_lucky_no_dignity",
+        "file": "Haskell/UMST/FFU/Unit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.empty_return_inadmissible",
+      "statement": "a unit with an empty evidence return for any consumed spine is inadmissible",
+      "lean": {
+        "name": "UMST.FFU.empty_return_inadmissible",
+        "file": "Lean/FFU/Unit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "empty_return_inadmissible",
+        "file": "Coq/FFU/Unit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "empty-return-inadmissible",
+        "file": "Agda/FFU/Unit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "empty_return_inadmissible",
+        "file": "Haskell/UMST/FFU/Unit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.ffu_offline_complete",
+      "statement": "a unit whose priors registry is empty still satisfies unit_step_descends",
+      "lean": {
+        "name": "UMST.FFU.ffu_offline_complete",
+        "file": "Lean/FFU/Models.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "ffu_offline_complete",
+        "file": "Coq/FFU/Models.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "ffu-offline-complete",
+        "file": "Agda/FFU/Models.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "ffu_offline_complete",
+        "file": "Haskell/UMST/FFU/Models.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.fm_selected_no_worse",
+      "statement": "selection over foundation-model, physics, and baseline candidates is no worse than any evidence-tagged member",
+      "lean": {
+        "name": "UMST.FFU.fm_selected_no_worse",
+        "file": "Lean/FFU/Models.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fm_selected_no_worse",
+        "file": "Coq/FFU/Models.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fm-selected-no-worse",
+        "file": "Agda/FFU/Models.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fm_selected_no_worse",
+        "file": "Haskell/UMST/FFU/Models.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
+    },
+    {
+      "id": "ffu.fm_evidence_return",
+      "statement": "an admissible unit consuming the forecast spine returns non-empty evidence to it",
+      "lean": {
+        "name": "UMST.FFU.fm_evidence_return",
+        "file": "Lean/FFU/Models.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fm_evidence_return",
+        "file": "Coq/FFU/Models.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fm-evidence-return",
+        "file": "Agda/FFU/Models.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fm_evidence_return",
+        "file": "Haskell/UMST/FFU/Models.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-1-CLOCK-UNIT"
+        }
+      }
     }
   ]
 }

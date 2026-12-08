@@ -23,6 +23,8 @@ Constants/SecondLawLandauerFactor.v
 Constants/SecondLawElectromagnetic.v
 Dignity.v
 Origin.v
+FFU/Unit.v
+FFU/Models.v
 RhoEstimator.v
 MedianConvergence.v
 Constants/SecondLawPoroContinuum.v
