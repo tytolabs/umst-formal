@@ -15161,6 +15161,180 @@
           "cell": "FORMAL-LOG-OF-A-RATIONAL-BY-PRIME-EXPONENTS"
         }
       }
+    },
+    {
+      "id": "real_bridge.coreAdmissible_iff_secondLaw",
+      "statement": "for every rational thermodynamic carrier S, toReal is an order embedding so CoreAdmissible Q S old new iff SecondLaw .transition over R",
+      "lean": {
+        "name": "UMST.Core.RealBridge.coreAdmissible_iff_secondLaw_generic",
+        "file": "Lean/Core/RealBridge.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coreAdmissible_iff_secondLaw_generic",
+        "file": "Coq/Core/RealBridge.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coreAdmissible-iff-secondLaw-generic",
+        "file": "Agda/Core/RealBridge.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coreAdmissible_iff_secondLaw_generic",
+        "file": "Haskell/Core/RealBridge.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-L1-UNIT-LEAN"
+        }
+      }
+    },
+    {
+      "id": "real_bridge.cand_secondLaw",
+      "statement": "every admissible Excitement.Cand over any rational carrier S transfers to SecondLaw .transition over R",
+      "lean": {
+        "name": "UMST.Core.RealBridge.cand_secondLaw_generic",
+        "file": "Lean/Core/RealBridge.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "cand_secondLaw_generic",
+        "file": "Coq/Core/RealBridge.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "cand-secondLaw-generic",
+        "file": "Agda/Core/RealBridge.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "cand_secondLaw_generic",
+        "file": "Haskell/Core/RealBridge.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-L1-UNIT-LEAN"
+        }
+      }
+    },
+    {
+      "id": "real_bridge.erase_cert_sound",
+      "statement": "a rational spend at least bits * T * logTwoEnclosureUpper certifies SecondLaw (.erase _) over R via log_two_mem_enclosure",
+      "lean": {
+        "name": "UMST.Core.RealBridge.erase_cert_sound",
+        "file": "Lean/Core/RealBridge.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "erase_cert_sound",
+        "file": "Coq/Core/RealBridge.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "erase-cert-sound",
+        "file": "Agda/Core/RealBridge.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "erase_cert_sound",
+        "file": "Haskell/Core/RealBridge.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-L1-UNIT-LEAN"
+        }
+      }
+    },
+    {
+      "id": "real_bridge.erase_cert_refutes",
+      "statement": "a rational spend strictly below bits * T * logTwoEnclosureLower refutes SecondLaw (.erase _) over R",
+      "lean": {
+        "name": "UMST.Core.RealBridge.erase_cert_refutes",
+        "file": "Lean/Core/RealBridge.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "erase_cert_refutes",
+        "file": "Coq/Core/RealBridge.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "erase-cert-refutes",
+        "file": "Agda/Core/RealBridge.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "erase_cert_refutes",
+        "file": "Haskell/Core/RealBridge.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-L1-UNIT-LEAN"
+        }
+      }
+    },
+    {
+      "id": "real_bridge.feedback_cert_sound",
+      "statement": "a rational certificate extWork <= -dF + k_B * T * I_lo with I_lo <= I(J) certifies SecondLaw (.measureFeedback _) (.feedback J) over R",
+      "lean": {
+        "name": "UMST.Core.RealBridge.feedback_cert_sound",
+        "file": "Lean/Core/RealBridge.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "feedback_cert_sound",
+        "file": "Coq/Core/RealBridge.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "feedback-cert-sound",
+        "file": "Agda/Core/RealBridge.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "feedback_cert_sound",
+        "file": "Haskell/Core/RealBridge.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-L1-UNIT-LEAN"
+        }
+      }
+    },
+    {
+      "id": "real_bridge.jointFreeEnergy_toReal",
+      "statement": "jointFreeEnergy U - T*S - 1*T*I is cast-compatible between rational and real ThermodynamicScalar instances",
+      "lean": {
+        "name": "UMST.Core.RealBridge.jointFreeEnergy_toReal",
+        "file": "Lean/Core/RealBridge.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "jointFreeEnergy_toReal",
+        "file": "Coq/Core/RealBridge.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "jointFreeEnergy-toReal",
+        "file": "Agda/Core/RealBridge.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "jointFreeEnergy_toReal",
+        "file": "Haskell/Core/RealBridge.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FFU-L1-UNIT-LEAN"
+        }
+      }
     }
   ]
 }

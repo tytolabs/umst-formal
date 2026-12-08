@@ -142,6 +142,8 @@ lean_lib «UMST» where
     `AdaptiveSeamLensLaws,
     -- Law L-E: the plain unfold stops within floor(B / (k_B T ln2_lo b)) steps (FORMAL-UNFOLD-TERMINATION-LANDAUER).
     `UnfoldTermination,
+    -- Generic rational-to-real transfer into SecondLaw (FORMAL-RATIONAL-CERTIFICATE-TRANSFERS-TO-THE-REAL-LAW).
+    `Core.RealBridge,
     -- Prime-exponent logarithm decomposition and rational enclosures (FORMAL-LOG-OF-A-RATIONAL-BY-PRIME-EXPONENTS).
     `Core.PrimeLog,
     -- Laws L4, L5, F9: costed lax discretisation functor D_h (UNFOLD-LAX-DISCRETISATION).
