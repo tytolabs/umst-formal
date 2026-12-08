@@ -16763,6 +16763,1126 @@
         "crate": "umst-urge",
         "item": "no_work_lost::audit"
       }
+    },
+    {
+      "id": "urge.reconcile.advertises",
+      "statement": "advertises predicate: a replica state summary advertises head id",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.advertises",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "advertises",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "advertises",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "advertises",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads"
+      }
+    },
+    {
+      "id": "urge.reconcile.digests_agree",
+      "statement": "digestsAgree predicate: matching head ids across summaries carry equal digests",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.digestsAgree",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "digestsAgree",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "digestsAgree",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "digestsAgree",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads"
+      }
+    },
+    {
+      "id": "urge.reconcile.in_union",
+      "statement": "inUnion predicate: head id appears in either the left or right replica summary",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.inUnion",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "inUnion",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "inUnion",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "inUnion",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads_union_probe"
+      }
+    },
+    {
+      "id": "urge.reconcile.union_preserving",
+      "statement": "both-way union-preserving reconcile predicate: every advertised id on either side remains in the union",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.unionPreserving",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "unionPreserving",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "unionPreserving",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "unionPreserving",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads_union_probe"
+      }
+    },
+    {
+      "id": "urge.reconcile.union_non_tautological",
+      "statement": "both-way union preserves every head advertised by either replica summary",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.unionPreserving_trivial",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "unionPreserving_trivial",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "unionPreserving_trivial",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "unionPreserving_trivial",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads_union_probe"
+      }
+    },
+    {
+      "id": "urge.reconcile.content_conflict",
+      "statement": "contentConflict predicate: both summaries advertise the same head id with divergent digests",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.contentConflict",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "contentConflict",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "contentConflict",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "contentConflict",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads"
+      }
+    },
+    {
+      "id": "urge.reconcile.admissible",
+      "statement": "reconcileAdmissible predicate: overlapping head ids agree on their content digests",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.reconcileAdmissible",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "reconcileAdmissible",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "reconcileAdmissible",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "reconcileAdmissible",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads"
+      }
+    },
+    {
+      "id": "urge.reconcile.content_conflict_not_admissible",
+      "statement": "any content conflict on a shared head id refutes reconcile admissibility",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.contentConflict_not_admissible",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "contentConflict_not_admissible",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "contentConflict_not_admissible",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "contentConflict_not_admissible",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads"
+      }
+    },
+    {
+      "id": "urge.reconcile.fixture_union_preserving",
+      "statement": "fixture left/right summaries satisfy both-way union preservation",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.fixture_union_preserving",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixture_union_preserving",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixture_union_preserving",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixture_union_preserving",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads_union_probe"
+      }
+    },
+    {
+      "id": "urge.reconcile.fixture_conflict_refused",
+      "statement": "divergent-digest fixture summaries exhibit a content conflict on head 1",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.fixture_conflict_refused",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixture_conflict_refused",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixture_conflict_refused",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixture_conflict_refused",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads"
+      }
+    },
+    {
+      "id": "urge.reconcile.fixture_conflict_blocks_admit",
+      "statement": "divergent-digest fixture summaries are not reconcile-admissible",
+      "lean": {
+        "name": "UMST.Urge.Reconcile.fixture_conflict_blocks_admit",
+        "file": "Lean/Urge/Reconcile.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixture_conflict_blocks_admit",
+        "file": "Coq/UrgeReconcile.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixture_conflict_blocks_admit",
+        "file": "Agda/UrgeReconcile.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixture_conflict_blocks_admit",
+        "file": "Haskell/UMST/UrgeReconcile.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "reconcile::reconcile_heads"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.tag_node0_ne_node1",
+      "statement": "node-0 and node-1 carry distinct replica class tags",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassTag_node0_ne_node1",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaClassTag_node0_ne_node1",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaClassTag_node0_ne_node1",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassTag_node0_ne_node1",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.tag_node0_ne_forge",
+      "statement": "node-0 and forge carry distinct replica class tags",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassTag_node0_ne_forge",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaClassTag_node0_ne_forge",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaClassTag_node0_ne_forge",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassTag_node0_ne_forge",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.tag_node0_ne_luks",
+      "statement": "node-0 and luks carry distinct replica class tags",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassTag_node0_ne_luks",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaClassTag_node0_ne_luks",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaClassTag_node0_ne_luks",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassTag_node0_ne_luks",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.tag_node1_ne_forge",
+      "statement": "node-1 and forge carry distinct replica class tags",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassTag_node1_ne_forge",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaClassTag_node1_ne_forge",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaClassTag_node1_ne_forge",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassTag_node1_ne_forge",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.tag_node1_ne_luks",
+      "statement": "node-1 and luks carry distinct replica class tags",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassTag_node1_ne_luks",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaClassTag_node1_ne_luks",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaClassTag_node1_ne_luks",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassTag_node1_ne_luks",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.tag_forge_ne_luks",
+      "statement": "forge and luks carry distinct replica class tags",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassTag_forge_ne_luks",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaClassTag_forge_ne_luks",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaClassTag_forge_ne_luks",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassTag_forge_ne_luks",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.classes_not_xor",
+      "statement": "replicaClassesNotXor predicate: all four replica class tags are pairwise distinct",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassesNotXor",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "replicaClassesNotXor",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "replicaClassesNotXor",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassesNotXor",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::refuse_xor_replica_world"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.classes_not_xor_holds",
+      "statement": "all four replica classes (node-0, node-1, forge, luks) have pairwise distinct tags",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaClassesNotXorHolds",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaClassesNotXorHolds",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaClassesNotXorHolds",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaClassesNotXorHolds",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::refuse_xor_replica_world"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.observe_components",
+      "statement": "coalgebra observation returns the four sample sections of the replica mesh sheaf",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.replicaCoalgebraObserve_components",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "replicaCoalgebraObserve_components",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "replicaCoalgebraObserve_components",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "replicaCoalgebraObserve_components",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.sample_section_node0",
+      "statement": "sampleSectionAt node0 agrees with node0SampleSection",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.sampleSectionAt_node0",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "sampleSectionAt_node0",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "sampleSectionAt_node0",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sampleSectionAt_node0",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.sample_section_node1",
+      "statement": "sampleSectionAt node1 agrees with node1SampleSection",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.sampleSectionAt_node1",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "sampleSectionAt_node1",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "sampleSectionAt_node1",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sampleSectionAt_node1",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.sample_section_forge",
+      "statement": "sampleSectionAt forge agrees with forgeSampleSection",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.sampleSectionAt_forge",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "sampleSectionAt_forge",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "sampleSectionAt_forge",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sampleSectionAt_forge",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.sample_section_luks",
+      "statement": "sampleSectionAt luks agrees with luksSampleSection",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.sampleSectionAt_luks",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "sampleSectionAt_luks",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "sampleSectionAt_luks",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sampleSectionAt_luks",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.node0_does_not_close_luks",
+      "statement": "there exists a mesh sheaf whose node-0 and offline-LUKS sample sections differ",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.node0DoesNotCloseLuks",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "node0DoesNotCloseLuks",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "node0DoesNotCloseLuks",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "node0DoesNotCloseLuks",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::refuse_xor_replica_world"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.luks_egress_empty",
+      "statement": "offline LUKS replica class carries empty network egress",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.luks_network_egress_empty",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "luks_network_egress_empty",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "luks_network_egress_empty",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "luks_network_egress_empty",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.node0_egress_tailscale",
+      "statement": "node-0 replica class carries tailscale-admin network egress",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.node0_network_egress_tailscale",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "node0_network_egress_tailscale",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "node0_network_egress_tailscale",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "node0_network_egress_tailscale",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_probe"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.admissible",
+      "statement": "admissibleReplicaCoalgebra predicate: gate-checked, merge-safe, and provenance-intact inbound move",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.admissibleReplicaCoalgebra",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "admissibleReplicaCoalgebra",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "admissibleReplicaCoalgebra",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleReplicaCoalgebra",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_honest"
+      }
+    },
+    {
+      "id": "urge.replica_coalgebra.admissible_intro",
+      "statement": "introduction rule for admissibleReplicaCoalgebra from gate, merge-safety, and provenance witnesses",
+      "lean": {
+        "name": "UMST.Urge.ReplicaCoalgebra.admissibleReplicaCoalgebra_intro",
+        "file": "Lean/Urge/ReplicaCoalgebra.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admissibleReplicaCoalgebra_intro",
+        "file": "Coq/UrgeReplicaCoalgebra.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admissibleReplicaCoalgebra_intro",
+        "file": "Agda/UrgeReplicaCoalgebra.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleReplicaCoalgebra_intro",
+        "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "replica_coalgebra::replica_coalgebra_honest"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.fork_refused",
+      "statement": "attempting to fork greedy allocate evaluates to forkAllocateRefused",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.evaluateAntichainOperation_forkRefused",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "evaluateAntichainOperation_forkRefused",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "evaluateAntichainOperation_forkRefused",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "evaluateAntichainOperation_forkRefused",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::validate_independent_set"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.witness_admit",
+      "statement": "witness-only antichain operation evaluates to independentAdmit",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.evaluateAntichainOperation_witnessAdmit",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "evaluateAntichainOperation_witnessAdmit",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "evaluateAntichainOperation_witnessAdmit",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "evaluateAntichainOperation_witnessAdmit",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::validate_independent_set"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.fixture_accept_only",
+      "statement": "singleton selection [0] on the fixture conflict graph is admitted as an independent set",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.aiFixture_acceptOnlyIndependent",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "aiFixture_acceptOnlyIndependent",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "aiFixture_acceptOnlyIndependent",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "aiFixture_acceptOnlyIndependent",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::validate_independent_set"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.fixture_accept_refuse_a",
+      "statement": "candidate cell sharing zone prefix with incumbent is refused with conflictingNeighbor (A)",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.aiFixture_acceptRefuseA_conflicts",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "aiFixture_acceptRefuseA_conflicts",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "aiFixture_acceptRefuseA_conflicts",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "aiFixture_acceptRefuseA_conflicts",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::admit_antichain_member"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.fixture_accept_refuse_b",
+      "statement": "candidate cell sharing zone prefix with incumbent is refused with conflictingNeighbor (B)",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.aiFixture_acceptRefuseB_conflicts",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "aiFixture_acceptRefuseB_conflicts",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "aiFixture_acceptRefuseB_conflicts",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "aiFixture_acceptRefuseB_conflicts",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::admit_antichain_member"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.fixture_paths_conflict_a",
+      "statement": "fixture incumbent and refuseA write sets prefix-conflict on zone 1",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.aiFixture_pathsConflict_acceptA",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "aiFixture_pathsConflict_acceptA",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "aiFixture_pathsConflict_acceptA",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "aiFixture_pathsConflict_acceptA",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::paths_conflict"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.fixture_not_independent_pair",
+      "statement": "selecting adjacent nodes [0, 1] on the fixture conflict graph is refused with notIndependentSet",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.aiFixture_notIndependentPair",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "aiFixture_notIndependentPair",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "aiFixture_notIndependentPair",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "aiFixture_notIndependentPair",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::validate_independent_set"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.fixture_conjunct_admits",
+      "statement": "admissible antichain conjunct fixture evaluates to true",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.aiFixture_conjunctAdmits",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "aiFixture_conjunctAdmits",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "aiFixture_conjunctAdmits",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "aiFixture_conjunctAdmits",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::selection_is_independent"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.admissible",
+      "statement": "admissibleAntichainIndependent predicate: independent set, no fork-allocate, and Excitement provenance preservation",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.admissibleAntichainIndependent",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "admissibleAntichainIndependent",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "admissibleAntichainIndependent",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleAntichainIndependent",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::validate_independent_set"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.admissible_intro",
+      "statement": "introduction rule for admissibleAntichainIndependent",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.admissibleAntichainIndependent_intro",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admissibleAntichainIndependent_intro",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admissibleAntichainIndependent_intro",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleAntichainIndependent_intro",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::validate_independent_set"
+      }
+    },
+    {
+      "id": "urge.antichain_independent.positive_refuse_not_silent",
+      "statement": "forking greedy allocate never evaluates to independentAdmit",
+      "lean": {
+        "name": "UMST.Urge.AntichainIndependent.antichainIndependent_positiveRefuseNotSilent",
+        "file": "Lean/Urge/AntichainIndependent.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "antichainIndependent_positiveRefuseNotSilent",
+        "file": "Coq/UrgeAntichainIndependent.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "antichainIndependent_positiveRefuseNotSilent",
+        "file": "Agda/UrgeAntichainIndependent.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "antichainIndependent_positiveRefuseNotSilent",
+        "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "antichain_independent::validate_independent_set"
+      }
     }
   ]
 }

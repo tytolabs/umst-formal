@@ -78,6 +78,9 @@ library
     UMST.UrgeSupervision
     UMST.UrgeKleisliRecover
     UMST.UrgeNoWorkLost
+    UMST.UrgeReconcile
+    UMST.UrgeReplicaCoalgebra
+    UMST.UrgeAntichainIndependent
     UMST.PrimeSpectralCategory
     UMST.OwnershipFlowTyped
     UMST.BacklogRatchet
@@ -321,6 +324,9 @@ library liquid-twins
     UMST.UrgeSupervision
     UMST.UrgeKleisliRecover
     UMST.UrgeNoWorkLost
+    UMST.UrgeReconcile
+    UMST.UrgeReplicaCoalgebra
+    UMST.UrgeAntichainIndependent
     UMST.PrimeSpectralCategory
     UMST.Web
     UMST.Web.WebMat

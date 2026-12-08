@@ -1,6 +1,6 @@
 {
   "checked_at_wall": "2026-12-08T13:03:39Z",
-  "count": 41,
+  "count": 44,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -247,6 +247,24 @@
       "module": "UMST.UrgeSupervision",
       "result": "SAFE",
       "sha256": "789808ffa3bdfa47bab78264778b8aaac1baccc503a9ee8e02c7569f5d9f807c"
+    },
+    {
+      "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+      "module": "UMST.UrgeAntichainIndependent",
+      "result": "SAFE",
+      "sha256": "39811de8226302ab932c786c70345d336a68c701c25ab944d63e1d838ed067f7"
+    },
+    {
+      "file": "Haskell/UMST/UrgeReconcile.hs",
+      "module": "UMST.UrgeReconcile",
+      "result": "SAFE",
+      "sha256": "3f7fdc0ca32941b6bb195c79c1f786145149ecbf2e15ea3ffde7ff0c731ff6f0"
+    },
+    {
+      "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+      "module": "UMST.UrgeReplicaCoalgebra",
+      "result": "SAFE",
+      "sha256": "e449145f5a1cda7b7de22efc375b4039cb50a119f4fd3041055425cc04d6d4c9"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",
