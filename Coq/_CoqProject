@@ -44,12 +44,15 @@ UrgeSdfCanonical.v
 UrgeOccupancyNotForge.v
 UrgeBackupRecovery.v
 UrgeAppendOnly.v
+UrgeHilbertPersist.v
+UrgeMergeSafe.v
 BacklogRatchet.v
 UrgeAdmitKleisli.v
 UrgeProvenancePreserve.v
 OneInequalitySecondLaw.v
 FreeEnergyLandscape.v
 Memory/TierDisjoint.v
+Memory/MergeSafe.v
 FreeFall.v
 FluctuationTheorem.v
 UncertaintyRelation.v

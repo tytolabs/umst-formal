@@ -46,6 +46,7 @@ library
     UMST.OneInequality
     UMST.FreeEnergyLandscape
     UMST.Memory.TierDisjoint
+    UMST.Memory.MergeSafe
     UMST.FluctuationTheorem
     UMST.UncertaintyRelation
     UMST.CoarseGraining
@@ -65,6 +66,8 @@ library
     UMST.UrgeExcitementImport
     UMST.UrgeBackupRecovery
     UMST.UrgeAppendOnly
+    UMST.UrgeHilbertPersist
+    UMST.UrgeMergeSafe
     UMST.PrimeSpectralCategory
     UMST.OwnershipFlowTyped
     UMST.BacklogRatchet
@@ -164,6 +167,19 @@ test-suite sandwich-props
     QuickCheck >= 2.14 && < 2.16,
     umst-formal
   ghc-options:      -Wall -main-is SandwichProps
+  default-language: Haskell2010
+
+-- Federated merge-safety predicate and typed refusals on random entries plus planted fault
+-- (FORMAL-MERGE-SAFE-PREDICATE-FOUR-LANGUAGES; proof authority is Lean, Coq, Agda and LiquidHaskell).
+test-suite merge-safe-props
+  type:             exitcode-stdio-1.0
+  main-is:          MergeSafeProps.hs
+  hs-source-dirs:   test
+  build-depends:
+    base       >= 4.18 && < 5,
+    QuickCheck >= 2.14 && < 2.16,
+    umst-formal
+  ghc-options:      -Wall -main-is MergeSafeProps
   default-language: Haskell2010
 
 -- The zero-recurrence bound, the concordance bound and Ville's inequality of the gate-soundness monitor, decided on
@@ -286,6 +302,9 @@ library liquid-twins
     UMST.UrgeExcitementImport
     UMST.UrgeBackupRecovery
     UMST.UrgeAppendOnly
+    UMST.UrgeHilbertPersist
+    UMST.Memory.MergeSafe
+    UMST.UrgeMergeSafe
     UMST.PrimeSpectralCategory
     UMST.Web
     UMST.Web.WebMat

@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-08T13:03:30Z",
-  "count": 27,
+  "checked_at_wall": "2026-12-08T13:03:39Z",
+  "count": 30,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -13,12 +13,6 @@
       "module": "Composite.Sandwich",
       "result": "SAFE",
       "sha256": "db283a0c42da89e5b4bc7c8fecf922b49375f180d005609df01acf624148b902"
-    },
-    {
-      "file": "Haskell/Coordination/CooperationSaving.hs",
-      "module": "Coordination.CooperationSaving",
-      "result": "SAFE",
-      "sha256": "2957301b2371cfaaa15a8d52cd0f380e1f7cfe6fa6ece6fdfe0f39a62861b169"
     },
     {
       "file": "Haskell/LearningLoopBounds.hs",
@@ -67,6 +61,12 @@
       "module": "UMST.Excitement",
       "result": "SAFE",
       "sha256": "e3cbc2a59e0336d411da69ebcecc3a5b7c51a17fe12d570f764da12a5e5dc2fc"
+    },
+    {
+      "file": "Haskell/UMST/Memory/MergeSafe.hs",
+      "module": "UMST.Memory.MergeSafe",
+      "result": "SAFE",
+      "sha256": "85fd83ab3d79fd8b6ab23346dc7c2f66d1535d15e39477017d778ed50db42dbd"
     },
     {
       "file": "Haskell/UMST/OwnershipFlow.hs",
@@ -129,6 +129,18 @@
       "sha256": "796b6b20da27cb7aa07147ef0f85c32cf9753dadd877b2c5ac2c9e57fb5240d1"
     },
     {
+      "file": "Haskell/UMST/UrgeHilbertPersist.hs",
+      "module": "UMST.UrgeHilbertPersist",
+      "result": "SAFE",
+      "sha256": "be1e544748b6a93dfd3d280726fed937fef3bbad729ad754b9c51c4ca9f19269"
+    },
+    {
+      "file": "Haskell/UMST/UrgeMergeSafe.hs",
+      "module": "UMST.UrgeMergeSafe",
+      "result": "SAFE",
+      "sha256": "e03890aaf725eb0d6c95962bf20780c0dae2f3f8eb586e4f0abaf272cc8abe4f"
+    },
+    {
       "file": "Haskell/UMST/UrgeOccupancyNotForge.hs",
       "module": "UMST.UrgeOccupancyNotForge",
       "result": "SAFE",
@@ -163,6 +175,12 @@
       "module": "WorkKept",
       "result": "SAFE",
       "sha256": "34a446ba8e9cb5151761d5d9d0cebcaa83f992270c7887821804b861a9fc6b3b"
+    },
+    {
+      "file": "Haskell/Coordination/CooperationSaving.hs",
+      "module": "Coordination.CooperationSaving",
+      "result": "SAFE",
+      "sha256": "2957301b2371cfaaa15a8d52cd0f380e1f7cfe6fa6ece6fdfe0f39a62861b169"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",

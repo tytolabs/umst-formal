@@ -1,5 +1,5 @@
 {
-  "count": 1937,
+  "count": 1919,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -6092,21 +6092,6 @@
       "name": "sqrt_window_warmup_is_admissible"
     },
     {
-      "file": "Lean/Memory/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "MergeSafe"
-    },
-    {
-      "file": "Lean/Memory/MergeSafe.lean",
-      "kind": "def_prop",
-      "name": "mergeSafePred"
-    },
-    {
-      "file": "Lean/Memory/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "mergeSafePred_intro"
-    },
-    {
       "file": "Lean/Memory/TierDisjoint.lean",
       "kind": "def_prop",
       "name": "in_shared_tier"
@@ -7947,46 +7932,6 @@
       "name": "refuseUnmeasuredGossipTick_positive"
     },
     {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "hilbertPersist_positive_refuse_not_silent"
-    },
-    {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "persistFixture_apply_fuse_refused"
-    },
-    {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "persistFixture_apply_morphism_ok"
-    },
-    {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "persistFixture_index_bits"
-    },
-    {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "persistFixture_witness_preserves_index"
-    },
-    {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "persistFixture_witness_preserves_ucrs"
-    },
-    {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "persistHilbert_fuse_occupancy_refused"
-    },
-    {
-      "file": "Lean/Urge/HilbertPersist.lean",
-      "kind": "theorem",
-      "name": "persistHilbert_morphism_ok_when_not_fuse"
-    },
-    {
       "file": "Lean/Urge/HistoryFunctor.lean",
       "kind": "theorem",
       "name": "catalogDecode_fixture"
@@ -8630,41 +8575,6 @@
       "file": "Lean/Urge/LatencyBudget.lean",
       "kind": "theorem",
       "name": "latency_budget_positive_refuse_not_silent"
-    },
-    {
-      "file": "Lean/Urge/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "historyMergeSafe"
-    },
-    {
-      "file": "Lean/Urge/MergeSafe.lean",
-      "kind": "def_prop",
-      "name": "historyMergeSafePred"
-    },
-    {
-      "file": "Lean/Urge/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "historyMergeSafePred_iff"
-    },
-    {
-      "file": "Lean/Urge/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "historyMergeSafe_from_attempt"
-    },
-    {
-      "file": "Lean/Urge/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "mergeHistoryAttempt_commit_err"
-    },
-    {
-      "file": "Lean/Urge/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "mergeHistoryAttempt_ok"
-    },
-    {
-      "file": "Lean/Urge/MergeSafe.lean",
-      "kind": "theorem",
-      "name": "mergeHistoryAttempt_theorem_err"
     },
     {
       "file": "Lean/Urge/MetaReflexive.lean",
@@ -9687,7 +9597,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "fa18e459dc2e917c43ac59fa0bab03225e2e0eca",
+  "generated_from": "4a58bb15a6da8700a6b241bc6a779a568175badb",
   "rebaselines": [
     {
       "count": 14,

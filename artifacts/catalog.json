@@ -3711,6 +3711,42 @@
       "module": "JenningsGelSpace"
     },
     {
+      "path": "LaminateAbd.lean",
+      "content_sha256": "0c8f2f8260c55ab7b1ee889cf9e02d75c30bb7965e0d3fcb44c4080c4a0f6b14",
+      "declarations": {
+        "structure": [
+          "HalfPly"
+        ],
+        "def": [
+          "twiceBUpper",
+          "twiceBLower",
+          "twicePsi"
+        ],
+        "theorem": [
+          "twiceB_pair_cancels",
+          "abd_symmetric_B_zero",
+          "abd_symmetric_odd_B_zero",
+          "twicePsi_zero",
+          "cross_symm",
+          "twicePsi_add",
+          "cross_smul",
+          "twicePsi_smul",
+          "twicePsi_chord_gap",
+          "abd_block_symm",
+          "abd_chord_convex",
+          "laminate_psi_chord_convex"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Data.Matrix.Block",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "module": "LaminateAbd"
+    },
+    {
       "path": "LandauerEinsteinBridge.lean",
       "content_sha256": "d38279ef976a53f59613bf89d7460c820f88ca5f5c584e05e2eba1141243e681",
       "declarations": {
@@ -4019,17 +4055,25 @@
     },
     {
       "path": "Memory/MergeSafe.lean",
-      "content_sha256": "6b68fb1771c689b0261a2789d4e30f760c97f59182cc36212f45bc6306486fbf",
+      "content_sha256": "de178526c1bf8e6a0344e3ddee1b17b437021c758aeb28b181aa1294a71eb9aa",
       "declarations": {
         "structure": [
           "MemoryEntry"
         ],
         "def": [
-          "mergeSafePred"
+          "mergeSafePred",
+          "mergeEntries"
         ],
         "theorem": [
           "mergeSafePred_intro",
-          "MergeSafe"
+          "MergeSafe",
+          "merge_ok",
+          "merge_refuses_content_mismatch",
+          "merge_refuses_theorem_mismatch",
+          "mergeSafePred_iff"
+        ],
+        "inductive": [
+          "MergeRefusal"
         ]
       },
       "import_lines": [],
@@ -6067,7 +6111,7 @@
     },
     {
       "path": "Urge/HilbertPersist.lean",
-      "content_sha256": "795063b9a183e87f374d2f7a3b6e014190f62e7391a7e6b3832f0b6efa03f0b0",
+      "content_sha256": "c8ff2c320d068456b3c37d57984e2344b908f18233403b093ad3390adbb996a3",
       "declarations": {
         "inductive": [
           "HilbertPersistRole",
@@ -6091,28 +6135,31 @@
           "refuseKnowingFiberFuse",
           "witnessFromPersistSnapshot",
           "applyPersistHilbertMorphism",
-          "defaultPersistHilbertBits",
-          "persistHilbertSide",
-          "persistHilbertMask",
-          "persistHilbertCoords",
-          "persistCurveIndex",
-          "computePersistHilbertIndex",
-          "persistFixtureState",
-          "persistFixtureUcrs",
-          "persistFixtureMergeSafe",
-          "persistFixtureIndex",
-          "persistFixtureSnapshot",
-          "persistFixtureConjunct"
+          "side",
+          "cells",
+          "d2xy",
+          "xy2d",
+          "manhattan",
+          "d2xyChecked",
+          "xy2dChecked",
+          "persistGridMix",
+          "persistKey",
+          "computePersistHilbertIndex"
         ],
         "theorem": [
-          "persistHilbert_fuse_occupancy_refused",
-          "persistHilbert_morphism_ok_when_not_fuse",
-          "persistFixture_apply_morphism_ok",
-          "persistFixture_apply_fuse_refused",
-          "persistFixture_witness_preserves_ucrs",
-          "persistFixture_witness_preserves_index",
-          "persistFixture_index_bits",
-          "hilbertPersist_positive_refuse_not_silent"
+          "grid_pos",
+          "d2xy_quarters",
+          "d2xy_lt",
+          "xy2d_lt",
+          "d2xy_xy2d",
+          "xy2d_d2xy",
+          "d2xy_first",
+          "d2xy_last",
+          "d2xy_adjacent",
+          "d2xyChecked_refuses",
+          "xy2dChecked_refuses",
+          "persistKey_decodes",
+          "persistKey_collides"
         ]
       },
       "import_lines": [
@@ -9328,6 +9375,31 @@
       "to_approx": "Mathlib.Tactic"
     },
     {
+      "from": "LaminateAbd",
+      "import": "Mathlib.Algebra.Order.Field.Basic",
+      "to_approx": "Mathlib.Algebra.Order.Field.Basic"
+    },
+    {
+      "from": "LaminateAbd",
+      "import": "Mathlib.Data.Matrix.Block",
+      "to_approx": "Mathlib.Data.Matrix.Block"
+    },
+    {
+      "from": "LaminateAbd",
+      "import": "Mathlib.Data.Matrix.Mul",
+      "to_approx": "Mathlib.Data.Matrix.Mul"
+    },
+    {
+      "from": "LaminateAbd",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
+      "from": "LaminateAbd",
+      "import": "Mathlib.Tactic.Ring",
+      "to_approx": "Mathlib.Tactic.Ring"
+    },
+    {
       "from": "LandauerEinsteinBridge",
       "import": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
       "to_approx": "Mathlib.Analysis.SpecialFunctions.Log.Basic"
@@ -10898,5 +10970,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "1a41634c9286dfbced29de6b8fa3671101fcf7f2c19b752e4b9c136f7458706a"
+  "digest": "ca3ff13088b2d38b6bbd8539309e0466da05adeab96d9519a1f0c73faebffe4a"
 }
