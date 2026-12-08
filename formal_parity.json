@@ -14211,6 +14211,383 @@
         "crate": "umst-arcs",
         "item": "coordination_meter::coordination_saving"
       }
+    },
+    {
+      "id": "origin.lookup_read_empty",
+      "statement": "looking up any reader id in an EnvContext with empty reads returns none",
+      "lean": {
+        "name": "UMST.lookupRead_empty",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lookup_read_empty",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lookup-read-empty",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lookupRead_empty",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.lookup_field_empty",
+      "statement": "looking up any field id in an EnvContext with empty fields returns none",
+      "lean": {
+        "name": "UMST.lookupField_empty",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lookup_field_empty",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lookup-field-empty",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lookupField_empty",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.lookup_prior_empty",
+      "statement": "looking up any prior id in an EnvContext with empty priors returns none",
+      "lean": {
+        "name": "UMST.lookupPrior_empty",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lookup_prior_empty",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lookup-prior-empty",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lookupPrior_empty",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.empty_of_empty_ctx",
+      "statement": "an EnvContext with empty reads, fields, and priors admits no registered Origin",
+      "lean": {
+        "name": "UMST.origin_empty_of_empty_ctx",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "origin_empty_of_empty_ctx",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "origin-empty-of-empty-ctx",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "origin_empty_of_empty_ctx",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.lucky_not_licensed",
+      "statement": "a lucky forecast (accurate, zero device spend, no registered origin) is never licensed to dispatch matter",
+      "lean": {
+        "name": "UMST.lucky_not_licensed",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lucky_not_licensed",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lucky-not-licensed",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lucky_not_licensed",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.lucky_cannot_raise_dignity",
+      "statement": "zero device spend cannot cover a positive Landauer cost kT_ln2 * delta_mi_bits",
+      "lean": {
+        "name": "UMST.lucky_cannot_raise_dignity",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lucky_cannot_raise_dignity",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lucky-cannot-raise-dignity",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lucky_cannot_raise_dignity",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.lucky_dignity_step_unchanged",
+      "statement": "a zero-device-spend claim with positive claimed mutual information leaves dignity_step unchanged",
+      "lean": {
+        "name": "UMST.lucky_dignity_step_unchanged",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lucky_dignity_step_unchanged",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lucky-dignity-step-unchanged",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lucky_dignity_step_unchanged",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.invoice_dual_ledger_nonneg",
+      "statement": "a ForecastInvoice with nonnegative device and body rails yields a nonnegative DualLedger total",
+      "lean": {
+        "name": "UMST.origin_invoice_dualLedger_nonneg",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "origin_invoice_dual_ledger_nonneg",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "origin-invoice-dual-ledger-nonneg",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "origin_invoice_dualLedger_nonneg",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.has_registered_origin",
+      "statement": "judgment 1: a forecast carries a registered Origin witness in EnvContext",
+      "lean": {
+        "name": "UMST.HasRegisteredOrigin",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "HasRegisteredOrigin",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "HasRegisteredOrigin",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Spec"
+      },
+      "haskell": {
+        "name": "validOrigin",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.accurate",
+      "statement": "judgment 2: post-hoc accuracy of forecast hat against environment trajectory (orthogonal to Origin)",
+      "lean": {
+        "name": "UMST.Accurate",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "Accurate",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "Accurate",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Spec"
+      },
+      "haskell": {
+        "name": "Forecast",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.licensed_to_dispatch",
+      "statement": "dispatch licence: HasRegisteredOrigin and CoreAdmissible body transition",
+      "lean": {
+        "name": "UMST.licensedToDispatch",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "licensed_to_dispatch",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "LicensedToDispatch",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Spec"
+      },
+      "haskell": {
+        "name": "licensedToDispatch",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.lucky",
+      "statement": "lucky hit: accurate forecast with zero device spend and no registered origin",
+      "lean": {
+        "name": "UMST.Lucky",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "Lucky",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "Lucky",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Spec"
+      },
+      "haskell": {
+        "name": "lucky_not_licensed",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
+    },
+    {
+      "id": "origin.not_has_registered_origin_of_empty_ctx",
+      "statement": "an empty EnvContext negates HasRegisteredOrigin for every forecast",
+      "lean": {
+        "name": "UMST.not_hasRegisteredOrigin_of_empty_ctx",
+        "file": "Lean/Origin.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "origin_empty_of_empty_ctx",
+        "file": "Coq/Origin.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "origin-empty-of-empty-ctx",
+        "file": "Agda/Origin.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "origin_empty_of_empty_ctx",
+        "file": "Haskell/UMST/Origin.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "WIRE-HAD-ORIGIN"
+        }
+      }
     }
   ]
 }

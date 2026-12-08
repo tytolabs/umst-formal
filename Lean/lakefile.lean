@@ -105,6 +105,7 @@ lean_lib «UMST» where
     `Economic.CreativeExplorationTolerance,
     `CreditGreedyOptimal,
     `Dignity,
+    `Origin,
     `EtaCog,
     -- The laws the learning-loop kernel of umst-adk relies on (FORMAL-LEARNING-LOOP-LAWS).
     `LearningLoopLaws,

@@ -39,6 +39,7 @@ library
     UMST.GsmMonoid
     UMST.PassiveRoute
     UMST.CoreAdmissibleQ
+    UMST.Origin
     UMST.Coordination.AgentColimit
     Coordination.CooperationSaving
     UMST.Process
@@ -311,6 +312,7 @@ library liquid-twins
     UMST.EvidenceFormMeet
     UMST.OwnershipFlow
     UMST.CoreAdmissibleQ
+    UMST.Origin
     Composite.Sandwich
     WorkKept
     AdaptiveSeamLensLaws
