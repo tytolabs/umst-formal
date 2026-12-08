@@ -63,6 +63,7 @@ fn path_with_stale_z3_ahead_of_modern_z3_selects_modern_dir_for_cabal() {
     let modern_dir = repo.join("bin-modern");
     let tools_dir = repo.join("bin-tools");
     let seen_path_file = repo.join("cabal_seen_path.txt");
+    let seen_z3_ver_file = repo.join("cabal_seen_z3_ver.txt");
 
     write_exec(&stale_dir.join("z3"), "#!/bin/sh\necho 'Z3 version 4.8.12 - 64 bit'\n");
     write_exec(&modern_dir.join("z3"), "#!/bin/sh\necho 'Z3 version 5.3.2 - 64 bit'\n");
@@ -70,8 +71,9 @@ fn path_with_stale_z3_ahead_of_modern_z3_selects_modern_dir_for_cabal() {
     write_exec(
         &tools_dir.join("cabal"),
         &format!(
-            "#!/bin/sh\nprintf '%s' \"$PATH\" > '{}'\nexit 1\n",
-            seen_path_file.display()
+            "#!/bin/sh\nprintf '%s' \"$PATH\" > '{}'\nz3 --version > '{}'\nexit 1\n",
+            seen_path_file.display(),
+            seen_z3_ver_file.display()
         ),
     );
 
@@ -102,13 +104,87 @@ fn path_with_stale_z3_ahead_of_modern_z3_selects_modern_dir_for_cabal() {
         .expect("run formal-parity");
 
     let seen_path = std::fs::read_to_string(&seen_path_file)
-        .expect("fake cabal must have been invoked with modern z3 prepended to PATH");
+        .expect("fake cabal must have been invoked with isolated modern z3 shim prepended to PATH");
     let cabal_first_dir = std::env::split_paths(&seen_path)
         .next()
         .expect("first dir of cabal PATH");
-    assert_eq!(
+    assert_ne!(
         cabal_first_dir, modern_dir,
-        "cabal must receive modern z3 directory first on PATH, got: {seen_path}"
+        "cabal PATH must prepend an isolated z3-only shim dir rather than modern_dir itself: {seen_path}"
+    );
+    assert!(
+        !cabal_first_dir.exists(),
+        "isolated z3 shim dir must be cleaned up on exit: {}",
+        cabal_first_dir.display()
+    );
+    let seen_z3_ver = std::fs::read_to_string(&seen_z3_ver_file)
+        .expect("cabal must have been able to invoke z3 --version via isolated shim");
+    assert_eq!(seen_z3_ver.trim(), "Z3 version 5.3.2 - 64 bit");
+
+    let _ = std::fs::remove_dir_all(&repo);
+}
+
+#[test]
+fn modern_z3_sibling_cabal_never_shadows_caller_cabal() {
+    let repo = make_minimal_liquid_repo("no-shadow-cabal");
+    let caller_dir = repo.join("bin-ghcup");
+    let z3_dir = repo.join("bin-homebrew");
+    let caller_log = repo.join("caller_cabal.log");
+    let decoy_marker = repo.join("decoy_cabal_invoked.marker");
+
+    // Caller's preferred cabal and ghc live earlier on PATH (like ~/.ghcup/bin).
+    write_exec(&caller_dir.join("ghc-9.10.1"), "#!/bin/sh\necho '9.10.1'\n");
+    write_exec(
+        &caller_dir.join("cabal"),
+        &format!(
+            "#!/bin/sh\n{{ echo 'caller-cabal'; z3 --version; ghc-9.10.1 --version; printf '%s\\n' \"$PATH\"; }} > '{}'\nexit 1\n",
+            caller_log.display()
+        ),
+    );
+
+    // Modern z3 lives in a later directory that ALSO holds decoy cabal & ghc (like a shared system bin dir).
+    write_exec(&z3_dir.join("z3"), "#!/bin/sh\necho 'Z3 version 5.3.2 - 64 bit'\n");
+    write_exec(
+        &z3_dir.join("cabal"),
+        &format!(
+            "#!/bin/sh\necho 'SHADOWED_BY_Z3_DIR' > '{}'\nexit 99\n",
+            decoy_marker.display()
+        ),
+    );
+    write_exec(
+        &z3_dir.join("ghc-9.10.1"),
+        "#!/bin/sh\necho 'SHADOWED_GHC'\n",
+    );
+
+    let joined_path = std::env::join_paths([&caller_dir, &z3_dir]).expect("join PATH");
+    let bin = env!("CARGO_BIN_EXE_formal-parity");
+    let _out = Command::new(bin)
+        .args(["liquid-check", "--root", &repo.display().to_string()])
+        .env("PATH", &joined_path)
+        .output()
+        .expect("run formal-parity");
+
+    assert!(
+        !decoy_marker.exists(),
+        "sibling cabal in z3's directory must NEVER shadow caller's earlier cabal on PATH"
+    );
+    let log = std::fs::read_to_string(&caller_log)
+        .expect("caller's cabal must have been invoked");
+    let mut lines = log.lines();
+    assert_eq!(lines.next(), Some("caller-cabal"));
+    assert_eq!(lines.next(), Some("Z3 version 5.3.2 - 64 bit"));
+    assert_eq!(lines.next(), Some("9.10.1"));
+    let seen_path = lines.next().expect("PATH line");
+    let first_dir = std::env::split_paths(seen_path)
+        .next()
+        .expect("first dir in cabal PATH");
+    assert_ne!(
+        first_dir, z3_dir,
+        "z3_dir itself must never be prepended ahead of caller_dir: {seen_path}"
+    );
+    assert!(
+        !first_dir.exists(),
+        "isolated z3 shim dir must be removed after liquid-check exits"
     );
 
     let _ = std::fs::remove_dir_all(&repo);

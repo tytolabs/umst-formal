@@ -2215,6 +2215,47 @@ fn program_line(program: &str, args: &[&str]) -> Result<String, liquid::LiquidRe
     }
 }
 
+/// Isolated temporary directory holding only a `z3` entry pointing at the verified modern `z3`
+/// binary. Prepending this directory to `cabal`'s `PATH` lets `liquid-fixpoint` resolve the
+/// verified `z3` first without exposing sibling binaries in `z3`'s parent directory (e.g.
+/// a package-manager `cabal` shadowing an earlier `cabal` on `PATH`). Removed automatically on drop.
+struct Z3ShimDir {
+    dir: PathBuf,
+}
+
+impl Z3ShimDir {
+    fn new(z3_path: &Path) -> Result<Self, std::io::Error> {
+        static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let seq = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let dir = std::env::temp_dir().join(format!(
+            "formal-parity-z3-shim-{}-{seq}",
+            std::process::id()
+        ));
+        std::fs::create_dir_all(&dir)?;
+        let link = dir.join("z3");
+        match std::fs::remove_file(&link) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(e),
+        }
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(z3_path, &link)?;
+        #[cfg(not(unix))]
+        std::fs::copy(z3_path, &link)?;
+        Ok(Self { dir })
+    }
+
+    fn path(&self) -> &Path {
+        &self.dir
+    }
+}
+
+impl Drop for Z3ShimDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.dir);
+    }
+}
+
 /// `liquid-check [--root DIR] [--write]`: build the cabal library liquid-twins of `DIR/Haskell` under the
 /// LiquidHaskell plugin, offline in the project's build directory with the component rebuilt, require a SAFE verdict for each of its modules, and either write
 /// the liquid ledger (`--write`) or print each module's verdict beside a note of the ledger files that differ (`--require-ledger` refuses them).
@@ -2250,19 +2291,20 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     // Each program the check runs is found before the build starts, so an absent or stale one is a typed refusal
     // and never a build that fails or stalls silently.
     let path = std::env::var_os("PATH");
-    for program in ["cabal", compiler.as_str()] {
-        liquid::find_on_path(program, path.as_deref(), &|p| p.is_file()).map_err(CommandRefusal::Liquid)?;
-    }
+    let cabal_bin = liquid::find_on_path("cabal", path.as_deref(), &|p| p.is_file())
+        .map_err(CommandRefusal::Liquid)?;
+    liquid::find_on_path(compiler.as_str(), path.as_deref(), &|p| p.is_file())
+        .map_err(CommandRefusal::Liquid)?;
     let selected_z3 = liquid::select_z3_on_path(
         path.as_deref(),
         &|p| p.is_file(),
         &|p| program_line(&p.to_string_lossy(), &["--version"]),
     )
     .map_err(CommandRefusal::Liquid)?;
-    let cabal_path_env = match selected_z3.path.parent() {
-        Some(dir) => Some(liquid::prepend_dir_to_path(dir, path.as_deref()).map_err(CommandRefusal::Liquid)?),
-        None => path.clone(),
-    };
+    let z3_shim = Z3ShimDir::new(&selected_z3.path)
+        .map_err(|e| io(&selected_z3.path, format!("cannot create isolated z3 shim dir: {e}")))?;
+    let cabal_path_env = liquid::prepend_dir_to_path(z3_shim.path(), path.as_deref())
+        .map_err(CommandRefusal::Liquid)?;
     let started = std::time::SystemTime::now();
     // The check builds in the project's own build directory (dist-newstyle), which already holds every source the
     // project's packages name (a source-repository-package's clone among them), so the offline build fetches nothing;
@@ -2289,7 +2331,7 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
         Err(e) => return Err(io(&plan_path, e.to_string())),
     }
-    let mut cabal_cmd = std::process::Command::new("cabal");
+    let mut cabal_cmd = std::process::Command::new(&cabal_bin);
     cabal_cmd
         .current_dir(&hdir)
         // Offline: the check never fetches a package or a source repository; a source the cabal store and caches do
@@ -2297,10 +2339,8 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
         // -Werror, as the committed Haskell lane builds: the twin modules recompile on every check, so a warning in one
         // fails the check here and never first in the lane.
         .args(["build", "--offline", "-f", liquid::LIQUID_FLAG, "--ghc-options=-Werror"])
-        .arg(format!("lib:{}", liquid::LIQUID_COMPONENT));
-    if let Some(ref p) = cabal_path_env {
-        cabal_cmd.env("PATH", p);
-    }
+        .arg(format!("lib:{}", liquid::LIQUID_COMPONENT))
+        .env("PATH", &cabal_path_env);
     let out = cabal_cmd
         .output()
         .map_err(|e| io(&hdir, format!("cabal: {e}")))?;
