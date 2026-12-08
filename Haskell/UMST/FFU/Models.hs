@@ -1,5 +1,6 @@
 -- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 -- SPDX-License-Identifier: Apache-2.0
+{-# LANGUAGE CPP #-}
 {-@ LIQUID "--reflection" @-}
 {-@ LIQUID "--ple" @-}
 {-@ LIQUID "--ple-with-undecided-guards" @-}
@@ -11,12 +12,23 @@
 -- Every theorem below is a LiquidHaskell refinement proof checked SAFE under @liquid-twins@.
 module UMST.FFU.Models
   ( elemCand
+  , consCand
   , ffu_offline_complete
   , fm_selected_no_worse
   , fm_evidence_return
+#ifdef LIQUID_TWINS
+  , Selection (..)
+  , selectSel
+  , EnvContext (..)
+  , admissibleUnit
+  , allConsumedHaveReturn
+  , elemSpine
+  , nonEmptyList
+#endif
   ) where
 
 import UMST.CoreAdmissibleQ (QNum)
+#ifdef LIQUID_TWINS
 import UMST.Excitement (Cand (..), Selection (..), candEnergy, foldPick, pickMin, selectSel, taggedOf)
 import UMST.Origin (EnvContext (..))
 import UMST.FFU.Unit
@@ -29,6 +41,15 @@ import UMST.FFU.Unit
   , nonEmptyList
   , unit_step_descends
   )
+#else
+import UMST.Excitement (Cand (..), candEnergy, foldPick, pickMin, taggedOf)
+import UMST.FFU.Unit
+  ( EvidenceRecord
+  , FrugalUnit (..)
+  , SpineId (..)
+  , unit_step_descends
+  )
+#endif
 
 {-@ reflect elemCand @-}
 elemCand :: Cand s -> [Cand s] -> Bool

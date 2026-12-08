@@ -82,6 +82,7 @@ library
     UMST.UrgeReplicaCoalgebra
     UMST.UrgeAntichainIndependent
     UMST.PrimeSpectralCategory
+    UMST.PrimeSpectralGuidance
     UMST.OwnershipFlowTyped
     UMST.BacklogRatchet
     UMST.Chem.SecondLaw
@@ -328,6 +329,7 @@ library liquid-twins
     UMST.UrgeReplicaCoalgebra
     UMST.UrgeAntichainIndependent
     UMST.PrimeSpectralCategory
+    UMST.PrimeSpectralGuidance
     UMST.Web
     UMST.Web.WebMat
     UMST.EvidenceFormMeet

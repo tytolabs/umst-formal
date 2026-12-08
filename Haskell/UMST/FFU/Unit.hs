@@ -1,5 +1,6 @@
 -- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 -- SPDX-License-Identifier: Apache-2.0
+{-# LANGUAGE CPP #-}
 {-@ LIQUID "--reflection" @-}
 {-@ LIQUID "--ple" @-}
 {-@ LIQUID "--ple-with-undecided-guards" @-}
@@ -22,8 +23,17 @@ module UMST.FFU.Unit
   , unit_dispatch_licensed
   , unit_lucky_no_dignity
   , empty_return_inadmissible
+#ifdef LIQUID_TWINS
+  , coreAdmissibleQ
+  , Selection (..)
+  , selectSel
+  , dignityStepQ
+  , licensedToDispatch
+  , validOrigin
+#endif
   ) where
 
+#ifdef LIQUID_TWINS
 import UMST.CoreAdmissibleQ (QNum, QState (..), coreAdmissibleQ)
 import UMST.Excitement (Cand (..), Selection (..), candEnergy, foldPick, selectSel, taggedOf)
 import UMST.Origin
@@ -35,6 +45,16 @@ import UMST.Origin
   , lucky_dignity_step_unchanged
   , validOrigin
   )
+#else
+import UMST.CoreAdmissibleQ (QNum, QState (..))
+import UMST.Excitement (Cand (..), candEnergy, foldPick, taggedOf)
+import UMST.Origin
+  ( EnvContext (..)
+  , Forecast (..)
+  , OriginWitness (..)
+  , lucky_dignity_step_unchanged
+  )
+#endif
 
 -- | Identifiers for infrastructure spines a Frugal Foundation Unit may consume.
 data SpineId

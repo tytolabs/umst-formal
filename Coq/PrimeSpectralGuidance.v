@@ -49,7 +49,34 @@ Proof.
   reflexivity.
 Qed.
 
-(* perturbation bound: see Lean `spectralFilter_perturb`; omitted here due to Q_scope parsing. *)
+(* perturbation bound: exact rational identity on Q_scope *)
+Lemma spectralFilter_id : forall {T : nat} (s : MultiplicativeChannel T)
+  (i : nat) (Hi : (i < T)%nat),
+  channelAt (spectralFilter (fun _ => 1) s) i == channelAt s i.
+Proof.
+  intros T s i Hi.
+  rewrite (spectralFilter_values (fun _ => 1) s i Hi).
+  ring.
+Qed.
+
+Lemma spectralFilter_perturb : forall {T : nat} (w : nat -> Q)
+  (s : MultiplicativeChannel T) (i : nat) (Hi : (i < T)%nat),
+  channelAt (spectralFilter w s) i - channelAt s i ==
+    (w i - 1) * channelAt s i.
+Proof.
+  intros T w s i Hi.
+  rewrite (spectralFilter_values w s i Hi).
+  ring.
+Qed.
+
+Lemma spectralFilter_perturb_zero : forall {T : nat}
+  (s : MultiplicativeChannel T) (i : nat) (Hi : (i < T)%nat),
+  channelAt (spectralFilter (fun _ => 1) s) i - channelAt s i == 0.
+Proof.
+  intros T s i Hi.
+  rewrite (spectralFilter_perturb (fun _ => 1) s i Hi).
+  ring.
+Qed.
 
 (* von Mangoldt surrogate: see Lean `vonMangoldtWeight`; omitted in Coq Inc 1.5 core port. *)
 

@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-08T13:03:39Z",
-  "count": 44,
+  "checked_at_wall": "2026-12-08T19:35:10Z",
+  "count": 45,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -13,6 +13,24 @@
       "module": "Composite.Sandwich",
       "result": "SAFE",
       "sha256": "db283a0c42da89e5b4bc7c8fecf922b49375f180d005609df01acf624148b902"
+    },
+    {
+      "file": "Haskell/Coordination/CooperationSaving.hs",
+      "module": "Coordination.CooperationSaving",
+      "result": "SAFE",
+      "sha256": "2957301b2371cfaaa15a8d52cd0f380e1f7cfe6fa6ece6fdfe0f39a62861b169"
+    },
+    {
+      "file": "Haskell/Core/PrimeLog.hs",
+      "module": "Core.PrimeLog",
+      "result": "SAFE",
+      "sha256": "9ebfaf1c8518a2e0ac2dd0a9f902a8d37d400bd813d2ab122071654f6c8a765f"
+    },
+    {
+      "file": "Haskell/Core/RealBridge.hs",
+      "module": "Core.RealBridge",
+      "result": "SAFE",
+      "sha256": "c468c58bbd0f652a45c7ed00fbde69ed5c9f281cfab3a94f4262450b029e8bf2"
     },
     {
       "file": "Haskell/LearningLoopBounds.hs",
@@ -63,10 +81,28 @@
       "sha256": "e3cbc2a59e0336d411da69ebcecc3a5b7c51a17fe12d570f764da12a5e5dc2fc"
     },
     {
+      "file": "Haskell/UMST/FFU/Models.hs",
+      "module": "UMST.FFU.Models",
+      "result": "SAFE",
+      "sha256": "233d131a19340ccb4869f2f81fd20478d7f9f71e4e935b03848220355858e0e0"
+    },
+    {
+      "file": "Haskell/UMST/FFU/Unit.hs",
+      "module": "UMST.FFU.Unit",
+      "result": "SAFE",
+      "sha256": "9d30d1c18f015cf8426e68ccd9eedacc3aa56a70b8ef243a481e03a5f8e39b42"
+    },
+    {
       "file": "Haskell/UMST/Memory/MergeSafe.hs",
       "module": "UMST.Memory.MergeSafe",
       "result": "SAFE",
       "sha256": "85fd83ab3d79fd8b6ab23346dc7c2f66d1535d15e39477017d778ed50db42dbd"
+    },
+    {
+      "file": "Haskell/UMST/Origin.hs",
+      "module": "UMST.Origin",
+      "result": "SAFE",
+      "sha256": "d594fc3b5b4a26a62841c67d6cce8289bea4a6de76ed243c08bdc398b5041a3e"
     },
     {
       "file": "Haskell/UMST/OwnershipFlow.hs",
@@ -79,6 +115,18 @@
       "module": "UMST.PrimeSpectralCategory",
       "result": "SAFE",
       "sha256": "76f9c0e5a73c80b4ea67ffdc90cbdc0ed3b0d33a06dc0fcd772d25f23cbc14c4"
+    },
+    {
+      "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+      "module": "UMST.PrimeSpectralGuidance",
+      "result": "SAFE",
+      "sha256": "55f97409a72b172095c00552c47c60855e07ab80fcf102edd000c80f5ce4ea40"
+    },
+    {
+      "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
+      "module": "UMST.UrgeAntichainIndependent",
+      "result": "SAFE",
+      "sha256": "39811de8226302ab932c786c70345d336a68c701c25ab944d63e1d838ed067f7"
     },
     {
       "file": "Haskell/UMST/UrgeAppendOnly.hs",
@@ -97,6 +145,18 @@
       "module": "UMST.UrgeCarrierProduct",
       "result": "SAFE",
       "sha256": "1ccbf8ba321811b447940bc38d90e3e8edf973bbdd86f9cbbd3fc97692dcb0e8"
+    },
+    {
+      "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
+      "module": "UMST.UrgeCompactionAsArrow",
+      "result": "SAFE",
+      "sha256": "97c43e714480f1aa36f69588cd676335e02ebc2eaa538d28a3ded1ca8e736b88"
+    },
+    {
+      "file": "Haskell/UMST/UrgeCompactionComposite.hs",
+      "module": "UMST.UrgeCompactionComposite",
+      "result": "SAFE",
+      "sha256": "e589477b9a06c7c27cd73f82dcd136cc9ae0ebeb195ed486cd901afa9b05bfd1"
     },
     {
       "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
@@ -135,10 +195,22 @@
       "sha256": "be1e544748b6a93dfd3d280726fed937fef3bbad729ad754b9c51c4ca9f19269"
     },
     {
+      "file": "Haskell/UMST/UrgeKleisliRecover.hs",
+      "module": "UMST.UrgeKleisliRecover",
+      "result": "SAFE",
+      "sha256": "2e9a53d7713f957b175e643baeb80455cb838afd6e389b834d2e28cfb97f56dd"
+    },
+    {
       "file": "Haskell/UMST/UrgeMergeSafe.hs",
       "module": "UMST.UrgeMergeSafe",
       "result": "SAFE",
       "sha256": "e03890aaf725eb0d6c95962bf20780c0dae2f3f8eb586e4f0abaf272cc8abe4f"
+    },
+    {
+      "file": "Haskell/UMST/UrgeNoWorkLost.hs",
+      "module": "UMST.UrgeNoWorkLost",
+      "result": "SAFE",
+      "sha256": "254ae0fec6ad7bed8cd4ee0da12df8f972715738d4c140adf386a6680fe4f92c"
     },
     {
       "file": "Haskell/UMST/UrgeOccupancyNotForge.hs",
@@ -147,10 +219,28 @@
       "sha256": "9eaf9aed3bac1a86796aceb3f5f6100e841485cbec9c26722bcd81bd826336db"
     },
     {
+      "file": "Haskell/UMST/UrgeReconcile.hs",
+      "module": "UMST.UrgeReconcile",
+      "result": "SAFE",
+      "sha256": "3f7fdc0ca32941b6bb195c79c1f786145149ecbf2e15ea3ffde7ff0c731ff6f0"
+    },
+    {
+      "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
+      "module": "UMST.UrgeReplicaCoalgebra",
+      "result": "SAFE",
+      "sha256": "e449145f5a1cda7b7de22efc375b4039cb50a119f4fd3041055425cc04d6d4c9"
+    },
+    {
       "file": "Haskell/UMST/UrgeSdfCanonical.hs",
       "module": "UMST.UrgeSdfCanonical",
       "result": "SAFE",
       "sha256": "6135c4689468498562f3744bc27e6716a3aed4a3bbaa174a168b9e7086fa783a"
+    },
+    {
+      "file": "Haskell/UMST/UrgeSupervision.hs",
+      "module": "UMST.UrgeSupervision",
+      "result": "SAFE",
+      "sha256": "789808ffa3bdfa47bab78264778b8aaac1baccc503a9ee8e02c7569f5d9f807c"
     },
     {
       "file": "Haskell/UMST/Web.hs",
@@ -171,100 +261,16 @@
       "sha256": "a610e0e10c5200ac0e093384151835736b10db354e546edd69a051a5325e4f1c"
     },
     {
-      "file": "Haskell/WorkKept.hs",
-      "module": "WorkKept",
-      "result": "SAFE",
-      "sha256": "34a446ba8e9cb5151761d5d9d0cebcaa83f992270c7887821804b861a9fc6b3b"
-    },
-    {
-      "file": "Haskell/Coordination/CooperationSaving.hs",
-      "module": "Coordination.CooperationSaving",
-      "result": "SAFE",
-      "sha256": "2957301b2371cfaaa15a8d52cd0f380e1f7cfe6fa6ece6fdfe0f39a62861b169"
-    },
-    {
-      "file": "Haskell/UMST/Origin.hs",
-      "module": "UMST.Origin",
-      "result": "SAFE",
-      "sha256": "d594fc3b5b4a26a62841c67d6cce8289bea4a6de76ed243c08bdc398b5041a3e"
-    },
-    {
       "file": "Haskell/UnfoldLaxDiscretisation.hs",
       "module": "UnfoldLaxDiscretisation",
       "result": "SAFE",
       "sha256": "313fff26ecddc6f3e1feafb6c12016320eb97ec3a218594de7bfcd3b1da1bfa0"
     },
     {
-      "file": "Haskell/UMST/FFU/Models.hs",
-      "module": "UMST.FFU.Models",
+      "file": "Haskell/WorkKept.hs",
+      "module": "WorkKept",
       "result": "SAFE",
-      "sha256": "66512124d99ad41a5b7f79fe910b62d0a0301d951d1fa838c6058e246d892e28"
-    },
-    {
-      "file": "Haskell/UMST/FFU/Unit.hs",
-      "module": "UMST.FFU.Unit",
-      "result": "SAFE",
-      "sha256": "4121ea995c6ea13bcccc2686b1af23f0739817be60f4225cf11a466ee78f533c"
-    },
-    {
-      "file": "Haskell/Core/PrimeLog.hs",
-      "module": "Core.PrimeLog",
-      "result": "SAFE",
-      "sha256": "9ebfaf1c8518a2e0ac2dd0a9f902a8d37d400bd813d2ab122071654f6c8a765f"
-    },
-    {
-      "file": "Haskell/Core/RealBridge.hs",
-      "module": "Core.RealBridge",
-      "result": "SAFE",
-      "sha256": "c468c58bbd0f652a45c7ed00fbde69ed5c9f281cfab3a94f4262450b029e8bf2"
-    },
-    {
-      "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
-      "module": "UMST.UrgeCompactionAsArrow",
-      "result": "SAFE",
-      "sha256": "97c43e714480f1aa36f69588cd676335e02ebc2eaa538d28a3ded1ca8e736b88"
-    },
-    {
-      "file": "Haskell/UMST/UrgeCompactionComposite.hs",
-      "module": "UMST.UrgeCompactionComposite",
-      "result": "SAFE",
-      "sha256": "e589477b9a06c7c27cd73f82dcd136cc9ae0ebeb195ed486cd901afa9b05bfd1"
-    },
-    {
-      "file": "Haskell/UMST/UrgeKleisliRecover.hs",
-      "module": "UMST.UrgeKleisliRecover",
-      "result": "SAFE",
-      "sha256": "2e9a53d7713f957b175e643baeb80455cb838afd6e389b834d2e28cfb97f56dd"
-    },
-    {
-      "file": "Haskell/UMST/UrgeNoWorkLost.hs",
-      "module": "UMST.UrgeNoWorkLost",
-      "result": "SAFE",
-      "sha256": "254ae0fec6ad7bed8cd4ee0da12df8f972715738d4c140adf386a6680fe4f92c"
-    },
-    {
-      "file": "Haskell/UMST/UrgeSupervision.hs",
-      "module": "UMST.UrgeSupervision",
-      "result": "SAFE",
-      "sha256": "789808ffa3bdfa47bab78264778b8aaac1baccc503a9ee8e02c7569f5d9f807c"
-    },
-    {
-      "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
-      "module": "UMST.UrgeAntichainIndependent",
-      "result": "SAFE",
-      "sha256": "39811de8226302ab932c786c70345d336a68c701c25ab944d63e1d838ed067f7"
-    },
-    {
-      "file": "Haskell/UMST/UrgeReconcile.hs",
-      "module": "UMST.UrgeReconcile",
-      "result": "SAFE",
-      "sha256": "3f7fdc0ca32941b6bb195c79c1f786145149ecbf2e15ea3ffde7ff0c731ff6f0"
-    },
-    {
-      "file": "Haskell/UMST/UrgeReplicaCoalgebra.hs",
-      "module": "UMST.UrgeReplicaCoalgebra",
-      "result": "SAFE",
-      "sha256": "e449145f5a1cda7b7de22efc375b4039cb50a119f4fd3041055425cc04d6d4c9"
+      "sha256": "34a446ba8e9cb5151761d5d9d0cebcaa83f992270c7887821804b861a9fc6b3b"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",

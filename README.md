@@ -533,10 +533,10 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 <!-- census:begin -->
 | Language | Files | Proved | Laws (over variables or hypotheses) | Closed computations | Open (sorry, admit, axiom, postulate) |
 |---|---:|---:|---:|---:|---:|
-| Lean | 214 | 1909 | 1595 | 314 | 0 |
-| Coq | 89 | 869 | 788 | 81 | 0 |
-| Agda | 93 | 835 | 807 | 28 | 0 |
-| Haskell | 122 | 420 checked | 420 | 0 | 0 |
+| Lean | 221 | 1955 | 1641 | 314 | 0 |
+| Coq | 104 | 986 | 876 | 110 | 0 |
+| Agda | 108 | 981 | 935 | 46 | 0 |
+| Haskell | 139 | 429 checked | 429 | 0 | 0 |
 <!-- census:end -->
 
 ### Parity
@@ -603,7 +603,8 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `ffu` | 9 | 9 | 9 | 9 | 9 |
 | `prime_log` | 4 | 4 | 4 | 4 | 4 |
 | `real_bridge` | 6 | 6 | 6 | 6 | 6 |
-| **all** | **664** | **664** | **664** | **664** | **664** |
+| `prime_spectral_guidance` | 8 | 8 | 8 | 8 | 8 |
+| **all** | **672** | **672** | **672** | **672** | **672** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

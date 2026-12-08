@@ -17883,6 +17883,230 @@
         "crate": "umst-urge",
         "item": "antichain_independent::validate_independent_set"
       }
+    },
+    {
+      "id": "prime_spectral_guidance.spectral_filter_values",
+      "statement": "spectral filtering multiplies each channel entry pointwise by its rational weight",
+      "lean": {
+        "name": "spectralFilter_values",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "spectralFilter_values",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "spectralFilter-values",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "spectralFilter_values",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
+    },
+    {
+      "id": "prime_spectral_guidance.spectral_filter_id",
+      "statement": "spectral filtering with constant unit weights is the identity on every channel entry",
+      "lean": {
+        "name": "spectralFilter_id",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "spectralFilter_id",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "spectralFilter-id-at",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "spectralFilter_id",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
+    },
+    {
+      "id": "prime_spectral_guidance.spectral_filter_perturb",
+      "statement": "pointwise spectral filter perturbation equals (w(i) - 1) * s(i)",
+      "lean": {
+        "name": "spectralFilter_perturb",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "spectralFilter_perturb",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "spectralFilter-perturb",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "spectralFilter_perturb",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
+    },
+    {
+      "id": "prime_spectral_guidance.spectral_filter_perturb_zero",
+      "statement": "unit-weight spectral filtering introduces zero pointwise perturbation",
+      "lean": {
+        "name": "spectralFilter_perturb_zero",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "spectralFilter_perturb_zero",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "spectralFilter-perturb-zero",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "spectralFilter_perturb_zero",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
+    },
+    {
+      "id": "prime_spectral_guidance.apply_channel_filter_admissible",
+      "statement": "single-step admissibility of guided states is invariant under arbitrary channel filters",
+      "lean": {
+        "name": "applyChannelFilter_admissible",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "applyChannelFilter_admissible",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "applyChannelFilter-admissible",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "applyChannelFilter_admissible",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
+    },
+    {
+      "id": "prime_spectral_guidance.guidance_preserves_admissible",
+      "statement": "modifying the multiplicative channel while holding thermodynamic states fixed preserves admissibility",
+      "lean": {
+        "name": "guidance_preserves_admissible",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "guidance_preserves_admissible",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "guidance-preserves-admissible",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "guidance_preserves_admissible",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
+    },
+    {
+      "id": "prime_spectral_guidance.apply_channel_filter_admissible_n",
+      "statement": "multi-step m-transition admissibility is invariant under arbitrary channel filters",
+      "lean": {
+        "name": "applyChannelFilter_admissibleN",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "applyChannelFilter_admissibleN",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "applyChannelFilter-admissibleN",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "applyChannelFilter_admissibleN",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
+    },
+    {
+      "id": "prime_spectral_guidance.kleisli_guidance_commute",
+      "statement": "Kleisli composition of admissible transitions commutes with arbitrary channel filters",
+      "lean": {
+        "name": "kleisli_guidance_commute",
+        "file": "Lean/PrimeSpectralGuidance.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "kleisli_guidance_commute",
+        "file": "Coq/PrimeSpectralGuidance.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "kleisli-guidance-commute",
+        "file": "Agda/PrimeSpectralGuidance.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "kleisli_guidance_commute",
+        "file": "Haskell/UMST/PrimeSpectralGuidance.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-manifold",
+        "item": "physics::prime_spectral_filter::apply"
+      }
     }
   ]
 }
