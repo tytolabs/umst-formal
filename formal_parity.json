@@ -18783,6 +18783,93 @@
           "cell": "FORMAL-KLEISLI-SHORT-CIRCUIT-SAGA"
         }
       }
+    },
+    {
+      "id": "homogenisation.reuss_le_voigt",
+      "statement": "for a linear elastic mixture with volume fractions summing to one, the Reuss (harmonic) mean is at most the Voigt (arithmetic) mean",
+      "lean": {
+        "name": "UMST.HomogenisationBounds.reuss_le_voigt",
+        "file": "Lean/HomogenisationBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "reuss_le_voigt",
+        "file": "Coq/HomogenisationBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "reuss-le-voigt",
+        "file": "Agda/HomogenisationBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "reussLeVoigt",
+        "file": "Haskell/HomogenisationBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "HOMOGENISATION-ESTIMATES-WITHIN-REUSS-VOIGT"
+        }
+      }
+    },
+    {
+      "id": "homogenisation.hill_bounds_bracket",
+      "statement": "any effective elastic stiffness bounded below by the Reuss mean and above by the Voigt mean is strictly positive and lies inside [E_R, E_V] (Hashin-Shtrikman bounds remain a typed Absent until proved)",
+      "lean": {
+        "name": "UMST.HomogenisationBounds.hill_bounds_bracket",
+        "file": "Lean/HomogenisationBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hill_bounds_bracket",
+        "file": "Coq/HomogenisationBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hill-bounds-bracket",
+        "file": "Agda/HomogenisationBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hillBoundsBracket",
+        "file": "Haskell/HomogenisationBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "HOMOGENISATION-ESTIMATES-WITHIN-REUSS-VOIGT"
+        }
+      }
+    },
+    {
+      "id": "homogenisation.hill_effective_passive_secondLaw",
+      "statement": "an elastic composite step with effective stiffness inside the Hill [Reuss, Voigt] bracket and non-negative dissipation enters the passive route as a SecondLaw transition",
+      "lean": {
+        "name": "UMST.HomogenisationBounds.hill_effective_passive_secondLaw",
+        "file": "Lean/HomogenisationBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hill_effective_passive_secondLaw",
+        "file": "Coq/HomogenisationBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hill-effective-passive-secondLaw",
+        "file": "Agda/HomogenisationBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hillEffectivePassiveSecondLaw",
+        "file": "Haskell/HomogenisationBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "HOMOGENISATION-ESTIMATES-WITHIN-REUSS-VOIGT"
+        }
+      }
     }
   ]
 }
