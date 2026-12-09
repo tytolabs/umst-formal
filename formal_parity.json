@@ -18638,6 +18638,93 @@
           "cell": "FORMAL-OVERLAP-RELATIONS"
         }
       }
+    },
+    {
+      "id": "supersession_dag.acyclic",
+      "statement": "a supersession graph whose edges strictly increase topological rank admits no non-empty directed cycle",
+      "lean": {
+        "name": "UMST.SupersessionDag.acyclic",
+        "file": "Lean/SupersessionDag.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "acyclic",
+        "file": "Coq/SupersessionDag.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "acyclic",
+        "file": "Agda/SupersessionDag.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "acyclicStep",
+        "file": "Haskell/UMST/SupersessionDag.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-LINEAGE-KINDS"
+        }
+      }
+    },
+    {
+      "id": "supersession_dag.monotone_on_comparable",
+      "statement": "supersession is monotone on comparable pairs of the partial UCRS stamp order (incomparable stamps and GitCommitClaim edges carry no order obligation)",
+      "lean": {
+        "name": "UMST.SupersessionDag.monotone_on_comparable",
+        "file": "Lean/SupersessionDag.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "monotone_on_comparable",
+        "file": "Coq/SupersessionDag.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "monotone-on-comparable",
+        "file": "Agda/SupersessionDag.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "monotoneOnComparable",
+        "file": "Haskell/UMST/SupersessionDag.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-LINEAGE-KINDS"
+        }
+      }
+    },
+    {
+      "id": "supersession_dag.compensation_is_new_node",
+      "statement": "a compensation allocates a fresh node id strictly above all existing node ids and distinct from every existing node",
+      "lean": {
+        "name": "UMST.SupersessionDag.compensation_is_new_node",
+        "file": "Lean/SupersessionDag.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "compensation_is_new_node",
+        "file": "Coq/SupersessionDag.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "compensation-is-new-node",
+        "file": "Agda/SupersessionDag.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "compensationIsNewNode",
+        "file": "Haskell/UMST/SupersessionDag.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-LINEAGE-KINDS"
+        }
+      }
     }
   ]
 }

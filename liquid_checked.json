@@ -1,6 +1,6 @@
 {
   "checked_at_wall": "2026-12-09T06:47:11Z",
-  "count": 51,
+  "count": 52,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -307,6 +307,12 @@
       "module": "UMST.OverlapRelations",
       "result": "SAFE",
       "sha256": "656f410990fe8f7de09e92bd4cc9745e3ea778280756b6280cf8665af6dfbf30"
+    },
+    {
+      "file": "Haskell/UMST/SupersessionDag.hs",
+      "module": "UMST.SupersessionDag",
+      "result": "SAFE",
+      "sha256": "6542439c7c89d9532d84b59c3987a45af890f6135afee73bae555fd3a8398759"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",

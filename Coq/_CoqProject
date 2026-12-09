@@ -109,5 +109,6 @@ Crypto/CryptoHypothesis.v
 Crypto/Collision.v
 Crypto/EUF_CMA.v
 Crypto/SideChannel.v
+SupersessionDag.v
 OverlapRelations.v
 BoardNaturalIso.v
