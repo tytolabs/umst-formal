@@ -8,6 +8,7 @@
 name = "umst-formal-barc-schema"
 version = "0.0.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 publish = false
 license = "MIT"
 description = "Formal-tree INV4-S2a BARC schema adoption witness (honest-partial · 3/4 wire hops)"

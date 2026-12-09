@@ -8,6 +8,7 @@
 name = "pbm008-hop6-formal"
 version = "0.0.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 publish = false
 license = "MIT"
 description = "PBM-008 hop6 catalog_live_export formal witness — honest OPEN · 0 flip"

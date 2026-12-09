@@ -8,6 +8,7 @@
 name = "umst-formal"
 version = "0.0.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 publish = false
 license = "MIT"
 description = "Formal-tree WS-formal-anchors cert fence (honest [assumed] tier pins · 0 flip)"

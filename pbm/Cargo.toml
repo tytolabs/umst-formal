@@ -8,6 +8,7 @@
 name = "umst-pbm"
 version = "0.0.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 publish = false
 license = "MIT"
 description = "PBM sustain residue witness — honest partial · absorbs AC64"

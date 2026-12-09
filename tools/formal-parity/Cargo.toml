@@ -4,6 +4,7 @@
 name = "formal-parity"
 version = "0.1.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 authors = ["Santhosh Shyamsundar", "Santosh Prabhu Shenbagamoorthy"]
 description = "The checks over formal_parity.json and the Lean sources of the formal repositories, in Rust: four-language parity, the Lean axiom gates, the workflow step extracts and the coordination-cost witness grid."
 license = "Apache-2.0"

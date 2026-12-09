@@ -4,6 +4,7 @@
 name = "formal-visuals"
 version = "0.1.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 authors = ["Santhosh Shyamsundar", "Santosh Prabhu Shenbagamoorthy"]
 description = "The illustrative visual assets of umst-formal in Rust: the burden-decay PNG, the entropy-split pie PNG and the animated decay GIF of the meso-scale economic layer."
 license = "Apache-2.0"

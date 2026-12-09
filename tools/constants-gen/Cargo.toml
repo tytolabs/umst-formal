@@ -4,6 +4,7 @@
 name = "constants-gen"
 version = "0.1.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 authors = ["Santhosh Shyamsundar", "Santosh Prabhu Shenbagamoorthy"]
 description = "The constants generator in Rust: constants/constants.json to the Lean, Coq, Agda, Haskell and Rust forms and the README table, as a pure function from rows to (path, text) pairs."
 license = "Apache-2.0"

@@ -4,6 +4,7 @@
 name = "umst-ffi-bridge"
 version = "0.1.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 authors = ["Santhosh Shyamsundar", "Santosh Prabhu Shenbagamoorthy"]
 description = "Material-agnostic C-ABI thermodynamic gate (manifold + umst-math)."
 license = "MIT"

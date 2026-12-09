@@ -4,6 +4,7 @@
 name = "formal-census"
 version = "0.1.0"
 edition = "2021"
+repository = "https://github.com/tytolabs/umst-formal"
 authors = ["Santhosh Shyamsundar", "Santosh Prabhu Shenbagamoorthy"]
 description = "Machine-checked census of umst-formal: per-language content, theatre ratchet, Lean declaration stats, formal gaps inventory."
 license = "Apache-2.0"
