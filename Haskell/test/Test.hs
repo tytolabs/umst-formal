@@ -15,7 +15,7 @@
 
 module Main where
 
-import Data.Maybe (isJust)
+import Data.Maybe (isNothing)
 
 import Test.QuickCheck
 import PropertyRunner (check, finish, newRunner)
@@ -538,37 +538,98 @@ prop_urge_kleisli_right_unit :: Property
 prop_urge_kleisli_right_unit = forAllArrow $ \f -> forAll genState $ \s ->
   cover 40 (f s /= Nothing) "arrow succeeds" $ K.kleisliCompose f UA.admitIdentity s === f s
 
+-- A history move erasing a uniform bit, its erasure dissipating between half and twice T ln 2, so the second law
+-- admits and refuses it often.
+genBitTransition :: Gen UA.HistoryTransition
+genBitTransition = do
+  old <- genState
+  new <- oneof [pure old, genStepFrom old]
+  c0 <- choose (0, 50)
+  c1 <- choose (0, 50)
+  temp <- choose (1, 1000)
+  factor <- choose (0.5, 2)
+  let e = P.ErasureProcess (P.HeatBath temp) (factor * temp * log 2)
+  maybe discard pure (UA.mkHistoryTransition (UA.HistorySnapshot c0 old) (UA.HistorySnapshot c1 new) e P.uniform2)
+
+-- The witness a provenance carries: genesis, or the witness of a generated move the second law admits.
+genWitness :: Gen UP.LandauerWitness
+genWitness = frequency
+  [ (3, pure UP.genesisWitness)
+  , (7, genTransition >>= \t -> either (const (pure UP.genesisWitness)) pure (UP.movedWitness t))
+  ]
+
 -- Provenance aligned to a move's prior commit, with a random stamp chain and witness.
 genProvenanceAt :: Int -> Gen UP.Provenance
-genProvenanceAt c =
-  UP.Provenance <$> listOf (choose (0, 50)) <*> pure c
-    <*> frequency [(7, pure (Just UP.LandauerWitnessRetained)), (3, pure Nothing)]
+genProvenanceAt c = UP.Provenance <$> listOf (choose (0, 50)) <*> pure c <*> genWitness
 
--- A candidate post provenance: the one the move produces, the same without its witness, or an arbitrary one.
+-- A candidate post provenance: the one the move produces, the same with the genesis witness or another move's
+-- witness, or an arbitrary one.
 genPost :: UA.HistoryTransition -> UP.Provenance -> Gen UP.Provenance
-genPost t prior = frequency
-  [ (5, pure (UP.postProvenance t prior))
-  , (2, pure (UP.postProvenance t prior) { UP.landauerWitness = Nothing })
-  , (1, UP.Provenance <$> listOf (choose (0, 50)) <*> choose (0, 50)
-        <*> frequency [(1, pure Nothing), (1, pure (Just UP.LandauerWitnessRetained))])
-  ]
+genPost t prior = do
+  let made = either (const (UP.Provenance (UP.ucrsChain prior ++ [UP.dagCommit prior]) (UA.commitId (UA.postSnapshot t))
+                                          UP.genesisWitness)) id (UP.postProvenance t prior)
+  frequency
+    [ (5, pure made)
+    , (2, pure made { UP.landauerWitness = UP.genesisWitness })
+    , (1, (\w -> made { UP.landauerWitness = w }) <$> genWitness)
+    , (1, UP.Provenance <$> listOf (choose (0, 50)) <*> choose (0, 50) <*> genWitness)
+    ]
+
+-- The move a witness records is this move.
+recordsMove :: UA.HistoryTransition -> UP.LandauerWitness -> Bool
+recordsMove t w = maybe False (UP.sameMove t) (UP.witnessMove w)
 
 prop_urge_preserves_chain_append :: Property
 prop_urge_preserves_chain_append = forAll genTransition $ \t ->
   forAll (genProvenanceAt (UA.commitId (UA.priorSnapshot t))) $ \prior -> forAll (genPost t prior) $ \post ->
     UP.preserves t prior post ==> UP.ucrsChain post === UP.ucrsChain prior ++ [UP.dagCommit prior]
 
+-- A move that preserves provenance leaves a held witness: the post witness records the move, which the second law
+-- admits.
 prop_urge_preserves_witness_retained :: Property
 prop_urge_preserves_witness_retained = forAll genTransition $ \t ->
   forAll (genProvenanceAt (UA.commitId (UA.priorSnapshot t))) $ \prior -> forAll (genPost t prior) $ \post ->
-    UP.preserves t prior post && isJust (UP.landauerWitness prior) ==> isJust (UP.landauerWitness post)
+    UP.preserves t prior post ==> recordsMove t (UP.landauerWitness post) && UA.admissibleHistoryTransition t
 
+-- An admissible move from the prior's commit preserves provenance; a move the second law refuses gets no provenance.
 prop_urge_post_provenance_preserves :: Property
 prop_urge_post_provenance_preserves = forAll genTransition $ \t ->
   forAll (oneof [pure (UA.commitId (UA.priorSnapshot t)), choose (0, 50)]) $ \c ->
   forAll (genProvenanceAt c) $ \prior ->
-    UP.dagCommit prior == UA.commitId (UA.priorSnapshot t) && UA.admissibleHistoryTransition t
-      ==> UP.preserves t prior (UP.postProvenance t prior)
+    let adm = UA.admissibleHistoryTransition t
+     in cover 20 adm "admitted" $ cover 20 (not adm) "refused" $
+          case UP.postProvenance t prior of
+            Right post -> adm && (UP.dagCommit prior /= UA.commitId (UA.priorSnapshot t) || UP.preserves t prior post)
+            Left _ -> not adm
+
+-- The witness is the second law: a witness exists for exactly the moves the second law admits, and it records that
+-- move; genesis records none.
+prop_urge_witness_is_second_law :: Property
+prop_urge_witness_is_second_law = forAll genTransition $ \t ->
+  let adm = UA.admissibleHistoryTransition t
+   in cover 20 adm "admitted" $ cover 20 (not adm) "refused" $
+        isNothing (UP.witnessMove UP.genesisWitness)
+          && case UP.movedWitness t of
+               Right w -> adm && recordsMove t w
+               Left (UP.WorkBelowLandauerFloor w f) -> not adm && w == P.work (UA.erasureProcess t) && f == UP.landauerFloor t
+
+-- The witness prices the erasure: a witnessed move's work is at least T · H(erased); a witnessed uniform bit's work is
+-- at least T ln 2, k_B T ln 2 in joules and k_B T ln2Lower with the exact rational enclosure; a bit whose work is below
+-- the enclosed floor gets no witness.
+prop_urge_witness_prices_erasure :: Property
+prop_urge_witness_prices_erasure = forAll (oneof [genTransition, genBitTransition]) $ \t ->
+  let e = UA.erasureProcess t
+      temp = P.bathTemp (P.erasureBath e)
+      w = P.work e
+      bit = P.p0 (UA.erasedDist t) == P.p0 P.uniform2
+      tol x = x * (1 + 1e-12) + 1e-300
+      enclosed = fromRational (UP.enclosedBitFloor (toRational temp))
+      witnessed = either (const False) (recordsMove t) (UP.movedWitness t)
+   in cover 10 (witnessed && bit) "witnessed bit" $ cover 5 (not witnessed && bit) "refused bit" $
+        (not witnessed || UP.landauerFloor t <= tol w)
+          && (not (witnessed && bit)
+                || (temp * log 2 <= tol w && P.kB * temp * log 2 <= tol (P.kB * w) && P.kB * enclosed <= tol (P.kB * w)))
+          && (not (bit && w < enclosed) || not witnessed)
 
 ------------------------------------------------------------------------
 -- Runner
@@ -1364,6 +1425,8 @@ main = do
   check r prop_urge_preserves_chain_append
   check r prop_urge_preserves_witness_retained
   check r prop_urge_post_provenance_preserves
+  check r prop_urge_witness_is_second_law
+  check r prop_urge_witness_prices_erasure
   check r prop_powers_coefficient_balance
   check r prop_powers_volume_balance
   check r prop_powers_gel_fits_iff

@@ -2258,6 +2258,43 @@
       "module": "Coordination.AgentColimit"
     },
     {
+      "path": "Coordination/CooperationSaving.lean",
+      "content_sha256": "990e0032b74347ca3eae686d183dd75fd79449e7d6b9e798794dde13b4be669f",
+      "declarations": {
+        "def": [
+          "swapJoint",
+          "flattenJoint",
+          "separateFloor",
+          "gluedFloor",
+          "savingFloor",
+          "netCooperationSaving"
+        ],
+        "theorem": [
+          "swapJoint_marginalX",
+          "swapJoint_marginalY",
+          "swapJoint_entropy",
+          "swapJoint_mutualInformation",
+          "mutualInformation_le_entropyY",
+          "shannonEntropy_flattenJoint",
+          "joint_erasure_sub_additive",
+          "savingFloor_pos_iff",
+          "glued_floor_saving",
+          "joint_erasure_secondLaw",
+          "coordinationSaving_secondLaw",
+          "cooperation_amortised",
+          "exchange_cost_ge_enclosure"
+        ]
+      },
+      "import_lines": [
+        "ConditionalInformation",
+        "CostOfInformation",
+        "InfoTheory",
+        "Process",
+        "UnfoldTermination"
+      ],
+      "module": "Coordination.CooperationSaving"
+    },
+    {
       "path": "CoordinationContract.lean",
       "content_sha256": "3599bee647b40256c27f2a73c703103f538b21e4ad86d8b097dfb8c6f032dbbe",
       "declarations": {
@@ -2294,7 +2331,7 @@
     },
     {
       "path": "CoordinationCost.lean",
-      "content_sha256": "03e2dc5a4b3e8feb7c3653416b2048bf7a58bc35ae565f7c474e03300b9763c7",
+      "content_sha256": "82975e63b66c5fe9e35db47b0e9a5d2a8a407603a1051f365e93a4887b4134f3",
       "declarations": {
         "def": [
           "mutualInformationBits",
@@ -2376,7 +2413,7 @@
     },
     {
       "path": "CoordinationCostP6.lean",
-      "content_sha256": "48de80fe0c4735a14e51184bdbf38d0261c5c9f4697e82c4383779357243a4ef",
+      "content_sha256": "899c5663fc41f9e34483065f83bb0befbd499b2873ee4e6860af11f1efc87e43",
       "declarations": {
         "structure": [
           "EpistemicMiDeficitDraft",
@@ -2530,6 +2567,62 @@
       "module": "Core.Gate"
     },
     {
+      "path": "Core/PrimeLog.lean",
+      "content_sha256": "120da6e19a50371647e133666ff1e781b3fe1ffb5c1f516d35db9a957ff23894",
+      "declarations": {
+        "structure": [
+          "PrimeTerm",
+          "EnclosedTerm"
+        ],
+        "def": [
+          "prodReal",
+          "logLinearSum",
+          "primeExponent",
+          "signedLo",
+          "signedHi",
+          "encloseLo",
+          "encloseHi",
+          "encloseWidth"
+        ],
+        "theorem": [
+          "prime_exponent_canonical",
+          "log_rat_eq_sum",
+          "log_rat_enclosure",
+          "decision_sound"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic"
+      ],
+      "module": "Core.PrimeLog"
+    },
+    {
+      "path": "Core/RealBridge.lean",
+      "content_sha256": "6c6ec6923222f0ef315c585accc214478623b14f8db94c0c39eff34fea71c692",
+      "declarations": {
+        "def": [
+          "toReal"
+        ],
+        "theorem": [
+          "coreAdmissible_iff_secondLaw_generic",
+          "cand_secondLaw_generic",
+          "erase_cert_sound",
+          "erase_cert_refutes",
+          "feedback_cert_sound",
+          "jointFreeEnergy_toReal"
+        ]
+      },
+      "import_lines": [
+        "Constants.SI",
+        "CostOfInformation",
+        "Excitement",
+        "Process",
+        "UnfoldTermination"
+      ],
+      "module": "Core.RealBridge"
+    },
+    {
       "path": "Core/Scalar.lean",
       "content_sha256": "92fe0660be43b61dd16b15f06f7f2ce5c5379b5acea78a95d230b676c86a6d6f",
       "declarations": {
@@ -2644,7 +2737,7 @@
     },
     {
       "path": "Crypto/Composability.lean",
-      "content_sha256": "682aae98fdd1ec5a7d53feb23ccb91d73f9d922288758bad3d433c6741c83a3c",
+      "content_sha256": "87e50af8566c6c5b914cc9bb3b415c1283c0fd8ca50d27ccb0971a065ef1096b",
       "declarations": {
         "structure": [
           "Spec"
@@ -2658,7 +2751,7 @@
     },
     {
       "path": "Crypto/CryptoHypothesis.lean",
-      "content_sha256": "b4283fbed50ca1adb55e2705622a410f834f7c7b579e0e97ef14419fb040e307",
+      "content_sha256": "c6d613a40c90e4c7d7846c201376f9e7e7165babe8cf017a979657e97180ec7a",
       "declarations": {
         "structure": [
           "Record",
@@ -2670,7 +2763,7 @@
     },
     {
       "path": "Crypto/EUF_CMA.lean",
-      "content_sha256": "09f37e990865d29bd71e8d1ec02a7342050cea5b4c901e25a5d768f51c9b8cde",
+      "content_sha256": "39e56a35447ef2e0866fc8d41f84a54ece8fd2184c855508d142449038b17c22",
       "declarations": {
         "def": [
           "hypothesisMeta"
@@ -2689,7 +2782,7 @@
     },
     {
       "path": "Crypto/LWE.lean",
-      "content_sha256": "238903f09737035bbcf36a348ebf650abfbb3f5ee60e77102b126db322f6f1e4",
+      "content_sha256": "3acef29a4130efde8825db85af6759c1de4a893bbbbec57bc23f63f8b1dd2018",
       "declarations": {
         "def": [
           "hypothesisMeta"
@@ -2708,7 +2801,7 @@
     },
     {
       "path": "Crypto/SanitizePatternCoverage.lean",
-      "content_sha256": "06f6f7da6194d921d199588fbd6119422bb9e51dcbedc4141ebf6280b84adc22",
+      "content_sha256": "6c7e76237b2c22edb00e48d4d46c9f5882aeadaae2fb8dea298f4827a2565abf",
       "declarations": {
         "structure": [
           "Spec"
@@ -3386,6 +3479,52 @@
         "Mathlib.Data.Prod.Lex"
       ],
       "module": "ExcitementProofs"
+    },
+    {
+      "path": "FFU/Models.lean",
+      "content_sha256": "6381f30f2010f509752723002d860587273a2f7eebd6808ca8dbb2d635f2f7fd",
+      "declarations": {
+        "theorem": [
+          "ffu_offline_complete",
+          "fm_selected_no_worse",
+          "fm_evidence_return"
+        ]
+      },
+      "import_lines": [
+        "FFU.Unit"
+      ],
+      "module": "FFU.Models"
+    },
+    {
+      "path": "FFU/Unit.lean",
+      "content_sha256": "5e9380a099a1fe2b02af57799ca15a568b0cabce69aaf1ce2525b21bcd0cc147",
+      "declarations": {
+        "inductive": [
+          "SpineId"
+        ],
+        "structure": [
+          "EvidenceRecord",
+          "FrugalUnit"
+        ],
+        "def": [
+          "admissibleUnit"
+        ],
+        "theorem": [
+          "unit_step_descends",
+          "unit_step_admissible",
+          "unit_dispatch_licensed",
+          "unit_lucky_no_dignity",
+          "empty_return_inadmissible"
+        ]
+      },
+      "import_lines": [
+        "Core.Gate",
+        "Dignity",
+        "Excitement",
+        "ExcitementProofs",
+        "Origin"
+      ],
+      "module": "FFU.Unit"
     },
     {
       "path": "FiberedActivation.lean",
@@ -4198,8 +4337,53 @@
       "module": "OrderStatisticsBand"
     },
     {
+      "path": "Origin.lean",
+      "content_sha256": "6e3446fe834368b5826ce5ead1015eb5c6aa689052a55d151cab9ab276aea51d",
+      "declarations": {
+        "structure": [
+          "ReadReg",
+          "FieldReg",
+          "RegisteredPrior",
+          "EnvContext",
+          "ForecastInvoice",
+          "Forecast"
+        ],
+        "def": [
+          "lookupRead",
+          "lookupField",
+          "lookupPrior",
+          "ForecastInvoice.toDualLedger",
+          "HasRegisteredOrigin",
+          "Accurate",
+          "licensedToDispatch",
+          "Lucky"
+        ],
+        "theorem": [
+          "lookupRead_empty",
+          "lookupField_empty",
+          "lookupPrior_empty",
+          "origin_empty_of_empty_ctx",
+          "not_hasRegisteredOrigin_of_empty_ctx",
+          "lucky_not_licensed",
+          "lucky_cannot_raise_dignity",
+          "lucky_dignity_step_unchanged",
+          "origin_invoice_dualLedger_nonneg"
+        ],
+        "inductive": [
+          "Grounded",
+          "Origin"
+        ]
+      },
+      "import_lines": [
+        "Core.Gate",
+        "Dignity",
+        "DualLedger"
+      ],
+      "module": "Origin"
+    },
+    {
       "path": "OwnershipFlow.lean",
-      "content_sha256": "84c02268f935b270afc8e7aa6796e35229478e769db9b40ca613d23d7df978c7",
+      "content_sha256": "f00e19f3085ad6ed20a7f18adfe4a58f4e8ecbe2b2cc88303dc73a7226dff37c",
       "declarations": {
         "inductive": [
           "Own",
@@ -4824,6 +5008,33 @@
         "OneInequalitySecondLaw"
       ],
       "module": "UnfoldKleisli"
+    },
+    {
+      "path": "UnfoldLaxDiscretisation.lean",
+      "content_sha256": "fbc771c83fb13aad3c69d2d27240de7ab696909a8233a770d374d2183ea58258",
+      "declarations": {
+        "structure": [
+          "DiscretisationGrade"
+        ],
+        "def": [
+          "toSpend",
+          "HonestGrade",
+          "composeGrade",
+          "addGrade"
+        ],
+        "theorem": [
+          "lax_compose_assoc",
+          "lax_grade_honest_compose",
+          "lax_defect_bound",
+          "refinement_commutes_within_tolerance",
+          "discretised_selection_descends",
+          "event_ledger_order_free"
+        ]
+      },
+      "import_lines": [
+        "UnfoldKleisli"
+      ],
+      "module": "UnfoldLaxDiscretisation"
     },
     {
       "path": "UnfoldProxStepLaws.lean",
@@ -5531,7 +5742,7 @@
     },
     {
       "path": "Urge/CryptoCompose.lean",
-      "content_sha256": "0bec1a4d2523f76d578708378bff6d295419b761d01cff5b9357f7a8f2fde232",
+      "content_sha256": "0d7820011ad3adbae99895b690a4ce1d3fe6139dcdd5b61dbfeac287ad8be1ad",
       "declarations": {
         "inductive": [
           "CryptoIdentityClass",
@@ -7185,28 +7396,36 @@
     },
     {
       "path": "Urge/ProvenancePreserve.lean",
-      "content_sha256": "aa2b4ce021f0b740ff785ebe97e3972cb4a337cef7fa4ed1cd2f06319c6a9252",
+      "content_sha256": "a19767b73b0cd427c2462e27fc5dfd7bd468173805f65e1e69437905347439de",
       "declarations": {
         "abbrev": [
           "Transition"
         ],
-        "structure": [
-          "Provenance"
+        "inductive": [
+          "LandauerWitness"
         ],
         "def": [
+          "witnessMove",
           "genesisProvenance",
           "preserves",
           "postProvenance"
         ],
+        "structure": [
+          "Provenance"
+        ],
         "theorem": [
           "preserves_chain_append",
           "preserves_witness_retained",
+          "witness_is_second_law",
+          "witness_prices_erasure",
           "postProvenance_preserves"
         ]
       },
       "import_lines": [
+        "CostOfInformation",
         "Excitement",
         "LandauerLaw",
+        "UnfoldTermination",
         "Urge.AdmitKleisli"
       ],
       "module": "Urge.ProvenancePreserve"
@@ -8060,7 +8279,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "c334e6746d4adec479ad89b4e49f682c07bd4bf62952ac9c19a02391a11241a0",
+      "content_sha256": "9f791647646e2c4163089fd76a7447bf02805c15f5cca8bb39e6f744f2d96d05",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8835,6 +9054,31 @@
       "to_approx": "Mathlib.Logic.Function.Basic"
     },
     {
+      "from": "Coordination.CooperationSaving",
+      "import": "ConditionalInformation",
+      "to_approx": "ConditionalInformation"
+    },
+    {
+      "from": "Coordination.CooperationSaving",
+      "import": "CostOfInformation",
+      "to_approx": "CostOfInformation"
+    },
+    {
+      "from": "Coordination.CooperationSaving",
+      "import": "InfoTheory",
+      "to_approx": "InfoTheory"
+    },
+    {
+      "from": "Coordination.CooperationSaving",
+      "import": "Process",
+      "to_approx": "Process"
+    },
+    {
+      "from": "Coordination.CooperationSaving",
+      "import": "UnfoldTermination",
+      "to_approx": "UnfoldTermination"
+    },
+    {
       "from": "CoordinationContract",
       "import": "CoordinationCost",
       "to_approx": "CoordinationCost"
@@ -8883,6 +9127,41 @@
       "from": "Core.Gate",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "Core.PrimeLog",
+      "import": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "to_approx": "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+    },
+    {
+      "from": "Core.PrimeLog",
+      "import": "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+      "to_approx": "Mathlib.NumberTheory.Padics.PadicVal.Basic"
+    },
+    {
+      "from": "Core.RealBridge",
+      "import": "Constants.SI",
+      "to_approx": "Constants.SI"
+    },
+    {
+      "from": "Core.RealBridge",
+      "import": "CostOfInformation",
+      "to_approx": "CostOfInformation"
+    },
+    {
+      "from": "Core.RealBridge",
+      "import": "Excitement",
+      "to_approx": "Excitement"
+    },
+    {
+      "from": "Core.RealBridge",
+      "import": "Process",
+      "to_approx": "Process"
+    },
+    {
+      "from": "Core.RealBridge",
+      "import": "UnfoldTermination",
+      "to_approx": "UnfoldTermination"
     },
     {
       "from": "Core.Scalar",
@@ -9240,6 +9519,36 @@
       "to_approx": "Mathlib.Data.Prod.Lex"
     },
     {
+      "from": "FFU.Models",
+      "import": "FFU.Unit",
+      "to_approx": "FFU.Unit"
+    },
+    {
+      "from": "FFU.Unit",
+      "import": "Core.Gate",
+      "to_approx": "Core.Gate"
+    },
+    {
+      "from": "FFU.Unit",
+      "import": "Dignity",
+      "to_approx": "Dignity"
+    },
+    {
+      "from": "FFU.Unit",
+      "import": "Excitement",
+      "to_approx": "Excitement"
+    },
+    {
+      "from": "FFU.Unit",
+      "import": "ExcitementProofs",
+      "to_approx": "ExcitementProofs"
+    },
+    {
+      "from": "FFU.Unit",
+      "import": "Origin",
+      "to_approx": "Origin"
+    },
+    {
       "from": "FiberedActivation",
       "import": "Concrete.Activation",
       "to_approx": "Concrete.Activation"
@@ -9535,6 +9844,21 @@
       "to_approx": "MedianConvergence"
     },
     {
+      "from": "Origin",
+      "import": "Core.Gate",
+      "to_approx": "Core.Gate"
+    },
+    {
+      "from": "Origin",
+      "import": "Dignity",
+      "to_approx": "Dignity"
+    },
+    {
+      "from": "Origin",
+      "import": "DualLedger",
+      "to_approx": "DualLedger"
+    },
+    {
       "from": "OwnershipFlow",
       "import": "ConditionalInformation",
       "to_approx": "ConditionalInformation"
@@ -9803,6 +10127,11 @@
       "from": "UnfoldKleisli",
       "import": "OneInequalitySecondLaw",
       "to_approx": "OneInequalitySecondLaw"
+    },
+    {
+      "from": "UnfoldLaxDiscretisation",
+      "import": "UnfoldKleisli",
+      "to_approx": "UnfoldKleisli"
     },
     {
       "from": "UnfoldProxStepLaws",
@@ -10651,6 +10980,11 @@
     },
     {
       "from": "Urge.ProvenancePreserve",
+      "import": "CostOfInformation",
+      "to_approx": "CostOfInformation"
+    },
+    {
+      "from": "Urge.ProvenancePreserve",
       "import": "Excitement",
       "to_approx": "Excitement"
     },
@@ -10658,6 +10992,11 @@
       "from": "Urge.ProvenancePreserve",
       "import": "LandauerLaw",
       "to_approx": "LandauerLaw"
+    },
+    {
+      "from": "Urge.ProvenancePreserve",
+      "import": "UnfoldTermination",
+      "to_approx": "UnfoldTermination"
     },
     {
       "from": "Urge.ProvenancePreserve",
@@ -10970,5 +11309,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "ca3ff13088b2d38b6bbd8539309e0466da05adeab96d9519a1f0c73faebffe4a"
+  "digest": "3d96de5e3d0388c8aa3eb0d29ed8507799e8cfa27e90a47ddd070be493c35fea"
 }

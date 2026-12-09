@@ -533,10 +533,10 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 <!-- census:begin -->
 | Language | Files | Proved | Laws (over variables or hypotheses) | Closed computations | Open (sorry, admit, axiom, postulate) |
 |---|---:|---:|---:|---:|---:|
-| Lean | 221 | 1955 | 1641 | 314 | 0 |
-| Coq | 104 | 986 | 876 | 110 | 0 |
-| Agda | 108 | 981 | 935 | 46 | 0 |
-| Haskell | 139 | 429 checked | 429 | 0 | 0 |
+| Lean | 221 | 1957 | 1643 | 314 | 0 |
+| Coq | 104 | 988 | 878 | 110 | 0 |
+| Agda | 108 | 985 | 939 | 46 | 0 |
+| Haskell | 140 | 431 checked | 431 | 0 | 0 |
 <!-- census:end -->
 
 ### Parity
@@ -554,7 +554,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `coarse` | 5 | 5 | 5 | 5 | 5 |
 | `semantic` | 6 | 6 | 6 | 6 | 6 |
 | `cost` | 6 | 6 | 6 | 6 | 6 |
-| `urge` | 196 | 196 | 196 | 196 | 196 |
+| `urge` | 199 | 199 | 199 | 199 | 199 |
 | `second_law_bound` | 35 | 35 | 35 | 35 | 35 |
 | `landauer` | 1 | 1 | 1 | 1 | 1 |
 | `dignity` | 2 | 2 | 2 | 2 | 2 |
@@ -604,7 +604,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `prime_log` | 4 | 4 | 4 | 4 | 4 |
 | `real_bridge` | 6 | 6 | 6 | 6 | 6 |
 | `prime_spectral_guidance` | 8 | 8 | 8 | 8 | 8 |
-| **all** | **674** | **674** | **674** | **674** | **674** |
+| **all** | **677** | **677** | **677** | **677** | **677** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

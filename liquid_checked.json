@@ -1,6 +1,6 @@
 {
   "checked_at_wall": "2026-12-08T19:35:10Z",
-  "count": 45,
+  "count": 46,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -217,6 +217,12 @@
       "module": "UMST.UrgeOccupancyNotForge",
       "result": "SAFE",
       "sha256": "9eaf9aed3bac1a86796aceb3f5f6100e841485cbec9c26722bcd81bd826336db"
+    },
+    {
+      "file": "Haskell/UMST/UrgeProvenancePreserve.hs",
+      "module": "UMST.UrgeProvenancePreserve",
+      "result": "SAFE",
+      "sha256": "59804b104800f14b3ce8ab2c96119b6c3fb2b6fa1b5f7fabdfb2c55cbb2f76f2"
     },
     {
       "file": "Haskell/UMST/UrgeReconcile.hs",

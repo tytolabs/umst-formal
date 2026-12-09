@@ -317,6 +317,7 @@ library liquid-twins
     UMST.UrgeExcitementImport
     UMST.UrgeBackupRecovery
     UMST.UrgeAppendOnly
+    UMST.UrgeProvenancePreserve
     UMST.UrgeHilbertPersist
     UMST.Memory.MergeSafe
     UMST.UrgeMergeSafe
