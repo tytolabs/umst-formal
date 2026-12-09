@@ -1136,6 +1136,9 @@ pub struct CoverageInput<'a> {
     /// Paths (files or directories) whose every declaration must be fully twinned with a consumer.
     /// `None` when no `--require-clean` path is named.
     pub require_clean: Option<&'a [String]>,
+    /// The worklist's filed cells (`--worklist` with `--cell-status`): under `--require-clean`, an absent consumer
+    /// naming a filed, open cell is clean ([`crate::absent_cell::judge`]). `None` refuses every absent consumer.
+    pub absent_cells: Option<&'a crate::absent_cell::FiledCells>,
     /// The text of a repository-relative file, or the reason it cannot be read.
     pub read: &'a dyn Fn(&str) -> Result<String, String>,
 }
@@ -1414,14 +1417,15 @@ pub fn coverage(input: &CoverageInput<'_>) -> Result<CoverageReport, CoverageRef
                 Standing::TwinsShort { faults, .. } => {
                     Some(faults.iter().map(ToString::to_string).collect::<Vec<_>>().join("; "))
                 }
-                Standing::Admitted { row: id } => row
-                    .filter(|r| {
-                        !matches!(
-                            r.get("consumer").map(crate::consumer::Consumer::parse),
-                            Some(Ok(crate::consumer::Consumer::Item { .. }))
-                        )
-                    })
-                    .map(|_| format!("row {id} names no consumer item")),
+                Standing::Admitted { row: id } => row.and_then(|r| {
+                    match (r.get("consumer").map(crate::consumer::Consumer::parse), input.absent_cells) {
+                        (Some(Ok(crate::consumer::Consumer::Item { .. })), _) => None,
+                        (Some(Ok(crate::consumer::Consumer::Absent { cell })), Some(filed)) => {
+                            crate::absent_cell::judge(id, &cell, filed).err().map(|f| f.to_string())
+                        }
+                        _ => Some(format!("row {id} names no consumer item")),
+                    }
+                }),
             };
             if let Some(detail) = detail {
                 report.faults.push(CoverageFault::NotClean {

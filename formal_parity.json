@@ -18259,6 +18259,153 @@
         "crate": "umst-urge",
         "item": "provenance_preserve::LandauerWitness"
       }
+    },
+    {
+      "id": "crypto.hypothesis.record",
+      "statement": "a crypto assumption is a typed hypothesis record: provenance, a kind (computational game with its named reduction, cited, or bridge) and a typed Absent naming the cell that supplies its game semantics",
+      "lean": {
+        "name": "UMST.CryptoHypothesis.Hypothesis",
+        "file": "Lean/Crypto/CryptoHypothesis.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "HypothesisRecord",
+        "file": "Coq/Crypto/CryptoHypothesis.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "Hypothesis",
+        "file": "Agda/Crypto/CryptoHypothesis.agda",
+        "twin_kind": "Spec"
+      },
+      "haskell": {
+        "name": "Hypothesis",
+        "file": "Haskell/UMST/Crypto/CryptoHypothesis.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "SEC-COMPOSITE-SIGNATURE"
+        }
+      },
+      "notes": "Definition-only module: Lean/Crypto/CryptoHypothesis.lean declares the structures Record, BridgeRecord, Absent and Hypothesis and no theorem; the coverage census counts them as definitions, so the file is not a --require-clean path (king xmail 6557 (a), 8 December 2026)"
+    },
+    {
+      "id": "crypto.collision.from_hypothesis",
+      "statement": "a hash scheme's collision resistance is its typed hypothesis value, never a theorem and never a True-disjunct statement",
+      "lean": {
+        "name": "Crypto.Collision.SHA3Resistance",
+        "file": "Lean/Crypto/Collision.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "SHA3Resistance",
+        "file": "Coq/Crypto/Collision.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "SHA3Resistance",
+        "file": "Agda/Crypto/Collision.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sha3Resistance",
+        "file": "Haskell/UMST/Crypto/Collision.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "SEC-COMPOSITE-SIGNATURE"
+        }
+      }
+    },
+    {
+      "id": "crypto.collision.exists_of_card_lt",
+      "statement": "a hash with fewer outputs than inputs has a collision (pigeonhole): for h from m inputs to k < m outputs there are i /= j with h i = h j",
+      "lean": {
+        "name": "Crypto.Collision.collision_exists_of_card_lt",
+        "file": "Lean/Crypto/Collision.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "collision_exists_of_card_lt",
+        "file": "Coq/Crypto/Collision.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "collision-exists-of-card-lt",
+        "file": "Agda/Crypto/Collision.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "collisionExistsOfCardLt",
+        "file": "Haskell/UMST/Crypto/Collision.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "SEC-COMPOSITE-SIGNATURE"
+        }
+      }
+    },
+    {
+      "id": "crypto.euf_cma.from_hypothesis",
+      "statement": "a signature scheme's EUF-CMA unforgeability is its typed hypothesis value; the scheme carries verify and no adversary",
+      "lean": {
+        "name": "Crypto.EUF_CMA.MLDSAUnforgeability",
+        "file": "Lean/Crypto/EUF_CMA.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "MLDSAUnforgeability",
+        "file": "Coq/Crypto/EUF_CMA.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "MLDSAUnforgeability",
+        "file": "Agda/Crypto/EUF_CMA.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mldsaUnforgeability",
+        "file": "Haskell/UMST/Crypto/EUF_CMA.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "SEC-COMPOSITE-SIGNATURE"
+        }
+      },
+      "notes": "Definition-only module: Lean/Crypto/EUF_CMA.lean declares the def hypothesisMeta, the structure Scheme and the def MLDSAUnforgeability and no theorem; the coverage census counts them as definitions, so the file is not a --require-clean path (king xmail 6557 (a), 8 December 2026)"
+    },
+    {
+      "id": "crypto.side_channel.from_hypothesis",
+      "statement": "a side-channel model's observed amplitude is at most 1, from its bridge field, with no True disjunct (Lean over the reals, Coq, Agda and Haskell over exact rationals)",
+      "lean": {
+        "name": "Crypto.SideChannel.UpperBound",
+        "file": "Lean/Crypto/SideChannel.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "UpperBound",
+        "file": "Coq/Crypto/SideChannel.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "UpperBound",
+        "file": "Agda/Crypto/SideChannel.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "upperBound",
+        "file": "Haskell/UMST/Crypto/SideChannel.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "SEC-COMPOSITE-SIGNATURE"
+        }
+      }
     }
   ]
 }

@@ -34,12 +34,15 @@ use std::fmt;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+pub mod absent_cell;
 pub mod consumer;
 pub mod coverage;
 pub mod liquid;
 pub mod require;
+pub mod vacuity;
 pub use coverage::{coverage, CoverageFault, CoverageRefusal, DeclKind, LeanDecl, Rebaseline, TwinKind};
 pub use require::{require_rows, RequireFault};
+pub use vacuity::VacuityFault;
 
 /// The four proof languages of a statement, in the order the checker visits them.
 pub const LANGUAGES: [&str; 4] = ["lean", "coq", "agda", "haskell"];
@@ -1694,6 +1697,8 @@ pub enum CommandRefusal {
     /// `--write-debt` records the commit its debt list is generated from; a tree whose HEAD does not read (no git
     /// repository, no commit) is refused and nothing is written, never recorded with git's error as the commit.
     HeadUnreadable { root: String, detail: String },
+    /// `--worklist` and `--cell-status` do not pair or do not read ([`absent_cell::AbsentCellRefusal`]).
+    AbsentCell(absent_cell::AbsentCellRefusal),
 }
 
 impl fmt::Display for CommandRefusal {
@@ -1711,6 +1716,7 @@ impl fmt::Display for CommandRefusal {
             Self::HeadUnreadable { root, detail } => {
                 write!(f, "HeadUnreadable: {root}: the debt list's generated_from does not read: {detail}")
             }
+            Self::AbsentCell(r) => write!(f, "{r}"),
         }
     }
 }
@@ -1733,7 +1739,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--json OUT] [--diff BASE] [--require-clean PATH...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write | --require-ledger]";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--json OUT] [--diff BASE] [--require-clean PATH...] [--worklist FILE --cell-status DIR...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write | --require-ledger] | vacuity FILE...";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -1744,6 +1750,25 @@ fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
         path: path.display().to_string(),
         detail: e.to_string(),
     })
+}
+
+/// Every value following an occurrence of the repeatable `flag` in `args`, in order, and `args` without the pairs.
+fn take_repeated(args: &[String], flag: &str) -> Result<(Vec<String>, Vec<String>), CommandRefusal> {
+    let mut rest = Vec::new();
+    let mut values = Vec::new();
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        if a == flag {
+            values.push(
+                it.next()
+                    .ok_or_else(|| CommandRefusal::Usage(format!("{flag} needs a value; {USAGE}")))?
+                    .clone(),
+            );
+        } else {
+            rest.push(a.clone());
+        }
+    }
+    Ok((values, rest))
 }
 
 /// The value following `flag` in `args`, and `args` without the pair.
@@ -1879,6 +1904,29 @@ fn run_cone_grounded(args: &[String], cwd: &Path) -> Result<CommandOutput, Comma
         } else {
             format!("no grounded theorem ends with {suffix}\n")
         },
+    })
+}
+
+/// `vacuity FILE...`: the [`vacuity::VacuityFault`]s of each Lean file, named by the path as given, one per stderr
+/// line; exit 1 when any statement is vacuous, 0 when none is. No file is a usage refusal and an unreadable file an
+/// [`CommandRefusal::Io`], so an empty scan never passes.
+fn run_vacuity(args: &[String], cwd: &Path) -> Result<CommandOutput, CommandRefusal> {
+    if args.is_empty() {
+        return Err(CommandRefusal::Usage(format!("vacuity needs FILE...; {USAGE}")));
+    }
+    let mut faults: Vec<vacuity::VacuityFault> = Vec::new();
+    for file in args {
+        let path = cwd.join(file);
+        let text = std::fs::read_to_string(&path).map_err(|e| CommandRefusal::Io {
+            path: path.display().to_string(),
+            detail: e.to_string(),
+        })?;
+        faults.extend(vacuity::vacuity(&text, file));
+    }
+    Ok(CommandOutput {
+        code: i32::from(!faults.is_empty()),
+        stdout: format!("vacuity: {} files, {} vacuous statements\n", args.len(), faults.len()),
+        stderr: faults.iter().map(|f| format!("{f}\n")).collect(),
     })
 }
 
@@ -2502,10 +2550,21 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
     let (ucrs_seq, args) = take_flag(&args, "--ucrs-seq")?;
     let (census, args) = take_flag(&args, "--consumers-from")?;
     let (workspace, args) = take_flag(&args, "--workspace")?;
+    let (worklist, args) = take_flag(&args, "--worklist")?;
+    let (cell_status, args) = take_repeated(&args, "--cell-status")?;
     let rest = args;
     if let Some(extra) = rest.first() {
         return Err(CommandRefusal::Usage(format!("coverage takes no argument {extra}; {USAGE}")));
     }
+    let absent_cells = match absent_cell::pair_flags(worklist.as_deref(), &cell_status) {
+        Ok(Some((w, dirs))) => Some(
+            absent_cell::read_worklist(&cwd.join(w))
+                .and_then(|doc| absent_cell::filed_cells(&doc, &dirs.iter().map(|d| cwd.join(d)).collect::<Vec<_>>()))
+                .map_err(CommandRefusal::AbsentCell)?,
+        ),
+        Ok(None) => None,
+        Err(r) => return Err(CommandRefusal::AbsentCell(r)),
+    };
     let root = root.map_or_else(formal_root, |r| cwd.join(r));
     let repo = repo_identity(&root)?;
     let refuse = |r: coverage::CoverageRefusal| CommandRefusal::Usage(r.to_string());
@@ -2588,6 +2647,7 @@ fn run_coverage_report(args: &[String], cwd: &Path, json_out: Option<&Path>) -> 
         diff: diff.as_ref(),
         research: &research,
         require_clean: clean.as_deref(),
+        absent_cells: absent_cells.as_ref(),
         read: &reader,
     })
     .map_err(refuse)?;
@@ -3070,6 +3130,7 @@ pub fn run(args: &[String], cwd: &Path) -> CommandOutput {
         Some("anchor-resolve") => run_anchor_resolve(&args[1..], cwd),
         Some("coverage") => run_coverage(&args[1..], cwd),
         Some("liquid-check") => run_liquid_check(&args[1..], cwd),
+        Some("vacuity") => run_vacuity(&args[1..], cwd),
         Some("cargo-steps") => {
             let dir = args.get(1).map_or_else(|| cwd.to_path_buf(), |d| cwd.join(d));
             workflow_texts(&dir).map(|t| {

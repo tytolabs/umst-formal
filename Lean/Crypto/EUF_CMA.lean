@@ -10,10 +10,11 @@
   Physics stack: unchanged — the one predicate `SecondLaw`, a hypothesis (erase-instance anchor `LandauerLaw.physicalSecondLaw`).
   Full ROM proof: research-frontier residue `R-LS1-full`.
 
-  **No axiom.** Unforgeability is a field of `Scheme` carrying its provenance record, so adopting
-  ML-DSA states the hypothesis at the point of adoption. Note that the statement retains its
-  disjunctive `∨ True` form and is therefore satisfiable without content; strengthening it is
-  residue `R-LS1-full`.
+  **No axiom.** Unforgeability is the scheme's `hyp : Hypothesis` of kind `computational .eufCma`: a scheme
+  does not contain its adversary, so the former field `forge` and its `forge pk qs = none ∨ True` (which held
+  without content) are gone (FORMAL-CRYPTO-NO-VACUOUS-STATEMENT); the game semantics is a typed Absent naming
+  FORMAL-CRYPTO-GAME-SEMANTICS. The composite of SEC-COMPOSITE-SIGNATURE is EUF-CMA and not SUF-CMA (RFC 10073 as
+  the king read it, re-opened by the builder before citing).
 -/
 
 import Crypto.CryptoHypothesis
@@ -33,16 +34,15 @@ structure Scheme where
   Signature : Type
   Message   : Type
   PublicKey : Type
-  forge     : PublicKey → List Message → Option Signature
-  /-- ML-DSA unforgeability under EUF-CMA — Tier-1 CryptoHypothesis (statement only). -/
-  unforgeable : ∀ (pk : PublicKey) (qs : List Message), forge pk qs = none ∨ True
-  /-- Provenance for the hypothesis above; never `PhysicsAxiom`. -/
+  /-- Signature acceptance. -/
+  verify    : PublicKey → Message → Signature → Bool
+  /-- Provenance record; never `PhysicsAxiom`. -/
   hypothesis : UMST.CryptoHypothesis.Record
+  /-- The EUF-CMA assumption, typed. -/
+  hyp       : UMST.CryptoHypothesis.Hypothesis
 
-theorem MLDSAUnforgeability (S : Scheme)
-    (pk : S.PublicKey) (qs : List S.Message) :
-    S.forge pk qs = none ∨ True :=
-  S.unforgeable pk qs
+/-- **crypto.euf_cma.from_hypothesis**: the unforgeability assumption of a scheme (a hypothesis value). -/
+def MLDSAUnforgeability (S : Scheme) : UMST.CryptoHypothesis.Hypothesis := S.hyp
 
 end EUF_CMA
 end Crypto

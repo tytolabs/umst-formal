@@ -1,6 +1,6 @@
 {
   "checked_at_wall": "2026-12-08T19:35:10Z",
-  "count": 46,
+  "count": 49,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -67,6 +67,24 @@
       "module": "UMST.CoreAdmissibleQ",
       "result": "SAFE",
       "sha256": "51f85a0eb8f724d5f30b2180d14aa8ebfa35ef8b3647d8d09ea6f74b7a4341a4"
+    },
+    {
+      "file": "Haskell/UMST/Crypto/Collision.hs",
+      "module": "UMST.Crypto.Collision",
+      "result": "SAFE",
+      "sha256": "c282bd156b5ad729f38449b4ea2ef77e0fac6608daf3897cf9960e0f48cc4b15"
+    },
+    {
+      "file": "Haskell/UMST/Crypto/CryptoHypothesis.hs",
+      "module": "UMST.Crypto.CryptoHypothesis",
+      "result": "SAFE",
+      "sha256": "0e928cffb5a387b248a2aa9ae631af5e6a3db13ee42a0b1f009374d522427e30"
+    },
+    {
+      "file": "Haskell/UMST/Crypto/SideChannel.hs",
+      "module": "UMST.Crypto.SideChannel",
+      "result": "SAFE",
+      "sha256": "ff7d742b62422b1d540a51d0afc734c28aec85e67adb785e7819506cd9e867df"
     },
     {
       "file": "Haskell/UMST/EvidenceFormMeet.hs",

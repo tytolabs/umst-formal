@@ -2723,16 +2723,22 @@
     },
     {
       "path": "Crypto/Collision.lean",
-      "content_sha256": "40576e0cd08edb71a9b4d7f7aff3d35cd7fb3afc7658eef9d2ed5e9f3096ee2a",
+      "content_sha256": "76c6cbf1089266c2f5a370566de633c6ee15ef5649f196c848a179f75d636bfc",
       "declarations": {
         "structure": [
           "Scheme"
         ],
         "theorem": [
+          "collision_exists_of_card_lt"
+        ],
+        "def": [
           "SHA3Resistance"
         ]
       },
-      "import_lines": [],
+      "import_lines": [
+        "Crypto.CryptoHypothesis",
+        "Mathlib.Data.Fintype.Card"
+      ],
       "module": "Crypto.Collision"
     },
     {
@@ -2751,11 +2757,17 @@
     },
     {
       "path": "Crypto/CryptoHypothesis.lean",
-      "content_sha256": "c6d613a40c90e4c7d7846c201376f9e7e7165babe8cf017a979657e97180ec7a",
+      "content_sha256": "ff7972225a8a8b7c310ea649b6cec061c204fa255c735d47d88353eff605a3b6",
       "declarations": {
         "structure": [
           "Record",
-          "BridgeRecord"
+          "BridgeRecord",
+          "Absent",
+          "Hypothesis"
+        ],
+        "inductive": [
+          "Game",
+          "Kind"
         ]
       },
       "import_lines": [],
@@ -2763,16 +2775,14 @@
     },
     {
       "path": "Crypto/EUF_CMA.lean",
-      "content_sha256": "39e56a35447ef2e0866fc8d41f84a54ece8fd2184c855508d142449038b17c22",
+      "content_sha256": "3a3a7fad9d6baf680b4a97d47dbe3295c9ee482b200e1ee09fd997f411e98d95",
       "declarations": {
         "def": [
-          "hypothesisMeta"
+          "hypothesisMeta",
+          "MLDSAUnforgeability"
         ],
         "structure": [
           "Scheme"
-        ],
-        "theorem": [
-          "MLDSAUnforgeability"
         ]
       },
       "import_lines": [
@@ -2815,7 +2825,7 @@
     },
     {
       "path": "Crypto/SideChannel.lean",
-      "content_sha256": "29b305ef11831b95a946d0e5382742389c6654ba91fa170166ececebd7e8f3f5",
+      "content_sha256": "fa55f4a0dc21da4d793d3d7e0f0d23f50ebfff4704d62b883b9ad1762fcf59b4",
       "declarations": {
         "def": [
           "bridgeMeta"
@@ -9209,6 +9219,16 @@
       "to_approx": "Mathlib.Data.Real.Basic"
     },
     {
+      "from": "Crypto.Collision",
+      "import": "Crypto.CryptoHypothesis",
+      "to_approx": "Crypto.CryptoHypothesis"
+    },
+    {
+      "from": "Crypto.Collision",
+      "import": "Mathlib.Data.Fintype.Card",
+      "to_approx": "Mathlib.Data.Fintype.Card"
+    },
+    {
       "from": "Crypto.EUF_CMA",
       "import": "Crypto.CryptoHypothesis",
       "to_approx": "Crypto.CryptoHypothesis"
@@ -11309,5 +11329,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "3d96de5e3d0388c8aa3eb0d29ed8507799e8cfa27e90a47ddd070be493c35fea"
+  "digest": "09e8d9874c99541104e7336ef4baff40900ef0caa507d608ee20a1314490fb3d"
 }

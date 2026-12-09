@@ -105,3 +105,7 @@ Chem/Environment/EnvSampleSections.v
 Chem/Environment/EnvironmentContinuum.v
 Chem/KleisliInteract.v
 WorkKept.v
+Crypto/CryptoHypothesis.v
+Crypto/Collision.v
+Crypto/EUF_CMA.v
+Crypto/SideChannel.v

@@ -28,6 +28,10 @@ flag liquid
 
 library
   exposed-modules:
+    UMST.Crypto.CryptoHypothesis
+    UMST.Crypto.EUF_CMA
+    UMST.Crypto.Collision
+    UMST.Crypto.SideChannel
     UMST
     UMST.Core
     Core.RealBridge
@@ -306,6 +310,9 @@ executable umst-ffi-abi-check
 -- the {-@ … @-} annotations are comments.
 library liquid-twins
   exposed-modules:
+    UMST.Crypto.CryptoHypothesis
+    UMST.Crypto.Collision
+    UMST.Crypto.SideChannel
     UMST.Excitement
     UMST.UrgeExactRatFreeEnergy
     UMST.UrgeCarrierProduct

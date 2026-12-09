@@ -471,7 +471,7 @@ has the algebraic fragment with parameters.  Summary:
 
 **InfoTheory follow-up (not in artifact):** general non-negativity `0 ≤ mutualInformation J` (equivalently subadditivity of Shannon entropy / KL divergence ≥ 0) is stated as a future extension in `InfoTheory.lean`; the product case above already forces `MI = 0` for independent factors.
 
-All Lean 4 theorems/lemmas in these roots are tactic-`sorry`-free. Physical law: `SecondLaw` predicate in `LandauerLaw.lean` (wire name `physicalSecondLaw`; no project physics `axiom`). Plus **28** Crypto Tier-1 `axiom`s under `Lean/Crypto/` (hardness stubs) — see `python3 scripts/lean_declaration_stats.py`.  CI badge: see `.github/workflows/ci.yml`
+All Lean 4 theorems/lemmas in these roots are tactic-`sorry`-free. Physical law: `SecondLaw` predicate in `LandauerLaw.lean` (wire name `physicalSecondLaw`; no project physics `axiom`). Under `Lean/Crypto/` (**7** files), there are **0** Crypto Tier-1 `axiom`s: assumptions are carried as explicit typed hypothesis records (`CryptoHypothesis.Hypothesis`, `Collision.Scheme`, `EUF_CMA.Scheme`, `SideChannel.Spec`) audited by the Rust census (`formal-parity` / `formal-parity vacuity`: **0** vacuous statements, **5** `crypto.*` four-language rows), and `LWE.ModuleLWEHardness` and `SanitizePatternCoverage.K_v1_exhaustive` (with `Composability.TrustAlgebra`) are classed as hypothesis projections from their `Spec` records rather than standalone `axiom`s. CI badge: see `.github/workflows/ci.yml`
 job `lean`.
 
 ---

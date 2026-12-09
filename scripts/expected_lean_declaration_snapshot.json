@@ -130,9 +130,9 @@
     "total": 992
   },
   "all_lean_glob": {
-    "theorem": 1816,
+    "theorem": 1815,
     "lemma": 62,
-    "total": 1878
+    "total": 1877
   },
   "per_root": {
     "Core.Scalar": {
