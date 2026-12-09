@@ -82,6 +82,7 @@ def Outcome.le (a b : Nat) : Prop := a <= b
         diff: None,
         research: &[],
         require_clean: None,
+        absent_cells: None,
         read: &no_read,
     })
     .expect("coverage runs");
@@ -113,6 +114,7 @@ def Outcome.le (a b : Nat) : Prop := a <= b
         diff: None,
         research: &[],
         require_clean: None,
+        absent_cells: None,
         read: &no_read,
     })
     .expect("coverage runs");
@@ -190,6 +192,7 @@ end B
         diff: None,
         research: &[],
         require_clean: None,
+        absent_cells: None,
         read: &reader,
     })
     .expect("coverage runs");
@@ -256,6 +259,7 @@ fn live_learning_loop_laws_has_zero_coverage_faults() {
         diff: None,
         research: &[],
         require_clean: None,
+        absent_cells: None,
         read: &reader,
     })
     .expect("coverage runs on live LearningLoopLaws.lean");
