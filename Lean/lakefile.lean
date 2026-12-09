@@ -157,7 +157,8 @@ lean_lib «UMST» where
     `DualLedger, `Excitement, `ExcitementProofs, `ExcitementBy, `ExcitementByProofs, `WaveShape, `Concrete.PoromechanicsB3, `Concrete.ShrinkageB4,
     -- AT2 fracture as SecondLaw instances (FRACTURE-AT2-FORMAL).
     `Concrete.FractureAT2,
-    `Web, `Web.WebMat]
+    `Web, `Web.WebMat,
+    `BoardNaturalIso]
   srcDir := "."
 
 /-!

@@ -18406,6 +18406,151 @@
           "cell": "SEC-COMPOSITE-SIGNATURE"
         }
       }
+    },
+    {
+      "id": "board_natural_iso.natural_iso",
+      "statement": "the board view and development view are naturally isomorphic as instances of one finite typed schema on a keyed history",
+      "lean": {
+        "name": "UMST.BoardNaturalIso.natural_iso",
+        "file": "Lean/BoardNaturalIso.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "natural_iso",
+        "file": "Coq/BoardNaturalIso.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "natural-iso",
+        "file": "Agda/BoardNaturalIso.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "naturalIso",
+        "file": "Haskell/UMST/BoardNaturalIso.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-ISOMORPHISM-CHECK-EVERY-REFRESH"
+        }
+      }
+    },
+    {
+      "id": "board_natural_iso.latest_is_projection",
+      "statement": "latest is an idempotent projection on history lists (latest (latest h) = latest h)",
+      "lean": {
+        "name": "UMST.BoardNaturalIso.latest_is_projection",
+        "file": "Lean/BoardNaturalIso.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latest_is_projection",
+        "file": "Coq/BoardNaturalIso.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latest-is-projection",
+        "file": "Agda/BoardNaturalIso.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latestIsProjection",
+        "file": "Haskell/UMST/BoardNaturalIso.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-ISOMORPHISM-CHECK-EVERY-REFRESH"
+        }
+      }
+    },
+    {
+      "id": "board_natural_iso.decode_encode_id",
+      "statement": "for an encoding with a left inverse on a keyed record set, decode after encode is the identity",
+      "lean": {
+        "name": "UMST.BoardNaturalIso.decode_encode_id",
+        "file": "Lean/BoardNaturalIso.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "decode_encode_id",
+        "file": "Coq/BoardNaturalIso.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "decode-encode-id",
+        "file": "Agda/BoardNaturalIso.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "decodeEncodeId",
+        "file": "Haskell/UMST/BoardNaturalIso.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-ISOMORPHISM-CHECK-EVERY-REFRESH"
+        }
+      }
+    },
+    {
+      "id": "board_natural_iso.encode_decode_on_image",
+      "statement": "for an encoding with a left inverse on a keyed record set, encode after decode is the identity on the image",
+      "lean": {
+        "name": "UMST.BoardNaturalIso.encode_decode_on_image",
+        "file": "Lean/BoardNaturalIso.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "encode_decode_on_image",
+        "file": "Coq/BoardNaturalIso.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "encode-decode-on-image",
+        "file": "Agda/BoardNaturalIso.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "encodeDecodeOnImage",
+        "file": "Haskell/UMST/BoardNaturalIso.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-ISOMORPHISM-CHECK-EVERY-REFRESH"
+        }
+      }
+    },
+    {
+      "id": "board_natural_iso.edge_map_commutes",
+      "statement": "the induced edge map on the encoded carrier commutes with encoding",
+      "lean": {
+        "name": "UMST.BoardNaturalIso.edge_map_commutes",
+        "file": "Lean/BoardNaturalIso.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "edge_map_commutes",
+        "file": "Coq/BoardNaturalIso.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "edge-map-commutes",
+        "file": "Agda/BoardNaturalIso.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "edgeMapCommutes",
+        "file": "Haskell/UMST/BoardNaturalIso.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "LIVEBOARD-ISOMORPHISM-CHECK-EVERY-REFRESH"
+        }
+      }
     }
   ]
 }
