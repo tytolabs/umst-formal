@@ -18725,6 +18725,64 @@
           "cell": "LIVEBOARD-LINEAGE-KINDS"
         }
       }
+    },
+    {
+      "id": "kleisli_saga.short_circuit_first_refusal",
+      "statement": "Kleisli composition of protocol stages short-circuits immediately on the first typed refusal without executing subsequent stages",
+      "lean": {
+        "name": "UMST.KleisliSaga.short_circuit_first_refusal",
+        "file": "Lean/KleisliSaga.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "short_circuit_first_refusal",
+        "file": "Coq/KleisliSaga.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "short-circuit-first-refusal",
+        "file": "Agda/KleisliSaga.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "shortCircuitFirstRefusal",
+        "file": "Haskell/UMST/KleisliSaga.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-KLEISLI-SHORT-CIRCUIT-SAGA"
+        }
+      }
+    },
+    {
+      "id": "kleisli_saga.act_then_undo_is_id",
+      "statement": "a saga compensation is the exact retraction of its act (act ; undo = id), so compensating after a refusal restores the exact pre-act state",
+      "lean": {
+        "name": "UMST.KleisliSaga.act_then_undo_is_id",
+        "file": "Lean/KleisliSaga.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "act_then_undo_is_id",
+        "file": "Coq/KleisliSaga.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "act-then-undo-is-id",
+        "file": "Agda/KleisliSaga.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "actThenUndoIsId",
+        "file": "Haskell/UMST/KleisliSaga.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-KLEISLI-SHORT-CIRCUIT-SAGA"
+        }
+      }
     }
   ]
 }

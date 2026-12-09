@@ -119,6 +119,7 @@ library
     UnfoldTermination
     UnfoldLaxDiscretisation
     SelfHealingLaws
+    UMST.KleisliSaga
     UMST.SupersessionDag
     UMST.OverlapRelations
     UMST.BoardNaturalIso
