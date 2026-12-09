@@ -2304,6 +2304,47 @@ impl Drop for Z3ShimDir {
     }
 }
 
+/// Remove all LiquidHaskell `.liquid` sidecar cache directories and `liquid-twins` / `dist-newstyle/build`
+/// build artifacts under `hdir` so the next `cabal build` is a clean fresh check (preserving any offline
+/// `dist-newstyle/src` clones).
+fn purge_fresh_liquid_state(
+    hdir: &Path,
+    builddir: &Path,
+    package: &str,
+) -> Result<(), CommandRefusal> {
+    let io = |path: &Path, detail: String| CommandRefusal::Io {
+        path: path.display().to_string(),
+        detail,
+    };
+    let plan_path = builddir.join("cache").join("plan.json");
+    match std::fs::read_to_string(&plan_path) {
+        Ok(text) => {
+            let previous: Value = serde_json::from_str(&text).map_err(|e| CommandRefusal::NotJson {
+                path: plan_path.display().to_string(),
+                detail: e.to_string(),
+            })?;
+            if let Some(dir) = liquid::liquid_component_dist_dir(&previous, package) {
+                match std::fs::remove_dir_all(&dir) {
+                    Ok(()) => {}
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(e) => return Err(io(&dir, format!("the component build directory cannot be removed: {e}"))),
+                }
+            }
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => return Err(io(&plan_path, e.to_string())),
+    }
+    let build_sub = builddir.join("build");
+    match std::fs::remove_dir_all(&build_sub) {
+        Ok(()) => {}
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => return Err(io(&build_sub, format!("cannot remove dist-newstyle/build: {e}"))),
+    }
+    liquid::purge_liquid_sidecar_dirs(hdir)
+        .map_err(|e| io(hdir, format!("cannot purge .liquid sidecar cache directories: {e}")))?;
+    Ok(())
+}
+
 /// `liquid-check [--root DIR] [--write]`: build the cabal library liquid-twins of `DIR/Haskell` under the
 /// LiquidHaskell plugin, offline in the project's build directory with the component rebuilt, require a SAFE verdict for each of its modules, and either write
 /// the liquid ledger (`--write`) or print each module's verdict beside a note of the ledger files that differ (`--require-ledger` refuses them).
@@ -2358,43 +2399,27 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     // project's packages name (a source-repository-package's clone among them), so the offline build fetches nothing;
     // a build that prints no verdict is refused (LiquidPluginSilent).
     let builddir = hdir.join("dist-newstyle");
-    // Cabal skips a component it judges up to date, so the component's own build directory (a build product, made
-    // again by this build) is removed first: the build then recompiles every twin module and prints its verdicts.
-    let plan_path = builddir.join("cache").join("plan.json");
     let package = liquid::package_name(&cabal_text).ok_or_else(|| io(cabal_path, "declares no `name:`".to_string()))?;
-    match std::fs::read_to_string(&plan_path) {
-        Ok(text) => {
-            let previous: Value = serde_json::from_str(&text).map_err(|e| CommandRefusal::NotJson {
-                path: plan_path.display().to_string(),
-                detail: e.to_string(),
-            })?;
-            if let Some(dir) = liquid::liquid_component_dist_dir(&previous, &package) {
-                match std::fs::remove_dir_all(&dir) {
-                    Ok(()) => {}
-                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-                    Err(e) => return Err(io(&dir, format!("the component build directory cannot be removed: {e}"))),
-                }
-            }
-        }
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-        Err(e) => return Err(io(&plan_path, e.to_string())),
-    }
-    let mut cabal_cmd = std::process::Command::new(&cabal_bin);
-    cabal_cmd
-        .current_dir(&hdir)
-        // Offline: the check never fetches a package or a source repository; a source the cabal store and caches do
-        // not hold fails the build, typed as LiquidBuildFailed, and its download waits on the operator.
-        // -Werror, as the committed Haskell lane builds: the twin modules recompile on every check, so a warning in one
-        // fails the check here and never first in the lane.
-        .args(["build", "--offline", "-f", liquid::LIQUID_FLAG, "--ghc-options=-Werror"])
-        .arg(format!("lib:{}", liquid::LIQUID_COMPONENT))
-        .env("PATH", &cabal_path_env);
-    let out = cabal_cmd
-        .output()
-        .map_err(|e| io(&hdir, format!("cabal: {e}")))?;
-    let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
-    let plan = std::fs::read_to_string(builddir.join("cache").join("plan.json"));
-    if !out.status.success() {
+    let run_once = || -> Result<(std::process::ExitStatus, String), CommandRefusal> {
+        purge_fresh_liquid_state(&hdir, &builddir, &package)?;
+        let mut cabal_cmd = std::process::Command::new(&cabal_bin);
+        cabal_cmd
+            .current_dir(&hdir)
+            // Offline: the check never fetches a package or a source repository; a source the cabal store and caches do
+            // not hold fails the build, typed as LiquidBuildFailed, and its download waits on the operator.
+            // -Werror, as the committed Haskell lane builds: the twin modules recompile on every check, so a warning in one
+            // fails the check here and never first in the lane.
+            .args(["build", "--offline", "-f", liquid::LIQUID_FLAG, "--ghc-options=-Werror"])
+            .arg(format!("lib:{}", liquid::LIQUID_COMPONENT))
+            .env("PATH", &cabal_path_env);
+        let out = cabal_cmd
+            .output()
+            .map_err(|e| io(&hdir, format!("cabal: {e}")))?;
+        let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
+        Ok((out.status, text))
+    };
+    let (status_1, text) = run_once()?;
+    if !status_1.success() {
         // A read-only check answers the question it was asked: a build LiquidHaskell failed on prints each module's
         // verdict and the failing refinement, and only a build that printed no verdict is a BuildFailed.
         let seen = liquid::module_verdicts(&text).map_err(CommandRefusal::Liquid)?;
@@ -2406,7 +2431,7 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
             });
         }
         return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::BuildFailed {
-            status: out.status.to_string(),
+            status: status_1.to_string(),
             tail: liquid::failure_tail(&text, 40),
         }));
     }
@@ -2414,6 +2439,23 @@ fn run_liquid_check(args: &[String], cwd: &Path) -> Result<CommandOutput, Comman
     if verdicts.is_empty() {
         return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::PluginSilent));
     }
+    if write {
+        // `--write` requires a second independent clean fresh-build run with all `.liquid` sidecar caches and
+        // `dist-newstyle/build` purged before it; any disagreement refuses `NonReproducibleLiquidSafe` without
+        // touching `liquid_checked.json`.
+        let stamp = rfc3339(std::time::SystemTime::now())?;
+        let (status_2, text_2) = run_once()?;
+        let verdicts_2 = liquid::module_verdicts(&text_2).map_err(CommandRefusal::Liquid)?;
+        liquid::require_two_fresh_safe_runs(&component, &verdicts, &verdicts_2, &stamp)
+            .map_err(CommandRefusal::Liquid)?;
+        if !status_2.success() {
+            return Err(CommandRefusal::Liquid(liquid::LiquidRefusal::BuildFailed {
+                status: status_2.to_string(),
+                tail: liquid::failure_tail(&text_2, 40),
+            }));
+        }
+    }
+    let plan = std::fs::read_to_string(builddir.join("cache").join("plan.json"));
     let mut files = BTreeMap::new();
     for module in &component.modules {
         let mut unread = Vec::new();

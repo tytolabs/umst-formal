@@ -60,6 +60,13 @@ pub enum LiquidRefusal {
     PluginSilent,
     /// The check admitted no module, so it vouches for nothing.
     NoModuleChecked,
+    /// Two consecutive clean fresh-build runs disagreed on a module's verdict.
+    NonReproducibleLiquidSafe {
+        module: String,
+        run1_verdict: String,
+        run2_verdict: String,
+        stamp: String,
+    },
 }
 
 impl fmt::Display for LiquidRefusal {
@@ -93,6 +100,15 @@ impl fmt::Display for LiquidRefusal {
                 "LiquidPluginSilent: the build of {LIQUID_COMPONENT} printed no LIQUID verdict, so the LiquidHaskell plugin did not run"
             ),
             Self::NoModuleChecked => write!(f, "LiquidNoModuleChecked: the check admitted no module of {LIQUID_COMPONENT}"),
+            Self::NonReproducibleLiquidSafe {
+                module,
+                run1_verdict,
+                run2_verdict,
+                stamp,
+            } => write!(
+                f,
+                "NonReproducibleLiquidSafe [{stamp}]: module `{module}` disagreed across two clean fresh-build LiquidHaskell runs (run 1: {run1_verdict}, run 2: {run2_verdict}); fix the non-deterministic refinement or SMT query and re-run `formal-parity liquid-check --write`"
+            ),
         }
     }
 }
@@ -389,12 +405,29 @@ pub fn package_name(cabal: &str) -> Option<String> {
         .filter(|v| !v.is_empty())
 }
 
-/// The build directory of the library [`LIQUID_COMPONENT`] of `package` in a cabal `plan.json`: the `dist-dir` of the
-/// package's local main library with the sub-library under `l/` (cabal's layout), present in the plan whether or not
-/// the last build enabled the flag; `None` when the plan holds no local library of the package.
+/// The build directory of the library [`LIQUID_COMPONENT`] of `package` in a cabal `plan.json`: prefers the
+/// sub-library entry (`component-name == "lib:liquid-twins"`), falling back to the package's local main library
+/// `dist-dir` with `l/liquid-twins` appended; `None` when the plan holds neither.
 #[must_use]
 pub fn liquid_component_dist_dir(plan: &Value, package: &str) -> Option<std::path::PathBuf> {
-    plan.get("install-plan")?.as_array()?.iter().find_map(|u| {
+    let units = plan.get("install-plan")?.as_array()?;
+    let sublib_name = format!("lib:{LIQUID_COMPONENT}");
+    let sublib_dir = units.iter().find_map(|u| {
+        let local = u.get("style").and_then(Value::as_str) == Some("local");
+        let ours = u.get("pkg-name").and_then(Value::as_str) == Some(package);
+        let sublib = u.get("component-name").and_then(Value::as_str) == Some(sublib_name.as_str());
+        if local && ours && sublib {
+            u.get("dist-dir")
+                .and_then(Value::as_str)
+                .map(std::path::PathBuf::from)
+        } else {
+            None
+        }
+    });
+    if sublib_dir.is_some() {
+        return sublib_dir;
+    }
+    units.iter().find_map(|u| {
         let local = u.get("style").and_then(Value::as_str) == Some("local");
         let ours = u.get("pkg-name").and_then(Value::as_str) == Some(package);
         let lib = u.get("component-name").and_then(Value::as_str) == Some("lib");
@@ -406,6 +439,85 @@ pub fn liquid_component_dist_dir(plan: &Value, package: &str) -> Option<std::pat
             None
         }
     })
+}
+
+/// Recursively remove every `.liquid` sidecar cache directory under `root` (skipping symlinks so
+/// traversal never escapes `root`), returning the number of `.liquid` directories removed.
+///
+/// # Errors
+///
+/// Any filesystem error reading a directory or removing a `.liquid` cache directory.
+pub fn purge_liquid_sidecar_dirs(root: &std::path::Path) -> Result<usize, std::io::Error> {
+    let mut removed = 0usize;
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        let entries = match std::fs::read_dir(&dir) {
+            Ok(rd) => rd,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(e) => return Err(e),
+        };
+        for entry_res in entries {
+            let entry = entry_res?;
+            let ftype = entry.file_type()?;
+            if ftype.is_symlink() || !ftype.is_dir() {
+                continue;
+            }
+            let path = entry.path();
+            if entry.file_name() == ".liquid" {
+                std::fs::remove_dir_all(&path)?;
+                removed += 1;
+            } else {
+                stack.push(path);
+            }
+        }
+    }
+    Ok(removed)
+}
+
+fn verdict_label(v: Option<&String>) -> String {
+    match v {
+        Some(s) => s.clone(),
+        None => "absent".to_string(),
+    }
+}
+
+/// Require two consecutive clean fresh-build LiquidHaskell runs to agree `SAFE` on every module of
+/// `component`. Any disagreement between run 1 and run 2 refuses with
+/// [`LiquidRefusal::NonReproducibleLiquidSafe`].
+///
+/// # Errors
+///
+/// - [`LiquidRefusal::NoModuleChecked`] when `component.modules` is empty.
+/// - [`LiquidRefusal::NonReproducibleLiquidSafe`] when run 1 and run 2 disagree on any module.
+/// - [`LiquidRefusal::ModuleNotSafe`] when both runs agree on a non-SAFE verdict.
+pub fn require_two_fresh_safe_runs(
+    component: &LiquidComponent,
+    run1: &BTreeMap<String, String>,
+    run2: &BTreeMap<String, String>,
+    stamp: &str,
+) -> Result<(), LiquidRefusal> {
+    if component.modules.is_empty() {
+        return Err(LiquidRefusal::NoModuleChecked);
+    }
+    for module in &component.modules {
+        let v1 = run1.get(module);
+        let v2 = run2.get(module);
+        if v1 != v2 {
+            return Err(LiquidRefusal::NonReproducibleLiquidSafe {
+                module: module.clone(),
+                run1_verdict: verdict_label(v1),
+                run2_verdict: verdict_label(v2),
+                stamp: stamp.to_string(),
+            });
+        }
+        if v1.map(String::as_str) != Some("SAFE") {
+            return Err(LiquidRefusal::ModuleNotSafe {
+                module: module.clone(),
+                verdict: verdict_label(v1),
+            });
+        }
+    }
+    Ok(())
 }
 
 /// The compiler `cabal.project` pins (`with-compiler: ghc-9.10.1`).
