@@ -18551,6 +18551,93 @@
           "cell": "LIVEBOARD-ISOMORPHISM-CHECK-EVERY-REFRESH"
         }
       }
+    },
+    {
+      "id": "overlap.duplicate_equivalence",
+      "statement": "duplicate (equality of canonical keys) is an equivalence relation (reflexive, symmetric, transitive)",
+      "lean": {
+        "name": "UMST.OverlapRelations.duplicate_equivalence",
+        "file": "Lean/OverlapRelations.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "duplicate_equivalence",
+        "file": "Coq/OverlapRelations.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "duplicate-equivalence",
+        "file": "Agda/OverlapRelations.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "duplicateEquivalence",
+        "file": "Haskell/UMST/OverlapRelations.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-OVERLAP-RELATIONS"
+        }
+      }
+    },
+    {
+      "id": "overlap.composes_preorder",
+      "statement": "composes (capability subsumption) is a preorder (reflexive and transitive)",
+      "lean": {
+        "name": "UMST.OverlapRelations.composes_preorder",
+        "file": "Lean/OverlapRelations.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "composes_preorder",
+        "file": "Coq/OverlapRelations.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "composes-preorder",
+        "file": "Agda/OverlapRelations.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "composesPreorder",
+        "file": "Haskell/UMST/OverlapRelations.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-OVERLAP-RELATIONS"
+        }
+      }
+    },
+    {
+      "id": "overlap.functional_overlap_symmetric",
+      "statement": "thresholded functional overlap for a symmetric score is symmetric and not transitive in general (witnessed by a 3-point counterexample)",
+      "lean": {
+        "name": "UMST.OverlapRelations.functional_overlap_symmetric",
+        "file": "Lean/OverlapRelations.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "functional_overlap_symmetric",
+        "file": "Coq/OverlapRelations.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "functional-overlap-symmetric",
+        "file": "Agda/OverlapRelations.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "functionalOverlapSymmetric",
+        "file": "Haskell/UMST/OverlapRelations.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-OVERLAP-RELATIONS"
+        }
+      }
     }
   ]
 }
