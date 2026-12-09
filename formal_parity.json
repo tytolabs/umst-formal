@@ -18870,6 +18870,122 @@
           "cell": "HOMOGENISATION-ESTIMATES-WITHIN-REUSS-VOIGT"
         }
       }
+    },
+    {
+      "id": "shape.residual_sublevel_admissible",
+      "statement": "for a transition the residual r = dF - W_in - k_B T I defines the FRep solid {r <= 0} equivalent to the SecondLaw inequality dF <= W_in + k_B T I",
+      "lean": {
+        "name": "UMST.ShapeAdmissibleRegion.residual_sublevel_admissible",
+        "file": "Lean/ShapeAdmissibleRegion.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "residual_sublevel_admissible",
+        "file": "Coq/ShapeAdmissibleRegion.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "residual-sublevel-admissible",
+        "file": "Agda/ShapeAdmissibleRegion.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "residualSublevelAdmissible",
+        "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-SHAPE-ADMISSIBLE-REGION"
+        }
+      }
+    },
+    {
+      "id": "shape.frep_intersect_iff_conjunction",
+      "statement": "CSG FRep intersection (max) of admissible regions is exact conjunction of their constraints, so intersection preserves admissibility",
+      "lean": {
+        "name": "UMST.ShapeAdmissibleRegion.frep_intersect_iff_conjunction",
+        "file": "Lean/ShapeAdmissibleRegion.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "frep_intersect_iff_conjunction",
+        "file": "Coq/ShapeAdmissibleRegion.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "frep-intersect-iff-conjunction",
+        "file": "Agda/ShapeAdmissibleRegion.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "frepIntersectIffConjunction",
+        "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-SHAPE-ADMISSIBLE-REGION"
+        }
+      }
+    },
+    {
+      "id": "shape.frep_union_iff_disjunction",
+      "statement": "CSG FRep union (min) of admissible regions is exact disjunction (alternatives)",
+      "lean": {
+        "name": "UMST.ShapeAdmissibleRegion.frep_union_iff_disjunction",
+        "file": "Lean/ShapeAdmissibleRegion.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "frep_union_iff_disjunction",
+        "file": "Coq/ShapeAdmissibleRegion.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "frep-union-iff-disjunction",
+        "file": "Agda/ShapeAdmissibleRegion.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "frepUnionIffDisjunction",
+        "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-SHAPE-ADMISSIBLE-REGION"
+        }
+      }
+    },
+    {
+      "id": "shape.sdf_lipschitz_and_boundary",
+      "statement": "a signed distance function to the admissible region is 1-Lipschitz, zero exactly on its boundary, and preserves sublevel containment under steps within its margin",
+      "lean": {
+        "name": "UMST.ShapeAdmissibleRegion.sdf_lipschitz_and_boundary",
+        "file": "Lean/ShapeAdmissibleRegion.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "sdf_lipschitz_and_boundary",
+        "file": "Coq/ShapeAdmissibleRegion.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "sdf-lipschitz-and-boundary",
+        "file": "Agda/ShapeAdmissibleRegion.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sdfLipschitzAndBoundary",
+        "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "absent": {
+          "cell": "FORMAL-SHAPE-ADMISSIBLE-REGION"
+        }
+      }
     }
   ]
 }
