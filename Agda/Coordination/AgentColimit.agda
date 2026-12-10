@@ -68,3 +68,20 @@ module _ {w} {W : Set w} where
   factors-knows : ∀ {c a} {C : Set c} {A : Set a} (h : W → C) (f : W → A) (φ : C → A) →
     (∀ x → f x ≡ φ (h x)) → Knows h f
   factors-knows h f φ hf x y e = trans (hf x) (trans (cong φ e) (sym (hf y)))
+
+  ker-glue-iff : ∀ {a b} {A : Set a} {B : Set b} (f : W → A) (g : W → B) (x y : W) →
+    (glue f g x ≡ glue f g y) ⇔ (f x ≡ f y × g x ≡ g y)
+  ker-glue-iff = ker-glue
+
+  knows-iff-ker-le : ∀ {c a} {C : Set c} {A : Set a} (h : W → C) (f : W → A) →
+    Knows h f ⇔ (∀ x y → ker h x y → ker f x y)
+  knows-iff-ker-le _ _ = mk⇔ (λ k → k) (λ k → k)
+
+  open import Data.Product using (Σ-syntax)
+
+  knows-iff-factors : ∀ {c a} {C : Set c} {A : Set a} (h : W → C) (f : W → A)
+    (sec : C → W) → (∀ x → h (sec (h x)) ≡ h x) →
+    Knows h f ⇔ (Σ[ φ ∈ (C → A) ] (∀ x → f x ≡ φ (h x)))
+  knows-iff-factors h f sec hsec =
+    mk⇔ (λ k → (λ g → f (sec g)) , (λ x → k x (sec (h x)) (sym (hsec x))))
+        (λ { (φ , hf) → factors-knows h f φ hf })

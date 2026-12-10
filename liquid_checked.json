@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-10T08:44:17Z",
-  "count": 62,
+  "checked_at_wall": "2026-12-10T09:44:26Z",
+  "count": 64,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -73,6 +73,12 @@
       "module": "UMST.Constants.SecondLawLandauerFactor",
       "result": "SAFE",
       "sha256": "f95033e192f8dddb8b82baa599b73436a4d10d06ca1aff347353847fc964e836"
+    },
+    {
+      "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+      "module": "UMST.Coordination.AgentColimitExact",
+      "result": "SAFE",
+      "sha256": "918eab8412cb307bc3230b016127434efacf2fd8a2d71412065c698837f39693"
     },
     {
       "file": "Haskell/UMST/CoordinationContractLaws.hs",
@@ -313,6 +319,12 @@
       "module": "UMST.UrgeOccupancyNotForge",
       "result": "SAFE",
       "sha256": "9eaf9aed3bac1a86796aceb3f5f6100e841485cbec9c26722bcd81bd826336db"
+    },
+    {
+      "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+      "module": "UMST.UrgeOverlayAdmit",
+      "result": "SAFE",
+      "sha256": "8e43edcf97e5ea6aaa5fc21f75c9688286e7128d9b134202d5d6a2761d4495bb"
     },
     {
       "file": "Haskell/UMST/UrgeProvenancePreserve.hs",

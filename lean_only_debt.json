@@ -1,5 +1,5 @@
 {
-  "count": 1658,
+  "count": 1633,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -3645,66 +3645,6 @@
       "file": "Lean/ConvexPhiDissipation.lean",
       "kind": "theorem",
       "name": "passive_energy_balance_freeEnergy_descent"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "def_prop",
-      "name": "Knows"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "factors_knows"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "glue_knows_left"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "glue_knows_right"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "glue_universal"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "ker_glue"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "ker_glue_iff"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "knows_glue_iff"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "knows_iff_factors"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "knows_iff_ker_le"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "knows_refl"
-    },
-    {
-      "file": "Lean/Coordination/AgentColimit.lean",
-      "kind": "theorem",
-      "name": "knows_trans"
     },
     {
       "file": "Lean/CoordinationContract.lean",
@@ -7500,71 +7440,6 @@
       "file": "Lean/Urge/OriginRefuse.lean",
       "kind": "theorem",
       "name": "origin_fixture_github_compose_refused"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "cgnat_wg_peer_refused"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "def_prop",
-      "name": "didBoundWgAdmissible"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "gate_missing_not_admissible"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "kernel_apply_wg_peer_refused"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "def_prop",
-      "name": "lagIdentifiedGeometrically"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "lan_wg_peer_eligible"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "magicdns_not_geometric"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "occupancy_missing_not_admissible"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "def_prop",
-      "name": "overlayAdmissible"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "packet_arrival_not_sufficient"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "def_prop",
-      "name": "productionAdminPlaneAdmissible"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "tailscale_wg_peer_refused"
-    },
-    {
-      "file": "Lean/Urge/OverlayAdmit.lean",
-      "kind": "theorem",
-      "name": "tunnel_only_inadmissible"
     },
     {
       "file": "Lean/Urge/ProvenancePreserve.lean",

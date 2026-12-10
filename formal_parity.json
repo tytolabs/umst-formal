@@ -4302,9 +4302,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_glue_knows",
-        "file": "Haskell/test/CoordinationProps.hs",
-        "twin_kind": "Property"
+        "name": "glueKnowsLeft",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -4326,9 +4330,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_knows_glue_iff",
-        "file": "Haskell/test/CoordinationProps.hs",
-        "twin_kind": "Property"
+        "name": "knowsGlueIff",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -4350,9 +4358,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_knows_trans",
-        "file": "Haskell/test/CoordinationProps.hs",
-        "twin_kind": "Property"
+        "name": "knowsTrans",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -4374,9 +4386,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_ker_glue",
-        "file": "Haskell/test/CoordinationProps.hs",
-        "twin_kind": "Property"
+        "name": "kerGlue",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -22607,6 +22623,594 @@
       "haskell": {
         "name": "countedConsumePositiveRefuseNotSilent",
         "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "coordination.knows",
+      "statement": "agent c knows agent a when equal c-readings imply equal a-readings",
+      "lean": {
+        "name": "UMST.Coordination.Knows",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "Knows",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "Knows",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "knowsPair",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "coordination.knows_refl",
+      "statement": "every agent knows itself",
+      "lean": {
+        "name": "UMST.Coordination.knows_refl",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "knows_refl",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "knows-refl",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "knowsRefl",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "coordination.glue_knows_right",
+      "statement": "the glued agent knows the second agent",
+      "lean": {
+        "name": "UMST.Coordination.glue_knows_right",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "glue_knows_right",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "glue-knows-right",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "glueKnowsRight",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "coordination.glue_universal",
+      "statement": "universal property: an agent knowing both agents knows the glued agent",
+      "lean": {
+        "name": "UMST.Coordination.glue_universal",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "glue_universal",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "glue-universal",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "glueUniversal",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "coordination.factors_knows",
+      "statement": "a factorisation through c makes c know a",
+      "lean": {
+        "name": "UMST.Coordination.factors_knows",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "factors_knows",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "factors-knows",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "factorsKnows",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "coordination.knows_iff_factors",
+      "statement": "c knows a iff a factors through c",
+      "lean": {
+        "name": "UMST.Coordination.knows_iff_factors",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "knows_iff_factors",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "knows-iff-factors",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "knowsIffFactors",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "coordination.knows_iff_ker_le",
+      "statement": "c knows a iff ker c <= ker a",
+      "lean": {
+        "name": "UMST.Coordination.knows_iff_ker_le",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "knows_iff_ker_le",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "knows-iff-ker-le",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "knowsIffKerLe",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "coordination.ker_glue_iff",
+      "statement": "pointwise kernel of the glued agent is the conjunction of the two kernels",
+      "lean": {
+        "name": "UMST.Coordination.ker_glue_iff",
+        "file": "Lean/Coordination/AgentColimit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "ker_glue_iff",
+        "file": "Coq/Coordination/AgentColimit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "ker-glue-iff",
+        "file": "Agda/Coordination/AgentColimit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "kerGlueIff",
+        "file": "Haskell/UMST/Coordination/AgentColimitExact.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "urge_overlay.admissible",
+      "statement": "overlay admit predicate: suiteBound && gateAdmit && occupancyCanonical",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.overlayAdmissible",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "overlayAdmissible",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "overlayAdmissible",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "overlayAdmissible",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.lag_identified_geometrically",
+      "statement": "replica lag geometric identification predicate: occupancyRemainderSdf && not magicDnsName",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.lagIdentifiedGeometrically",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "lagIdentifiedGeometrically",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "lagIdentifiedGeometrically",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lagIdentifiedGeometrically",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.production_admin_plane_admissible",
+      "statement": "production admin plane predicate: LAN and WireGuard admitted, TailscaleFallback refused",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.productionAdminPlaneAdmissible",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "productionAdminPlaneAdmissible",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "productionAdminPlaneAdmissible",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "productionAdminPlaneAdmissible",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.did_bound_wg_admissible",
+      "statement": "DID-bound WG peer admissibility: production plane, not CGNAT, no kernel apply",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.didBoundWgAdmissible",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "didBoundWgAdmissible",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "didBoundWgAdmissible",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "didBoundWgAdmissible",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.packet_arrival_not_sufficient",
+      "statement": "packet arrival without suite binding is not overlay-admissible",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.packet_arrival_not_sufficient",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "packet_arrival_not_sufficient",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "packet-arrival-not-sufficient",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "packetArrivalNotSufficient",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.tunnel_only_inadmissible",
+      "statement": "tunnel-only carrier without suite/gate/SDF is inadmissible",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.tunnel_only_inadmissible",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "tunnel_only_inadmissible",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "tunnel-only-inadmissible",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "tunnelOnlyInadmissible",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.magicdns_not_geometric",
+      "statement": "MagicDNS hostname without SDF remainder is not geometrically identified",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.magicdns_not_geometric",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "magicdns_not_geometric",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "magicdns-not-geometric",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "magicdnsNotGeometric",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.gate_missing_not_admissible",
+      "statement": "missing UCRS gate independently refuses overlay admit",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.gate_missing_not_admissible",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gate_missing_not_admissible",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gate-missing-not-admissible",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gateMissingNotAdmissible",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.occupancy_missing_not_admissible",
+      "statement": "missing canonical SDF occupancy independently refuses overlay admit",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.occupancy_missing_not_admissible",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "occupancy_missing_not_admissible",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "occupancy-missing-not-admissible",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "occupancyMissingNotAdmissible",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.tailscale_wg_peer_refused",
+      "statement": "TailscaleFallback WG peer is refused on production admin plane",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.tailscale_wg_peer_refused",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "tailscale_wg_peer_refused",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "tailscale-wg-peer-refused",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "tailscaleWgPeerRefused",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.cgnat_wg_peer_refused",
+      "statement": "CGNAT WG peer is refused",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.cgnat_wg_peer_refused",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "cgnat_wg_peer_refused",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "cgnat-wg-peer-refused",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "cgnatWgPeerRefused",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.kernel_apply_wg_peer_refused",
+      "statement": "WG peer requesting kernel apply is refused",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.kernel_apply_wg_peer_refused",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "kernel_apply_wg_peer_refused",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "kernel-apply-wg-peer-refused",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "kernelApplyWgPeerRefused",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_overlay.lan_wg_peer_eligible",
+      "statement": "LAN WG peer without CGNAT or kernel apply is eligible",
+      "lean": {
+        "name": "UMST.Urge.OverlayAdmit.lan_wg_peer_eligible",
+        "file": "Lean/Urge/OverlayAdmit.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lan_wg_peer_eligible",
+        "file": "Coq/UrgeOverlayAdmit.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lan-wg-peer-eligible",
+        "file": "Agda/UrgeOverlayAdmit.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lanWgPeerEligible",
+        "file": "Haskell/UMST/UrgeOverlayAdmit.hs",
         "twin_kind": "LiquidChecked"
       },
       "consumer": {

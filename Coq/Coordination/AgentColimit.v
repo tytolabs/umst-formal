@@ -67,3 +67,29 @@ Theorem factors_knows {C A : Type} (c : W -> C) (a : W -> A) (f : C -> A) :
 Proof. intros hf w w' h. rewrite (hf w), (hf w'), h. reflexivity. Qed.
 
 End AgentColimit.
+
+Section AgentColimitCompletion.
+
+Variable W : Type.
+
+Theorem ker_glue_iff {A B : Type} (a : W -> A) (b : W -> B) (x y : W) :
+  glue W a b x = glue W a b y <-> a x = a y /\ b x = b y.
+Proof. exact (ker_glue W a b x y). Qed.
+
+Theorem knows_iff_ker_le {C A : Type} (c : W -> C) (a : W -> A) :
+  Knows W c a <-> (forall x y, ker W c x y -> ker W a x y).
+Proof.
+  unfold Knows, ker. split; intros H x y h; exact (H x y h).
+Qed.
+
+Theorem knows_iff_factors {C A : Type} (c : W -> C) (a : W -> A)
+    (sec : C -> W) (hsec : forall w, c (sec (c w)) = c w) :
+  Knows W c a <-> (exists f : C -> A, forall w, a w = f (c w)).
+Proof.
+  split.
+  - intro H. exists (fun g => a (sec g)). intro w.
+    apply H. symmetry. exact (hsec w).
+  - intros [f hf]. exact (factors_knows W c a f hf).
+Qed.
+
+End AgentColimitCompletion.
