@@ -1,5 +1,5 @@
 {
-  "count": 1785,
+  "count": 1765,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -5430,106 +5430,6 @@
       "file": "Lean/LandauerExtension.lean",
       "kind": "theorem",
       "name": "landauerEnergy_mono"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "SecondLaw_landauerTight"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "SecondLaw_unitBathOneWork"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "binaryErasureEntropyDrop"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "diracEntropy_zero"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "def_prop",
-      "name": "eraseSecondLaw"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "def_prop",
-      "name": "eraseSecondLawStep"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "ext_mass"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "lemma",
-      "name": "kB_pos"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "landauerBound"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "landauerBound_300K"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "landauerBound_pos"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "landauerEnergy_300K_pos"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "lemma",
-      "name": "log_two_pos"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "def_prop",
-      "name": "physicalSecondLawUniformBinary"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "physicalSecondLaw_landauerTight"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "secondLaw_satisfiable"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "secondLaw_sequential_compose"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "secondLaw_sequential_compose_corollary"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "lemma",
-      "name": "two_pos"
-    },
-    {
-      "file": "Lean/LandauerLaw.lean",
-      "kind": "theorem",
-      "name": "uniformBinaryEntropy"
     },
     {
       "file": "Lean/LearningLoopLaws.lean",

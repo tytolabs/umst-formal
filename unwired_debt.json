@@ -2,7 +2,7 @@
  "schema": "umst_unwired_debt_v1",
  "rule": "The formal_parity.json rows of the base commit that name no consumer. Every other row names its consumer: {crate, item} (with key when the item is a law table) or {absent: {cell}}. The list may only shrink: formal-parity coverage refuses an entry the base list does not hold (UnwiredDebtGrew).",
  "generated_from": "6459890999d3fa17b41b1c4c472b719edcdab00f",
- "count": 211,
+ "count": 209,
  "entries": [
   {
    "id": "adaptive.generic_energy_rate"
@@ -302,9 +302,6 @@
    "id": "gsm_composition.glue_fraction_unit"
   },
   {
-   "id": "landauer.uniform_binary_entropy"
-  },
-  {
    "id": "learning.apportion_close"
   },
   {
@@ -444,9 +441,6 @@
   },
   {
    "id": "second_law.erasure_is_transformation"
-  },
-  {
-   "id": "second_law.landauer_bound"
   },
   {
    "id": "second_law.landauer_bound_si"

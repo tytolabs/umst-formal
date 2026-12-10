@@ -222,9 +222,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_process_landauer_bound",
-        "file": "Haskell/test/Test.hs",
-        "twin_kind": "Property"
+        "name": "landauerBound",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
       }
     },
     {
@@ -2458,9 +2462,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_uniform_binary_entropy",
-        "file": "Haskell/test/SecondLawConstantsProps.hs",
-        "twin_kind": "Property"
+        "name": "uniformBinaryEntropy",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
       }
     },
     {
@@ -19608,6 +19616,510 @@
       "consumer": {
         "crate": "umst-urge",
         "item": "latency_budget::refuse_wall_clock_sla_theater"
+      }
+    },
+    {
+      "id": "landauer.erase_second_law_step",
+      "statement": "one erasure step second law: shannonEntropy prior - shannonEntropy post <= work / bathTemp",
+      "lean": {
+        "name": "UMST.LandauerLaw.eraseSecondLawStep",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "eraseSecondLawStep",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "eraseSecondLawStep",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "eraseSecondLawStep",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.erase_second_law",
+      "statement": "erasure to Dirac post-state second law predicate",
+      "lean": {
+        "name": "UMST.LandauerLaw.eraseSecondLaw",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "eraseSecondLaw",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "eraseSecondLaw",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "eraseSecondLaw",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.physical_second_law_uniform_binary",
+      "statement": "uniform-binary erasure instance of the second law predicate",
+      "lean": {
+        "name": "UMST.LandauerLaw.physicalSecondLawUniformBinary",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "physicalSecondLawUniformBinary",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "physicalSecondLawUniformBinary",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "physicalSecondLawUniformBinary",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.prob_dist_ext_mass",
+      "statement": "equality of probability distributions from equality of mass functions",
+      "lean": {
+        "name": "UMST.LandauerLaw.ProbDist.ext_mass",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "ext_mass",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "ext-mass",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "extMass",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.two_pos",
+      "statement": "canonical proof that 0 < 2",
+      "lean": {
+        "name": "UMST.LandauerLaw.two_pos",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "two_pos",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "two-pos",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "twoPos",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.dirac_entropy_zero",
+      "statement": "the Dirac point-mass distribution has zero Shannon entropy",
+      "lean": {
+        "name": "UMST.LandauerLaw.diracEntropy_zero",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "diracEntropy_zero",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "diracEntropy-zero",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "diracEntropyZero",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.binary_erasure_entropy_drop",
+      "statement": "erasure of a uniform bit reduces Shannon entropy by exactly ln 2",
+      "lean": {
+        "name": "UMST.LandauerLaw.binaryErasureEntropyDrop",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "binaryErasureEntropyDrop",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "binaryErasureEntropyDrop",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "binaryErasureEntropyDrop",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.second_law_tight",
+      "statement": "landauerTightErasure at work = T * ln 2 satisfies eraseSecondLaw on uniformBinary",
+      "lean": {
+        "name": "UMST.LandauerLaw.SecondLaw_landauerTight",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "SecondLaw_landauerTight",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "SecondLaw-landauerTight",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "secondLawLandauerTight",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.second_law_satisfiable",
+      "statement": "the eraseSecondLaw predicate is satisfiable (witness at T = 300 K)",
+      "lean": {
+        "name": "UMST.LandauerLaw.secondLaw_satisfiable",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "secondLaw_satisfiable",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "secondLaw-satisfiable",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "secondLawSatisfiable",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.second_law_sequential_compose",
+      "statement": "sequential composition of two admissible erasure steps at equal bath temperature has additive work",
+      "lean": {
+        "name": "UMST.LandauerLaw.secondLaw_sequential_compose",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "secondLaw_sequential_compose",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "secondLaw-sequential-compose",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "secondLawSequentialCompose",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.second_law_sequential_compose_corollary",
+      "statement": "sequential composition corollary for Dirac erasure with nonnegative follow-on work",
+      "lean": {
+        "name": "UMST.LandauerLaw.secondLaw_sequential_compose_corollary",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "secondLaw_sequential_compose_corollary",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "secondLaw-sequential-compose-corollary",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "secondLawSequentialComposeCorollary",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.physical_second_law_tight",
+      "statement": "landauerTightErasure satisfies physicalSecondLawUniformBinary",
+      "lean": {
+        "name": "UMST.LandauerLaw.physicalSecondLaw_landauerTight",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "physicalSecondLaw_landauerTight",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "physicalSecondLaw-landauerTight",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "physicalSecondLawLandauerTight",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.second_law_unit_bath_one_work",
+      "statement": "unit bath T = 1 and work W = 1 satisfies physicalSecondLawUniformBinary since ln 2 <= 1",
+      "lean": {
+        "name": "UMST.LandauerLaw.SecondLaw_unitBathOneWork",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "SecondLaw_unitBathOneWork",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "SecondLaw-unitBathOneWork",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "secondLawUnitBathOneWork",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.log_two_pos",
+      "statement": "natural logarithm of 2 is strictly positive",
+      "lean": {
+        "name": "UMST.LandauerLaw.log_two_pos",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "log_two_pos",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "log-two-pos",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "logTwoPos",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.landauer_bound_pos",
+      "statement": "dissipated work under physicalSecondLawUniformBinary is strictly positive for T > 0",
+      "lean": {
+        "name": "UMST.LandauerLaw.landauerBound_pos",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "landauerBound_pos",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "landauerBound-pos",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "landauerBoundPos",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.landauer_bound_300k",
+      "statement": "at room temperature T = 300 K dissipated work is at least 300 * ln 2",
+      "lean": {
+        "name": "UMST.LandauerLaw.landauerBound_300K",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "landauerBound_300K",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "landauerBound-300K",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "landauerBound300K",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.kb_pos",
+      "statement": "SI Boltzmann constant kB = 1.380649e-23 is strictly positive",
+      "lean": {
+        "name": "UMST.LandauerLaw.kB_pos",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "kB_pos",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "kB-pos",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "kBPos",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "landauer.energy_300k_pos",
+      "statement": "SI Landauer energy kB * 300 * ln 2 at 300 K is strictly positive",
+      "lean": {
+        "name": "UMST.LandauerLaw.landauerEnergy_300K_pos",
+        "file": "Lean/LandauerLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "landauerEnergy_300K_pos",
+        "file": "Coq/LandauerLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "landauerEnergy-300K-pos",
+        "file": "Agda/LandauerLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "landauerEnergy300KPos",
+        "file": "Haskell/UMST/LandauerLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
       }
     }
   ]

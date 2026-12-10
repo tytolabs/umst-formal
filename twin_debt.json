@@ -2,7 +2,7 @@
  "schema": "umst_twin_debt_v1",
  "rule": "The formal_parity.json rows whose Coq, Agda or Haskell twin does not carry the Lean statement (an axiom-backed proof, a QuickCheck property, or a definition standing for a proof), by the twin_kind each entry carries. The list may only shrink: formal-parity coverage refuses an entry the base list does not hold (TwinDebtGrew).",
  "generated_from": "6459890999d3fa17b41b1c4c472b719edcdab00f",
- "count": 230,
+ "count": 228,
  "entries": [
   {
    "id": "adaptive.generic_energy_rate"
@@ -308,9 +308,6 @@
    "id": "gsm_composition.glue_fraction_unit"
   },
   {
-   "id": "landauer.uniform_binary_entropy"
-  },
-  {
    "id": "learning.apportion_close"
   },
   {
@@ -471,9 +468,6 @@
   },
   {
    "id": "second_law.erasure_is_transformation"
-  },
-  {
-   "id": "second_law.landauer_bound"
   },
   {
    "id": "second_law.landauer_bound_si"
