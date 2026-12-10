@@ -4398,9 +4398,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_completeLevel_monotone",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "completeLevelMonotone",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4427,9 +4427,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_levelOf_monotone",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "levelOfMonotone",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4456,9 +4456,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_fold_append",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "foldAppend",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4485,9 +4485,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_fold_perm",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "foldPerm",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4514,9 +4514,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_posterior_perm",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "posteriorPerm",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4543,9 +4543,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_posterior_mean_mem",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "posteriorMeanMem",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4572,9 +4572,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_barrier_forward_invariant",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "barrierFloor",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4601,9 +4601,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_barrier_forward_invariant",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "barrierForwardInvariant",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4630,9 +4630,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_ppoStep_simplex",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "ppoStepSimplex",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4659,9 +4659,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_scaled_move",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "scaledMove",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -4683,9 +4687,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_ppoStep_ratio",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "ppoStepRatio",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -4712,9 +4716,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_apportion_close",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "apportionClose",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -4736,9 +4744,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_apportion_missing_lt",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "apportionMissingLt",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -4760,9 +4772,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_countedBits_cost",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "countedBitsCost",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -4784,9 +4800,9 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_verified_bit_costs_landauer",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "verifiedBitCostsLandauer",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
       },
       "consumer": {
         "crate": "umst-adk",
@@ -5712,9 +5728,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_verdict_reducer_order_free",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "verdictReducerOrderFree",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -5736,9 +5756,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_verdict_reducer_replay_idempotent",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "verdictReducerReplayIdempotent",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -5760,9 +5784,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_binomial_enclosure_contains_bound",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "binomialEnclosureContainsBound",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -5784,9 +5812,13 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_pareto_front_exact_perm_invariant",
-        "file": "Haskell/test/LearningLoopProps.hs",
-        "twin_kind": "Property"
+        "name": "paretoFrontExactPermInvariant",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -12993,9 +13025,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "absent": {
-          "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
-        }
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -13022,9 +13053,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "absent": {
-          "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
-        }
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -13051,9 +13081,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "absent": {
-          "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
-        }
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -13080,9 +13109,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "absent": {
-          "cell": "FORMAL-COORDINATION-CONTRACT-PARITY-ROWS"
-        }
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     },
     {
@@ -20120,6 +20148,622 @@
       "consumer": {
         "crate": "umst-constants",
         "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "learning.arms_ok",
+      "statement": "every PPO arm has nonnegative weight and relative move within [-clip, clip]",
+      "lean": {
+        "name": "UMST.LearningLoop.ArmsOk",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "ArmsOk",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "ArmOk",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "armsOkPred",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.floors_ok",
+      "statement": "every apportionment part satisfies floor <= scaled_weight < floor + 1",
+      "lean": {
+        "name": "UMST.LearningLoop.FloorsOk",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "FloorsOk",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "FloorOk",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "floorsOkPred",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.bumps_positive",
+      "statement": "every bumped apportionment part has strictly positive remainder (floor < scaled_weight)",
+      "lean": {
+        "name": "UMST.LearningLoop.BumpsPositive",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "BumpsPositive",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "BumpPositive",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "bumpsPositivePred",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.combine_assoc",
+      "statement": "pointwise outcome-count addition is associative",
+      "lean": {
+        "name": "UMST.LearningLoop.combine_assoc",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "combine_assoc",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "combine-assoc",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "combineAssoc",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.combine_comm",
+      "statement": "pointwise outcome-count addition is commutative",
+      "lean": {
+        "name": "UMST.LearningLoop.combine_comm",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "combine_comm",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "combine-comm",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "combineComm",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.zero_combine",
+      "statement": "zero outcome-count is a left identity for combine",
+      "lean": {
+        "name": "UMST.LearningLoop.zero_combine",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "zero_combine",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "zero-combine",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "zeroCombine",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.combine_zero",
+      "statement": "zero outcome-count is a right identity for combine",
+      "lean": {
+        "name": "UMST.LearningLoop.combine_zero",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "combine_zero",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "combine-zero",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "combineZero",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.foldl_combine",
+      "statement": "left fold from accumulator equals combining accumulator with fold from zero",
+      "lean": {
+        "name": "UMST.LearningLoop.foldl_combine",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fold_left_combine",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "foldl-combine",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "foldlCombine",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.fold_nil",
+      "statement": "fold of the empty list of outcome counts is zero",
+      "lean": {
+        "name": "UMST.LearningLoop.fold_nil",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fold_nil",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fold-nil",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "foldNil",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.fold_cons",
+      "statement": "fold of cons combines head with fold of tail",
+      "lean": {
+        "name": "UMST.LearningLoop.fold_cons",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fold_cons",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fold-cons",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "foldCons",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.barrier_floor_tendsto_zero",
+      "statement": "for 0 < gamma < 1 the discrete control barrier geometric floor contracts to zero",
+      "lean": {
+        "name": "UMST.LearningLoop.barrier_floor_tendsto_zero",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "barrier_floor_tendsto_zero",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "barrier-floor-tendsto-zero",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "barrierFloorTendstoZero",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.sum_map_div",
+      "statement": "sum of scaled weights divided by S equals sumScaled divided by S",
+      "lean": {
+        "name": "UMST.LearningLoop.sum_map_div",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "sum_map_div",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "sum-map-div",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sumMapDiv",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning.counted_bits_le",
+      "statement": "counted evidence bits never exceed claimed bits",
+      "lean": {
+        "name": "UMST.LearningLoop.countedBits_le",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedBits_le",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedBits-le",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedBitsLe",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.verdict_key_lt_of_seq_lt",
+      "statement": "a later UCRS sequence has strictly larger verdict key regardless of verdict code",
+      "lean": {
+        "name": "UMST.LearningLoop.verdictKey_lt_of_seq_lt",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "verdictKey_lt_of_seq_lt",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "verdictKey-lt-of-seq-lt",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "verdictKeyLtOfSeqLt",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.verdict_key_inj",
+      "statement": "verdict key uniquely determines UCRS sequence and verdict code",
+      "lean": {
+        "name": "UMST.LearningLoop.verdictKey_inj",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "verdictKey_inj",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "verdictKey-inj",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "verdictKeyInj",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.le_last_key",
+      "statement": "the verdict reducer bounds every row of the cell from above",
+      "lean": {
+        "name": "UMST.LearningLoop.le_lastKey",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "le_lastKey",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "le-lastKey",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "leLastKey",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.last_key_acc",
+      "statement": "folding from any starting key equals max of starting key and reducer",
+      "lean": {
+        "name": "UMST.LearningLoop.lastKey_acc",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lastKey_acc",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lastKey-acc",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lastKeyAcc",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.last_key_append",
+      "statement": "reducer of concatenated ledgers equals max of the two reducers",
+      "lean": {
+        "name": "UMST.LearningLoop.lastKey_append",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lastKey_append",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lastKey-append",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lastKeyAppend",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.dominates_irrefl",
+      "statement": "no objective vector dominates itself",
+      "lean": {
+        "name": "UMST.LearningLoop.dominates_irrefl",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dominates_irrefl",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dominates-irrefl",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "dominatesIrrefl",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.mem_pareto_front",
+      "statement": "Pareto front membership is equivalent to pool membership and non-domination",
+      "lean": {
+        "name": "UMST.LearningLoop.mem_paretoFront",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mem_paretoFront",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mem-paretoFront",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "memParetoFront",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.pareto_front_antichain",
+      "statement": "no member of the Pareto front dominates another",
+      "lean": {
+        "name": "UMST.LearningLoop.paretoFront_antichain",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "paretoFront_antichain",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "pareto-front-antichain",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "paretoFrontAntichain",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
+      }
+    },
+    {
+      "id": "learning_loop.pareto_front_perm",
+      "statement": "a permutation of the candidate pool yields a permutation of its Pareto front",
+      "lean": {
+        "name": "UMST.LearningLoop.paretoFront_perm",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "paretoFront_perm",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "pareto-front-perm",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "paretoFrontPerm",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "outcome::Outcome"
       }
     }
   ]

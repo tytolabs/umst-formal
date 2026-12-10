@@ -53,6 +53,7 @@ library
     Coordination.CooperationSaving
     UMST.Process
     UMST.LandauerLaw
+    UMST.LearningLoopLaws
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -371,6 +372,7 @@ library liquid-twins
     HomogenisationBounds
     UMST.UrgeLatencyBudget
     UMST.LandauerLaw
+    UMST.LearningLoopLaws
   hs-source-dirs:   .
   build-depends:
     base          >= 4.18 && < 5,

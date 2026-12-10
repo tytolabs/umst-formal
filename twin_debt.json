@@ -2,7 +2,7 @@
  "schema": "umst_twin_debt_v1",
  "rule": "The formal_parity.json rows whose Coq, Agda or Haskell twin does not carry the Lean statement (an axiom-backed proof, a QuickCheck property, or a definition standing for a proof), by the twin_kind each entry carries. The list may only shrink: formal-parity coverage refuses an entry the base list does not hold (TwinDebtGrew).",
  "generated_from": "6459890999d3fa17b41b1c4c472b719edcdab00f",
- "count": 228,
+ "count": 209,
  "entries": [
   {
    "id": "adaptive.generic_energy_rate"
@@ -306,63 +306,6 @@
   },
   {
    "id": "gsm_composition.glue_fraction_unit"
-  },
-  {
-   "id": "learning.apportion_close"
-  },
-  {
-   "id": "learning.apportion_missing_lt"
-  },
-  {
-   "id": "learning.barrier_floor"
-  },
-  {
-   "id": "learning.barrier_forward_invariant"
-  },
-  {
-   "id": "learning.completeLevel_monotone"
-  },
-  {
-   "id": "learning.countedBits_cost"
-  },
-  {
-   "id": "learning.fold_append"
-  },
-  {
-   "id": "learning.fold_perm"
-  },
-  {
-   "id": "learning.levelOf_monotone"
-  },
-  {
-   "id": "learning.posterior_mean_mem"
-  },
-  {
-   "id": "learning.posterior_perm"
-  },
-  {
-   "id": "learning.ppoStep_ratio"
-  },
-  {
-   "id": "learning.ppoStep_simplex"
-  },
-  {
-   "id": "learning.scaled_move"
-  },
-  {
-   "id": "learning.verified_bit_costs_landauer"
-  },
-  {
-   "id": "learning_loop.binomial_enclosure_contains_bound"
-  },
-  {
-   "id": "learning_loop.pareto_front_exact_perm_invariant"
-  },
-  {
-   "id": "learning_loop.verdict_reducer_order_free"
-  },
-  {
-   "id": "learning_loop.verdict_reducer_replay_idempotent"
   },
   {
    "id": "median.sqrt_window_warmup"

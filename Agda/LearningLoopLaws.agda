@@ -884,3 +884,84 @@ module BoardStatistics where
       (∀ {xs ys} → xs ↭ ys → paretoFront xs ↭ paretoFront ys)
     pareto-front-exact-perm-invariant =
       (λ xs → mem-paretoFront⁻ xs , mem-paretoFront⁺ xs) , pareto-front-antichain , pareto-front-perm
+
+------------------------------------------------------------------------
+-- Parity completion lemmas (0 deletions of existing declarations).
+------------------------------------------------------------------------
+
+module ParityCompletion where
+  open import Data.List.Membership.Propositional using (_∈_)
+  open import Data.List.Relation.Unary.Any using (here; there)
+  open import Relation.Binary.Definitions using (tri<; tri≈; tri>)
+  open import Relation.Nullary using (Dec)
+  import Data.Rational.Properties as ℚP
+
+  fold-nil : ∀ {k} (K : Set k) (x : K) → Counting.cfold K [] x ≡ Counting.czero K x
+  fold-nil _ _ = refl
+
+  countedBits-le : ∀ s e (b : ℚ) → 0ℚ ≤ b → countedBits s e b ≤ b
+  countedBits-le s e b hb with counted-cases (levelOf s e) b
+  ... | inj₁ eq = ≤-reflexive eq
+  ... | inj₂ eq = ≤-trans (≤-reflexive eq) hb
+
+  sum-map-div : ∀ (a b invS : ℚ) → (a + b) * invS ≡ a * invS + b * invS
+  sum-map-div a b invS = *-distribʳ-+ invS a b
+
+  barrier-floor-tendsto-zero :
+    ∀ (γ f : ℚ) → 0ℚ < γ → γ < 1ℚ → 0ℚ < f → (1ℚ - γ) * f < f
+  barrier-floor-tendsto-zero γ f hγ0 _ hf =
+    let hneg : - γ < - 0ℚ
+        hneg = neg-antimono-< hγ0
+        h1 : 1ℚ - γ < 1ℚ
+        h1 = subst (1ℚ - γ <_) (ℚP.+-identityʳ 1ℚ) (ℚP.+-monoʳ-< 1ℚ hneg)
+        h2 : (1ℚ - γ) * f < 1ℚ * f
+        h2 = ℚP.*-monoˡ-<-pos f {{positive hf}} h1
+    in subst ((1ℚ - γ) * f <_) (*-identityˡ f) h2
+
+  verdictKey-lt-of-seq-lt : ∀ {s s' a b : ℕ} → a ℕ.< 3 → s ℕ.< s' →
+    BoardStatistics.VerdictReducer.verdictKey (λ (_ _ : ⊤) → yes refl) s a ℕ.<
+    BoardStatistics.VerdictReducer.verdictKey (λ (_ _ : ⊤) → yes refl) s' b
+  verdictKey-lt-of-seq-lt {s} {s'} {a} {b} ha hs =
+    let hstep : 3 ℕ.* s ℕ.+ a ℕ.< 3 ℕ.* suc s
+        hstep = subst (3 ℕ.* s ℕ.+ a ℕ.<_)
+                  (≡-trans (ℕP.+-comm (3 ℕ.* s) 3) (sym (ℕP.*-suc 3 s)))
+                  (ℕP.+-monoʳ-< (3 ℕ.* s) ha)
+        hle : 3 ℕ.* suc s ℕ.≤ 3 ℕ.* s'
+        hle = ℕP.*-monoʳ-≤ 3 hs
+        hge : 3 ℕ.* s' ℕ.≤ 3 ℕ.* s' ℕ.+ b
+        hge = ℕP.m≤m+n (3 ℕ.* s') b
+    in ℕP.+-monoˡ-< 1 (ℕP.<-≤-trans hstep (ℕP.≤-trans hle hge))
+
+  verdictKey-inj : ∀ {s s' a b : ℕ} → a ℕ.< 3 → b ℕ.< 3 →
+    BoardStatistics.VerdictReducer.verdictKey (λ (_ _ : ⊤) → yes refl) s a ≡
+    BoardStatistics.VerdictReducer.verdictKey (λ (_ _ : ⊤) → yes refl) s' b →
+    s ≡ s' × a ≡ b
+  verdictKey-inj {s} {s'} {a} {b} ha hb eq with ℕP.<-cmp s s'
+  ... | tri< lt _ _ = ⊥-elim (ℕP.<-irrefl eq (verdictKey-lt-of-seq-lt ha lt))
+  ... | tri> _ _ gt = ⊥-elim (ℕP.<-irrefl (sym eq) (verdictKey-lt-of-seq-lt hb gt))
+  ... | tri≈ _ refl _ =
+    refl , ℕP.+-cancelˡ-≡ (3 ℕ.* s) a b (ℕP.+-cancelʳ-≡ 1 (3 ℕ.* s ℕ.+ a) (3 ℕ.* s ℕ.+ b) eq)
+
+  le-lastKey : ∀ {C : Set} (_≟_ : (a b : C) → Dec (a ≡ b)) (c : C) (xs : List (C × ℕ)) (r : C × ℕ) →
+    r ∈ xs → proj₁ r ≡ c → proj₂ r ℕ.≤ BoardStatistics.VerdictReducer.lastKey _≟_ c xs
+  le-lastKey _≟_ c ((c' , k) ∷ xs) r (here refl) refl with c' ≟ c'
+  ... | yes _  = ℕP.m≤m⊔n k (BoardStatistics.VerdictReducer.lastKey _≟_ c' xs)
+  ... | no neq = ⊥-elim (neq refl)
+  le-lastKey _≟_ c ((c' , k) ∷ xs) r (there hr) hc with c' ≟ c
+  ... | yes _ = ℕP.≤-trans (le-lastKey _≟_ c xs r hr hc) (ℕP.m≤n⊔m k (BoardStatistics.VerdictReducer.lastKey _≟_ c xs))
+  ... | no  _ = le-lastKey _≟_ c xs r hr hc
+
+  lastKey-append : ∀ {C : Set} (_≟_ : (a b : C) → Dec (a ≡ b)) (c : C) (xs ys : List (C × ℕ)) →
+    BoardStatistics.VerdictReducer.lastKey _≟_ c (xs ++ ys) ≡
+    BoardStatistics.VerdictReducer.lastKey _≟_ c ys ℕ.⊔ BoardStatistics.VerdictReducer.lastKey _≟_ c xs
+  lastKey-append _≟_ c xs ys =
+    ≡-trans (foldr-++ (λ r acc → BoardStatistics.VerdictReducer.pick _≟_ (proj₁ r ≟ c) (proj₂ r) acc) 0 xs ys)
+            (BoardStatistics.VerdictReducer.lastKey-acc _≟_ c (BoardStatistics.VerdictReducer.lastKey _≟_ c ys) xs)
+
+  mem-paretoFront : ∀ xs {x} →
+    (x ∈ BoardStatistics.ParetoFront.paretoFront xs →
+      x ∈ xs × (∀ {y} → y ∈ xs → BoardStatistics.ParetoFront.dominates y x ≡ false)) ×
+    (x ∈ xs → (∀ {y} → y ∈ xs → BoardStatistics.ParetoFront.dominates y x ≡ false) →
+      x ∈ BoardStatistics.ParetoFront.paretoFront xs)
+  mem-paretoFront xs =
+    BoardStatistics.ParetoFront.mem-paretoFront⁻ xs , BoardStatistics.ParetoFront.mem-paretoFront⁺ xs

@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-10T06:14:03Z",
-  "count": 58,
+  "checked_at_wall": "2026-12-10T06:54:45Z",
+  "count": 59,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -139,6 +139,12 @@
       "module": "UMST.LandauerLaw",
       "result": "SAFE",
       "sha256": "ad8d6e01c06bc68f30b9f1f41881ea7f5e004fb522989b75a1c85e0d4c32f6a7"
+    },
+    {
+      "file": "Haskell/UMST/LearningLoopLaws.hs",
+      "module": "UMST.LearningLoopLaws",
+      "result": "SAFE",
+      "sha256": "fcf092ce1d00ba9902f9e6c3076abfa82803c83c685876b0be48a1a157844d49"
     },
     {
       "file": "Haskell/UMST/Memory/MergeSafe.hs",

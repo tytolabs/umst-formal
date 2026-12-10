@@ -607,3 +607,40 @@ Proof.
 Qed.
 
 End ParetoFront.
+
+(* ---------------------------------------------------------------- *)
+(* 8. Parity completion lemmas (fold_nil, lastKey_append,           *)
+(*    barrier_floor_tendsto_zero)                                   *)
+(* ---------------------------------------------------------------- *)
+
+Theorem fold_nil (K : Type) (k : K) : cfold K [] k = czero K k.
+Proof. reflexivity. Qed.
+
+Theorem lastKey_append (C : Type) (eq_dec : forall a b : C, {a = b} + {a <> b})
+    (c : C) (xs ys : list (C * nat)) :
+  lastKey C eq_dec c (xs ++ ys) = Nat.max (lastKey C eq_dec c ys) (lastKey C eq_dec c xs).
+Proof.
+  unfold lastKey at 1. rewrite fold_right_app. rewrite lastKey_acc. reflexivity.
+Qed.
+
+Theorem barrier_floor_tendsto_zero (h0 g : R) (hg0 : 0 < g) (hg1 : g < 1) :
+  Un_cv (fun k : nat => (1 - g) ^ k * h0) 0.
+Proof.
+  intros eps Heps.
+  destruct (Req_dec h0 0) as [Hh0 | Hh0].
+  - exists 0%nat. intros k _. subst h0.
+    unfold R_dist. rewrite Rmult_0_r, Rminus_0_r, Rabs_R0. exact Heps.
+  - assert (Habs : Rabs (1 - g) < 1).
+    { rewrite Rabs_right; lra. }
+    assert (Hpos : 0 < Rabs h0) by (apply Rabs_pos_lt; exact Hh0).
+    assert (Heps' : 0 < eps / Rabs h0) by (apply Rdiv_lt_0_compat; assumption).
+    destruct (pow_lt_1_zero (1 - g) Habs (eps / Rabs h0) Heps') as [N HN].
+    exists N. intros k Hk.
+    specialize (HN k Hk).
+    unfold R_dist in *.
+    rewrite Rminus_0_r in *.
+    rewrite Rabs_mult.
+    apply Rmult_lt_compat_r with (r := Rabs h0) in HN; [| exact Hpos].
+    replace (eps / Rabs h0 * Rabs h0) with eps in HN by (field; lra).
+    exact HN.
+Qed.
