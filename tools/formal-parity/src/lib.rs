@@ -35,6 +35,7 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 pub mod absent_cell;
+pub mod bind_check;
 pub mod consumer;
 pub mod coverage;
 pub mod liquid;
@@ -1739,7 +1740,7 @@ impl CommandOutput {
     }
 }
 
-const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--json OUT] [--diff BASE] [--require-clean PATH...] [--worklist FILE --cell-status DIR...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write | --require-ledger] | vacuity FILE...";
+const USAGE: &str = "formal-parity [PATH] [--summary] [--require ID...] | statement-parity --prefix P [PATH] | cone-grounded FILE --theorem-suffix S | json-field-all FILE KEY FIELD | lean-axioms [--skip-synthetic] [--census-dir DIR] | axiom-floor [--root R] [--json OUT] [--allow-vendored] | witness-grid [--write PATH] | anchor-resolve [--workspace DIR] | cargo-steps [DIR] | docs-lint-steps [DIR] | coverage [--root DIR] [--json OUT] [--diff BASE] [--require-clean PATH...] [--worklist FILE --cell-status DIR...] [--write-debt [--rebaseline KIND --ucrs-seq N]] [--consumers-from CENSUS] [--write-rows] [--workspace DIR] | liquid-check [--root DIR] [--write | --require-ledger] | vacuity FILE... | bind-check [--manifest PATH...] [--workspace DIR] [--json]";
 
 fn read_json(path: &Path) -> Result<Value, CommandRefusal> {
     let text = std::fs::read_to_string(path).map_err(|e| CommandRefusal::Io {
@@ -3173,6 +3174,7 @@ pub fn run(args: &[String], cwd: &Path) -> CommandOutput {
         Some("coverage") => run_coverage(&args[1..], cwd),
         Some("liquid-check") => run_liquid_check(&args[1..], cwd),
         Some("vacuity") => run_vacuity(&args[1..], cwd),
+        Some("bind-check") => bind_check::run_bind_check(&args[1..], cwd),
         Some("cargo-steps") => {
             let dir = args.get(1).map_or_else(|| cwd.to_path_buf(), |d| cwd.join(d));
             workflow_texts(&dir).map(|t| {
