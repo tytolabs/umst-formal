@@ -368,7 +368,7 @@ impl ParityReport {
     }
 }
 
-const LEAN_DECL_HEAD: &str = r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+(?:[\w.]*\.)?";
+const LEAN_DECL_HEAD: &str = r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|local\s+|scoped\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class|instance)\s+(?:[\w.]*\.)?";
 
 /// The pattern that finds a declaration of `short` in a source of `lang`; a name ends where a character outside
 /// `[\w']` (or the text) follows.

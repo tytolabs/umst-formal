@@ -23217,6 +23217,426 @@
         "crate": "umst-urge",
         "item": "latency_budget::latency_budget_admit_pred"
       }
+    },
+    {
+      "id": "urge_closed_loop.no_candidates_tag",
+      "statement": "NoCandidates residue constructor tag matches canonical string",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.noCandidates_tag",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "noCandidates_tag",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "noCandidates-tag",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "noCandidatesTag",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.all_inadmissible_tag",
+      "statement": "AllInadmissible residue constructor tag matches canonical string",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.allInadmissible_tag",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "allInadmissible_tag",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "allInadmissible-tag",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "allInadmissibleTag",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.all_excluded_by_cbf_tag",
+      "statement": "AllExcludedByCBF residue constructor tag matches canonical string",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.allExcludedByCBF_tag",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "allExcludedByCBF_tag",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "allExcludedByCBF-tag",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "allExcludedByCBFTag",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.all_excluded_by_dec_tag",
+      "statement": "AllExcludedByDEC residue constructor tag matches canonical string",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.allExcludedByDEC_tag",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "allExcludedByDEC_tag",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "allExcludedByDEC-tag",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "allExcludedByDECTag",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.untagged_constant_tag",
+      "statement": "UntaggedConstant residue constructor tag matches canonical string",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.untaggedConstant_tag",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "untaggedConstant_tag",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "untaggedConstant-tag",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "untaggedConstantTag",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.no_strict_improvement_tag",
+      "statement": "NoStrictImprovement residue constructor tag matches canonical string",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.noStrictImprovement_tag",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "noStrictImprovement_tag",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "noStrictImprovement-tag",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "noStrictImprovementTag",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.observed_delta_f_eq_compute",
+      "statement": "ObservedDeltaF projection equals exact rational observed minus src",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.observedDeltaF_eq_compute",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "observedDeltaF_eq_compute",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "observedDeltaF-eq-compute",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "observedDeltaFEqCompute",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.empty_returns_no_candidates",
+      "statement": "Closed-loop select on empty successor list returns Residue.noCandidates",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.closedLoopEmpty",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "closedLoopEmpty",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "closedLoopEmpty",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "closedLoopEmpty",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.fixture_joint_thermo",
+      "statement": "Closed-loop fixture JointThermo instance carries strictly positive temperature",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.ClosedLoopFixture.closedLoopJointThermo",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "closedLoopJointThermo",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "closedLoopJointThermo",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "closedLoopJointThermo",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.fixture_strict_improvement_accept",
+      "statement": "Strictly lower free-energy successor passes strictImprovement check",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.ClosedLoopFixture.fixtureStrictImprovementAccept",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureStrictImprovementAccept",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureStrictImprovementAccept",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureStrictImprovementAccept",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.fixture_strict_improvement_refuse",
+      "statement": "Equal free-energy successor fails strictImprovement check",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.ClosedLoopFixture.fixtureStrictImprovementRefuse",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureStrictImprovementRefuse",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureStrictImprovementRefuse",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureStrictImprovementRefuse",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.fixture_accept_records_delta",
+      "statement": "Accepted closed-loop fixture records one observed delta-F step and unit occupancy surrogate",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.ClosedLoopFixture.fixtureAcceptRecordsDelta",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureAcceptRecordsDelta",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureAcceptRecordsDelta",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureAcceptRecordsDelta",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.fixture_refuse_no_candidates",
+      "statement": "Empty successor list refuses with NoCandidates and increments its residue count to 1",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.ClosedLoopFixture.fixtureRefuseNoCandidates",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "fixtureRefuseNoCandidates",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "fixtureRefuseNoCandidates",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fixtureRefuseNoCandidates",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.refuse_f64_delta_f_positive",
+      "statement": "Positive witness that f64 delta-F refusal returns ClosedLoopRefusal.f64DeltaF",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.ClosedLoopFixture.refuseF64DeltaFPositive",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "refuseF64DeltaFPositive",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "refuseF64DeltaFPositive",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "refuseF64DeltaFPositive",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
+    },
+    {
+      "id": "urge_closed_loop.refuse_open_loop_isolation_positive",
+      "statement": "Positive witness that open-loop isolation refusal returns ClosedLoopRefusal.openLoopIsolation",
+      "lean": {
+        "name": "UMST.Urge.ClosedLoopWitness.ClosedLoopFixture.refuseOpenLoopIsolationPositive",
+        "file": "Lean/Urge/ClosedLoopWitness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "refuseOpenLoopIsolationPositive",
+        "file": "Coq/UrgeClosedLoopWitness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "refuseOpenLoopIsolationPositive",
+        "file": "Agda/UrgeClosedLoopWitness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "refuseOpenLoopIsolationPositive",
+        "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "closed_loop_witness::witness_closed_loop_step"
+      }
     }
   ]
 }

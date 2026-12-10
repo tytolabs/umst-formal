@@ -1,5 +1,5 @@
 {
-  "count": 1633,
+  "count": 1600,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -6187,81 +6187,6 @@
       "name": "evaluateAntichainOperation_witnessAdmit"
     },
     {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "allExcludedByCBF_tag"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "allExcludedByDEC_tag"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "allInadmissible_tag"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "closedLoopEmpty"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "instance",
-      "name": "closedLoopJointThermo"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "fixtureAcceptRecordsDelta"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "fixtureRefuseNoCandidates"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "fixtureStrictImprovementAccept"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "fixtureStrictImprovementRefuse"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "noCandidates_tag"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "noStrictImprovement_tag"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "observedDeltaF_eq_compute"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "refuseF64DeltaFPositive"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "refuseOpenLoopIsolationPositive"
-    },
-    {
-      "file": "Lean/Urge/ClosedLoopWitness.lean",
-      "kind": "theorem",
-      "name": "untaggedConstant_tag"
-    },
-    {
       "file": "Lean/Urge/CobSocialGraph.lean",
       "kind": "def_prop",
       "name": "admissibleCobSocialGraph"
@@ -7560,96 +7485,6 @@
       "file": "Lean/Urge/ReplicaClass.lean",
       "kind": "theorem",
       "name": "replicaClassPositiveRefuseNotSilent"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "def_prop",
-      "name": "admissibleReplicaCoalgebra"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "admissibleReplicaCoalgebra_intro"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "luks_network_egress_empty"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "node0DoesNotCloseLuks"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "node0_network_egress_tailscale"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaClassTag_forge_ne_luks"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaClassTag_node0_ne_forge"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaClassTag_node0_ne_luks"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaClassTag_node0_ne_node1"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaClassTag_node1_ne_forge"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaClassTag_node1_ne_luks"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "def_prop",
-      "name": "replicaClassesNotXor"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaClassesNotXorHolds"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "replicaCoalgebraObserve_components"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "sampleSectionAt_forge"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "sampleSectionAt_luks"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "sampleSectionAt_node0"
-    },
-    {
-      "file": "Lean/Urge/ReplicaCoalgebra.lean",
-      "kind": "theorem",
-      "name": "sampleSectionAt_node1"
     },
     {
       "file": "Lean/Urge/ResidueReturn.lean",

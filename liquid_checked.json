@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-10T09:44:26Z",
-  "count": 64,
+  "checked_at_wall": "2026-12-10T11:51:03Z",
+  "count": 65,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -229,6 +229,12 @@
       "module": "UMST.UrgeCarrierProduct",
       "result": "SAFE",
       "sha256": "1ccbf8ba321811b447940bc38d90e3e8edf973bbdd86f9cbbd3fc97692dcb0e8"
+    },
+    {
+      "file": "Haskell/UMST/UrgeClosedLoopWitness.hs",
+      "module": "UMST.UrgeClosedLoopWitness",
+      "result": "SAFE",
+      "sha256": "e10317dffabfe84ec52fe0fbbf568d3bf461437536c0ffe5552fb62e8272edc8"
     },
     {
       "file": "Haskell/UMST/UrgeCompactionAsArrow.hs",
