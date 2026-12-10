@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-09T06:47:11Z",
-  "count": 55,
+  "checked_at_wall": "2026-12-10T05:12:09Z",
+  "count": 56,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -33,6 +33,12 @@
       "sha256": "c468c58bbd0f652a45c7ed00fbde69ed5c9f281cfab3a94f4262450b029e8bf2"
     },
     {
+      "file": "Haskell/HomogenisationBounds.hs",
+      "module": "HomogenisationBounds",
+      "result": "SAFE",
+      "sha256": "1924ca8e7e5ab69dd30ba521d57ad5d828875e6387a696c97b2ed33187192195"
+    },
+    {
       "file": "Haskell/LearningLoopBounds.hs",
       "module": "LearningLoopBounds",
       "result": "SAFE",
@@ -61,6 +67,12 @@
       "module": "UMST.Chem.DotList",
       "result": "SAFE",
       "sha256": "d650b229f69540419a9229a48a8bf1ceb3ed883392ab72b7a61f293cfca4c392"
+    },
+    {
+      "file": "Haskell/UMST/Constants/SecondLawLandauerFactor.hs",
+      "module": "UMST.Constants.SecondLawLandauerFactor",
+      "result": "SAFE",
+      "sha256": "f95033e192f8dddb8b82baa599b73436a4d10d06ca1aff347353847fc964e836"
     },
     {
       "file": "Haskell/UMST/CoordinationContractLaws.hs",
@@ -117,6 +129,12 @@
       "sha256": "9d30d1c18f015cf8426e68ccd9eedacc3aa56a70b8ef243a481e03a5f8e39b42"
     },
     {
+      "file": "Haskell/UMST/KleisliSaga.hs",
+      "module": "UMST.KleisliSaga",
+      "result": "SAFE",
+      "sha256": "443b6f386a845f09ffb3ffe82dbb573ee9af3985986d0c34ccb9d7192d6a7ba4"
+    },
+    {
       "file": "Haskell/UMST/Memory/MergeSafe.hs",
       "module": "UMST.Memory.MergeSafe",
       "result": "SAFE",
@@ -127,6 +145,12 @@
       "module": "UMST.Origin",
       "result": "SAFE",
       "sha256": "d594fc3b5b4a26a62841c67d6cce8289bea4a6de76ed243c08bdc398b5041a3e"
+    },
+    {
+      "file": "Haskell/UMST/OverlapRelations.hs",
+      "module": "UMST.OverlapRelations",
+      "result": "SAFE",
+      "sha256": "656f410990fe8f7de09e92bd4cc9745e3ea778280756b6280cf8665af6dfbf30"
     },
     {
       "file": "Haskell/UMST/OwnershipFlow.hs",
@@ -145,6 +169,18 @@
       "module": "UMST.PrimeSpectralGuidance",
       "result": "SAFE",
       "sha256": "55f97409a72b172095c00552c47c60855e07ab80fcf102edd000c80f5ce4ea40"
+    },
+    {
+      "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
+      "module": "UMST.ShapeAdmissibleRegion",
+      "result": "SAFE",
+      "sha256": "8427f86c5ca5d139c032360bc7c88a4dc295099a9b87c3e4c7ad09e7a49720cd"
+    },
+    {
+      "file": "Haskell/UMST/SupersessionDag.hs",
+      "module": "UMST.SupersessionDag",
+      "result": "SAFE",
+      "sha256": "6542439c7c89d9532d84b59c3987a45af890f6135afee73bae555fd3a8398759"
     },
     {
       "file": "Haskell/UMST/UrgeAntichainIndependent.hs",
@@ -301,36 +337,6 @@
       "module": "WorkKept",
       "result": "SAFE",
       "sha256": "34a446ba8e9cb5151761d5d9d0cebcaa83f992270c7887821804b861a9fc6b3b"
-    },
-    {
-      "file": "Haskell/UMST/OverlapRelations.hs",
-      "module": "UMST.OverlapRelations",
-      "result": "SAFE",
-      "sha256": "656f410990fe8f7de09e92bd4cc9745e3ea778280756b6280cf8665af6dfbf30"
-    },
-    {
-      "file": "Haskell/UMST/SupersessionDag.hs",
-      "module": "UMST.SupersessionDag",
-      "result": "SAFE",
-      "sha256": "6542439c7c89d9532d84b59c3987a45af890f6135afee73bae555fd3a8398759"
-    },
-    {
-      "file": "Haskell/UMST/KleisliSaga.hs",
-      "module": "UMST.KleisliSaga",
-      "result": "SAFE",
-      "sha256": "443b6f386a845f09ffb3ffe82dbb573ee9af3985986d0c34ccb9d7192d6a7ba4"
-    },
-    {
-      "file": "Haskell/HomogenisationBounds.hs",
-      "module": "HomogenisationBounds",
-      "result": "SAFE",
-      "sha256": "67cbb6b15fd7404030309f04dd2d2b668c80add0ce46d0c0f02dad2c4091644b"
-    },
-    {
-      "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
-      "module": "UMST.ShapeAdmissibleRegion",
-      "result": "SAFE",
-      "sha256": "8427f86c5ca5d139c032360bc7c88a4dc295099a9b87c3e4c7ad09e7a49720cd"
     }
   ],
   "rule": "Each entry is a Haskell file of the cabal library liquid-twins that LiquidHaskell checked SAFE, with the SHA-256 of the text it checked. formal-parity coverage counts a Haskell twin with a refinement signature as LiquidChecked only when its file's present text has the digest recorded here; formal-parity liquid-check --write is the one writer, and the preflight's liquid step reruns the check and refuses a ledger that differs (LiquidLedgerStale).",

@@ -18,7 +18,7 @@ module HomogenisationBounds
   , hillEffectivePassiveSecondLaw
   ) where
 
-import UMST.CoreAdmissibleQ (QNum, QState (..), coreAdmissibleQ, deltaMassQ, ratQ)
+import UMST.CoreAdmissibleQ (QNum, QState (..), coreAdmissibleQ, deltaMassQ)
 
 {-@ reflect hillDeltaMass @-}
 hillDeltaMass :: QNum
@@ -84,7 +84,7 @@ hillBoundsBracket f1 f2 e1 e2 _ = reussLeVoigt f1 f2 e1 e2
       -> new:QState
       -> { _ : () | qDensity new - qDensity old <= hillDeltaMass
                  && qDensity old - qDensity new <= hillDeltaMass }
-      -> { _ : () | (qFreeEnergy new - qFreeEnergy old) + diss <= ratQ 0 }
+      -> { _ : () | (qFreeEnergy new - qFreeEnergy old) + diss <= 0 }
       -> { v:() | eEff > 0 && hillStepAdmissible old new } @-}
 hillEffectivePassiveSecondLaw
   :: QNum -> QNum -> QNum -> QNum -> QNum -> QNum

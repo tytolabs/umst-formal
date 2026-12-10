@@ -1,6 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
 -- SPDX-License-Identifier: Apache-2.0
 {-# LANGUAGE DataKinds #-}
+{-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -21,6 +22,9 @@ module UMST.Memory.TierDisjoint
   , deviceFederatedNeedsAttestation
   , deviceFederatedAttested
   , ephemeralDevicePersists
+  , InSharedTier
+  , OperatorAttestedPromotionFromLocal
+  , localSharedDisjointUnderPromotion
   ) where
 
 import Data.Type.Equality ((:~:) (..), sym, trans)
@@ -59,3 +63,14 @@ deviceFederatedAttested = Refl
 -- | An ephemeral entry persists to the device tier.
 ephemeralDevicePersists :: Promotes 'Ephemeral a 'Device :~: 'True
 ephemeralDevicePersists = Refl
+
+-- | The shared tier holds the entries tagged @Federated@.
+type InSharedTier (t :: Tier) = t :~: 'Federated
+
+-- | A device entry reaches the shared tier only through an operator-attested promotion.
+type OperatorAttestedPromotionFromLocal (t :: Tier) =
+  (t :~: 'Device, Promotes 'Device 'True 'Federated :~: 'True)
+
+-- | A federated entry is not in the device tier: the shared tier and the device tier share no entry.
+localSharedDisjointUnderPromotion :: InSharedTier t -> (t :~: 'Device -> Void)
+localSharedDisjointUnderPromotion Refl h = case h of {}

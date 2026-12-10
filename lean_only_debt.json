@@ -1,5 +1,5 @@
 {
-  "count": 1819,
+  "count": 1804,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -1294,12 +1294,12 @@
     {
       "file": "Lean/ClassicalDPI.lean",
       "kind": "theorem",
-      "name": "scale_\u03c6"
+      "name": "scale_φ"
     },
     {
       "file": "Lean/ClassicalDPI.lean",
       "kind": "theorem",
-      "name": "\u03c6_zero"
+      "name": "φ_zero"
     },
     {
       "file": "Lean/ClassicalMeasurementCost.lean",
@@ -1449,7 +1449,7 @@
     {
       "file": "Lean/Compat/Gate.lean",
       "kind": "theorem",
-      "name": "\u03b4Mass_eq"
+      "name": "δMass_eq"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1459,7 +1459,7 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "theorem",
-      "name": "add_\u03c6"
+      "name": "add_φ"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1474,7 +1474,7 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "theorem",
-      "name": "atom_add_\u03c8"
+      "name": "atom_add_ψ"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1489,7 +1489,7 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "theorem",
-      "name": "atom_smul_\u03c8"
+      "name": "atom_smul_ψ"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1499,7 +1499,7 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "theorem",
-      "name": "atom_sum_\u03c8"
+      "name": "atom_sum_ψ"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1509,7 +1509,7 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "theorem",
-      "name": "atom_zero_\u03c8"
+      "name": "atom_zero_ψ"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1639,32 +1639,32 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "instance",
-      "name": "instance : Module \u211d\u22650 GsmAtom"
+      "name": "instance : Module ℝ≥0 GsmAtom"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "instance",
-      "name": "instance : Module \u211d\u22650 GsmCartridge"
+      "name": "instance : Module ℝ≥0 GsmCartridge"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "instance",
-      "name": "instance : Module \u211d\u22650 GsmDissipationPotential"
+      "name": "instance : Module ℝ≥0 GsmDissipationPotential"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "instance",
-      "name": "instance : SMul \u211d\u22650 GsmAtom"
+      "name": "instance : SMul ℝ≥0 GsmAtom"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "instance",
-      "name": "instance : SMul \u211d\u22650 GsmCartridge"
+      "name": "instance : SMul ℝ≥0 GsmCartridge"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "instance",
-      "name": "instance : SMul \u211d\u22650 GsmDissipationPotential"
+      "name": "instance : SMul ℝ≥0 GsmDissipationPotential"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1699,7 +1699,7 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "theorem",
-      "name": "smul_\u03c6"
+      "name": "smul_φ"
     },
     {
       "file": "Lean/Composition/GsmMonoid.lean",
@@ -1714,7 +1714,7 @@
     {
       "file": "Lean/Composition/GsmMonoid.lean",
       "kind": "theorem",
-      "name": "zero_\u03c6"
+      "name": "zero_φ"
     },
     {
       "file": "Lean/Concrete/Activation.lean",
@@ -2129,7 +2129,7 @@
     {
       "file": "Lean/Concrete/Gate.lean",
       "kind": "theorem",
-      "name": "\u03b4Mass_val"
+      "name": "δMass_val"
     },
     {
       "file": "Lean/Concrete/GraphProperties.lean",
@@ -2214,7 +2214,7 @@
     {
       "file": "Lean/Concrete/Helmholtz.lean",
       "kind": "theorem",
-      "name": "\u03c8AntitoneHelmholtz"
+      "name": "ψAntitoneHelmholtz"
     },
     {
       "file": "Lean/Concrete/MicroMechanics.lean",
@@ -2344,7 +2344,7 @@
     {
       "file": "Lean/Concrete/MicroMechanics.lean",
       "kind": "theorem",
-      "name": "\u03c8SofteningMicroMechanics"
+      "name": "ψSofteningMicroMechanics"
     },
     {
       "file": "Lean/Concrete/PoromechanicsB3.lean",
@@ -2859,7 +2859,7 @@
     {
       "file": "Lean/Concrete/State.lean",
       "kind": "instance",
-      "name": "instance : UMST.Core.ThermodynamicSystem \u211a ConcreteState"
+      "name": "instance : UMST.Core.ThermodynamicSystem ℚ ConcreteState"
     },
     {
       "file": "Lean/Concrete/StiffnessTransition.lean",
@@ -2994,7 +2994,7 @@
     {
       "file": "Lean/Concrete/StiffnessTransition.lean",
       "kind": "theorem",
-      "name": "\u03c8AntitoneStiffnessTransition"
+      "name": "ψAntitoneStiffnessTransition"
     },
     {
       "file": "Lean/ConditionalInformation.lean",
@@ -3380,16 +3380,6 @@
       "file": "Lean/Constants/SecondLawElectromagnetic.lean",
       "kind": "theorem",
       "name": "vonKlitzing_dissipation_secondLaw"
-    },
-    {
-      "file": "Lean/Constants/SecondLawLandauerFactor.lean",
-      "kind": "theorem",
-      "name": "landauerFactor_isLeast"
-    },
-    {
-      "file": "Lean/Constants/SecondLawLandauerFactor.lean",
-      "kind": "theorem",
-      "name": "secondLaw_uniformBit_iff"
     },
     {
       "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -4254,7 +4244,7 @@
     {
       "file": "Lean/Core/Gate.lean",
       "kind": "theorem",
-      "name": "\u03b4Mass_def_rat"
+      "name": "δMass_def_rat"
     },
     {
       "file": "Lean/Core/Scalar.lean",
@@ -4269,12 +4259,12 @@
     {
       "file": "Lean/Core/Scalar.lean",
       "kind": "theorem",
-      "name": "\u03b4Mass_rat_def"
+      "name": "δMass_rat_def"
     },
     {
       "file": "Lean/Core/Scalar.lean",
       "kind": "theorem",
-      "name": "\u03b4Mass_real_def"
+      "name": "δMass_real_def"
     },
     {
       "file": "Lean/Core/State.lean",
@@ -4385,11 +4375,6 @@
       "file": "Lean/Crypto/SanitizePatternCoverage.lean",
       "kind": "theorem",
       "name": "K_v1_exhaustive"
-    },
-    {
-      "file": "Lean/Crypto/SideChannel.lean",
-      "kind": "theorem",
-      "name": "UpperBound"
     },
     {
       "file": "Lean/Culture/CarryingCapacity.lean",
@@ -4639,7 +4624,7 @@
     {
       "file": "Lean/Economic/CreativityBudget.lean",
       "kind": "theorem",
-      "name": "creativityBudget_monotone\u0394"
+      "name": "creativityBudget_monotoneΔ"
     },
     {
       "file": "Lean/Economic/CreativityBudget.lean",
@@ -5179,7 +5164,7 @@
     {
       "file": "Lean/FormalFoundations.lean",
       "kind": "example",
-      "name": "example : Observation \u00d7 Insight \u00d7 Design \u00d7 Artifact"
+      "name": "example : Observation × Insight × Design × Artifact"
     },
     {
       "file": "Lean/FreeFall.lean",
@@ -5359,17 +5344,17 @@
     {
       "file": "Lean/JenningsGelSpace.lean",
       "kind": "lemma",
-      "name": "one_sub_\u03c6_mono"
+      "name": "one_sub_φ_mono"
     },
     {
       "file": "Lean/JenningsGelSpace.lean",
       "kind": "lemma",
-      "name": "one_sub_\u03c6_nonneg"
+      "name": "one_sub_φ_nonneg"
     },
     {
       "file": "Lean/JenningsGelSpace.lean",
       "kind": "lemma",
-      "name": "\u03c6_cap_num_mono"
+      "name": "φ_cap_num_mono"
     },
     {
       "file": "Lean/LandauerEinsteinBridge.lean",
@@ -5862,21 +5847,6 @@
       "name": "sqrt_window_warmup_is_admissible"
     },
     {
-      "file": "Lean/Memory/TierDisjoint.lean",
-      "kind": "def_prop",
-      "name": "in_shared_tier"
-    },
-    {
-      "file": "Lean/Memory/TierDisjoint.lean",
-      "kind": "theorem",
-      "name": "local_shared_disjoint_under_promotion"
-    },
-    {
-      "file": "Lean/Memory/TierDisjoint.lean",
-      "kind": "def_prop",
-      "name": "operator_attested_promotion_from_local"
-    },
-    {
       "file": "Lean/MonoidalState.lean",
       "kind": "theorem",
       "name": "combine_density_between"
@@ -6179,7 +6149,7 @@
     {
       "file": "Lean/Real/State.lean",
       "kind": "instance",
-      "name": "instance : UMST.Core.ThermodynamicSystem \u211d RealThermodynamicState"
+      "name": "instance : UMST.Core.ThermodynamicSystem ℝ RealThermodynamicState"
     },
     {
       "file": "Lean/RegimeSoundness.lean",

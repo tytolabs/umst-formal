@@ -48,3 +48,18 @@ Proof. split; reflexivity. Qed.
 (** An ephemeral entry persists to the device tier. *)
 Theorem tier_ephemeral_device_persists : forall a : bool, promotes Ephemeral a Device = true.
 Proof. intros []; reflexivity. Qed.
+
+(** The shared tier holds the entries tagged federated. *)
+Definition in_shared_tier (e : Entry) : Prop := tier e = Federated.
+
+(** A device entry reaches the shared tier only through an operator-attested promotion. *)
+Definition operator_attested_promotion_from_local (e : Entry) : Prop :=
+  tier e = Device /\ promotes Device true Federated = true.
+
+(** A federated entry is not in the device tier: the shared tier and the device tier share no entry. *)
+Theorem local_shared_disjoint_under_promotion :
+  forall e : Entry, in_shared_tier e -> ~ inTier Device e.
+Proof.
+  intros e Hsh Hd. unfold in_shared_tier, inTier in *.
+  rewrite Hsh in Hd. discriminate.
+Qed.

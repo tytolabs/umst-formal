@@ -2,7 +2,7 @@
  "schema": "umst_unwired_debt_v1",
  "rule": "The formal_parity.json rows of the base commit that name no consumer. Every other row names its consumer: {crate, item} (with key when the item is a law table) or {absent: {cell}}. The list may only shrink: formal-parity coverage refuses an entry the base list does not hold (UnwiredDebtGrew).",
  "generated_from": "6459890999d3fa17b41b1c4c472b719edcdab00f",
- "count": 213,
+ "count": 211,
  "entries": [
   {
    "id": "adaptive.generic_energy_rate"
@@ -585,12 +585,6 @@
   },
   {
    "id": "second_law_bound.von_klitzing"
-  },
-  {
-   "id": "second_law_fixes.landauer_factor"
-  },
-  {
-   "id": "second_law_fixes.uniform_bit_iff"
   },
   {
    "id": "selfHealing.recurrence_in_history_refutes_gate"

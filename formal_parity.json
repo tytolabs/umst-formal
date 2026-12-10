@@ -81,7 +81,7 @@
     },
     {
       "id": "second_law",
-      "statement": "the one second law SecondLaw : Process \u2192 Prior \u2192 Prop",
+      "statement": "the one second law SecondLaw : Process → Prior → Prop",
       "lean": {
         "name": "SecondLaw",
         "file": "Lean/Process.lean",
@@ -109,7 +109,7 @@
     },
     {
       "id": "second_law.si_form",
-      "statement": "SI Clausius form \u0394S \u2264 W/(k_B T) with the exact k_B",
+      "statement": "SI Clausius form ΔS ≤ W/(k_B T) with the exact k_B",
       "lean": {
         "name": "eraseSecondLawSI",
         "file": "Lean/Process.lean",
@@ -133,7 +133,7 @@
     },
     {
       "id": "second_law.units_bridge",
-      "statement": "the erase instance at work W in units of k_B\u00b7K is exactly the SI Clausius form at k_B\u00b7W joules",
+      "statement": "the erase instance at work W in units of k_B·K is exactly the SI Clausius form at k_B·W joules",
       "lean": {
         "name": "SecondLaw_transformation_iff_SI",
         "file": "Lean/Process.lean",
@@ -181,7 +181,7 @@
     },
     {
       "id": "second_law.landauer_tight",
-      "statement": "the erasure dissipating T ln 2 obeys the law for a uniform bit (Agda: for every entropy drop \u0394S of the prior; the uniform bit is \u0394S = ln 2)",
+      "statement": "the erasure dissipating T ln 2 obeys the law for a uniform bit (Agda: for every entropy drop ΔS of the prior; the uniform bit is ΔS = ln 2)",
       "lean": {
         "name": "SecondLaw_landauerTight_erase",
         "file": "Lean/Process.lean",
@@ -205,7 +205,7 @@
     },
     {
       "id": "second_law.landauer_bound",
-      "statement": "the Landauer bound T ln 2 \u2264 W for a uniform bit (Agda: for every entropy drop \u0394S of the prior; the uniform bit is \u0394S = ln 2)",
+      "statement": "the Landauer bound T ln 2 ≤ W for a uniform bit (Agda: for every entropy drop ΔS of the prior; the uniform bit is ΔS = ln 2)",
       "lean": {
         "name": "UMST.LandauerLaw.landauerBound",
         "file": "Lean/LandauerLaw.lean",
@@ -229,7 +229,7 @@
     },
     {
       "id": "second_law.landauer_bound_si",
-      "statement": "the SI Landauer bound k_B T ln 2 \u2264 W (Agda: for every entropy drop \u0394S of the prior; the uniform bit is \u0394S = ln 2)",
+      "statement": "the SI Landauer bound k_B T ln 2 ≤ W (Agda: for every entropy drop ΔS of the prior; the uniform bit is ΔS = ln 2)",
       "lean": {
         "name": "landauerBoundSI",
         "file": "Lean/Constants/SIBridge.lean",
@@ -325,7 +325,7 @@
     },
     {
       "id": "second_law.szilard.szilardJoint_entropy",
-      "statement": "its joint entropy is ln 2 (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln \u00bd = \u2212ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
+      "statement": "its joint entropy is ln 2 (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln ½ = −ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
       "lean": {
         "name": "szilardJoint_entropy",
         "file": "Lean/Process.lean",
@@ -349,7 +349,7 @@
     },
     {
       "id": "second_law.szilard.szilardJoint_mutualInformation",
-      "statement": "its mutual information is ln 2 (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln \u00bd = \u2212ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
+      "statement": "its mutual information is ln 2 (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln ½ = −ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
       "lean": {
         "name": "szilardJoint_mutualInformation",
         "file": "Lean/Process.lean",
@@ -397,7 +397,7 @@
     },
     {
       "id": "second_law.szilard.SecondLaw_szilardEngine",
-      "statement": "the Szilard engine obeys the second law at equality (Agda: the feedback prior is the mutual information computed from the joint, for every logarithm L of NaturalLog.agda (ln 1 = 0, ln \u00bd = \u2212ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
+      "statement": "the Szilard engine obeys the second law at equality (Agda: the feedback prior is the mutual information computed from the joint, for every logarithm L of NaturalLog.agda (ln 1 = 0, ln ½ = −ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
       "lean": {
         "name": "SecondLaw_szilardEngine",
         "file": "Lean/Process.lean",
@@ -661,7 +661,7 @@
     },
     {
       "id": "chem.second_law_iff",
-      "statement": "the chemical second law is the Clausius bound \u0394S \u2264 W/T on the assemblage",
+      "statement": "the chemical second law is the Clausius bound ΔS ≤ W/T on the assemblage",
       "lean": {
         "name": "chemSecondLaw_iff",
         "file": "Lean/Chem/SecondLaw.lean",
@@ -709,7 +709,7 @@
     },
     {
       "id": "chem.refinementWorkFloor",
-      "statement": "the work floor T\u00b7\u0394S of a refinement",
+      "statement": "the work floor T·ΔS of a refinement",
       "lean": {
         "name": "refinementWorkFloor",
         "file": "Lean/Chem/SecondLaw.lean",
@@ -757,7 +757,7 @@
     },
     {
       "id": "chem.refinementWorkAccounted_iff",
-      "statement": "refinement work is the erase case of the second law: at a positive bath temperature the Landauer floor T\u00b7\u0394S \u2264 W holds exactly when the update's erasure obeys SecondLaw on its transformation, the Clausius bound \u0394S \u2264 W / T (Agda: the update carries the entropies of its distributions before and after)",
+      "statement": "refinement work is the erase case of the second law: at a positive bath temperature the Landauer floor T·ΔS ≤ W holds exactly when the update's erasure obeys SecondLaw on its transformation, the Clausius bound ΔS ≤ W / T (Agda: the update carries the entropies of its distributions before and after)",
       "lean": {
         "name": "refinementWorkAccounted_iff",
         "file": "Lean/Chem/SecondLaw.lean",
@@ -829,7 +829,7 @@
     },
     {
       "id": "chem.chem_entropy_bound_from_physical",
-      "statement": "the erase case of SecondLaw on the uniform bit discharges the erase case of SecondLaw on the bridged update's transformation (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln \u00bd = \u2212ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
+      "statement": "the erase case of SecondLaw on the uniform bit discharges the erase case of SecondLaw on the bridged update's transformation (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln ½ = −ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
       "lean": {
         "name": "chem_entropy_bound_from_physical",
         "file": "Lean/Chem/SecondLaw.lean",
@@ -853,7 +853,7 @@
     },
     {
       "id": "chem.refinementLandauerBound",
-      "statement": "a bridged update whose erasure obeys the erase case of SecondLaw on the uniform bit dissipates at least T ln 2 (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln \u00bd = \u2212ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
+      "statement": "a bridged update whose erasure obeys the erase case of SecondLaw on the uniform bit dissipates at least T ln 2 (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln ½ = −ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
       "lean": {
         "name": "refinementLandauerBound",
         "file": "Lean/Chem/SecondLaw.lean",
@@ -877,7 +877,7 @@
     },
     {
       "id": "chem.chemSecondLaw_from_physical",
-      "statement": "a bridged coherent update whose erasure obeys the erase case of SecondLaw on the uniform bit obeys the chemical second law (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln \u00bd = \u2212ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
+      "statement": "a bridged coherent update whose erasure obeys the erase case of SecondLaw on the uniform bit obeys the chemical second law (Agda: for every logarithm L of NaturalLog.agda (ln 1 = 0, ln ½ = −ln 2), the standard library having no real logarithm; the real logarithm instantiates it outside Agda)",
       "lean": {
         "name": "chemSecondLaw_from_physical",
         "file": "Lean/Chem/SecondLaw.lean",
@@ -1069,7 +1069,7 @@
     },
     {
       "id": "powers.sealed_threshold",
-      "statement": "per unit volume of cement, capillary water remains at complete hydration exactly when w \u2265 (w/c)* = 0.42",
+      "statement": "per unit volume of cement, capillary water remains at complete hydration exactly when w ≥ (w/c)* = 0.42",
       "lean": {
         "name": "capillaryPerCement_nonneg_iff",
         "file": "Lean/Concrete/PowersVolume.lean",
@@ -1093,7 +1093,7 @@
     },
     {
       "id": "powers.space_threshold",
-      "statement": "per unit volume of cement, the hydration products fit at complete hydration exactly when w \u2265 (w/c)_s = 0.356",
+      "statement": "per unit volume of cement, the hydration products fit at complete hydration exactly when w ≥ (w/c)_s = 0.356",
       "lean": {
         "name": "spacePerCement_nonneg_iff",
         "file": "Lean/Concrete/PowersVolume.lean",
@@ -1129,7 +1129,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "admissible\u21d4secondLaw",
+        "name": "admissible⇔secondLaw",
         "file": "Agda/Concrete/SecondLaw.agda",
         "twin_kind": "Proved"
       },
@@ -1177,7 +1177,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "helmholtz-secondLaw\u21d4",
+        "name": "helmholtz-secondLaw⇔",
         "file": "Agda/Concrete/SecondLaw.agda",
         "twin_kind": "Proved"
       },
@@ -1333,7 +1333,7 @@
     },
     {
       "id": "one_inequality.one_inequality",
-      "statement": "the second law as one inequality: \u0394F \u2264 W_in + k_B\u00b7T\u00b7I",
+      "statement": "the second law as one inequality: ΔF ≤ W_in + k_B·T·I",
       "lean": {
         "name": "oneInequality",
         "file": "Lean/OneInequalitySecondLaw.lean",
@@ -1405,7 +1405,7 @@
     },
     {
       "id": "one_inequality.feedback_iff",
-      "statement": "the measurement-with-feedback instance is the one inequality with W_in = \u2212W_ext",
+      "statement": "the measurement-with-feedback instance is the one inequality with W_in = −W_ext",
       "lean": {
         "name": "SecondLaw_measureFeedback_oneInequality_iff",
         "file": "Lean/OneInequalitySecondLaw.lean",
@@ -1597,7 +1597,7 @@
     },
     {
       "id": "coarse.lump_pair",
-      "statement": "erasing a product pair admits erasing its first factor (H(X) \u2264 H(X,Y))",
+      "statement": "erasing a product pair admits erasing its first factor (H(X) ≤ H(X,Y))",
       "lean": {
         "name": "lumpPair_secondLaw_coarse_from_fine_joint",
         "file": "Lean/CoarseGraining.lean",
@@ -1765,7 +1765,7 @@
     },
     {
       "id": "semantic.product_mi_zero",
-      "statement": "a product proposal\u2013outcome witness carries no mutual information",
+      "statement": "a product proposal–outcome witness carries no mutual information",
       "lean": {
         "name": "productWitness_mi_zero",
         "file": "Lean/SemanticSecondLaw.lean",
@@ -1933,7 +1933,7 @@
     },
     {
       "id": "urge.admit_kleisli.admissibleHistoryTransition_iff",
-      "statement": "a history move is admissible under the one predicate exactly when the entropy of the erased distribution is at most the work over the bath temperature (Agda carries the erased distribution by its entropy and the erasure by the entropy W/T it dissipates, so the bound reads erased entropy \u2264 dissipated entropy)",
+      "statement": "a history move is admissible under the one predicate exactly when the entropy of the erased distribution is at most the work over the bath temperature (Agda carries the erased distribution by its entropy and the erasure by the entropy W/T it dissipates, so the bound reads erased entropy ≤ dissipated entropy)",
       "lean": {
         "name": "admissibleHistoryTransition_iff",
         "file": "Lean/Urge/AdmitKleisli.lean",
@@ -2113,7 +2113,7 @@
     },
     {
       "id": "second_law_bound.stiffness_nonneg",
-      "statement": "a mode storing \u00bd\u00b7k\u00b7s\u00b2 (s \u2260 0) whose passive relaxation to the natural state obeys the second law (transition case) has k \u2265 0 (Agda: the squared strain enters as a positive rational q)",
+      "statement": "a mode storing ½·k·s² (s ≠ 0) whose passive relaxation to the natural state obeys the second law (transition case) has k ≥ 0 (Agda: the squared strain enters as a positive rational q)",
       "lean": {
         "name": "UMST.Constants.SecondLawElastic.relaxation_stiffness_nonneg",
         "file": "Lean/Constants/SecondLawElastic.lean",
@@ -2137,7 +2137,7 @@
     },
     {
       "id": "second_law_bound.modulus_pos",
-      "statement": "a body held at stress \u03c3 \u2260 0 by a modulus E \u2260 0 stores \u03c3\u00b2/(2E); its passive relaxation under the second law forces E > 0 (Agda: the stored energy \u03c8 is given by 2\u00b7E\u00b7\u03c8 = \u03c3\u00b2, \u03c3\u00b2 a positive rational, and E \u2260 0 follows)",
+      "statement": "a body held at stress σ ≠ 0 by a modulus E ≠ 0 stores σ²/(2E); its passive relaxation under the second law forces E > 0 (Agda: the stored energy ψ is given by 2·E·ψ = σ², σ² a positive rational, and E ≠ 0 follows)",
       "lean": {
         "name": "UMST.Constants.SecondLawElastic.relaxation_modulus_pos",
         "file": "Lean/Constants/SecondLawElastic.lean",
@@ -2165,7 +2165,7 @@
     },
     {
       "id": "second_law_bound.two_mode_nonneg",
-      "statement": "two quadratic modes \u00bd\u00b7a\u00b7x\u00b2 + \u00bd\u00b7b\u00b7y\u00b2 relaxing passively under the second law from every (x, y) have a \u2265 0 and b \u2265 0",
+      "statement": "two quadratic modes ½·a·x² + ½·b·y² relaxing passively under the second law from every (x, y) have a ≥ 0 and b ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawElastic.twoMode_stiffness_nonneg",
         "file": "Lean/Constants/SecondLawElastic.lean",
@@ -2189,7 +2189,7 @@
     },
     {
       "id": "second_law_bound.isotropic_poisson",
-      "statement": "an isotropic solid storing \u00bd\u00b7K\u00b7e\u00b2 + \u00bd\u00b7G\u00b7\u03b3\u00b2 relaxing passively under the second law from every volumetric strain and shear, with 3K + G > 0, has \u22121 \u2264 \u03bd \u2264 1/2 for \u03bd = (3K \u2212 2G)/(2(3K + G)) (Agda: the denominator cleared, \u22122(3K + G) \u2264 3K \u2212 2G \u2264 3K + G)",
+      "statement": "an isotropic solid storing ½·K·e² + ½·G·γ² relaxing passively under the second law from every volumetric strain and shear, with 3K + G > 0, has −1 ≤ ν ≤ 1/2 for ν = (3K − 2G)/(2(3K + G)) (Agda: the denominator cleared, −2(3K + G) ≤ 3K − 2G ≤ 3K + G)",
       "lean": {
         "name": "UMST.Constants.SecondLawElastic.isotropic_poisson_bounds",
         "file": "Lean/Constants/SecondLawElastic.lean",
@@ -2217,7 +2217,7 @@
     },
     {
       "id": "second_law_bound.isotropic_young",
-      "statement": "under the same relaxation Young's modulus E = 9KG/(3K + G) is nonnegative (Agda: the denominator cleared, 9\u00b7K\u00b7G \u2265 0)",
+      "statement": "under the same relaxation Young's modulus E = 9KG/(3K + G) is nonnegative (Agda: the denominator cleared, 9·K·G ≥ 0)",
       "lean": {
         "name": "UMST.Constants.SecondLawElastic.isotropic_young_nonneg",
         "file": "Lean/Constants/SecondLawElastic.lean",
@@ -2241,7 +2241,7 @@
     },
     {
       "id": "second_law_bound.sls_relaxed",
-      "statement": "a standard linear solid storing \u00bd\u00b7G\u221e\u00b7\u03b5\u00b2 + \u00bd\u00b7G\u2081\u00b7\u03be\u00b2 relaxing passively under the second law from every total and arm strain has 0 \u2264 G\u221e \u2264 G\u221e + G\u2081 = G\u2080",
+      "statement": "a standard linear solid storing ½·G∞·ε² + ½·G₁·ξ² relaxing passively under the second law from every total and arm strain has 0 ≤ G∞ ≤ G∞ + G₁ = G₀",
       "lean": {
         "name": "UMST.Constants.SecondLawElastic.sls_relaxed_le_instantaneous",
         "file": "Lean/Constants/SecondLawElastic.lean",
@@ -2269,7 +2269,7 @@
     },
     {
       "id": "second_law_bound.orthotropic_poisson",
-      "statement": "an orthotropic lamina with nonzero moduli relaxing passively under the second law from every plane stress state has E\u2081 > 0, E\u2082 > 0 and \u03bd\u2081\u2082\u00b2 \u2264 E\u2081/E\u2082 (Agda: on the compliance entries with S\u2082\u2082 > 0, S\u2081\u2082\u00b2 \u2264 S\u2081\u2081\u00b7S\u2082\u2082)",
+      "statement": "an orthotropic lamina with nonzero moduli relaxing passively under the second law from every plane stress state has E₁ > 0, E₂ > 0 and ν₁₂² ≤ E₁/E₂ (Agda: on the compliance entries with S₂₂ > 0, S₁₂² ≤ S₁₁·S₂₂)",
       "lean": {
         "name": "UMST.Constants.SecondLawElastic.orthotropic_poisson_sq_le",
         "file": "Lean/Constants/SecondLawElastic.lean",
@@ -2293,7 +2293,7 @@
     },
     {
       "id": "second_law_bound.dissipation_coefficient",
-      "statement": "a passive step dissipating c\u00b7q (q > 0) out of the free energy obeys the second law (transition case) only when c \u2265 0",
+      "statement": "a passive step dissipating c·q (q > 0) out of the free energy obeys the second law (transition case) only when c ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawDissipation.dissipation_coefficient_nonneg",
         "file": "Lean/Constants/SecondLawDissipation.lean",
@@ -2317,7 +2317,7 @@
     },
     {
       "id": "second_law_bound.viscosity",
-      "statement": "a dashpot at rate r \u2260 0 over dt > 0 dissipating \u03b7\u00b7r\u00b2\u00b7dt obeys the second law only when \u03b7 \u2265 0 (Agda: r\u00b2 enters as a positive rational q)",
+      "statement": "a dashpot at rate r ≠ 0 over dt > 0 dissipating η·r²·dt obeys the second law only when η ≥ 0 (Agda: r² enters as a positive rational q)",
       "lean": {
         "name": "UMST.Constants.SecondLawDissipation.viscosity_nonneg",
         "file": "Lean/Constants/SecondLawDissipation.lean",
@@ -2341,7 +2341,7 @@
     },
     {
       "id": "second_law_bound.bingham",
-      "statement": "a Bingham fluid dissipating (\u03c4\u2080\u00b7|r| + \u03b7_p\u00b7r\u00b2)\u00b7dt that obeys the second law at every rate has \u03c4\u2080 \u2265 0 and \u03b7_p \u2265 0 (Agda: at every positive rate, where |r| = r)",
+      "statement": "a Bingham fluid dissipating (τ₀·|r| + η_p·r²)·dt that obeys the second law at every rate has τ₀ ≥ 0 and η_p ≥ 0 (Agda: at every positive rate, where |r| = r)",
       "lean": {
         "name": "UMST.Constants.SecondLawDissipation.bingham_nonneg",
         "file": "Lean/Constants/SecondLawDissipation.lean",
@@ -2369,7 +2369,7 @@
     },
     {
       "id": "second_law_bound.loss_modulus",
-      "statement": "a harmonic strain cycle dissipating \u03c0\u00b7E\u2033\u00b7\u03b5\u2080\u00b2 (\u03b5\u2080 \u2260 0) obeys the second law only when E\u2033 \u2265 0, and then E\u2033/E\u2032 \u2265 0 for E\u2032 > 0 (Coq, Agda: the cycle measure \u03c0\u00b7\u03b5\u2080\u00b2 enters as a positive rational q)",
+      "statement": "a harmonic strain cycle dissipating π·E″·ε₀² (ε₀ ≠ 0) obeys the second law only when E″ ≥ 0, and then E″/E′ ≥ 0 for E′ > 0 (Coq, Agda: the cycle measure π·ε₀² enters as a positive rational q)",
       "lean": {
         "name": "UMST.Constants.SecondLawDissipation.lossModulus_nonneg",
         "file": "Lean/Constants/SecondLawDissipation.lean",
@@ -2393,7 +2393,7 @@
     },
     {
       "id": "second_law_bound.restitution",
-      "statement": "a passive impact with free energy \u00bd\u00b7\u03bc\u00b7v\u00b2 before and \u00bd\u00b7\u03bc\u00b7(e\u00b7v)\u00b2 after that obeys the second law (transition case) has e \u2264 1 for e \u2265 0 and \u03bc\u00b7v\u00b2 > 0 (Agda: \u03bc\u00b7v\u00b2 enters as a positive rational m)",
+      "statement": "a passive impact with free energy ½·μ·v² before and ½·μ·(e·v)² after that obeys the second law (transition case) has e ≤ 1 for e ≥ 0 and μ·v² > 0 (Agda: μ·v² enters as a positive rational m)",
       "lean": {
         "name": "UMST.ConvexPhiChannels.restitution_le_one",
         "file": "Lean/ConvexPhiChannels.lean",
@@ -2417,7 +2417,7 @@
     },
     {
       "id": "second_law_bound.restitution_energy_loss",
-      "statement": "the kinetic energy lost in such an impact, \u00bd\u00b7\u03bc\u00b7v\u00b2\u00b7(1 \u2212 e\u00b2), is nonnegative",
+      "statement": "the kinetic energy lost in such an impact, ½·μ·v²·(1 − e²), is nonnegative",
       "lean": {
         "name": "UMST.ConvexPhiChannels.restitution_energy_loss_nonneg",
         "file": "Lean/ConvexPhiChannels.lean",
@@ -2441,7 +2441,7 @@
     },
     {
       "id": "landauer.uniform_binary_entropy",
-      "statement": "the uniform bit carries ln 2 nats: H(\u00bd, \u00bd) = log 2",
+      "statement": "the uniform bit carries ln 2 nats: H(½, ½) = log 2",
       "lean": {
         "name": "UMST.LandauerLaw.uniformBinaryEntropy",
         "file": "Lean/LandauerLaw.lean",
@@ -2513,7 +2513,7 @@
     },
     {
       "id": "rho_estimator.mi_formula",
-      "statement": "Gaussian mutual information in bits from the correlation: MI(\u03c1) = \u2212\u00bd\u00b7log\u2082(1 \u2212 \u03c1\u00b2) for \u03c1\u00b2 < 1",
+      "statement": "Gaussian mutual information in bits from the correlation: MI(ρ) = −½·log₂(1 − ρ²) for ρ² < 1",
       "lean": {
         "name": "UMST.Formal.RhoEstimator.rho_based_mi_formula",
         "file": "Lean/RhoEstimator.lean",
@@ -2537,7 +2537,7 @@
     },
     {
       "id": "median.sqrt_window_warmup",
-      "statement": "the default window W = 32 warms up after max 3 \u2308\u221a32\u2309 = 6 samples, at least the reference count \u23082\u00b7ln 4\u2309",
+      "statement": "the default window W = 32 warms up after max 3 ⌈√32⌉ = 6 samples, at least the reference count ⌈2·ln 4⌉",
       "lean": {
         "name": "UMST.Formal.MedianConvergence.sqrt_window_warmup_is_admissible",
         "file": "Lean/MedianConvergence.lean",
@@ -2561,7 +2561,7 @@
     },
     {
       "id": "second_law_fixes.uniform_bit_iff",
-      "statement": "erasing the uniform bit with work per kelvin r obeys the second law exactly when ln 2 \u2264 r",
+      "statement": "erasing the uniform bit with work per kelvin r obeys the second law exactly when ln 2 ≤ r",
       "lean": {
         "name": "UMST.Constants.SecondLawLandauerFactor.secondLaw_uniformBit_iff",
         "file": "Lean/Constants/SecondLawLandauerFactor.lean",
@@ -2573,14 +2573,18 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "secondLaw-uniformBit-\u21d4",
+        "name": "secondLaw-uniformBit-⇔",
         "file": "Agda/Constants/SecondLawLandauerFactor.agda",
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_landauer_factor_iff",
-        "file": "Haskell/test/SecondLawConstantsProps.hs",
-        "twin_kind": "Property"
+        "name": "secondLawUniformBitIff",
+        "file": "Haskell/UMST/Constants/SecondLawLandauerFactor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
       }
     },
     {
@@ -2602,14 +2606,18 @@
         "twin_kind": "Proved"
       },
       "haskell": {
-        "name": "prop_landauer_factor_least",
-        "file": "Haskell/test/SecondLawConstantsProps.hs",
-        "twin_kind": "Property"
+        "name": "landauerFactorIsLeast",
+        "file": "Haskell/UMST/Constants/SecondLawLandauerFactor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
       }
     },
     {
       "id": "second_law_bound.electric_relaxation",
-      "statement": "a vacuum field storing \u00bd\u00b7\u03b5\u00b7E\u00b2 relaxes passively from every field exactly when \u03b5 \u2265 0",
+      "statement": "a vacuum field storing ½·ε·E² relaxes passively from every field exactly when ε ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.electricRelaxation_secondLaw_iff",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2621,7 +2629,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "electricRelaxation-secondLaw-\u21d4",
+        "name": "electricRelaxation-secondLaw-⇔",
         "file": "Agda/Constants/SecondLawElectromagnetic.agda",
         "twin_kind": "Proved"
       },
@@ -2633,7 +2641,7 @@
     },
     {
       "id": "second_law_bound.magnetic_relaxation",
-      "statement": "a field storing B\u00b2/(2\u03bc), \u03bc \u2260 0, relaxes passively from every flux density exactly when \u03bc > 0",
+      "statement": "a field storing B²/(2μ), μ ≠ 0, relaxes passively from every flux density exactly when μ > 0",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.magneticRelaxation_secondLaw_iff",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2645,7 +2653,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "magneticRelaxation-secondLaw-\u21d4",
+        "name": "magneticRelaxation-secondLaw-⇔",
         "file": "Agda/Constants/SecondLawElectromagnetic.agda",
         "twin_kind": "Proved"
       },
@@ -2657,7 +2665,7 @@
     },
     {
       "id": "second_law_bound.conductance_dissipation",
-      "statement": "every Joule step dissipating G\u00b7V\u00b2\u00b7dt is admitted exactly when the conductance G \u2265 0",
+      "statement": "every Joule step dissipating G·V²·dt is admitted exactly when the conductance G ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.conductanceDissipation_secondLaw_iff",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2669,7 +2677,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "conductanceDissipation-secondLaw-\u21d4",
+        "name": "conductanceDissipation-secondLaw-⇔",
         "file": "Agda/Constants/SecondLawElectromagnetic.agda",
         "twin_kind": "Proved"
       },
@@ -2681,7 +2689,7 @@
     },
     {
       "id": "second_law_bound.resistance_dissipation",
-      "statement": "every Joule step dissipating R\u00b7I\u00b2\u00b7dt is admitted exactly when the resistance R \u2265 0",
+      "statement": "every Joule step dissipating R·I²·dt is admitted exactly when the resistance R ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.resistanceDissipation_secondLaw_iff",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2693,7 +2701,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "resistanceDissipation-secondLaw-\u21d4",
+        "name": "resistanceDissipation-secondLaw-⇔",
         "file": "Agda/Constants/SecondLawElectromagnetic.agda",
         "twin_kind": "Proved"
       },
@@ -2705,7 +2713,7 @@
     },
     {
       "id": "second_law_bound.vacuum_permittivity",
-      "statement": "at the exact SI \u03b5\u2080 every vacuum field relaxes under the second law (\u03b5\u2080 inside the bound \u03b5 \u2265 0)",
+      "statement": "at the exact SI ε₀ every vacuum field relaxes under the second law (ε₀ inside the bound ε ≥ 0)",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.vacuumPermittivity_relaxation_secondLaw",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2729,7 +2737,7 @@
     },
     {
       "id": "second_law_bound.vacuum_permeability",
-      "statement": "at the exact SI \u03bc\u2080 every vacuum field relaxes under the second law (\u03bc\u2080 inside the bound \u03bc > 0)",
+      "statement": "at the exact SI μ₀ every vacuum field relaxes under the second law (μ₀ inside the bound μ > 0)",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.vacuumPermeability_relaxation_secondLaw",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2753,7 +2761,7 @@
     },
     {
       "id": "second_law_bound.conductance_quantum",
-      "statement": "at the exact G\u2080 = 2e\u00b2/h every Joule step is admitted (G\u2080 inside the bound G \u2265 0)",
+      "statement": "at the exact G₀ = 2e²/h every Joule step is admitted (G₀ inside the bound G ≥ 0)",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.conductanceQuantum_dissipation_secondLaw",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2777,7 +2785,7 @@
     },
     {
       "id": "second_law_bound.von_klitzing",
-      "statement": "at the exact R_K = h/e\u00b2 every Joule step is admitted (R_K inside the bound R \u2265 0)",
+      "statement": "at the exact R_K = h/e² every Joule step is admitted (R_K inside the bound R ≥ 0)",
       "lean": {
         "name": "UMST.Constants.SecondLawElectromagnetic.vonKlitzing_dissipation_secondLaw",
         "file": "Lean/Constants/SecondLawElectromagnetic.lean",
@@ -2801,7 +2809,7 @@
     },
     {
       "id": "second_law_bound.coupled_well",
-      "statement": "a plastic strain and a hardening variable storing \u00bd\u00b7k\u00b7(x\u00b2 + y\u00b2 + 2c\u00b7x\u00b7y) that relax from every (x, y), with k \u2260 0, have k > 0 and \u22121 \u2264 c \u2264 1 (Agda: takes k > 0 and states 0 \u2264 1 + c and 0 \u2264 1 \u2212 c)",
+      "statement": "a plastic strain and a hardening variable storing ½·k·(x² + y² + 2c·x·y) that relax from every (x, y), with k ≠ 0, have k > 0 and −1 ≤ c ≤ 1 (Agda: takes k > 0 and states 0 ≤ 1 + c and 0 ≤ 1 − c)",
       "lean": {
         "name": "UMST.Constants.SecondLawSolidInelastic.coupledWell_bounds",
         "file": "Lean/Constants/SecondLawSolidInelastic.lean",
@@ -2825,7 +2833,7 @@
     },
     {
       "id": "second_law_bound.double_well",
-      "statement": "a phase field \u03c6 \u2209 {0, 1} storing k\u00b7\u03c6\u00b2\u00b7(1 \u2212 \u03c6)\u00b2 that relaxes has k \u2265 0 (Agda: the envelope enters as a positive rational q)",
+      "statement": "a phase field φ ∉ {0, 1} storing k·φ²·(1 − φ)² that relaxes has k ≥ 0 (Agda: the envelope enters as a positive rational q)",
       "lean": {
         "name": "UMST.Constants.SecondLawSolidInelastic.doubleWell_modulus_nonneg",
         "file": "Lean/Constants/SecondLawSolidInelastic.lean",
@@ -2849,7 +2857,7 @@
     },
     {
       "id": "second_law_bound.griffith_energy",
-      "statement": "a crack extension \u0394A > 0 dissipating G_c\u00b7\u0394A obeys the second law only when G_c \u2265 0",
+      "statement": "a crack extension ΔA > 0 dissipating G_c·ΔA obeys the second law only when G_c ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawSolidInelastic.griffith_fracture_energy_nonneg",
         "file": "Lean/Constants/SecondLawSolidInelastic.lean",
@@ -2873,7 +2881,7 @@
     },
     {
       "id": "second_law_bound.griffith_toughness",
-      "statement": "with G_c \u2265 0 from a crack extension and E > 0 from an elastic relaxation, K = \u221a(E\u00b7G_c) \u2265 0 and K\u00b2 = E\u00b7G_c (Coq and Agda: the radicand E\u00b7G_c \u2265 0)",
+      "statement": "with G_c ≥ 0 from a crack extension and E > 0 from an elastic relaxation, K = √(E·G_c) ≥ 0 and K² = E·G_c (Coq and Agda: the radicand E·G_c ≥ 0)",
       "lean": {
         "name": "UMST.Constants.SecondLawSolidInelastic.griffith_toughness_nonneg",
         "file": "Lean/Constants/SecondLawSolidInelastic.lean",
@@ -2897,7 +2905,7 @@
     },
     {
       "id": "second_law_bound.norton",
-      "statement": "steady creep at stress \u03c3 > 0 with rate A\u00b7\u03c3\u207f over dt > 0 dissipates \u03c3\u00b7A\u00b7\u03c3\u207f\u00b7dt and obeys the second law only when A \u2265 0 (Coq and Agda: \u03c3\u207f enters as a positive rational p)",
+      "statement": "steady creep at stress σ > 0 with rate A·σⁿ over dt > 0 dissipates σ·A·σⁿ·dt and obeys the second law only when A ≥ 0 (Coq and Agda: σⁿ enters as a positive rational p)",
       "lean": {
         "name": "UMST.Constants.SecondLawSolidInelastic.norton_coefficient_nonneg",
         "file": "Lean/Constants/SecondLawSolidInelastic.lean",
@@ -2921,7 +2929,7 @@
     },
     {
       "id": "second_law_bound.parabolic_rate",
-      "statement": "a scale of thickness x > 0 growing at k_p/(2x) under a reaction affinity a > 0 dissipates a\u00b7k_p/(2x)\u00b7dt and obeys the second law only when k_p \u2265 0 (Agda: 1/(2x) enters as a positive rational w)",
+      "statement": "a scale of thickness x > 0 growing at k_p/(2x) under a reaction affinity a > 0 dissipates a·k_p/(2x)·dt and obeys the second law only when k_p ≥ 0 (Agda: 1/(2x) enters as a positive rational w)",
       "lean": {
         "name": "UMST.Constants.SecondLawSolidInelastic.parabolic_rate_nonneg",
         "file": "Lean/Constants/SecondLawSolidInelastic.lean",
@@ -2945,7 +2953,7 @@
     },
     {
       "id": "second_law_bound.frictional_bond",
-      "statement": "a fibre with bond stress b\u00b7\u221af_c (f_c > 0) sliding over a slip area s > 0 dissipates b\u00b7\u221af_c\u00b7s and obeys the second law only when b \u2265 0 (Coq and Agda: \u221af_c enters as a positive rational r)",
+      "statement": "a fibre with bond stress b·√f_c (f_c > 0) sliding over a slip area s > 0 dissipates b·√f_c·s and obeys the second law only when b ≥ 0 (Coq and Agda: √f_c enters as a positive rational r)",
       "lean": {
         "name": "UMST.Constants.SecondLawSolidInelastic.frictional_bond_nonneg",
         "file": "Lean/Constants/SecondLawSolidInelastic.lean",
@@ -2969,7 +2977,7 @@
     },
     {
       "id": "second_law_bound.reaction_rate",
-      "statement": "a reaction with affinity A > 0 advancing at rate \u03be\u0307 over dt > 0 dissipates A\u00b7\u03be\u0307\u00b7dt and obeys the second law only when \u03be\u0307 \u2265 0",
+      "statement": "a reaction with affinity A > 0 advancing at rate ξ̇ over dt > 0 dissipates A·ξ̇·dt and obeys the second law only when ξ̇ ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawPoroContinuum.reaction_rate_nonneg",
         "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -2993,7 +3001,7 @@
     },
     {
       "id": "second_law_bound.reaction_rate_constant",
-      "statement": "with affinity A > 0 and rate law \u03be\u0307 = k\u00b7g, g > 0, the step dissipates A\u00b7(k\u00b7g)\u00b7dt and obeys the second law only when k \u2265 0",
+      "statement": "with affinity A > 0 and rate law ξ̇ = k·g, g > 0, the step dissipates A·(k·g)·dt and obeys the second law only when k ≥ 0",
       "lean": {
         "name": "UMST.Constants.SecondLawPoroContinuum.reaction_rate_constant_nonneg",
         "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -3021,7 +3029,7 @@
     },
     {
       "id": "second_law_bound.fick_diffusivity",
-      "statement": "Fickian diffusion at a gradient g \u2260 0 with thermodynamic factor \u03c7 > 0 over dt > 0 dissipates D\u00b7\u03c7\u00b7g\u00b2\u00b7dt and obeys the second law only when D \u2265 0 (Agda: g\u00b2 enters as a positive rational q)",
+      "statement": "Fickian diffusion at a gradient g ≠ 0 with thermodynamic factor χ > 0 over dt > 0 dissipates D·χ·g²·dt and obeys the second law only when D ≥ 0 (Agda: g² enters as a positive rational q)",
       "lean": {
         "name": "UMST.Constants.SecondLawPoroContinuum.fick_diffusivity_nonneg",
         "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -3045,7 +3053,7 @@
     },
     {
       "id": "second_law_bound.darcy_permeability",
-      "statement": "Darcy flow at a pressure gradient g \u2260 0 through a fluid of viscosity \u03bc > 0 over dt > 0 dissipates (\u03ba/\u03bc)\u00b7g\u00b2\u00b7dt and obeys the second law only when \u03ba \u2265 0 (Agda: 1/\u03bc enters as a positive fluidity f and g\u00b2 as a positive q)",
+      "statement": "Darcy flow at a pressure gradient g ≠ 0 through a fluid of viscosity μ > 0 over dt > 0 dissipates (κ/μ)·g²·dt and obeys the second law only when κ ≥ 0 (Agda: 1/μ enters as a positive fluidity f and g² as a positive q)",
       "lean": {
         "name": "UMST.Constants.SecondLawPoroContinuum.darcy_permeability_nonneg",
         "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -3069,7 +3077,7 @@
     },
     {
       "id": "second_law_bound.biot_coefficient",
-      "statement": "with K = K_s\u00b7(1 \u2212 b), b \u2212 \u03c6 = K_s\u00b7n and K_s > 0, a drained mode \u00bd\u00b7K\u00b7s\u00b2 and a pore mode \u00bd\u00b7n\u00b7s\u00b2 that relax passively give \u03c6 \u2264 b \u2264 1",
+      "statement": "with K = K_s·(1 − b), b − φ = K_s·n and K_s > 0, a drained mode ½·K·s² and a pore mode ½·n·s² that relax passively give φ ≤ b ≤ 1",
       "lean": {
         "name": "UMST.Constants.SecondLawPoroContinuum.biot_coefficient_bounds",
         "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -3093,7 +3101,7 @@
     },
     {
       "id": "second_law_bound.biot_storage",
-      "statement": "with m = n + \u03c6\u00b7c_f, \u03c6 > 0 and c_f \u2260 0, a pore mode \u00bd\u00b7n\u00b7s\u00b2 and a fluid mode \u00bd\u00b7c_f\u00b7s\u00b2 that relax passively give a storage coefficient m = 1/M > 0 and a Biot modulus M > 0 (Coq and Lean also conclude M > 0 from M\u00b7m = 1; Agda states m > 0)",
+      "statement": "with m = n + φ·c_f, φ > 0 and c_f ≠ 0, a pore mode ½·n·s² and a fluid mode ½·c_f·s² that relax passively give a storage coefficient m = 1/M > 0 and a Biot modulus M > 0 (Coq and Lean also conclude M > 0 from M·m = 1; Agda states m > 0)",
       "lean": {
         "name": "UMST.Constants.SecondLawPoroContinuum.biot_storage_pos",
         "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -3117,7 +3125,7 @@
     },
     {
       "id": "second_law_bound.isotropic_moduli_pos",
-      "statement": "an isotropic solid storing \u00bd\u00b7K\u00b7e\u00b2 + \u00bd\u00b7G\u00b7\u03b3\u00b2 with K \u2260 0 and G \u2260 0 that relaxes passively from every (e, \u03b3) has K > 0, G > 0 and \u22121 < \u03bd < 1/2 (Agda: the Poisson bounds with the positive denominator cleared)",
+      "statement": "an isotropic solid storing ½·K·e² + ½·G·γ² with K ≠ 0 and G ≠ 0 that relaxes passively from every (e, γ) has K > 0, G > 0 and −1 < ν < 1/2 (Agda: the Poisson bounds with the positive denominator cleared)",
       "lean": {
         "name": "UMST.Constants.SecondLawPoroContinuum.isotropic_moduli_pos",
         "file": "Lean/Constants/SecondLawPoroContinuum.lean",
@@ -3141,7 +3149,7 @@
     },
     {
       "id": "passive_route.secondLaw_iff",
-      "statement": "the passive route: on a passive balance (mass within the gate ball, \u0394\u03c8 + D = 0, no supplied power) the transition case of SecondLaw holds exactly when the dissipation D \u2265 0; every dissipative statement enters the law through this one statement",
+      "statement": "the passive route: on a passive balance (mass within the gate ball, Δψ + D = 0, no supplied power) the transition case of SecondLaw holds exactly when the dissipation D ≥ 0; every dissipative statement enters the law through this one statement",
       "lean": {
         "name": "UMST.Convex.PassiveRoute.passive_secondLaw_iff",
         "file": "Lean/Convex/PassiveRoute.lean",
@@ -3153,7 +3161,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "passive-secondLaw-\u21d4",
+        "name": "passive-secondLaw-⇔",
         "file": "Agda/Convex/PassiveRoute.agda",
         "twin_kind": "Proved"
       },
@@ -3165,7 +3173,7 @@
     },
     {
       "id": "passive_route.dissipation_nonneg_of_secondLaw",
-      "statement": "the passive route read backward: a SecondLaw transition step whose energy balance \u0394\u03c8 + D = 0 names its dissipation has D \u2265 0 (the form the second_law_bound statements use)",
+      "statement": "the passive route read backward: a SecondLaw transition step whose energy balance Δψ + D = 0 names its dissipation has D ≥ 0 (the form the second_law_bound statements use)",
       "lean": {
         "name": "UMST.Convex.PassiveRoute.dissipation_nonneg_of_secondLaw",
         "file": "Lean/Convex/PassiveRoute.lean",
@@ -3189,7 +3197,7 @@
     },
     {
       "id": "passive_route.inequality_secondLaw",
-      "statement": "inequality form of the passive route: \u0394\u03c8 + D \u2264 0 with D \u2265 0 and the mass condition is a SecondLaw transition step (the released free energy, at least D, is the dissipation of the passive balance)",
+      "statement": "inequality form of the passive route: Δψ + D ≤ 0 with D ≥ 0 and the mass condition is a SecondLaw transition step (the released free energy, at least D, is the dissipation of the passive balance)",
       "lean": {
         "name": "UMST.Convex.PassiveRoute.passive_inequality_secondLaw",
         "file": "Lean/Convex/PassiveRoute.lean",
@@ -3213,7 +3221,7 @@
     },
     {
       "id": "passive_route.refused_of_neg",
-      "statement": "a step whose energy balance \u0394\u03c8 + D = 0 names a negative dissipation is refused by the transition case of SecondLaw",
+      "statement": "a step whose energy balance Δψ + D = 0 names a negative dissipation is refused by the transition case of SecondLaw",
       "lean": {
         "name": "UMST.Convex.PassiveRoute.passive_refused_of_neg",
         "file": "Lean/Convex/PassiveRoute.lean",
@@ -3237,7 +3245,7 @@
     },
     {
       "id": "passive_route.relaxation_stored_nonneg",
-      "statement": "a passive relaxation from a stored free energy \u03c8 to the natural state (free energy zero) dissipates \u03c8, so under SecondLaw \u03c8 \u2265 0 (the form the elastic second_law_bound statements use)",
+      "statement": "a passive relaxation from a stored free energy ψ to the natural state (free energy zero) dissipates ψ, so under SecondLaw ψ ≥ 0 (the form the elastic second_law_bound statements use)",
       "lean": {
         "name": "UMST.Convex.PassiveRoute.relaxation_stored_nonneg",
         "file": "Lean/Convex/PassiveRoute.lean",
@@ -3261,7 +3269,7 @@
     },
     {
       "id": "passive_route.convex_phi_dissipation_nonneg",
-      "statement": "a dissipation potential \u03c6 convex, non-negative and zero at zero dissipates non-negatively: \u03c6(\u1e61) \u2264 \u1e61\u00b7\u03c6\u2032(\u1e61) and 0 \u2264 \u1e61\u00b7\u03c6\u2032(\u1e61) (Coq, Agda: \u03c6 over the rationals in supporting-line form with slope d\u03c6, the rational twin of the derivative)",
+      "statement": "a dissipation potential φ convex, non-negative and zero at zero dissipates non-negatively: φ(ṡ) ≤ ṡ·φ′(ṡ) and 0 ≤ ṡ·φ′(ṡ) (Coq, Agda: φ over the rationals in supporting-line form with slope dφ, the rational twin of the derivative)",
       "lean": {
         "name": "UMST.ConvexPhiDissipation.convex_phi_dissipation_nonneg",
         "file": "Lean/ConvexPhiDissipation.lean",
@@ -3285,7 +3293,7 @@
     },
     {
       "id": "passive_route.gsm_cartridge_passive_secondLaw",
-      "statement": "the passive cartridge law: a GSM cartridge (\u03c6 convex, \u03c6 \u2265 0, \u03c6(0) = 0) under its passive energy balance \u0394\u03c8 + \u1e61\u00b7\u03c6\u2032(\u1e61) = 0 is a SecondLaw transition step, through passive_route.secondLaw_iff",
+      "statement": "the passive cartridge law: a GSM cartridge (φ convex, φ ≥ 0, φ(0) = 0) under its passive energy balance Δψ + ṡ·φ′(ṡ) = 0 is a SecondLaw transition step, through passive_route.secondLaw_iff",
       "lean": {
         "name": "UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw",
         "file": "Lean/ConvexPhiDissipation.lean",
@@ -3309,7 +3317,7 @@
     },
     {
       "id": "convex_phi_grammar.zero",
-      "statement": "every dissipation-potential expression (PSD quadratic, |x|, |x|^p with p \u2265 1, Norton a\u00b7|x|^(m+1), nonnegative scaling, sum, max, linear precomposition) denotes \u03c6 with \u03c6(0) = 0 (Lean over Fin n \u2192 \u211d with real exponents p \u2265 1, m \u2265 0; Coq, Agda and Haskell over one rational rate with natural exponents)",
+      "statement": "every dissipation-potential expression (PSD quadratic, |x|, |x|^p with p ≥ 1, Norton a·|x|^(m+1), nonnegative scaling, sum, max, linear precomposition) denotes φ with φ(0) = 0 (Lean over Fin n → ℝ with real exponents p ≥ 1, m ≥ 0; Coq, Agda and Haskell over one rational rate with natural exponents)",
       "lean": {
         "name": "UMST.Convex.PhiGrammar.denote_zero",
         "file": "Lean/Convex/PhiGrammar.lean",
@@ -3333,7 +3341,7 @@
     },
     {
       "id": "convex_phi_grammar.nonneg",
-      "statement": "every expression denotes \u03c6 \u2265 0",
+      "statement": "every expression denotes φ ≥ 0",
       "lean": {
         "name": "UMST.Convex.PhiGrammar.denote_nonneg",
         "file": "Lean/Convex/PhiGrammar.lean",
@@ -3357,7 +3365,7 @@
     },
     {
       "id": "convex_phi_grammar.convex",
-      "statement": "every expression denotes \u03c6 convex: \u03c6(t\u00b7x + (1 \u2212 t)\u00b7y) \u2264 t\u00b7\u03c6(x) + (1 \u2212 t)\u00b7\u03c6(y) for t \u2208 [0, 1] (Haskell: random chords in exact rationals)",
+      "statement": "every expression denotes φ convex: φ(t·x + (1 − t)·y) ≤ t·φ(x) + (1 − t)·φ(y) for t ∈ [0, 1] (Haskell: random chords in exact rationals)",
       "lean": {
         "name": "UMST.Convex.PhiGrammar.denote_convex",
         "file": "Lean/Convex/PhiGrammar.lean",
@@ -3381,7 +3389,7 @@
     },
     {
       "id": "convex_phi_grammar.subgradient_dissipation_nonneg",
-      "statement": "for a subgradient g of an expression's \u03c6 at the rate x, \u03c6(x) \u2264 g\u00b7x and the dissipation g\u00b7x is nonnegative (Lean states it for every PassivePotential)",
+      "statement": "for a subgradient g of an expression's φ at the rate x, φ(x) ≤ g·x and the dissipation g·x is nonnegative (Lean states it for every PassivePotential)",
       "lean": {
         "name": "UMST.Convex.PhiGrammar.subgradient_power_nonneg",
         "file": "Lean/Convex/PhiGrammar.lean",
@@ -3405,7 +3413,7 @@
     },
     {
       "id": "convex_phi_grammar.passive_second_law",
-      "statement": "a step dissipating g\u00b7x (g a subgradient of a grammar potential) under the passive balance (\u03c8_new \u2212 \u03c8_old) + g\u00b7x \u2264 0 and the mass condition is a transition case of SecondLaw",
+      "statement": "a step dissipating g·x (g a subgradient of a grammar potential) under the passive balance (ψ_new − ψ_old) + g·x ≤ 0 and the mass condition is a transition case of SecondLaw",
       "lean": {
         "name": "UMST.Convex.PhiGrammar.phiExpr_passive_secondLaw",
         "file": "Lean/Convex/PhiGrammar.lean",
@@ -3429,7 +3437,7 @@
     },
     {
       "id": "convex_phi_grammar.capped_unrepresentable",
-      "statement": "the capped potential min(|x|, 1), nonnegative and zero at zero but not convex, is the denotation of no expression (Haskell: its chord inequality fails at x = 0, y = 2, t = \u00bd)",
+      "statement": "the capped potential min(|x|, 1), nonnegative and zero at zero but not convex, is the denotation of no expression (Haskell: its chord inequality fails at x = 0, y = 2, t = ½)",
       "lean": {
         "name": "UMST.Convex.PhiGrammar.no_expr_denotes_capped",
         "file": "Lean/Convex/PhiGrammar.lean",
@@ -3453,7 +3461,7 @@
     },
     {
       "id": "generic.energy_rate_zero",
-      "statement": "with L antisymmetric, M symmetric positive semidefinite, L\u00b7\u2207S = 0 and M\u00b7\u2207E = 0, the energy rate \u2207E\u00b7(L\u2207E + M\u2207S) is zero (Lean over Fin n \u2192 \u211d with Mathlib matrices; Coq and Agda over n rational coordinates; Haskell over exact rationals with operators built to satisfy the conditions)",
+      "statement": "with L antisymmetric, M symmetric positive semidefinite, L·∇S = 0 and M·∇E = 0, the energy rate ∇E·(L∇E + M∇S) is zero (Lean over Fin n → ℝ with Mathlib matrices; Coq and Agda over n rational coordinates; Haskell over exact rationals with operators built to satisfy the conditions)",
       "lean": {
         "name": "UMST.Generic.energy_rate_zero",
         "file": "Lean/Generic/EntropyProduction.lean",
@@ -3477,7 +3485,7 @@
     },
     {
       "id": "generic.entropy_rate_nonneg",
-      "statement": "under the GENERIC conditions the entropy rate \u2207S\u00b7(L\u2207E + M\u2207S) equals \u2207S\u00b7M\u2207S and is nonnegative",
+      "statement": "under the GENERIC conditions the entropy rate ∇S·(L∇E + M∇S) equals ∇S·M∇S and is nonnegative",
       "lean": {
         "name": "UMST.Generic.entropy_rate_nonneg",
         "file": "Lean/Generic/EntropyProduction.lean",
@@ -3501,7 +3509,7 @@
     },
     {
       "id": "generic.second_law",
-      "statement": "read at a reservoir temperature T \u2265 0 with free energy \u03c8 = E \u2212 T\u00b7S and endpoint states meeting the mass condition, a GENERIC step is a transition case of SecondLaw (Lean: along a differentiable trajectory from t\u2080 to t\u2081 \u2265 t\u2080, with E constant and S nondecreasing; Coq, Agda and Haskell: a step of length h \u2265 0 whose \u03c8 changes by h times the free-energy rate)",
+      "statement": "read at a reservoir temperature T ≥ 0 with free energy ψ = E − T·S and endpoint states meeting the mass condition, a GENERIC step is a transition case of SecondLaw (Lean: along a differentiable trajectory from t₀ to t₁ ≥ t₀, with E constant and S nondecreasing; Coq, Agda and Haskell: a step of length h ≥ 0 whose ψ changes by h times the free-energy rate)",
       "lean": {
         "name": "UMST.Generic.generic_secondLaw",
         "file": "Lean/Generic/EntropyProduction.lean",
@@ -3525,7 +3533,7 @@
     },
     {
       "id": "gsm_composition.cartridge_monoid",
-      "statement": "GSM cartridges (dissipation potentials convex, non-negative, zero at zero) form a commutative monoid under pointwise sum, closed under non-negative scaling (Lean: AddCommMonoid and \u211d\u22650-module over \u211d; Coq, Agda and Haskell: the monoid and cone laws pointwise over the rationals, potentials in supporting-line form)",
+      "statement": "GSM cartridges (dissipation potentials convex, non-negative, zero at zero) form a commutative monoid under pointwise sum, closed under non-negative scaling (Lean: AddCommMonoid and ℝ≥0-module over ℝ; Coq, Agda and Haskell: the monoid and cone laws pointwise over the rationals, potentials in supporting-line form)",
       "lean": {
         "name": "UMST.Composition.cartridgeAddCommMonoid",
         "file": "Lean/Composition/GsmMonoid.lean",
@@ -3549,7 +3557,7 @@
     },
     {
       "id": "gsm_composition.dissipation_homomorphism",
-      "statement": "the dissipation power D = \u1e61\u00b7\u03c6\u2032(\u1e61) of a composite is the sum of the parts' powers, zero for the empty composite and c\u00b7D under scaling by c \u2265 0, with every value \u2265 0: a monoid homomorphism into the non-negative reals (Lean: \u211d\u22650-linear map dissipationHom)",
+      "statement": "the dissipation power D = ṡ·φ′(ṡ) of a composite is the sum of the parts' powers, zero for the empty composite and c·D under scaling by c ≥ 0, with every value ≥ 0: a monoid homomorphism into the non-negative reals (Lean: ℝ≥0-linear map dissipationHom)",
       "lean": {
         "name": "UMST.Composition.dissipationHom",
         "file": "Lean/Composition/GsmMonoid.lean",
@@ -3573,7 +3581,7 @@
     },
     {
       "id": "gsm_composition.admissible_cone",
-      "statement": "the atoms (convex \u03c8 with a GSM potential) whose passive balance \u0394\u03c8 + D \u2264 0 holds on one step are closed under sum, non-negative scaling and the empty composite (Lean: a Submodule over \u211d\u22650)",
+      "statement": "the atoms (convex ψ with a GSM potential) whose passive balance Δψ + D ≤ 0 holds on one step are closed under sum, non-negative scaling and the empty composite (Lean: a Submodule over ℝ≥0)",
       "lean": {
         "name": "UMST.Composition.admissibleCone",
         "file": "Lean/Composition/GsmMonoid.lean",
@@ -3597,7 +3605,7 @@
     },
     {
       "id": "gsm_composition.combination_secondLaw",
-      "statement": "a finite non-negative combination of atoms that each pass a passive step passes it, and the composite step satisfies SecondLaw .transition (Lean: also D_total = \u03a3 c\u1d62\u00b7D\u1d62 with each summand \u2265 0; Coq and Agda: list of pre-scaled atoms)",
+      "statement": "a finite non-negative combination of atoms that each pass a passive step passes it, and the composite step satisfies SecondLaw .transition (Lean: also D_total = Σ cᵢ·Dᵢ with each summand ≥ 0; Coq and Agda: list of pre-scaled atoms)",
       "lean": {
         "name": "UMST.Composition.combination_secondLaw",
         "file": "Lean/Composition/GsmMonoid.lean",
@@ -3621,7 +3629,7 @@
     },
     {
       "id": "gsm_composition.convex_glue",
-      "statement": "a glue term that is itself a GSM potential composes as an atom with zero free energy: D_glue \u2265 0 and a passive balance with D_total = D_atoms + D_glue satisfies SecondLaw .transition",
+      "statement": "a glue term that is itself a GSM potential composes as an atom with zero free energy: D_glue ≥ 0 and a passive balance with D_total = D_atoms + D_glue satisfies SecondLaw .transition",
       "lean": {
         "name": "UMST.Composition.convexGlue_secondLaw",
         "file": "Lean/Composition/GsmMonoid.lean",
@@ -3669,7 +3677,7 @@
     },
     {
       "id": "gsm_composition.glue_fraction_unit",
-      "statement": "for non-negative atom and glue dissipations the glue fraction |D_glue| / D_total lies in [0, 1] (Lean and Coq with the division-by-zero convention 0; Agda cross-multiplied: 0 \u2264 |D_glue| \u2264 D_total)",
+      "statement": "for non-negative atom and glue dissipations the glue fraction |D_glue| / D_total lies in [0, 1] (Lean and Coq with the division-by-zero convention 0; Agda cross-multiplied: 0 ≤ |D_glue| ≤ D_total)",
       "lean": {
         "name": "UMST.Composition.glueFraction_mem_unit",
         "file": "Lean/Composition/GsmMonoid.lean",
@@ -3717,7 +3725,7 @@
     },
     {
       "id": "powers_capillary.porosity_closed_form",
-      "statement": "the capillary porosity of Powers' paste, capillary water plus shrinkage voids, is (w \u2212 (w/c)_s\u00b7\u03b1)/(w + \u03c1_w/\u03c1_c) (Agda: p \u2212 (w/c)_s\u00b7(\u03c1_c/\u03c1_w)\u00b7(1 \u2212 p)\u00b7\u03b1, the denominator cleared)",
+      "statement": "the capillary porosity of Powers' paste, capillary water plus shrinkage voids, is (w − (w/c)_s·α)/(w + ρ_w/ρ_c) (Agda: p − (w/c)_s·(ρ_c/ρ_w)·(1 − p)·α, the denominator cleared)",
       "lean": {
         "name": "UMST.Concrete.PowersCapillary.capillaryPorosity_eq",
         "file": "Lean/Concrete/PowersCapillary.lean",
@@ -3765,7 +3773,7 @@
     },
     {
       "id": "powers_capillary.paste_offset_coeff",
-      "statement": "the paste-offset coefficient of the rounded closure, \u03c1_w/\u03c1_c at two decimals, is 0.32",
+      "statement": "the paste-offset coefficient of the rounded closure, ρ_w/ρ_c at two decimals, is 0.32",
       "lean": {
         "name": "UMST.Concrete.PowersCapillary.powersPasteOffsetCoeff_value",
         "file": "Lean/Concrete/PowersCapillary.lean",
@@ -3789,7 +3797,7 @@
     },
     {
       "id": "powers_capillary.cement_volume_coeff",
-      "statement": "the cement volume per unit water volume at unit w/c, \u03c1_w/\u03c1_c at three decimals, is 0.317",
+      "statement": "the cement volume per unit water volume at unit w/c, ρ_w/ρ_c at three decimals, is 0.317",
       "lean": {
         "name": "UMST.Concrete.PowersCapillary.powersCementVolumeCoeff_value",
         "file": "Lean/Concrete/PowersCapillary.lean",
@@ -3837,7 +3845,7 @@
     },
     {
       "id": "powers_capillary.paste_offset_coeff_err",
-      "statement": "the rounded paste-offset coefficient lies within 1/200 of \u03c1_w/\u03c1_c",
+      "statement": "the rounded paste-offset coefficient lies within 1/200 of ρ_w/ρ_c",
       "lean": {
         "name": "UMST.Concrete.PowersCapillary.powersPasteOffsetCoeff_err",
         "file": "Lean/Concrete/PowersCapillary.lean",
@@ -3909,7 +3917,7 @@
     },
     {
       "id": "chem.secondLaw_iff_workFloor",
-      "statement": "an update's erasure obeys the erase case of SecondLaw on its transformation exactly when its dissipated work meets the Landauer floor T\u00b7\u0394S of its entropy drop",
+      "statement": "an update's erasure obeys the erase case of SecondLaw on its transformation exactly when its dissipated work meets the Landauer floor T·ΔS of its entropy drop",
       "lean": {
         "name": "secondLaw_iff_workFloor",
         "file": "Lean/Chem/ProcessFunctor.lean",
@@ -4245,7 +4253,7 @@
     },
     {
       "id": "free_fall.gravity_lower_bound",
-      "statement": "a body of mass m > 0 falling from rest through h > 0, with free energy m\u00b7g\u00b7h before (gravity as the linear, hence convex, potential m\u00b7g\u00b7z) and \u00bd\u00b7m\u00b7v\u00b2 after, that obeys the second law (transition case) has dissipation D = m\u00b7g\u00b7h \u2212 \u00bd\u00b7m\u00b7v\u00b2 \u2265 0, \u00bd\u00b7m\u00b7v\u00b2 = W_in \u2212 D \u2264 W_in = m\u00b7g\u00b7h, v\u00b2 \u2264 2\u00b7g\u00b7h and g \u2265 v\u00b2/(2\u00b7h) (Lean over \u211d, Coq over \u211a; Agda carries the kinetic measure K = m\u00b7v\u00b2 as a rational and states v\u00b2 \u2264 2\u00b7g\u00b7h without division; Haskell: the runtime law on Double energies away from the bound)",
+      "statement": "a body of mass m > 0 falling from rest through h > 0, with free energy m·g·h before (gravity as the linear, hence convex, potential m·g·z) and ½·m·v² after, that obeys the second law (transition case) has dissipation D = m·g·h − ½·m·v² ≥ 0, ½·m·v² = W_in − D ≤ W_in = m·g·h, v² ≤ 2·g·h and g ≥ v²/(2·h) (Lean over ℝ, Coq over ℚ; Agda carries the kinetic measure K = m·v² as a rational and states v² ≤ 2·g·h without division; Haskell: the runtime law on Double energies away from the bound)",
       "lean": {
         "name": "UMST.FreeFall.freeFall_gravity_lower_bound",
         "file": "Lean/FreeFall.lean",
@@ -4305,7 +4313,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "knows-glue-\u21d4",
+        "name": "knows-glue-⇔",
         "file": "Agda/Coordination/AgentColimit.agda",
         "twin_kind": "Proved"
       },
@@ -5235,7 +5243,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "at2-griffith-\u21d4",
+        "name": "at2-griffith-⇔",
         "file": "Agda/FractureAT2.agda",
         "twin_kind": "Proved"
       },
@@ -11696,7 +11704,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "\u2264-trans",
+        "name": "≤-trans",
         "file": "Agda/OwnershipFlow.agda",
         "twin_kind": "Proved"
       },
@@ -11725,7 +11733,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "\u2264-antisym",
+        "name": "≤-antisym",
         "file": "Agda/OwnershipFlow.agda",
         "twin_kind": "Proved"
       },
@@ -11754,7 +11762,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "\u2264-join-left",
+        "name": "≤-join-left",
         "file": "Agda/OwnershipFlow.agda",
         "twin_kind": "Proved"
       },
@@ -11783,7 +11791,7 @@
         "twin_kind": "Proved"
       },
       "agda": {
-        "name": "\u2264-join-right",
+        "name": "≤-join-right",
         "file": "Agda/OwnershipFlow.agda",
         "twin_kind": "Proved"
       },
@@ -12581,7 +12589,7 @@
     },
     {
       "id": "sandwich.face_integral",
-      "statement": "two faces of thickness t centred at \u00b1d/2 give D = E\u00b7t\u00b7d\u00b2/2 + E\u00b7t\u00b3/6 as the identity 2\u00b7E\u00b7(F(d/2 + t/2) \u2212 F(d/2 \u2212 t/2)) = D of exact polynomial antiderivatives F(z) = z\u00b3/3 over the rationals, a proved Definition (Agda: the denominators cleared, E\u00b7((d + t)\u00b3 \u2212 (d \u2212 t)\u00b3) = 12\u00b7D; Lean also carries the Mathlib interval integral as a corollary)",
+      "statement": "two faces of thickness t centred at ±d/2 give D = E·t·d²/2 + E·t³/6 as the identity 2·E·(F(d/2 + t/2) − F(d/2 − t/2)) = D of exact polynomial antiderivatives F(z) = z³/3 over the rationals, a proved Definition (Agda: the denominators cleared, E·((d + t)³ − (d − t)³) = 12·D; Lean also carries the Mathlib interval integral as a corollary)",
       "lean": {
         "name": "UMST.Composite.Sandwich.face_integral",
         "file": "Lean/Composite/Sandwich.lean",
@@ -12609,7 +12617,7 @@
     },
     {
       "id": "sandwich.shear_energy_equivalent",
-      "statement": "a core of thickness t_c and shear modulus G sheared uniformly by the stress \u03c4 = Q/d between faces d apart stores \u03c4\u00b2\u00b7t_c/(2G) per unit length, which equals Q\u00b2/(2S) for S = G\u00b7d\u00b2/t_c, a proved Definition (Agda: S\u00b7t_c = G\u00b7d\u00b2 and \u03c4\u00b7d = Q give \u03c4\u00b2\u00b7t_c\u00b7S = G\u00b7Q\u00b2)",
+      "statement": "a core of thickness t_c and shear modulus G sheared uniformly by the stress τ = Q/d between faces d apart stores τ²·t_c/(2G) per unit length, which equals Q²/(2S) for S = G·d²/t_c, a proved Definition (Agda: S·t_c = G·d² and τ·d = Q give τ²·t_c·S = G·Q²)",
       "lean": {
         "name": "UMST.Composite.Sandwich.shear_energy_equivalent",
         "file": "Lean/Composite/Sandwich.lean",
@@ -12637,7 +12645,7 @@
     },
     {
       "id": "sandwich.passive_bounds",
-      "statement": "a panel storing \u03c8 = \u00bd\u00b7D\u00b7\u03ba\u00b2 + \u00bd\u00b7S\u00b7\u03b3\u00b2 whose passive relaxation to the natural state obeys the second law (transition case) from every curvature and shear strain has D \u2265 0 and S \u2265 0, a Bound by SecondLaw through the passive route; for E, G \u2265 0 the energy is convex with \u03c8(0) = 0 and D, S \u2265 0 (Agda: S\u00b7t_c = G\u00b7d\u00b2 in place of the quotient, and 12\u00b7D \u2265 0)",
+      "statement": "a panel storing ψ = ½·D·κ² + ½·S·γ² whose passive relaxation to the natural state obeys the second law (transition case) from every curvature and shear strain has D ≥ 0 and S ≥ 0, a Bound by SecondLaw through the passive route; for E, G ≥ 0 the energy is convex with ψ(0) = 0 and D, S ≥ 0 (Agda: S·t_c = G·d² in place of the quotient, and 12·D ≥ 0)",
       "lean": {
         "name": "UMST.Composite.Sandwich.passive_bounds",
         "file": "Lean/Composite/Sandwich.lean",
@@ -13722,7 +13730,7 @@
     },
     {
       "id": "hilbert2.d2xy_in_grid",
-      "statement": "every index below 4^n lands on a cell of the 2^n \u00d7 2^n grid, for every order n",
+      "statement": "every index below 4^n lands on a cell of the 2^n × 2^n grid, for every order n",
       "lean": {
         "name": "UMST.Urge.HilbertPersist.d2xy_lt",
         "file": "Lean/Urge/HilbertPersist.lean",
@@ -13750,7 +13758,7 @@
     },
     {
       "id": "hilbert2.xy2d_in_range",
-      "statement": "every cell of the 2^n \u00d7 2^n grid has an index below 4^n, for every order n (Haskell carries the Nat bounds as refinements and adds 0 \u2264 index)",
+      "statement": "every cell of the 2^n × 2^n grid has an index below 4^n, for every order n (Haskell carries the Nat bounds as refinements and adds 0 ≤ index)",
       "lean": {
         "name": "UMST.Urge.HilbertPersist.xy2d_lt",
         "file": "Lean/Urge/HilbertPersist.lean",
@@ -13862,7 +13870,7 @@
     },
     {
       "id": "hilbert2.curve_last",
-      "statement": "the curve ends at the far corner of the first axis: d2xy n (4^n \u2212 1) = (2^n \u2212 1, 0), for every order n",
+      "statement": "the curve ends at the far corner of the first axis: d2xy n (4^n − 1) = (2^n − 1, 0), for every order n",
       "lean": {
         "name": "UMST.Urge.HilbertPersist.d2xy_last",
         "file": "Lean/Urge/HilbertPersist.lean",
@@ -13918,7 +13926,7 @@
     },
     {
       "id": "hilbert2.d2xy_refuses",
-      "statement": "an index outside the grid is refused: the checked d2xy returns none exactly when 4^n \u2264 d, never the origin (Agda states the equivalence as a pair of implications)",
+      "statement": "an index outside the grid is refused: the checked d2xy returns none exactly when 4^n ≤ d, never the origin (Agda states the equivalence as a pair of implications)",
       "lean": {
         "name": "UMST.Urge.HilbertPersist.d2xyChecked_refuses",
         "file": "Lean/Urge/HilbertPersist.lean",
@@ -13946,7 +13954,7 @@
     },
     {
       "id": "hilbert2.xy2d_refuses",
-      "statement": "a cell outside the grid is refused: the checked xy2d returns none exactly when 2^n \u2264 x or 2^n \u2264 y (Agda states the equivalence as a pair of implications)",
+      "statement": "a cell outside the grid is refused: the checked xy2d returns none exactly when 2^n ≤ x or 2^n ≤ y (Agda states the equivalence as a pair of implications)",
       "lean": {
         "name": "UMST.Urge.HilbertPersist.xy2dChecked_refuses",
         "file": "Lean/Urge/HilbertPersist.lean",
@@ -18402,9 +18410,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "absent": {
-          "cell": "SEC-COMPOSITE-SIGNATURE"
-        }
+        "crate": "umst-trust",
+        "item": "sec_s4_side_channel::s4_side_channel_report"
       }
     },
     {
@@ -18985,6 +18992,90 @@
         "absent": {
           "cell": "FORMAL-SHAPE-ADMISSIBLE-REGION"
         }
+      }
+    },
+    {
+      "id": "memory_tier.in_shared_tier",
+      "statement": "the shared tier holds the entries tagged federated",
+      "lean": {
+        "name": "Memory.in_shared_tier",
+        "file": "Lean/Memory/TierDisjoint.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "in_shared_tier",
+        "file": "Coq/Memory/TierDisjoint.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "InSharedTier",
+        "file": "Agda/Memory/TierDisjoint.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "InSharedTier",
+        "file": "Haskell/UMST/Memory/TierDisjoint.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "memory_tier::MemoryTier"
+      }
+    },
+    {
+      "id": "memory_tier.operator_attested_promotion_from_local",
+      "statement": "a device entry reaches the shared tier only through an operator-attested promotion",
+      "lean": {
+        "name": "Memory.operator_attested_promotion_from_local",
+        "file": "Lean/Memory/TierDisjoint.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "operator_attested_promotion_from_local",
+        "file": "Coq/Memory/TierDisjoint.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "OperatorAttestedPromotionFromLocal",
+        "file": "Agda/Memory/TierDisjoint.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "OperatorAttestedPromotionFromLocal",
+        "file": "Haskell/UMST/Memory/TierDisjoint.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "memory_tier::promote"
+      }
+    },
+    {
+      "id": "memory_tier.local_shared_disjoint_under_promotion",
+      "statement": "a federated entry is not in the device tier: the shared tier and the device tier share no entry",
+      "lean": {
+        "name": "Memory.local_shared_disjoint_under_promotion",
+        "file": "Lean/Memory/TierDisjoint.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "local_shared_disjoint_under_promotion",
+        "file": "Coq/Memory/TierDisjoint.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "local-shared-disjoint-under-promotion",
+        "file": "Agda/Memory/TierDisjoint.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "localSharedDisjointUnderPromotion",
+        "file": "Haskell/UMST/Memory/TierDisjoint.hs",
+        "twin_kind": "Proved"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "memory_tier::MemoryTier"
       }
     }
   ]

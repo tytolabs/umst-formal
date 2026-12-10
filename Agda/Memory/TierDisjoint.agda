@@ -61,3 +61,17 @@ tier-device-federated-needs-attestation = refl , refl
 -- An ephemeral entry persists to the device tier.
 tier-ephemeral-device-persists : ∀ a → promotes ephemeral a device ≡ true
 tier-ephemeral-device-persists a = refl
+
+-- The shared tier holds the entries tagged federated.
+InSharedTier : Entry → Set
+InSharedTier e = tier e ≡ federated
+
+-- A device entry reaches the shared tier only through an operator-attested promotion.
+OperatorAttestedPromotionFromLocal : Entry → Set
+OperatorAttestedPromotionFromLocal e =
+  tier e ≡ device × promotes device true federated ≡ true
+
+-- A federated entry is not in the device tier: the shared tier and the device tier share no entry.
+local-shared-disjoint-under-promotion : ∀ e → InSharedTier e → ¬ InTier device e
+local-shared-disjoint-under-promotion e hsh hd with trans (sym hsh) hd
+... | ()
