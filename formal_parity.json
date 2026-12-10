@@ -20765,6 +20765,1098 @@
         "crate": "umst-adk",
         "item": "outcome::Outcome"
       }
+    },
+    {
+      "id": "coord_cost.landauer_bit_energy_eq_at",
+      "statement": "landauerBitEnergy T equals landauerEnergyAt T",
+      "lean": {
+        "name": "UMST.CoordinationCost.landauerBitEnergy_eq_landauerEnergyAt",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "landauerBitEnergy_eq_landauerEnergyAt",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "landauerBitEnergy-eq-landauerEnergyAt",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "landauerBitEnergyEqLandauerEnergyAt",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_eq_landauer_cost",
+      "statement": "coordinationSavingJoules equals landauerCostJoules",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_eq_landauerCost",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_eq_landauerCost",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-eq-landauerCost",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingEqLandauerCost",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_eq_landauer_energy_at",
+      "statement": "coordinationSavingJoules miBits T equals miBits * landauerEnergyAt T",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_eq_landauerEnergyAt",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_eq_landauerEnergyAt",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-eq-landauerEnergyAt",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingEqLandauerEnergyAt",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_zero",
+      "statement": "zero mutual information yields zero coordination saving",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_linear",
+      "statement": "coordination saving scales linearly in mutual information",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_linear",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_linear",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-linear",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingLinear",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_additive",
+      "statement": "coordination saving is additive in mutual information",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_additive",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_additive",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-additive",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingAdditive",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_one_bit",
+      "statement": "one bit of mutual information yields landauerBitEnergy T",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_one_bit",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_one_bit",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-one-bit",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingOneBit",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_temp_scaling",
+      "statement": "coordination saving is homogeneous of degree 1 in positive temperature scaling",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_temp_scaling",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_temp_scaling",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-temp-scaling",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingTempScaling",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.mass_equivalent_eq_div",
+      "statement": "coordination mass equivalent equals coordination saving divided by c^2",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationMassEquivalent_eq_div",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationMassEquivalent_eq_div",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationMassEquivalent-eq-div",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationMassEquivalentEqDiv",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.mass_equivalent_temp_scaling",
+      "statement": "coordination mass equivalent scales homogeneously in positive temperature scaling",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationMassEquivalent_temp_scaling",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationMassEquivalent_temp_scaling",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationMassEquivalent-temp-scaling",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationMassEquivalentTempScaling",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_nats_singleton",
+      "statement": "singleton multi-information in nats equals marginal minus joint",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationNats_eq_sum_sub",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationNats_eq_sum_sub",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationNats-eq-sum-sub",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationNatsEqSumSub",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_nats_pair",
+      "statement": "pairwise multi-information in nats equals hX + hY - joint",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationNats_pair",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationNats_pair",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationNats-pair",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationNatsPairThm",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_bits_pair",
+      "statement": "pairwise multi-information in bits equals (hX + hY - joint) / ln 2",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationBits_pair",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationBits_pair",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationBits-pair",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationBitsPair",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_nats_zero",
+      "statement": "multi-information in nats is zero when marginal sum equals joint entropy",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationNats_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationNats_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationNats-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationNatsZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_bits_zero",
+      "statement": "multi-information in bits is zero when marginal sum equals joint entropy",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationBits_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationBits_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationBits-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationBitsZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_nats_nonneg",
+      "statement": "multi-information in nats is nonnegative when joint <= marginal sum",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationNats_nonneg",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationNats_nonneg",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationNats-nonneg",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationNatsNonneg",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_bits_nonneg",
+      "statement": "multi-information in bits is nonnegative when joint <= marginal sum",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationBits_nonneg",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationBits_nonneg",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationBits-nonneg",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationBitsNonneg",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_bits_pair_eq_mi",
+      "statement": "2-ary multiInformationBits agrees with pairwise mutualInformationBits",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationBits_pair_eq_mutualInformationBits",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationBits_pair_eq_mutualInformationBits",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationBits-pair-eq-mutualInformationBits",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationBitsPairEqMutualInformationBits",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.physical_multi_info_bits_pair_eq",
+      "statement": "physicalMultiInfoBits on pair channel equals mutualInformationBits",
+      "lean": {
+        "name": "UMST.CoordinationCost.physicalMultiInfoBits_pair_eq",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "physicalMultiInfoBits_pair_eq",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "physicalMultiInfoBits-pair-eq",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "physicalMultiInfoBitsPairEq",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.multi_info_bits_pair_product_zero",
+      "statement": "2-ary multi-information of a product joint distribution is zero",
+      "lean": {
+        "name": "UMST.CoordinationCost.multiInformationBits_pair_product_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multiInformationBits_pair_product_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multiInformationBits-pair-product-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiInformationBitsPairProductZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.global_saving_eq_pairwise",
+      "statement": "globalCoordinationSavingJoules agrees with pairwise coordinationSavingJoules",
+      "lean": {
+        "name": "UMST.CoordinationCost.globalCoordinationSaving_eq_pairwise",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "globalCoordinationSaving_eq_pairwise",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "globalCoordinationSaving-eq-pairwise",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "globalCoordinationSavingEqPairwise",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.global_saving_linear",
+      "statement": "global coordination saving scales linearly in multi-information",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSavingGlobal_linear",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSavingGlobal_linear",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSavingGlobal-linear",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingGlobalLinear",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.global_saving_zero",
+      "statement": "zero multi-information yields zero global coordination saving",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSavingGlobal_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSavingGlobal_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSavingGlobal-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingGlobalZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.global_saving_physical_zero",
+      "statement": "global coordination saving on a product physical channel is zero",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSavingGlobal_physical_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSavingGlobal_physical_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSavingGlobal-physical-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingGlobalPhysicalZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.global_floor_pair_agrees",
+      "statement": "global coordination floor on pair channel agrees with pairwise floor",
+      "lean": {
+        "name": "UMST.CoordinationCost.global_floor_pair_agrees",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "global_floor_pair_agrees",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "global-floor-pair-agrees",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "globalFloorPairAgrees",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.mk_global_report_saving",
+      "statement": "mkGlobalReport savingJoules equals coordinationSavingGlobalJoules",
+      "lean": {
+        "name": "UMST.CoordinationCost.mkGlobalReport_saving",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mkGlobalReport_saving",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mkGlobalReport-saving",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mkGlobalReportSaving",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.independent_minus_joint_eq_delta",
+      "statement": "independent minus joint erasure floor equals coordination saving on bit difference",
+      "lean": {
+        "name": "UMST.CoordinationCost.independent_minus_joint_eq_mi_delta",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "independent_minus_joint_eq_mi_delta",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "independent-minus-joint-eq-mi-delta",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "independentMinusJointEqMiDelta",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.independent_minus_joint_zero_joint",
+      "statement": "independent minus zero-joint delta equals coordinationSavingJoules",
+      "lean": {
+        "name": "UMST.CoordinationCost.independent_minus_joint_zero_joint",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "independent_minus_joint_zero_joint",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "independent-minus-joint-zero-joint",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "independentMinusJointZeroJoint",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.mk_report_saving",
+      "statement": "mkReport savingJoules equals coordinationSavingJoules",
+      "lean": {
+        "name": "UMST.CoordinationCost.mkReport_saving",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mkReport_saving",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mkReport-saving",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mkReportSaving",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.mk_report_mass_equiv",
+      "statement": "mkReport massEquivalentKg equals coordinationMassEquivalentKg",
+      "lean": {
+        "name": "UMST.CoordinationCost.mkReport_mass_equiv",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mkReport_mass_equiv",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mkReport-mass-equiv",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mkReportMassEquiv",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.mk_report_fields",
+      "statement": "mkReport preserves mutualInfoBits and temperatureKelvin fields",
+      "lean": {
+        "name": "UMST.CoordinationCost.mkReport_fields",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mkReport_fields",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mkReport-fields",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mkReportFields",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.mi_bits_product_zero",
+      "statement": "mutualInformationBits of a product joint distribution is zero",
+      "lean": {
+        "name": "UMST.CoordinationCost.mutualInformationBits_product_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mutualInformationBits_product_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mutualInformationBits-product-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mutualInformationBitsProductZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.physical_mi_bits_product_zero",
+      "statement": "physicalMiBits of a product joint channel is zero",
+      "lean": {
+        "name": "UMST.CoordinationCost.physicalMiBits_product_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "physicalMiBits_product_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "physicalMiBits-product-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "physicalMiBitsProductZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_physical_zero",
+      "statement": "coordination saving on a product physical MI channel is zero",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_physical_zero",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_physical_zero",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-physical-zero",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingPhysicalZero",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_nonneg",
+      "statement": "coordination saving is nonnegative for nonnegative MI and temperature",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_nonneg",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_nonneg",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-nonneg",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingNonneg",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.saving_pos",
+      "statement": "coordination saving is strictly positive for positive MI and temperature",
+      "lean": {
+        "name": "UMST.CoordinationCost.coordinationSaving_pos",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coordinationSaving_pos",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coordinationSaving-pos",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coordinationSavingPos",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.zero_mi_zero_saving",
+      "statement": "product joint distribution yields zero coordination saving",
+      "lean": {
+        "name": "UMST.CoordinationCost.zero_mi_zero_saving",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "zero_mi_zero_saving",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "zero-mi-zero-saving",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "zeroMiZeroSaving",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.classical_measurement_floor_agrees",
+      "statement": "classical measurement energy lower bound agrees with bit-normalised coordination saving",
+      "lean": {
+        "name": "UMST.CoordinationCost.classical_measurement_floor_agrees",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "classical_measurement_floor_agrees",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "classical-measurement-floor-agrees",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "classicalMeasurementFloorAgrees",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
+    },
+    {
+      "id": "coord_cost.physical_channel_floor_agrees",
+      "statement": "classical measurement lower bound on physical MI channel agrees with coordination saving",
+      "lean": {
+        "name": "UMST.CoordinationCost.physical_channel_floor_agrees",
+        "file": "Lean/CoordinationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "physical_channel_floor_agrees",
+        "file": "Coq/CoordinationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "physical-channel-floor-agrees",
+        "file": "Agda/CoordinationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "physicalChannelFloorAgrees",
+        "file": "Haskell/UMST/CoordinationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-constants",
+        "item": "BOLTZMANN"
+      }
     }
   ]
 }

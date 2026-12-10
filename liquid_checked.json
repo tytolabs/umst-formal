@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-10T06:54:45Z",
-  "count": 59,
+  "checked_at_wall": "2026-12-10T07:13:51Z",
+  "count": 60,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -79,6 +79,12 @@
       "module": "UMST.CoordinationContractLaws",
       "result": "SAFE",
       "sha256": "3c74c1a7fd04fcd5df84d4e5a0c5efdca5a25dc4c94578097744a77c5b908e92"
+    },
+    {
+      "file": "Haskell/UMST/CoordinationCost.hs",
+      "module": "UMST.CoordinationCost",
+      "result": "SAFE",
+      "sha256": "7cda48189c7932bb731ea10ac03ca18155b5872c9e613c60aeeb94928120753d"
     },
     {
       "file": "Haskell/UMST/CoreAdmissibleQ.hs",
