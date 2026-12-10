@@ -11,7 +11,11 @@
   "NGA2014": "NGA.STND.0036_1.0.0_WGS84, Department of Defense World Geodetic System 1984, version 1.0.0 (8 July 2014), Table 3.1: the four defining parameters a, 1/f, GM and ω",
   "ArcelorMittalOrangeBook": "ArcelorMittal, Orange Book (online catalogue of cold formed sections), Explanatory Notes, Dimensions of sections, orangebook.arcelormittal.com/node/178, read 17 October 2026: \"The mass per metre has been calculated assuming that the density of steel is 7850 kg/m3\"; the value is the catalogue's assumed density, with no stated spread; neither EN 1993-1-1:2005 clause 3.2.6 nor EN 1991-1-1:2002 Table A.4 states a steel mass density in kg/m3 (Table A.4 gives unit weight, 77,0 to 78,5 kN/m3)",
   "EN1999-1-1": "CEN, EN 1999-1-1:2007 Eurocode 9 Design of aluminium structures, Part 1-1 General structural rules, clause 3.2.5(1) Design values of material constants for the aluminium alloys the standard covers: unit mass 2 700 kg/m3, read 17 October 2026 in two reproductions of the clause (DSTU-N B EN 1999-1-1:2010, dnaop.com; SCIA Eurocode Training EN 1999-1-1, 2015); the clause and EN 1991-1-1:2002 Table A.4 (aluminium 27,0 kN/m3) each state one value for all covered alloys with no spread, so the row carries no uncertainty",
-  "MathlibLogTwoBounds": "Mathlib, Mathlib/Data/Complex/ExponentialBounds.lean at the revision umst-formal pins in Lean/lake-manifest.json: Real.log_two_gt_d9 states 0.6931471803 < log 2 and Real.log_two_lt_d9 states log 2 < 0.6931471808; umst-formal re-proves the lower end against its rational value in UnfoldTermination.ln2Lower_lt_log_two"
+  "MathlibLogTwoBounds": "Mathlib, Mathlib/Data/Complex/ExponentialBounds.lean at the revision umst-formal pins in Lean/lake-manifest.json: Real.log_two_gt_d9 states 0.6931471803 < log 2 and Real.log_two_lt_d9 states log 2 < 0.6931471808; umst-formal re-proves the lower end against its rational value in UnfoldTermination.ln2Lower_lt_log_two",
+  "FIPS203": "NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024): DOI 10.6028/NIST.FIPS.203; §2.3 and §3.2 (n = 256, q = 3329 = 2^8·13 + 1), §8 Table 2, §4.3 (ζ = 17 a primitive 256-th root of unity modulo q; Algorithms 9 to 12), Algorithm 10 line 14 (3303 ≡ 128⁻¹ mod q), Appendix A (ζ^BitRev7(i) and ζ^(2·BitRev7(i)+1) mod q)",
+  "FIPS204": "NIST, FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024): DOI 10.6028/NIST.FIPS.204; §2.3 (q = 2^23 − 2^13 + 1 = 8380417), §4 Table 1 (q; ζ = 1753 a 512-th root of unity), §2.5 and §7.5 (NTT, Algorithms 41 to 43), Algorithm 42 line 21 (f = 8347681 = 256⁻¹ mod q), Appendix B (zetas)",
+  "RFC10024": "IETF, RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 (Internet Standards Track, August 2026), K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan and D. Stebila: opened 2026-12-07 at rfc-editor.org/rfc/rfc10024.txt; section 7 (TLS Supported Groups registry): 7.1 X25519MLKEM768, value 4588 (0x11EC); 7.2 SecP256r1MLKEM768, value 4587 (0x11EB); 7.3 SecP384r1MLKEM1024, value 4589 (0x11ED)",
+  "NISTIR8547": "NIST, NIST IR 8547, Transition to Post-Quantum Cryptography Standards (October 2026), D. Moody, R. Perlner, A. Regenscheid, A. Robinson and D. Cooper, DOI 10.6028/NIST.IR.8547: opened 2026-12-07 at nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf; section 4 (printed p. 13): NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035; section 4.1.1 Table 2 (p. 15): ECDSA and RSA at >= 112 bits and EdDSA at >= 128 bits of classical security strength, deprecated after 2030, disallowed after 2035; section 4.1.2 Table 4 (pp. 16-17): finite-field DH and MQV, elliptic-curve DH and MQV and RSA key establishment at >= 112 bits, deprecated after 2030, disallowed after 2035"
  },
  "constants": [
   {
@@ -1089,6 +1093,552 @@
     "agda",
     "haskell"
    ]
+  }
+ ],
+ "integers": [
+  {
+   "id": "pqMlkemQ",
+   "symbol": "q",
+   "name": "the ML-KEM modulus, a prime",
+   "word": "u16",
+   "status": "cited",
+   "authority": "FIPS203",
+   "value": "3329",
+   "theorems": [
+    "pq.mlkem_q_prime",
+    "pq.td_check_sound"
+   ],
+   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+  },
+  {
+   "id": "pqMlkemN",
+   "symbol": "n",
+   "name": "the ML-KEM polynomial degree: R_q = Z_q[X]/(X^n + 1)",
+   "word": "u16",
+   "status": "definition",
+   "authority": "FIPS203",
+   "value": "256"
+  },
+  {
+   "id": "pqMlkemZeta",
+   "symbol": "ζ",
+   "name": "the ML-KEM primitive 256-th root of unity modulo q",
+   "word": "u16",
+   "status": "cited",
+   "authority": "FIPS203",
+   "value": "17",
+   "theorems": [
+    "pq.mlkem_zeta_primitive_256"
+   ],
+   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+  },
+  {
+   "id": "pqMldsaQ",
+   "symbol": "q",
+   "name": "the ML-DSA modulus, a prime",
+   "word": "u32",
+   "status": "cited",
+   "authority": "FIPS204",
+   "value": "8380417",
+   "theorems": [
+    "pq.mldsa_q_prime",
+    "pq.td_check_sound"
+   ],
+   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+  },
+  {
+   "id": "pqMldsaN",
+   "symbol": "n",
+   "name": "the ML-DSA polynomial degree: R_q = Z_q[X]/(X^n + 1)",
+   "word": "u16",
+   "status": "definition",
+   "authority": "FIPS204",
+   "value": "256"
+  },
+  {
+   "id": "pqMldsaZeta",
+   "symbol": "ζ",
+   "name": "the ML-DSA primitive 512-th root of unity modulo q",
+   "word": "u32",
+   "status": "cited",
+   "authority": "FIPS204",
+   "value": "1753",
+   "theorems": [
+    "pq.mldsa_zeta_primitive_512"
+   ],
+   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+  },
+  {
+   "id": "pqMlkemMontLog2R",
+   "symbol": "log₂ R_KEM",
+   "name": "the ML-KEM Montgomery word, R = 2^16",
+   "word": "u32",
+   "status": "policy",
+   "value": "16",
+   "reason": "the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203",
+   "theorems": [
+    "pq.word_range_closed"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMlkemMontQinv",
+   "symbol": "q⁻¹ mod R_KEM",
+   "name": "the inverse of the ML-KEM modulus modulo 2^16, signed",
+   "word": "i16",
+   "status": "derived",
+   "derive": {
+    "op": "inv_mod_pow2_signed",
+    "args": [
+     "pqMlkemQ",
+     "pqMlkemMontLog2R"
+    ]
+   },
+   "theorems": [
+    "pq.montgomery_mlkem"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMlkemMontR",
+   "symbol": "R_KEM mod q",
+   "name": "2^16 modulo the ML-KEM modulus (the Montgomery form of 1)",
+   "word": "u16",
+   "status": "derived",
+   "derive": {
+    "op": "pow2_mod",
+    "args": [
+     "pqMlkemMontLog2R",
+     "pqMlkemQ"
+    ]
+   },
+   "theorems": [
+    "pq.montgomery_mlkem"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMlkemMontR2",
+   "symbol": "R_KEM² mod q",
+   "name": "2^32 modulo the ML-KEM modulus (into Montgomery form by one reduction)",
+   "word": "u16",
+   "status": "derived",
+   "derive": {
+    "op": "pow2_squared_mod",
+    "args": [
+     "pqMlkemMontLog2R",
+     "pqMlkemQ"
+    ]
+   },
+   "theorems": [
+    "pq.montgomery_mlkem"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMlkemBarrettShift",
+   "symbol": "k_B",
+   "name": "the ML-KEM Barrett shift, 2^26",
+   "word": "u32",
+   "status": "policy",
+   "value": "26",
+   "reason": "a 16-bit input times the multiplier stays inside a 32-bit product; the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203",
+   "theorems": [
+    "pq.word_range_closed"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMlkemBarrettV",
+   "symbol": "v_B",
+   "name": "the rounded ML-KEM Barrett multiplier",
+   "word": "u16",
+   "status": "derived",
+   "derive": {
+    "op": "barrett_round",
+    "args": [
+     "pqMlkemBarrettShift",
+     "pqMlkemQ"
+    ]
+   },
+   "theorems": [
+    "pq.barrett_mlkem"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMldsaMontLog2R",
+   "symbol": "log₂ R_DSA",
+   "name": "the ML-DSA Montgomery word, R = 2^32",
+   "word": "u32",
+   "status": "policy",
+   "value": "32",
+   "reason": "the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204",
+   "theorems": [
+    "pq.word_range_closed"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMldsaMontQinv",
+   "symbol": "q⁻¹ mod R_DSA",
+   "name": "the inverse of the ML-DSA modulus modulo 2^32, signed",
+   "word": "i32",
+   "status": "derived",
+   "derive": {
+    "op": "inv_mod_pow2_signed",
+    "args": [
+     "pqMldsaQ",
+     "pqMldsaMontLog2R"
+    ]
+   },
+   "theorems": [
+    "pq.montgomery_mldsa"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMldsaMontR",
+   "symbol": "R_DSA mod q",
+   "name": "2^32 modulo the ML-DSA modulus (the Montgomery form of 1)",
+   "word": "u32",
+   "status": "derived",
+   "derive": {
+    "op": "pow2_mod",
+    "args": [
+     "pqMldsaMontLog2R",
+     "pqMldsaQ"
+    ]
+   },
+   "theorems": [
+    "pq.montgomery_mldsa"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMldsaMontR2",
+   "symbol": "R_DSA² mod q",
+   "name": "2^64 modulo the ML-DSA modulus (into Montgomery form by one reduction)",
+   "word": "u32",
+   "status": "derived",
+   "derive": {
+    "op": "pow2_squared_mod",
+    "args": [
+     "pqMldsaMontLog2R",
+     "pqMldsaQ"
+    ]
+   },
+   "theorems": [
+    "pq.montgomery_mldsa"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMldsaReduce32Shift",
+   "symbol": "k_32",
+   "name": "the ML-DSA reduce32 shift, t = (a + 2^22) >> 23",
+   "word": "u32",
+   "status": "policy",
+   "value": "23",
+   "reason": "the rounding shift of reduce32 on 32-bit lanes; the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204",
+   "theorems": [
+    "pq.mldsa_reduce32"
+   ],
+   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  },
+  {
+   "id": "pqMlkemNttScale",
+   "symbol": "128⁻¹",
+   "name": "the scale at the end of the ML-KEM inverse NTT, 128⁻¹ mod q",
+   "word": "u16",
+   "status": "cited",
+   "authority": "FIPS203",
+   "value": "3303",
+   "derive": {
+    "op": "inv_mod",
+    "args": [
+     "128",
+     "pqMlkemQ"
+    ]
+   },
+   "theorems": [
+    "pq.ntt_inverse"
+   ],
+   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  },
+  {
+   "id": "pqMlkemNttScaleMont",
+   "symbol": "128⁻¹·R_KEM",
+   "name": "the ML-KEM inverse-NTT scale in Montgomery form",
+   "word": "u16",
+   "status": "derived",
+   "derive": {
+    "op": "mul_mod",
+    "args": [
+     "pqMlkemNttScale",
+     "pqMlkemMontR",
+     "pqMlkemQ"
+    ]
+   },
+   "theorems": [
+    "pq.ntt_inverse"
+   ],
+   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  },
+  {
+   "id": "pqMldsaNttScale",
+   "symbol": "256⁻¹",
+   "name": "the scale at the end of the ML-DSA inverse NTT, 256⁻¹ mod q",
+   "word": "u32",
+   "status": "cited",
+   "authority": "FIPS204",
+   "value": "8347681",
+   "derive": {
+    "op": "inv_mod",
+    "args": [
+     "256",
+     "pqMldsaQ"
+    ]
+   },
+   "theorems": [
+    "pq.ntt_inverse"
+   ],
+   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  },
+  {
+   "id": "pqMldsaNttScaleMont",
+   "symbol": "256⁻¹·R_DSA",
+   "name": "the ML-DSA inverse-NTT scale in Montgomery form",
+   "word": "u32",
+   "status": "derived",
+   "derive": {
+    "op": "mul_mod",
+    "args": [
+     "pqMldsaNttScale",
+     "pqMldsaMontR",
+     "pqMldsaQ"
+    ]
+   },
+   "theorems": [
+    "pq.ntt_inverse"
+   ],
+   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  },
+  {
+   "id": "pqSuiteMlkem768",
+   "symbol": "0xF001",
+   "name": "the wire tag of ML-KEM-768 (FIPS 203), admitted by the NIST level-3 profile",
+   "word": "u16",
+   "status": "policy",
+   "value": "61441",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown",
+    "pq.suite.level3_profile_exact"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteMlkem1024",
+   "symbol": "0xF002",
+   "name": "the wire tag of ML-KEM-1024 (FIPS 203)",
+   "word": "u16",
+   "status": "policy",
+   "value": "61442",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteMldsa65",
+   "symbol": "0xF003",
+   "name": "the wire tag of ML-DSA-65 (FIPS 204), admitted by the NIST level-3 profile",
+   "word": "u16",
+   "status": "policy",
+   "value": "61443",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown",
+    "pq.suite.level3_profile_exact"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteMldsa87",
+   "symbol": "0xF004",
+   "name": "the wire tag of ML-DSA-87 (FIPS 204)",
+   "word": "u16",
+   "status": "policy",
+   "value": "61444",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteSha384",
+   "symbol": "0xF005",
+   "name": "the wire tag of SHA-384",
+   "word": "u16",
+   "status": "policy",
+   "value": "61445",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteSha512",
+   "symbol": "0xF006",
+   "name": "the wire tag of SHA-512",
+   "word": "u16",
+   "status": "policy",
+   "value": "61446",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteAes256",
+   "symbol": "0xF007",
+   "name": "the wire tag of AES-256",
+   "word": "u16",
+   "status": "policy",
+   "value": "61447",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteLms",
+   "symbol": "0xF008",
+   "name": "the wire tag of LMS (SP 800-208)",
+   "word": "u16",
+   "status": "policy",
+   "value": "61448",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuitePreStandardDilithium3",
+   "symbol": "0xF009",
+   "name": "the wire tag of round-3 Dilithium3 (the pre-standard binding the ucrs tick signs with today), outside the NIST level-3 profile",
+   "word": "u16",
+   "status": "policy",
+   "value": "61449",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteClassicalX25519",
+   "symbol": "0xF00A",
+   "name": "the wire tag of classical-only X25519 key agreement, refused after the NIST IR 8547 disallowance year",
+   "word": "u16",
+   "status": "policy",
+   "value": "61450",
+   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown",
+    "pq.suite.classical_refused_after_2035"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteHybridX25519Mlkem768",
+   "symbol": "0x11EC",
+   "name": "the wire tag of the hybrid X25519MLKEM768, its TLS Supported Groups codepoint 0x11EC, admitted by the NIST level-3 profile",
+   "word": "u16",
+   "status": "cited",
+   "authority": "RFC10024",
+   "value": "4588",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown",
+    "pq.suite.level3_profile_exact"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqSuiteHybridSecp384r1Mlkem1024",
+   "symbol": "0x11ED",
+   "name": "the wire tag of the hybrid SecP384r1MLKEM1024, its TLS Supported Groups codepoint 0x11ED, outside the NIST level-3 profile",
+   "word": "u16",
+   "status": "cited",
+   "authority": "RFC10024",
+   "value": "4589",
+   "theorems": [
+    "pq.suite.tag_injective",
+    "pq.suite.decode_refuses_unknown"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqClassicalDeprecatedAfterYear",
+   "symbol": "Y_dep",
+   "name": "the last year a quantum-vulnerable public-key scheme is acceptable; deprecated after it",
+   "word": "u16",
+   "status": "cited",
+   "authority": "NISTIR8547",
+   "value": "2030",
+   "theorems": [
+    "pq.suite.classical_refused_after_2035"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqClassicalDisallowedAfterYear",
+   "symbol": "Y_dis",
+   "name": "the last year a quantum-vulnerable public-key scheme is admitted; disallowed after it",
+   "word": "u16",
+   "status": "cited",
+   "authority": "NISTIR8547",
+   "value": "2035",
+   "theorems": [
+    "pq.suite.classical_refused_after_2035"
+   ],
+   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+  },
+  {
+   "id": "pqMlkem768K",
+   "symbol": "k",
+   "name": "the ML-KEM-768 module rank k (FIPS 203 §8 Table 2)",
+   "word": "u8",
+   "status": "definition",
+   "authority": "FIPS203",
+   "value": "3"
+  },
+  {
+   "id": "pqMlkem1024K",
+   "symbol": "k",
+   "name": "the ML-KEM-1024 module rank k (FIPS 203 §8 Table 2)",
+   "word": "u8",
+   "status": "definition",
+   "authority": "FIPS203",
+   "value": "4"
   }
  ]
 }

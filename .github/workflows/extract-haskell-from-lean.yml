@@ -64,4 +64,5 @@ jobs:
             sudo apt-get install -y ripgrep
           fi
           command -v rg
-          rg -q 'UMST_FFI_ABI_VERSION:\s*u32\s*=\s*9' ffi-bridge/src/lib.rs
+          rg -q 'UMST_FFI_ABI_VERSION:\s*u32\s*=\s*10' ffi-bridge/src/lib.rs
+          rg -q 'define UMST_FFI_ABI_VERSION 10u' ffi-bridge/include/umst_ffi.h

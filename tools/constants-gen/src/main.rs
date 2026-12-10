@@ -5,7 +5,9 @@
 //! repository root is a required argument: a binary built in a shared target directory carries the path of the
 //! worktree that compiled it, so no root is ever taken from the build.
 
-use constants_gen::{generate, selftest, stale, Generated, Inputs, ReadmeState, Refusal};
+use constants_gen::{
+    generate, selftest, stale, superseded_targets, Generated, Inputs, ReadmeState, Refusal,
+};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -87,6 +89,12 @@ fn run(mode: &Mode, root: &Path) -> Result<String, Vec<Refusal>> {
         lakefile: &lakefile,
         readme: readme.as_deref(),
     })?;
+    let retired = superseded_targets(&root.display().to_string(), &g.files, |p| {
+        root.join("superseded").join(p).exists()
+    });
+    if !retired.is_empty() {
+        return Err(retired);
+    }
     let mut existing = HashMap::new();
     for (p, _) in &g.files {
         if let Some(t) = read_optional(&root.join(p)).map_err(one)? {

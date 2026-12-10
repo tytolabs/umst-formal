@@ -80,6 +80,11 @@ impl FollowUp {
     pub const fn as_str(&self) -> &'static str {
         self.0
     }
+
+    /// Construct a follow-up cell validated non-empty by `constants-gen`.
+    pub const fn from_generated_nonempty(cell: &'static str) -> Self {
+        Self(cell)
+    }
 }
 
 /// The digest of the ucrs stamp of a receipt: exactly 32 bytes, by its type.

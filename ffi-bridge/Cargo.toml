@@ -12,7 +12,9 @@ license = "MIT"
 [dependencies]
 # W-62: pinned public git siblings (monorepo may patch via workspace-root .cargo).
 umst-manifold = { version = "0.1.0", git = "https://github.com/tytolabs/umst-manifold.git", rev = "ce9828ea5a8c3ced0a350da648a4c5f336fec0fb", default-features = false, features = ["ndarray"] }
-umst-math = { version = "0.1.0", git = "https://github.com/tytolabs/umst-manifold.git", rev = "ce9828ea5a8c3ced0a350da648a4c5f336fec0fb", package = "umst-math" }
+# umst-math beside this repository (as umst-math takes umst-constants from ../../umst-formal/constants-rs): the pinned
+# rev ce9828ea predates crypto::kem::hybrid, which umst_pq_combiner_input calls (FORMAL-PQ-HYBRID-COMBINER-AND-DOWNGRADE-REFUSAL).
+umst-math = { version = "0.1.0", path = "../../umst-manifold/umst-math" }
 # The generated constants table (constants/constants.json via scripts/gen_constants.py).
 umst-constants = { version = "0.1.0", path = "../constants-rs" }
 # Unify transitive ordered-float (manifold pulls 5.5 / rustc 1.90); root census uses 1.88.

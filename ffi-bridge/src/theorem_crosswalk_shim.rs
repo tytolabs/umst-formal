@@ -7,25 +7,26 @@
 
 use std::collections::HashSet;
 
-use umst_math::constants::registry::{ConstantTier, REGISTRY};
+use umst_math::constants::derivation::Derivation;
+use umst_math::constants::registry::REGISTRY;
 
 /// Maps theorem hints to constant `name`s (§14bis.h L-6 partial crosswalk).
 pub const THEOREM_DERIVES_CONSTANT: &[(&str, &str)] = &[
     (
-        "UMST.Formal.RhoEstimator::rho_based_mi_formula",
-        "closed_loop_mi_step_per_accept",
+        "UMST.Formal.LandauerLaw::landauerBound",
+        "landauer_floor_j_per_bit",
+    ),
+    (
+        "UMST.Formal.LandauerLaw::uniformBinaryEntropy",
+        "ln_two_eta_cog_denominator",
+    ),
+    (
+        "UMST.Formal.Concrete.Gate::δMass_val",
+        "gate_mass_tolerance_kg_m3",
     ),
     (
         "UMST.Formal.MedianConvergence::sqrt_window_warmup_is_admissible",
         "warmup_sample_threshold",
-    ),
-    (
-        "UMST.Formal.OrderStatisticsBand::p25_p75_admissibility",
-        "frugality_band_p25_percentile",
-    ),
-    (
-        "UMST.Formal.OrderStatisticsBand::p25_p75_admissibility",
-        "frugality_band_p75_percentile",
     ),
     (
         "UMST.Formal.Gate::transitionTolerance",
@@ -48,15 +49,7 @@ pub fn crosswalk_stats() -> CrosswalkStats {
     let mapped: HashSet<&str> = THEOREM_DERIVES_CONSTANT.iter().map(|(_, c)| *c).collect();
     let derived: Vec<&str> = REGISTRY
         .iter()
-        .filter(|r| {
-            matches!(
-                r.tier,
-                ConstantTier::Tier0Physical
-                    | ConstantTier::Tier1Measurement
-                    | ConstantTier::Tier2Derivable
-            ) && r.evidence.contains("UMST.Formal")
-                && r.evidence.contains("::")
-        })
+        .filter(|r| matches!(r.derivation, Derivation::Theorem { .. }))
         .map(|r| r.name)
         .collect();
     let covered = derived.iter().filter(|n| mapped.contains(**n)).count();

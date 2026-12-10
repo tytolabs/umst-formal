@@ -11,6 +11,7 @@ mod agap_2350_l2_attestation;
 mod agap_2350_l6_attestation;
 mod extract_runtime;
 mod helmholtz_witness;
+pub mod pq;
 mod lcert;
 mod lcert_capstone;
 mod lean_l1_bridge_prep;
@@ -95,11 +96,12 @@ use umst_manifold::gate::thermodynamic_transition_admissible;
 // ---------------------------------------------------------------------------
 
 /// Current C-ABI surface version.
-pub const UMST_FFI_ABI_VERSION: u32 = 9;
+pub const UMST_FFI_ABI_VERSION: u32 = 10;
 
 /// Minimum `.so` ABI version required by current consumer bindings.
-/// ABI 9 removed filter handles and cement symbols — ABI-8 consumers cannot link.
-pub const UMST_FFI_ABI_VERSION_MIN_COMPATIBLE: u32 = 9;
+/// ABI 10 adds `umst_ffi_pq_table` (the PQ slot of the differential), which the Haskell bindings import, so an ABI-9
+/// library cannot serve them. ABI 9 removed filter handles and cement symbols.
+pub const UMST_FFI_ABI_VERSION_MIN_COMPATIBLE: u32 = 10;
 
 // ---------------------------------------------------------------------------
 // Gate check — pure admissibility decision (no filter handle)

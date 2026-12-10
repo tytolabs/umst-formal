@@ -10,10 +10,14 @@ on:
     paths:
       - "Haskell/**"
       - ".github/workflows/haskell.yml"
+      - "ffi-bridge/**"
+      - "constants-rs/**"
   pull_request:
     paths:
       - "Haskell/**"
       - ".github/workflows/haskell.yml"
+      - "ffi-bridge/**"
+      - "constants-rs/**"
 
 concurrency:
   # suffix keeps runs called from CI (ci.yml) from sharing, and cancelling, one group
@@ -70,3 +74,37 @@ jobs:
             -f -with-ffi \
             --test-show-details=streaming \
             --test-option=--qc-max-success=500
+
+  # FORMAL-FFI-DIFFERENTIAL-RUNS-IN-PREFLIGHT-AND-CI: the Haskell specification against the Rust C-ABI, with the FFI
+  # flag ON. The job above builds with -f -with-ffi, so without this one the correspondence suites never ran.
+  ffi-correspondence:
+    name: Haskell against the Rust C-ABI (FFI on)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # v4
+
+      - uses: haskell-actions/setup@cd0d9bdd65b20557f41bea4dbe43d0b5fbbfe553 # v2
+        with:
+          ghc-version: "9.6"
+          cabal-version: "3.10"
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@3c5f7ea28cd621ae0bf5283f0e981fb97b8a7af9 # master
+        with:
+          toolchain: 1.88.0
+
+      - name: Build libumst_ffi (release, the library the cabal stanzas link)
+        run: cargo build --release --locked -p umst-ffi-bridge
+
+      - name: Update package index
+        run: cabal update
+
+      - name: Run both FFI suites with the flag on (a skipped suite fails the job)
+        working-directory: Haskell
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}/target/release
+        run: |
+          set -euo pipefail
+          test -f ../target/release/libumst_ffi.so || { echo "FfiSuiteSkipped{reason: libumst_ffi.so not built}"; exit 1; }
+          cabal test umst-ffi-correspondence umst-ffi-abi-smoke -f with-ffi --test-show-details=direct | tee ffi.log
+          grep -q '^PQ-TABLE-HASKELL:' ffi.log || { echo "FfiSuiteSkipped{reason: the PQ table was not printed}"; exit 1; }

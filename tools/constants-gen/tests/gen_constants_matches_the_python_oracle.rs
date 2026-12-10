@@ -5,9 +5,10 @@
 //! writes, and a malformed table or bound is refused by name.
 
 use constants_gen::{
-    admitted, big, declare_evidence_module, f64_text, generate, generate_oracle_layer, interval,
-    outputs, readme_update, rounded_into, scientific, selftest, to_f64, wrap, Bound, BoundRefusal,
-    Endpoint, Generated, Inputs, Parity, ReadmeState, Refusal, Repo, Table, Q,
+    admitted, big, declare_evidence_module, f64_text, generate, generate_oracle_layer, integers,
+    interval, outputs, readme_update, rounded_into, scientific, selftest, to_f64, wrap, Bound,
+    BoundRefusal, Endpoint, Generated, Inputs, Parity, ReadmeState, Refusal, Repo, Table, Q,
+    SIBLING_SUPERSEDED_ORACLE_PATHS,
 };
 use num_bigint::BigInt;
 use serde_json::{json, Value};
@@ -129,11 +130,16 @@ fn rendering_equals_every_committed_file_byte_for_byte() {
     for (path, text) in &g.files {
         let committed = read(&root, path).unwrap_or_else(|| panic!("{path} is committed"));
         assert!(!text.is_empty(), "{path} is not empty");
-        // the one difference the evidence sum makes to the oracle's files: the crate root declares the module
+        // the differences the Rust-only layers make to the oracle's files: the crate root declares the evidence
+        // module and, when the table holds integer rows, declares pq_arith and ends with the integers block
         let declared = (path == "constants-rs/src/lib.rs")
             .then(|| declare_evidence_module(text).expect("the crate root has inner attributes"));
+        let without_integers = match committed.split_once(integers::RUST_BLOCK_START) {
+            Some((head, _)) => head.replacen(integers::PQ_ARITH_DECLARATION, "", 1),
+            None => committed.clone(),
+        };
         assert!(
-            &committed == text || declared.as_ref() == Some(&committed),
+            &committed == text || declared.as_ref() == Some(&without_integers),
             "{path} differs from the Rust rendering"
         );
     }
@@ -843,4 +849,45 @@ fn the_command_refuses_a_missing_mode_and_a_missing_table() {
     let out = run_cli(&["--check", "--root", dir.to_str().expect("utf8")]);
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stderr).contains("constants/constants.json"));
+}
+
+#[test]
+fn at_the_sibling_root_the_rust_generator_departs_from_the_oracle_by_the_superseded_si_files_only()
+{
+    // CONSTANTS-GEN-EMITS-ONLY-WHAT-EACH-ROOT-CARRIES: the frozen oracle still writes the sibling's Coq and Agda SI,
+    // which FORMAL-KNOWING-TWIN-LAW-IMPORT moved to superseded/; the Rust generator does not, and that is the one
+    // divergence at that root, named as a typed value
+    let root = root();
+    let constants = read(&root, "constants/constants.json").expect("table");
+    let inputs = Inputs {
+        constants_json: &constants,
+        parity_json: None,
+        lakefile: "package «umst-formal-double-slit» where\n",
+        readme: None,
+    };
+    let oracle = generate_oracle_layer(&inputs).expect("oracle layer");
+    let rust = generate(&inputs).expect("rust");
+    let dropped: Vec<&str> = oracle
+        .files
+        .iter()
+        .map(|(p, _)| p.as_str())
+        .filter(|p| !rust.files.iter().any(|(q, _)| q == p))
+        .collect();
+    assert_eq!(dropped, SIBLING_SUPERSEDED_ORACLE_PATHS.to_vec());
+    let expected_sibling_paths = [
+        "Haskell/src/UMST/Constants/SI.hs",
+        "Haskell/src/UMST/Constants/Integers.hs",
+    ];
+    for (p, text) in &rust.files {
+        assert!(expected_sibling_paths.contains(&p.as_str()), "{p}");
+        // a file the oracle also writes is the oracle's text; the sibling's Haskell Integers module (integer rows)
+        // is the one carried file the oracle never writes
+        match oracle.files.iter().find(|(q, _)| q == p) {
+            Some((_, t)) => assert_eq!(t, text, "{p} is the oracle's text"),
+            None => assert_eq!(
+                p, "Haskell/src/UMST/Constants/Integers.hs",
+                "{p} is a carried file the oracle does not write"
+            ),
+        }
+    }
 }

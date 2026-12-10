@@ -218,6 +218,10 @@ fn the_generated_rust_files_pass_rustfmt_check() {
     ] {
         std::fs::write(src.join(name), file(&g, path)).expect("write");
     }
+    // a table with integer rows declares the hand-written pq_arith module; rustfmt needs a file behind it
+    if file(&g, "constants-rs/src/lib.rs").contains("pub mod pq_arith;") {
+        std::fs::write(src.join("pq_arith.rs"), "//! stub\n").expect("write");
+    }
     // the crate root declares the module, so rustfmt reads both files
     let out = Command::new(std::env::var("RUSTFMT").unwrap_or_else(|_| "rustfmt".into()))
         .args(["--check", "--edition", "2021"])

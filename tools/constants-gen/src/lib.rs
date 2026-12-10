@@ -95,6 +95,14 @@ pub enum Refusal {
     Usage { detail: String },
     /// A file could not be read or written.
     Io { path: String, detail: String },
+    /// A target the root has retired: a copy of `path` stands under `superseded/` of `root`, so the generator neither
+    /// writes nor compares it.
+    SupersededTarget { root: String, path: String },
+    /// An integer row is malformed, refers to no earlier row, or its value disagrees with its derivation or word.
+    Integer {
+        id: String,
+        reason: integers::IntegerRefusal,
+    },
 }
 
 /// Why one bound of the `bounds` table is refused.
@@ -203,6 +211,11 @@ impl fmt::Display for Refusal {
                 "usage: constants-gen (--check | --write) [--root DIR] ({detail})"
             ),
             Io { path, detail } => write!(f, "{path}: {detail}"),
+            Integer { id, reason } => write!(f, "{id}: {reason}"),
+            SupersededTarget { root, path } => write!(
+                f,
+                "{path}: the root {root} superseded this target (superseded/{path} exists); the generator does not write it"
+            ),
         }
     }
 }
@@ -2955,7 +2968,22 @@ pub fn generate_oracle_layer(i: &Inputs<'_>) -> Result<Generated, Vec<Refusal>> 
 /// the crate root of constants-rs).
 pub fn generate(i: &Inputs<'_>) -> Result<Generated, Vec<Refusal>> {
     let mut g = generate_oracle_layer(i)?;
+    let ints = integers::Integers::parse(i.constants_json)?;
+    let parity = match (ints.is_empty(), i.parity_json) {
+        (false, Some(source)) => one(Parity::parse(source))?,
+        _ => Parity::default(),
+    };
     if !one(Repo::from_lakefile(i.lakefile))?.is_home() {
+        // the sibling carries only its Haskell forms and its README block: FORMAL-KNOWING-TWIN-LAW-IMPORT moved its
+        // Coq and Agda SI to superseded/ (they import the home repository's), a typed divergence from the oracle
+        g.files
+            .retain(|(p, _)| SIBLING_CARRIES.contains(&p.as_str()));
+        if !ints.is_empty() {
+            g.files.push((
+                integers::SIBLING_HASKELL_PATH.to_string(),
+                integers::haskell(&ints, &parity),
+            ));
+        }
         return Ok(g);
     }
     let root = g
@@ -2969,8 +2997,60 @@ pub fn generate(i: &Inputs<'_>) -> Result<Generated, Vec<Refusal>> {
         }]);
     };
     *text = one(declare_evidence_module(text))?;
+    if !ints.is_empty() {
+        *text = one(integers::extend_crate_root(
+            text,
+            &integers::rust_block(&ints, &parity),
+        ))?;
+    }
     g.files.extend(evidence_files());
+    if !ints.is_empty() {
+        let forms = [
+            integers::lean(&ints, &parity),
+            integers::coq(&ints, &parity),
+            integers::agda(&ints, &parity),
+            integers::haskell(&ints, &parity),
+        ];
+        for (path, text) in integers::HOME_PATHS.iter().zip(forms) {
+            g.files.push((path.to_string(), text));
+        }
+    }
     Ok(g)
+}
+
+/// The Haskell SI module of the sibling repository, the one oracle-layer file it carries.
+pub const SIBLING_HASKELL_SI_PATH: &str = "Haskell/src/UMST/Constants/SI.hs";
+
+/// The generated files the sibling repository (umst-formal-double-slit) carries, besides its README block: its
+/// Haskell SI and, once the table holds integer rows, its Haskell Integers module.
+pub const SIBLING_CARRIES: [&str; 2] = [
+    SIBLING_HASKELL_SI_PATH,
+    "Haskell/src/UMST/Constants/Integers.hs",
+];
+
+/// The files the frozen oracle still writes for the sibling that the sibling no longer carries (moved to
+/// superseded/ by FORMAL-KNOWING-TWIN-LAW-IMPORT): the one typed divergence of the Rust generator from the oracle
+/// at that root.
+pub const SIBLING_SUPERSEDED_ORACLE_PATHS: [&str; 2] =
+    ["Coq/Constants/SI.v", "Agda/Constants/SI.agda"];
+
+/// The generated targets the root has retired: each path whose copy stands under `superseded/`, by the edge's
+/// `superseded_exists` (the caller reads the root; this function stays pure).
+pub fn superseded_targets(
+    root: &str,
+    files: &[(String, String)],
+    superseded_exists: impl Fn(&str) -> bool,
+) -> Vec<Refusal> {
+    files
+        .iter()
+        .map(|(p, _)| p)
+        .chain(std::iter::once(&"README.md".to_string()))
+        .filter(|p| superseded_exists(p))
+        .map(|p| Refusal::SupersededTarget {
+            root: root.to_string(),
+            path: p.clone(),
+        })
+        .collect()
 }
 
 /// The paths whose committed text differs from the generated one (a missing file differs); the README is stale when
@@ -3085,6 +3165,11 @@ fn evidence_rust() -> String {
         "    /// The follow-up cell.",
         "    pub const fn as_str(&self) -> &'static str {",
         "        self.0",
+        "    }",
+        "",
+        "    /// Construct a follow-up cell validated non-empty by `constants-gen`.",
+        "    pub const fn from_generated_nonempty(cell: &'static str) -> Self {",
+        "        Self(cell)",
         "    }",
         "}",
         "",
@@ -3341,4 +3426,1132 @@ pub fn selftest() -> Vec<String> {
         Err(e) => fails.push(format!("README: {e}")),
     }
     fails
+}
+
+// ------------------------------------------------------------------------------------------------- integer rows
+
+/// The exact integer rows of the constants table (`"integers"` in constants/constants.json): moduli, roots of unity,
+/// transform scales and reduction constants that reach the runtime as typed machine words, never as `f64`.
+pub mod integers {
+    //! A row is `cited` (a value a named authority states), `definition` (a parameter an authority fixes by
+    //! convention), `policy` (a word-size choice with its reason) or `derived` (computed by one named operation from
+    //! integer literals and earlier rows). A cited or definition row may carry a derivation too; the generator
+    //! computes it and refuses the table when it differs from the stated value.
+    //!
+    //! A row may name the `formal_parity.json` statements that prove its property (`theorems`) and the cell that
+    //! supplies them (`cell`). The emitted proof link is `Derived { row }` (the first theorem) when every named
+    //! statement is stated in all four languages, and `Absent { follow_up: cell }` otherwise.
+    //!
+    //! Nothing is emitted for a table without integer rows. With rows, the Rust form is a `pub mod integers` block
+    //! appended to the crate root of constants-rs, which also declares `pq_arith`, the arithmetic over these rows;
+    //! the Lean, Coq, Agda and Haskell forms are one module each (the sibling repository gets the Haskell form only).
+
+    use crate::{Parity, Refusal, Table};
+    use num_bigint::BigInt;
+    use num_integer::Integer;
+    use num_traits::{One, Signed, ToPrimitive, Zero};
+    use serde_json::Value;
+    use std::collections::{BTreeMap, BTreeSet};
+    use std::fmt;
+
+    /// The largest power of two an operation accepts.
+    const MAX_LOG2: u32 = 64;
+
+    /// Where the integer forms are emitted, by language, in the repository that holds the Lean module.
+    pub const HOME_PATHS: [&str; 4] = [
+        "Lean/Constants/Integers.lean",
+        "Coq/Constants/Integers.v",
+        "Agda/Constants/Integers.agda",
+        "Haskell/UMST/Constants/Integers.hs",
+    ];
+    /// Where the Haskell form is emitted in the sibling repository.
+    pub const SIBLING_HASKELL_PATH: &str = "Haskell/src/UMST/Constants/Integers.hs";
+    /// The line that opens the integers block in the generated crate root.
+    pub const RUST_BLOCK_START: &str =
+        "\n/// The exact integer rows of constants/constants.json as typed machine words.\n";
+
+    /// The machine word a row's value is emitted as.
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    pub enum Word {
+        U8,
+        U16,
+        U32,
+        U64,
+        I16,
+        I32,
+        I64,
+    }
+
+    impl Word {
+        fn parse(text: &str) -> Option<Word> {
+            match text {
+                "u8" => Some(Word::U8),
+                "u16" => Some(Word::U16),
+                "u32" => Some(Word::U32),
+                "u64" => Some(Word::U64),
+                "i16" => Some(Word::I16),
+                "i32" => Some(Word::I32),
+                "i64" => Some(Word::I64),
+                _ => None,
+            }
+        }
+        /// The Rust type name.
+        pub fn rust(self) -> &'static str {
+            match self {
+                Word::U8 => "u8",
+                Word::U16 => "u16",
+                Word::U32 => "u32",
+                Word::U64 => "u64",
+                Word::I16 => "i16",
+                Word::I32 => "i32",
+                Word::I64 => "i64",
+            }
+        }
+        fn variant(self) -> &'static str {
+            match self {
+                Word::U8 => "U8",
+                Word::U16 => "U16",
+                Word::U32 => "U32",
+                Word::U64 => "U64",
+                Word::I16 => "I16",
+                Word::I32 => "I32",
+                Word::I64 => "I64",
+            }
+        }
+        fn signed(self) -> bool {
+            matches!(self, Word::I16 | Word::I32 | Word::I64)
+        }
+        /// The closed range of the word, as exact integers.
+        pub fn range(self) -> (BigInt, BigInt) {
+            let p = |k: u32| BigInt::one() << k;
+            match self {
+                Word::U8 => (BigInt::zero(), p(8) - 1),
+                Word::U16 => (BigInt::zero(), p(16) - 1),
+                Word::U32 => (BigInt::zero(), p(32) - 1),
+                Word::U64 => (BigInt::zero(), p(64) - 1),
+                Word::I16 => (-p(15), p(15) - 1),
+                Word::I32 => (-p(31), p(31) - 1),
+                Word::I64 => (-p(63), p(63) - 1),
+            }
+        }
+    }
+
+    /// One operation a derivation computes. Each is total on its stated domain and refuses outside it.
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    pub enum Op {
+        /// `a⁻¹ mod m` in `[0, m)`; refused when `gcd(a, m) ≠ 1`.
+        InvMod,
+        /// `a⁻¹ mod 2^k` in `[0, 2^k)`; refused when `a` is even.
+        InvModPow2,
+        /// `a⁻¹ mod 2^k` as the representative in `[−2^(k−1), 2^(k−1))`.
+        InvModPow2Signed,
+        /// `2^k mod m`.
+        Pow2Mod,
+        /// `2^(2k) mod m`.
+        Pow2SquaredMod,
+        /// `⌊(2^k + ⌊m/2⌋) / m⌋`, the rounded Barrett multiplier.
+        BarrettRound,
+        /// `b^e mod m`.
+        PowMod,
+        /// `a·b mod m`.
+        MulMod,
+    }
+
+    impl Op {
+        fn parse(text: &str) -> Option<Op> {
+            match text {
+                "inv_mod" => Some(Op::InvMod),
+                "inv_mod_pow2" => Some(Op::InvModPow2),
+                "inv_mod_pow2_signed" => Some(Op::InvModPow2Signed),
+                "pow2_mod" => Some(Op::Pow2Mod),
+                "pow2_squared_mod" => Some(Op::Pow2SquaredMod),
+                "barrett_round" => Some(Op::BarrettRound),
+                "pow_mod" => Some(Op::PowMod),
+                "mul_mod" => Some(Op::MulMod),
+                _ => None,
+            }
+        }
+        /// The operation's name in the table.
+        pub fn name(self) -> &'static str {
+            match self {
+                Op::InvMod => "inv_mod",
+                Op::InvModPow2 => "inv_mod_pow2",
+                Op::InvModPow2Signed => "inv_mod_pow2_signed",
+                Op::Pow2Mod => "pow2_mod",
+                Op::Pow2SquaredMod => "pow2_squared_mod",
+                Op::BarrettRound => "barrett_round",
+                Op::PowMod => "pow_mod",
+                Op::MulMod => "mul_mod",
+            }
+        }
+        fn arity(self) -> usize {
+            match self {
+                Op::PowMod | Op::MulMod => 3,
+                _ => 2,
+            }
+        }
+        fn shown(self, a: &[String]) -> String {
+            match self {
+                Op::InvMod => format!("{}⁻¹ mod {}", a[0], a[1]),
+                Op::InvModPow2 => format!("{}⁻¹ mod 2^{}", a[0], a[1]),
+                Op::InvModPow2Signed => format!("{}⁻¹ mod 2^{} (signed)", a[0], a[1]),
+                Op::Pow2Mod => format!("2^{} mod {}", a[0], a[1]),
+                Op::Pow2SquaredMod => format!("2^(2·{}) mod {}", a[0], a[1]),
+                Op::BarrettRound => format!("⌊(2^{} + ⌊{}/2⌋)/{}⌋", a[0], a[1], a[1]),
+                Op::PowMod => format!("{}^{} mod {}", a[0], a[1], a[2]),
+                Op::MulMod => format!("{}·{} mod {}", a[0], a[1], a[2]),
+            }
+        }
+    }
+
+    /// A derivation: an operation over integer literals and the ids of earlier rows.
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    pub struct Derivation {
+        pub op: Op,
+        pub args: Vec<String>,
+    }
+
+    /// What an integer row is.
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    pub enum IntKind {
+        Cited {
+            authority: String,
+            value: BigInt,
+            check: Option<Derivation>,
+        },
+        Definition {
+            authority: String,
+            value: BigInt,
+            check: Option<Derivation>,
+        },
+        Policy {
+            value: BigInt,
+            reason: String,
+        },
+        Derived {
+            derivation: Derivation,
+        },
+    }
+
+    /// One integer row.
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    pub struct IntRow {
+        pub id: String,
+        pub symbol: String,
+        pub name: String,
+        pub word: Word,
+        pub kind: IntKind,
+        pub theorems: Vec<String>,
+        pub cell: Option<String>,
+    }
+
+    /// Why an integer row is refused. Each case is a value; the generator never clamps, wraps or defaults.
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    pub enum IntegerRefusal {
+        NotAnObject,
+        NotAnArray,
+        MissingField {
+            field: &'static str,
+        },
+        WrongType {
+            field: &'static str,
+        },
+        DuplicateId,
+        UnknownStatus {
+            status: String,
+        },
+        UnknownWord {
+            word: String,
+        },
+        UnknownOp {
+            op: String,
+        },
+        WrongArity {
+            op: &'static str,
+            expected: usize,
+            got: usize,
+        },
+        UnknownReference {
+            name: String,
+        },
+        BadInteger {
+            text: String,
+        },
+        UnknownAuthority {
+            authority: String,
+        },
+        PolicyWithoutReason,
+        NotInvertible {
+            a: String,
+            m: String,
+        },
+        NonPositiveModulus {
+            m: String,
+        },
+        ExponentOutOfRange {
+            k: String,
+        },
+        ValueOutsideWord {
+            word: &'static str,
+            value: String,
+        },
+        StatedDisagreesWithDerivation {
+            stated: String,
+            derived: String,
+        },
+        TheoremWithoutCell,
+    }
+
+    impl fmt::Display for IntegerRefusal {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            use IntegerRefusal::*;
+            match self {
+                NotAnObject => write!(f, "an integer row must be an object"),
+                NotAnArray => write!(f, "\"integers\" must be an array"),
+                MissingField { field } => write!(f, "missing field {field}"),
+                WrongType { field } => write!(f, "field {field} has the wrong type"),
+                DuplicateId => write!(f, "the id is already an integer row"),
+                UnknownStatus { status } => {
+                    write!(
+                        f,
+                        "status {status} is none of cited, definition, policy, derived"
+                    )
+                }
+                UnknownWord { word } => {
+                    write!(f, "word {word} is none of u8, u16, u32, u64, i16, i32, i64")
+                }
+                UnknownOp { op } => write!(f, "operation {op} is not one the generator computes"),
+                WrongArity { op, expected, got } => {
+                    write!(f, "{op} takes {expected} arguments, {got} given")
+                }
+                UnknownReference { name } => write!(f, "{name} is no earlier integer row"),
+                BadInteger { text } => write!(f, "{text} is not a decimal integer"),
+                UnknownAuthority { authority } => {
+                    write!(
+                        f,
+                        "the authority {authority} is not in the authorities table"
+                    )
+                }
+                PolicyWithoutReason => write!(f, "a policy row states its reason"),
+                NotInvertible { a, m } => write!(f, "{a} has no inverse modulo {m}"),
+                NonPositiveModulus { m } => write!(f, "modulus {m} is not positive"),
+                ExponentOutOfRange { k } => write!(f, "exponent {k} lies outside 0..={MAX_LOG2}"),
+                ValueOutsideWord { word, value } => write!(f, "{value} does not fit a {word}"),
+                StatedDisagreesWithDerivation { stated, derived } => {
+                    write!(
+                        f,
+                        "the stated value {stated} differs from its derivation {derived}"
+                    )
+                }
+                TheoremWithoutCell => {
+                    write!(f, "a row naming theorems names the cell that proves them")
+                }
+            }
+        }
+    }
+
+    fn refuse(id: &str, reason: IntegerRefusal) -> Refusal {
+        Refusal::Integer {
+            id: id.to_string(),
+            reason,
+        }
+    }
+
+    type Map = serde_json::Map<String, Value>;
+
+    fn text_field(m: &Map, id: &str, field: &'static str) -> Result<String, Refusal> {
+        match m.get(field) {
+            Some(Value::String(s)) => Ok(s.clone()),
+            Some(_) => Err(refuse(id, IntegerRefusal::WrongType { field })),
+            None => Err(refuse(id, IntegerRefusal::MissingField { field })),
+        }
+    }
+
+    fn opt_text(m: &Map, id: &str, field: &'static str) -> Result<Option<String>, Refusal> {
+        match m.get(field) {
+            None | Some(Value::Null) => Ok(None),
+            Some(Value::String(s)) => Ok(Some(s.clone())),
+            Some(_) => Err(refuse(id, IntegerRefusal::WrongType { field })),
+        }
+    }
+
+    fn integer(id: &str, text: &str) -> Result<BigInt, Refusal> {
+        let digits = text.strip_prefix('-').unwrap_or(text);
+        if digits.is_empty() || !digits.chars().all(|c| c.is_ascii_digit()) {
+            return Err(refuse(id, IntegerRefusal::BadInteger { text: text.into() }));
+        }
+        text.parse::<BigInt>()
+            .map_err(|_| refuse(id, IntegerRefusal::BadInteger { text: text.into() }))
+    }
+
+    fn parse_derivation(m: &Map, id: &str) -> Result<Option<Derivation>, Refusal> {
+        let Some(d) = m.get("derive") else {
+            return Ok(None);
+        };
+        let d = d
+            .as_object()
+            .ok_or_else(|| refuse(id, IntegerRefusal::WrongType { field: "derive" }))?;
+        let op_text = text_field(d, id, "op")?;
+        let op = Op::parse(&op_text)
+            .ok_or_else(|| refuse(id, IntegerRefusal::UnknownOp { op: op_text }))?;
+        let args = match d.get("args") {
+            Some(Value::Array(a)) => a
+                .iter()
+                .map(|v| {
+                    v.as_str()
+                        .map(str::to_string)
+                        .ok_or_else(|| refuse(id, IntegerRefusal::WrongType { field: "args" }))
+                })
+                .collect::<Result<Vec<_>, _>>()?,
+            Some(_) => return Err(refuse(id, IntegerRefusal::WrongType { field: "args" })),
+            None => return Err(refuse(id, IntegerRefusal::MissingField { field: "args" })),
+        };
+        if args.len() != op.arity() {
+            return Err(refuse(
+                id,
+                IntegerRefusal::WrongArity {
+                    op: op.name(),
+                    expected: op.arity(),
+                    got: args.len(),
+                },
+            ));
+        }
+        Ok(Some(Derivation { op, args }))
+    }
+
+    fn parse_row(v: &Value, authorities: &BTreeMap<String, String>) -> Result<IntRow, Refusal> {
+        let m = v
+            .as_object()
+            .ok_or_else(|| refuse("?", IntegerRefusal::NotAnObject))?;
+        let id = text_field(m, "?", "id")?;
+        let symbol = text_field(m, &id, "symbol")?;
+        let name = text_field(m, &id, "name")?;
+        let word_text = text_field(m, &id, "word")?;
+        let word = Word::parse(&word_text)
+            .ok_or_else(|| refuse(&id, IntegerRefusal::UnknownWord { word: word_text }))?;
+        let status = text_field(m, &id, "status")?;
+        let derivation = parse_derivation(m, &id)?;
+        let authority = |m: &Map| -> Result<String, Refusal> {
+            let a = text_field(m, &id, "authority")?;
+            if authorities.contains_key(&a) {
+                Ok(a)
+            } else {
+                Err(refuse(
+                    &id,
+                    IntegerRefusal::UnknownAuthority { authority: a },
+                ))
+            }
+        };
+        let kind = match status.as_str() {
+            "cited" => IntKind::Cited {
+                authority: authority(m)?,
+                value: integer(&id, &text_field(m, &id, "value")?)?,
+                check: derivation,
+            },
+            "definition" => IntKind::Definition {
+                authority: authority(m)?,
+                value: integer(&id, &text_field(m, &id, "value")?)?,
+                check: derivation,
+            },
+            "policy" => IntKind::Policy {
+                value: integer(&id, &text_field(m, &id, "value")?)?,
+                reason: opt_text(m, &id, "reason")?
+                    .filter(|r| !r.trim().is_empty())
+                    .ok_or_else(|| refuse(&id, IntegerRefusal::PolicyWithoutReason))?,
+            },
+            "derived" => IntKind::Derived {
+                derivation: derivation
+                    .ok_or_else(|| refuse(&id, IntegerRefusal::MissingField { field: "derive" }))?,
+            },
+            other => {
+                return Err(refuse(
+                    &id,
+                    IntegerRefusal::UnknownStatus {
+                        status: other.to_string(),
+                    },
+                ))
+            }
+        };
+        let theorems = match m.get("theorems") {
+            None | Some(Value::Null) => vec![],
+            Some(Value::Array(a)) => a
+                .iter()
+                .map(|t| match t.as_str() {
+                    Some(s) if !s.trim().is_empty() => Ok(s.to_string()),
+                    _ => Err(refuse(&id, IntegerRefusal::WrongType { field: "theorems" })),
+                })
+                .collect::<Result<Vec<_>, _>>()?,
+            Some(_) => return Err(refuse(&id, IntegerRefusal::WrongType { field: "theorems" })),
+        };
+        let cell = opt_text(m, &id, "cell")?.filter(|c| !c.trim().is_empty());
+        if !theorems.is_empty() && cell.is_none() {
+            return Err(refuse(&id, IntegerRefusal::TheoremWithoutCell));
+        }
+        Ok(IntRow {
+            id,
+            symbol,
+            name,
+            word,
+            kind,
+            theorems,
+            cell,
+        })
+    }
+
+    fn pow2(id: &str, k: &BigInt) -> Result<BigInt, Refusal> {
+        match k.to_u32() {
+            Some(e) if e <= MAX_LOG2 => Ok(BigInt::one() << e),
+            _ => Err(refuse(
+                id,
+                IntegerRefusal::ExponentOutOfRange { k: k.to_string() },
+            )),
+        }
+    }
+
+    fn positive(id: &str, m: &BigInt) -> Result<(), Refusal> {
+        if m.is_positive() {
+            Ok(())
+        } else {
+            Err(refuse(
+                id,
+                IntegerRefusal::NonPositiveModulus { m: m.to_string() },
+            ))
+        }
+    }
+
+    /// `a⁻¹ mod m` in `[0, m)` by the extended Euclidean algorithm; `None` when not invertible.
+    pub fn inv_mod(a: &BigInt, m: &BigInt) -> Option<BigInt> {
+        if !m.is_positive() {
+            return None;
+        }
+        let e = a.mod_floor(m).extended_gcd(m);
+        e.gcd.is_one().then(|| e.x.mod_floor(m))
+    }
+
+    /// Evaluate one derivation over the values computed so far.
+    ///
+    /// # Errors
+    /// [`Refusal::Integer`] naming the row.
+    pub fn evaluate(
+        id: &str,
+        d: &Derivation,
+        values: &BTreeMap<String, BigInt>,
+    ) -> Result<BigInt, Refusal> {
+        let args = d
+            .args
+            .iter()
+            .map(|a| {
+                if a.chars()
+                    .next()
+                    .is_some_and(|c| c.is_ascii_digit() || c == '-')
+                {
+                    integer(id, a)
+                } else {
+                    values.get(a).cloned().ok_or_else(|| {
+                        refuse(id, IntegerRefusal::UnknownReference { name: a.clone() })
+                    })
+                }
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        let not_invertible = |a: &BigInt, m: &BigInt| {
+            refuse(
+                id,
+                IntegerRefusal::NotInvertible {
+                    a: a.to_string(),
+                    m: m.to_string(),
+                },
+            )
+        };
+        match d.op {
+            Op::InvMod => {
+                positive(id, &args[1])?;
+                inv_mod(&args[0], &args[1]).ok_or_else(|| not_invertible(&args[0], &args[1]))
+            }
+            Op::InvModPow2 | Op::InvModPow2Signed => {
+                let m = pow2(id, &args[1])?;
+                let u = inv_mod(&args[0], &m).ok_or_else(|| not_invertible(&args[0], &m))?;
+                if d.op == Op::InvModPow2Signed && u >= &m / 2 {
+                    Ok(u - m)
+                } else {
+                    Ok(u)
+                }
+            }
+            Op::Pow2Mod => {
+                positive(id, &args[1])?;
+                Ok(pow2(id, &args[0])?.mod_floor(&args[1]))
+            }
+            Op::Pow2SquaredMod => {
+                positive(id, &args[1])?;
+                let r = pow2(id, &args[0])?;
+                Ok((&r * &r).mod_floor(&args[1]))
+            }
+            Op::BarrettRound => {
+                positive(id, &args[1])?;
+                let m = &args[1];
+                Ok((pow2(id, &args[0])? + m.div_floor(&BigInt::from(2))).div_floor(m))
+            }
+            Op::PowMod => {
+                positive(id, &args[2])?;
+                if args[1].is_negative() {
+                    return Err(refuse(
+                        id,
+                        IntegerRefusal::ExponentOutOfRange {
+                            k: args[1].to_string(),
+                        },
+                    ));
+                }
+                Ok(args[0].modpow(&args[1], &args[2]))
+            }
+            Op::MulMod => {
+                positive(id, &args[2])?;
+                Ok((&args[0] * &args[1]).mod_floor(&args[2]))
+            }
+        }
+    }
+
+    /// The integer rows of a table with the exact value of each, in table order.
+    #[derive(Debug, Clone, PartialEq, Eq, Default)]
+    pub struct Integers {
+        pub rows: Vec<IntRow>,
+        pub values: BTreeMap<String, BigInt>,
+        pub authorities: BTreeMap<String, String>,
+    }
+
+    impl Integers {
+        /// Parse the `"integers"` array of the table text (absent or null gives no rows) and compute every value.
+        ///
+        /// # Errors
+        /// The table's own refusals, and every refused integer row as [`Refusal::Integer`].
+        pub fn parse(source: &str) -> Result<Integers, Vec<Refusal>> {
+            let authorities = Table::parse(source)?.authorities;
+            let top: Value = serde_json::from_str(source).map_err(|e| {
+                vec![Refusal::NotJson {
+                    source: "constants/constants.json".into(),
+                    detail: e.to_string(),
+                }]
+            })?;
+            let items = match top.get("integers") {
+                None | Some(Value::Null) => {
+                    return Ok(Integers {
+                        authorities,
+                        ..Integers::default()
+                    })
+                }
+                Some(Value::Array(a)) => a,
+                Some(_) => return Err(vec![refuse("integers", IntegerRefusal::NotAnArray)]),
+            };
+            let mut rows = vec![];
+            let mut problems = vec![];
+            let mut seen = BTreeSet::new();
+            for v in items {
+                match parse_row(v, &authorities) {
+                    Ok(r) if !seen.insert(r.id.clone()) => {
+                        problems.push(refuse(&r.id, IntegerRefusal::DuplicateId))
+                    }
+                    Ok(r) => rows.push(r),
+                    Err(e) => problems.push(e),
+                }
+            }
+            let mut values = BTreeMap::new();
+            for r in &rows {
+                let checked = |stated: &BigInt, check: &Option<Derivation>| match check {
+                    None => Ok(stated.clone()),
+                    Some(d) => evaluate(&r.id, d, &values).and_then(|derived| {
+                        if &derived == stated {
+                            Ok(derived)
+                        } else {
+                            Err(refuse(
+                                &r.id,
+                                IntegerRefusal::StatedDisagreesWithDerivation {
+                                    stated: stated.to_string(),
+                                    derived: derived.to_string(),
+                                },
+                            ))
+                        }
+                    }),
+                };
+                let value = match &r.kind {
+                    IntKind::Policy { value, .. } => Ok(value.clone()),
+                    IntKind::Cited { value, check, .. }
+                    | IntKind::Definition { value, check, .. } => checked(value, check),
+                    IntKind::Derived { derivation } => evaluate(&r.id, derivation, &values),
+                };
+                match value {
+                    Ok(v) => {
+                        let (lo, hi) = r.word.range();
+                        if v < lo || v > hi {
+                            problems.push(refuse(
+                                &r.id,
+                                IntegerRefusal::ValueOutsideWord {
+                                    word: r.word.rust(),
+                                    value: v.to_string(),
+                                },
+                            ));
+                        }
+                        values.insert(r.id.clone(), v);
+                    }
+                    Err(e) => problems.push(e),
+                }
+            }
+            if problems.is_empty() {
+                Ok(Integers {
+                    rows,
+                    values,
+                    authorities,
+                })
+            } else {
+                Err(problems)
+            }
+        }
+
+        /// Whether the table holds any integer row.
+        pub fn is_empty(&self) -> bool {
+            self.rows.is_empty()
+        }
+
+        fn shown_args(&self, d: &Derivation) -> Vec<String> {
+            d.args
+                .iter()
+                .map(|a| {
+                    self.rows
+                        .iter()
+                        .find(|r| &r.id == a)
+                        .map_or_else(|| a.clone(), |r| r.symbol.clone())
+                })
+                .collect()
+        }
+
+        fn short_authority(&self, a: &str) -> String {
+            self.authorities
+                .get(a)
+                .map_or(a, |t| t.split(':').next().unwrap_or(t))
+                .to_string()
+        }
+
+        /// The provenance clause of a row's documentation.
+        pub fn provenance(&self, r: &IntRow, parity: &Parity) -> String {
+            let check = |c: &Option<Derivation>| {
+                c.as_ref().map_or(String::new(), |d| {
+                    format!(", re-derived as {}", d.op.shown(&self.shown_args(d)))
+                })
+            };
+            let how = match &r.kind {
+                IntKind::Cited {
+                    authority,
+                    check: c,
+                    ..
+                } => {
+                    format!("cited ({}){}", self.short_authority(authority), check(c))
+                }
+                IntKind::Definition {
+                    authority,
+                    check: c,
+                    ..
+                } => {
+                    format!(
+                        "definition ({}){}",
+                        self.short_authority(authority),
+                        check(c)
+                    )
+                }
+                IntKind::Policy { reason, .. } => format!("policy: {reason}"),
+                IntKind::Derived { derivation } => {
+                    format!(
+                        "derived: {}",
+                        derivation.op.shown(&self.shown_args(derivation))
+                    )
+                }
+            };
+            let proof = match (r.theorems.is_empty(), proved(parity, r), &r.cell) {
+                (true, _, _) => String::new(),
+                (false, true, _) => format!("; proved by {}", r.theorems.join(", ")),
+                (false, false, Some(c)) => format!(
+                    "; {} not yet stated in four languages, follow-up {c}",
+                    r.theorems.join(", ")
+                ),
+                (false, false, None) => String::new(),
+            };
+            format!("{how}{proof}")
+        }
+    }
+
+    /// Whether the statement with this `id` is stated in all four languages of the parity manifest.
+    pub fn proved_in_four(parity: &Parity, statement_id: &str) -> bool {
+        parity.0.values().any(|st| {
+            st.id.as_deref() == Some(statement_id) && st.langs.iter().all(Option::is_some)
+        })
+    }
+
+    fn proved(parity: &Parity, r: &IntRow) -> bool {
+        !r.theorems.is_empty() && r.theorems.iter().all(|t| proved_in_four(parity, t))
+    }
+
+    fn rust_str(s: &str) -> String {
+        let mut out = String::from("\"");
+        for c in s.chars() {
+            match c {
+                '"' => out.push_str("\\\""),
+                '\\' => out.push_str("\\\\"),
+                c => out.push(c),
+            }
+        }
+        out.push('"');
+        out
+    }
+
+    /// A struct literal as rustfmt lays it out: on one line when its fields fit `struct_lit_width` (18), else one
+    /// field per line at `indent + 4`.
+    fn lit(head: &str, fields: &[String], indent: usize) -> String {
+        let one = fields.join(", ");
+        if one.chars().count() <= 18 {
+            format!("{head} {{ {one} }}")
+        } else {
+            let pad = " ".repeat(indent + 4);
+            let body: Vec<String> = fields.iter().map(|f| format!("{pad}{f},")).collect();
+            format!("{head} {{\n{}\n{}}}", body.join("\n"), " ".repeat(indent))
+        }
+    }
+
+    /// An array literal as rustfmt lays it out: on one line within `array_width` (60), else one item per line.
+    fn arr(items: &[String], indent: usize) -> String {
+        let one = items.join(", ");
+        if one.chars().count() <= 60 {
+            format!("&[{one}]")
+        } else {
+            let pad = " ".repeat(indent + 4);
+            let body: Vec<String> = items.iter().map(|i| format!("{pad}{i},")).collect();
+            format!("&[\n{}\n{}]", body.join("\n"), " ".repeat(indent))
+        }
+    }
+
+    const SPDX_TEXT: &str =
+        "SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar";
+    const HEADER_TEXT: &str = "Generated by tools/constants-gen from the \"integers\" rows of constants/constants.json; edit the table, not this file.";
+
+    /// The Rust form: a `pub mod integers` block for the end of the crate root, with the `pq_arith` declaration.
+    pub fn rust_block(ints: &Integers, parity: &Parity) -> String {
+        let any_derived = ints.rows.iter().any(|r| proved(parity, r));
+        let any_absent = ints
+            .rows
+            .iter()
+            .any(|r| !r.theorems.is_empty() && !proved(parity, r));
+        let imports = match (any_derived, any_absent) {
+            (true, true) => "use crate::evidence::{Evidence, FollowUp, ParityRowId};",
+            (true, false) => "use crate::evidence::{Evidence, ParityRowId};",
+            (false, true) => "use crate::evidence::{Evidence, FollowUp};",
+            (false, false) => "use crate::evidence::Evidence;",
+        };
+        let mut l: Vec<String> = vec![
+            RUST_BLOCK_START.trim_start_matches('\n').trim_end_matches('\n').to_string(),
+            "///".into(),
+            "/// Each row is cited, a definition, a word-size policy or derived by one operation, with the link to the".into(),
+            "/// theorem that proves its property: `Evidence::Derived` once that `formal_parity.json` row is stated in".into(),
+            "/// Lean, Coq, Agda and Haskell, `Evidence::Absent` naming the cell that will prove it until then.".into(),
+            "pub mod integers {".into(),
+            format!("    {imports}"),
+            String::new(),
+            "    /// The machine word a row is emitted as.".into(),
+            "    #[derive(Clone, Copy, Debug, PartialEq, Eq)]".into(),
+            "    pub enum Word {".into(),
+        ];
+        for w in ["U8", "U16", "U32", "U64", "I16", "I32", "I64"] {
+            l.push(format!("        {w},"));
+        }
+        l.extend(
+            [
+                "    }",
+                "",
+                "    /// How a row's value is fixed; `checked_by` names the operation the generator re-derived it by.",
+                "    #[derive(Clone, Copy, Debug, PartialEq, Eq)]",
+                "    pub enum IntegerKind {",
+                "        Cited {",
+                "            authority: &'static str,",
+                "            checked_by: Option<&'static str>,",
+                "        },",
+                "        Definition {",
+                "            authority: &'static str,",
+                "            checked_by: Option<&'static str>,",
+                "        },",
+                "        Policy,",
+                "        Derived {",
+                "            op: &'static str,",
+                "        },",
+                "    }",
+                "",
+                "    /// One integer row.",
+                "    #[derive(Clone, Copy, Debug, PartialEq, Eq)]",
+                "    pub struct IntegerRow {",
+                "        pub id: &'static str,",
+                "        pub symbol: &'static str,",
+                "        pub word: Word,",
+                "        /// The exact value, widened losslessly to `i128`.",
+                "        pub value: i128,",
+                "        pub kind: IntegerKind,",
+                "        /// The `formal_parity.json` statements that prove the row's property.",
+                "        pub theorems: &'static [&'static str],",
+                "        /// The proof link, or `None` for a row no theorem concerns.",
+                "        pub proof: Option<Evidence>,",
+                "    }",
+                "",
+            ]
+            .map(String::from),
+        );
+        if any_derived {
+            l.extend(
+                [
+                    "    /// A parity row id the generator checked is non-empty; an empty one stops the build.",
+                    "    const fn parity_row(id: &'static str) -> ParityRowId {",
+                    "        match ParityRowId::new(id) {",
+                    "            Ok(r) => r,",
+                    "            Err(_) => panic!(\"empty parity row id\"),",
+                    "        }",
+                    "    }",
+                    "",
+                ]
+                .map(String::from),
+            );
+        }
+        if any_absent {
+            l.extend(
+                [
+                    "    /// A follow-up cell the generator checked is non-empty.",
+                    "    const fn follow_up(cell: &'static str) -> FollowUp {",
+                    "        FollowUp::from_generated_nonempty(cell)",
+                    "    }",
+                    "",
+                ]
+                .map(String::from),
+            );
+        }
+        for r in &ints.rows {
+            l.push(format!(
+                "    /// {}: {}; {}.",
+                r.symbol,
+                r.name,
+                ints.provenance(r, parity)
+            ));
+            l.push(format!(
+                "    pub const {}: {} = {};",
+                crate::rust_name(&r.id),
+                r.word.rust(),
+                ints.values[&r.id]
+            ));
+            l.push(String::new());
+        }
+        l.push("    /// Every integer row, in table order.".into());
+        l.push("    pub const INTEGER_ROWS: &[IntegerRow] = &[".into());
+        for r in &ints.rows {
+            let checked = |c: &Option<Derivation>| {
+                c.as_ref().map_or("None".to_string(), |d| {
+                    format!("Some({})", rust_str(d.op.name()))
+                })
+            };
+            let kind = match &r.kind {
+                IntKind::Cited {
+                    authority, check, ..
+                } => lit(
+                    "IntegerKind::Cited",
+                    &[
+                        format!("authority: {}", rust_str(authority)),
+                        format!("checked_by: {}", checked(check)),
+                    ],
+                    12,
+                ),
+                IntKind::Definition {
+                    authority, check, ..
+                } => lit(
+                    "IntegerKind::Definition",
+                    &[
+                        format!("authority: {}", rust_str(authority)),
+                        format!("checked_by: {}", checked(check)),
+                    ],
+                    12,
+                ),
+                IntKind::Policy { .. } => "IntegerKind::Policy".into(),
+                IntKind::Derived { derivation } => lit(
+                    "IntegerKind::Derived",
+                    &[format!("op: {}", rust_str(derivation.op.name()))],
+                    12,
+                ),
+            };
+            let proof = match (&r.theorems.first(), proved(parity, r), &r.cell) {
+                (Some(t), true, _) => format!(
+                    "Some({})",
+                    lit(
+                        "Evidence::Derived",
+                        &[format!("row: parity_row({})", rust_str(t))],
+                        12
+                    )
+                ),
+                (Some(_), false, Some(c)) => format!(
+                    "Some({})",
+                    lit(
+                        "Evidence::Absent",
+                        &[format!("follow_up: follow_up({})", rust_str(c))],
+                        12
+                    )
+                ),
+                _ => "None".into(),
+            };
+            let theorems: Vec<String> = r.theorems.iter().map(|t| rust_str(t)).collect();
+            l.push("        IntegerRow {".into());
+            l.push(format!("            id: {},", rust_str(&r.id)));
+            l.push(format!("            symbol: {},", rust_str(&r.symbol)));
+            l.push(format!("            word: Word::{},", r.word.variant()));
+            l.push(format!("            value: {},", ints.values[&r.id]));
+            l.push(format!("            kind: {kind},"));
+            l.push(format!("            theorems: {},", arr(&theorems, 12)));
+            l.push(format!("            proof: {proof},"));
+            l.push("        },".into());
+        }
+        l.push("    ];".into());
+        l.push("}".into());
+        let mut out = String::from("\n");
+        out.push_str(&l.join("\n"));
+        out.push('\n');
+        out
+    }
+
+    /// The crate root with the `pq_arith` declaration after the evidence declaration and the integers block at its
+    /// end.
+    ///
+    /// # Errors
+    /// [`Refusal::MissingField`] when the root lacks the evidence declaration.
+    pub fn extend_crate_root(lib_rs: &str, block: &str) -> Result<String, Refusal> {
+        let at = lib_rs
+            .find(crate::EVIDENCE_DECLARATION)
+            .ok_or_else(|| Refusal::MissingField {
+                owner: "constants-rs/src/lib.rs".into(),
+                field: "pub mod evidence;".into(),
+            })?;
+        let after = at + crate::EVIDENCE_DECLARATION.len();
+        Ok(format!(
+            "{}{PQ_ARITH_DECLARATION}{}{block}",
+            &lib_rs[..after],
+            &lib_rs[after..]
+        ))
+    }
+
+    /// The arithmetic over the integer rows, declared in the crate root whenever the table holds integer rows.
+    pub const PQ_ARITH_DECLARATION: &str = "pub mod pq_arith;\n\n";
+
+    fn doc_line(ints: &Integers, r: &IntRow, parity: &Parity) -> String {
+        format!("{}: {}; {}", r.symbol, r.name, ints.provenance(r, parity))
+    }
+
+    fn signed_or_nat(r: &IntRow) -> bool {
+        r.word.signed()
+    }
+
+    /// The Lean form: one `def` per row, `Int` for a signed word and `Nat` otherwise.
+    pub fn lean(ints: &Integers, parity: &Parity) -> String {
+        let mut l = vec![
+            format!("-- {SPDX_TEXT}"),
+            "-- SPDX-License-Identifier: Apache-2.0".into(),
+            "/-".into(),
+            format!("  {HEADER_TEXT}"),
+            String::new(),
+            "  The exact integer constants, the values the Crypto modules state their theorems about.".into(),
+            "-/".into(),
+            String::new(),
+            "namespace UMST.Constants.Integers".into(),
+            String::new(),
+        ];
+        for r in &ints.rows {
+            let ty = if signed_or_nat(r) { "Int" } else { "Nat" };
+            l.push(format!("/-- {}. -/", doc_line(ints, r, parity)));
+            l.push(format!("def {} : {ty} := {}", r.id, ints.values[&r.id]));
+            l.push(String::new());
+        }
+        l.push("end UMST.Constants.Integers".into());
+        l.join("\n") + "\n"
+    }
+
+    /// The Coq form: one `Definition` per row over `Z`.
+    pub fn coq(ints: &Integers, parity: &Parity) -> String {
+        let mut l = vec![
+            format!("(* {SPDX_TEXT} *)"),
+            "(* SPDX-License-Identifier: Apache-2.0 *)".into(),
+            format!("(* {HEADER_TEXT} *)"),
+            "(* The exact integer constants over Z (twin of Lean/Constants/Integers.lean). *)"
+                .into(),
+            String::new(),
+            "From Stdlib Require Import ZArith.".into(),
+            "Open Scope Z_scope.".into(),
+            String::new(),
+        ];
+        for r in &ints.rows {
+            let v = &ints.values[&r.id];
+            let v = if v.is_negative() {
+                format!("({v})")
+            } else {
+                v.to_string()
+            };
+            l.push(format!("(* {} *)", doc_line(ints, r, parity)));
+            l.push(format!("Definition {} : Z := {v}.", r.id));
+            l.push(String::new());
+        }
+        l.join("\n").trim_end().to_string() + "\n"
+    }
+
+    /// The Agda form: one definition per row, `ℤ` for a signed word and `ℕ` otherwise.
+    pub fn agda(ints: &Integers, parity: &Parity) -> String {
+        let mut l = vec![
+            format!("-- {SPDX_TEXT}"),
+            "-- SPDX-License-Identifier: Apache-2.0".into(),
+            format!("-- {HEADER_TEXT}"),
+            "-- The exact integer constants (twin of Lean/Constants/Integers.lean).".into(),
+            String::new(),
+            "{-# OPTIONS --without-K --safe #-}".into(),
+            String::new(),
+            "module Constants.Integers where".into(),
+            String::new(),
+            "open import Data.Nat using (ℕ)".into(),
+            "open import Data.Integer using (ℤ; +_; -[1+_])".into(),
+            String::new(),
+        ];
+        for r in &ints.rows {
+            let v = &ints.values[&r.id];
+            let (ty, val) = if signed_or_nat(r) {
+                if v.is_negative() {
+                    ("ℤ", format!("-[1+ {} ]", -v - BigInt::one()))
+                } else {
+                    ("ℤ", format!("+ {v}"))
+                }
+            } else {
+                ("ℕ", v.to_string())
+            };
+            l.push(format!("-- {}", doc_line(ints, r, parity)));
+            l.push(format!("{} : {ty}", r.id));
+            l.push(format!("{} = {val}", r.id));
+            l.push(String::new());
+        }
+        l.join("\n").trim_end().to_string() + "\n"
+    }
+
+    /// The Haskell form: one `Integer` binding per row.
+    pub fn haskell(ints: &Integers, parity: &Parity) -> String {
+        let mut l = vec![
+            format!("-- {SPDX_TEXT}"),
+            "-- SPDX-License-Identifier: Apache-2.0".into(),
+            format!("-- {HEADER_TEXT}"),
+            "-- |".into(),
+            "-- The exact integer constants (twin of Lean/Constants/Integers.lean).".into(),
+            "module UMST.Constants.Integers where".into(),
+            String::new(),
+        ];
+        for r in &ints.rows {
+            let v = &ints.values[&r.id];
+            let v = if v.is_negative() {
+                format!("({v})")
+            } else {
+                v.to_string()
+            };
+            l.push(format!("-- | {}.", doc_line(ints, r, parity)));
+            l.push(format!("{} :: Integer", r.id));
+            l.push(format!("{} = {v}", r.id));
+            l.push(String::new());
+        }
+        l.join("\n").trim_end().to_string() + "\n"
+    }
 }

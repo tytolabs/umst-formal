@@ -54,12 +54,18 @@
 module FFI
   ( -- * High-level wrappers
     rustGateCheck
+  , rustDissipation
     -- * ABI gate (call before any other FFI from this process)
   , assertAbiCompatible
   , getAbiVersionPair
     -- * Property tests
   , prop_gateCorrespondence
   , runCorrespondenceTests
+    -- * The PQ slot of the Rust-against-Haskell differential
+  , PqEntry (..)
+  , pqTable
+  , pqPresentNames
+  , runPqCorrespondence
   , runDignityCorrespondence
   , runEtaCogCorrespondence
   , runMedianConvergenceCorrespondence
@@ -68,10 +74,10 @@ module FFI
   ) where
 
 import Control.Monad (when)
-import Data.Word (Word32, Word64)
 import Foreign
 import Foreign.C.Types
-import Foreign.Marshal.Array (withArray)
+import Foreign.C.String (CString, peekCString)
+import Data.List (sort)
 import System.IO         (hPutStrLn, stderr)
 
 import UMST
@@ -549,3 +555,149 @@ runOrderStatisticsCorrespondence = go 0
             hPutStrLn stderr (unlines ["N_QUANTILE_CORRESPONDENCE_FAILURE", "  seed: " ++ show seed, "  eps: " ++ show eps, "  del: " ++ show del, "  rho: " ++ show rho, "  q: " ++ show q, "  hs: " ++ show hs, "  rust: " ++ show rv])
               >> pure False
 
+------------------------------------------------------------------------
+-- The PQ slot (FORMAL-FFI-DIFFERENTIAL-RUNS-IN-PREFLIGHT-AND-CI)
+------------------------------------------------------------------------
+
+-- | One PQ function of the differential: 'Present' with its exported symbol and the check that runs the Rust
+-- function against the Haskell specification over the proved input range, or 'Absent' naming the cell that adds
+-- it. FORMAL-PQ-MODULAR-REDUCTION-BOUNDS and FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION turn their rows Present.
+data PqEntry
+  = Present String (IO Bool)
+  | Absent String String
+
+-- | Every PQ function of family 1, in one table that Rust's @umst_ffi_pq_table@ must agree with.
+pqTable :: [PqEntry]
+pqTable =
+  [ Present "umst_pq_combiner_input" runCombinerInputCorrespondence
+  , Absent "umst_pq_montgomery_mlkem" "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  , Absent "umst_pq_barrett_mlkem" "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  , Absent "umst_pq_montgomery_mldsa" "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  , Absent "umst_pq_reduce32_mldsa" "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  , Absent "umst_pq_caddq" "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+  , Absent "umst_pq_mlkem_ntt" "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  , Absent "umst_pq_mlkem_intt" "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  , Absent "umst_pq_mlkem_basemul" "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  , Absent "umst_pq_mldsa_ntt" "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  , Absent "umst_pq_mldsa_intt" "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+  ]
+
+------------------------------------------------------------------------
+-- The hybrid combiner input (FORMAL-PQ-HYBRID-COMBINER-AND-DOWNGRADE-REFUSAL)
+------------------------------------------------------------------------
+
+-- | @umst_pq_combiner_input(profile, suite_tag, ptrs, lens, out, out_cap, out_len)@; @ptrs@ and @lens@ hold the six
+-- components in the field order K1, K2, c1, c2, ek1, ek2 (umst_ffi.h).
+foreign import ccall unsafe "umst_pq_combiner_input"
+  c_umst_pq_combiner_input
+    :: Word8 -> Word16 -> Ptr (Ptr Word8) -> Ptr CSize -> Ptr Word8 -> CSize -> Ptr CSize -> IO Int32
+
+-- | The specification of the combiner input: K1 ++ K2 ++ c1 ++ c2 ++ ek1 ++ ek2 ++ dom, each field of the length its
+-- suite fixes, with dom the label @"UMST hybrid KEM combiner"@ followed by the suite tag, big-endian. The field order
+-- is the one the cell's filing states for NIST SP 800-227 section 4.6.3 (Cited-unopened until
+-- PQ-STANDARDS-CITATIONS-OPENED-AT-SOURCE).
+combinerInputSpec :: Word16 -> [[Word8]] -> [Word8]
+combinerInputSpec tag fields =
+  concat fields ++ map (fromIntegral . fromEnum) "UMST hybrid KEM combiner"
+    ++ [fromIntegral (tag `shiftR` 8), fromIntegral (tag .&. 0xff)]
+
+-- | The Rust combiner input of six components: the return code and, on success, the bytes it wrote.
+rustCombinerInput :: Word8 -> Word16 -> [[Word8]] -> IO (Int32, [Word8])
+rustCombinerInput profile tag comps =
+  withPairs comps [] $ \pairs ->
+    withArray (map fst pairs) $ \ptrs ->
+      withArray (map (fromIntegral . snd) pairs) $ \lens -> do
+        let cap = 4096
+        allocaBytes cap $ \out -> alloca $ \outLen -> do
+          poke outLen 0
+          code <- c_umst_pq_combiner_input profile tag ptrs lens out (fromIntegral cap) outLen
+          n <- peek outLen
+          bytes <- if code == 0 then peekArray (fromIntegral n) out else pure []
+          pure (code, bytes)
+  where
+    withPairs :: [[Word8]] -> [(Ptr Word8, Int)] -> ([(Ptr Word8, Int)] -> IO a) -> IO a
+    withPairs [] acc k = k (reverse acc)
+    withPairs (c : cs) acc k = withArrayLen c $ \n p -> withPairs cs ((p, n) : acc) k
+
+-- | A deterministic stream of 64-bit values (a linear congruential generator), so the check is a function of its seed.
+lcgStream :: Word64 -> [Word64]
+lcgStream = map (`shiftR` 33) . drop 1 . iterate (\x -> x * 6364136223846793005 + 1442695040888963407)
+
+-- | Six components of an X25519MLKEM768 offer: K1, K2, c2 and ek2 of 32 bytes, c1 of 1088 bytes and ek1 an ML-KEM-768
+-- encapsulation key of 1184 bytes (FIPS 203 Table 3) whose 12-bit segments are below q = 3329, so it passes the
+-- section 7.2 check: coefficient pairs packed in three bytes (ByteEncode12), then a 32-byte rho.
+genCombinerOffer :: Word64 -> [[Word8]]
+genCombinerOffer seed = [take 32 (field 1), take 32 (field 2), take 1088 (field 3), take 32 (field 4), ek, take 32 (field 6)]
+  where
+    field :: Word64 -> [Word8]
+    field i = map fromIntegral (lcgStream (seed * 8 + i))
+    coeffs = map (`mod` 3329) (lcgStream (seed * 8 + 7)) :: [Word64]
+    pack (a : b : rest) =
+      fromIntegral (a .&. 0xff) : fromIntegral ((a `shiftR` 8) .|. ((b .&. 0x0f) `shiftL` 4))
+        : fromIntegral (b `shiftR` 4) : pack rest
+    pack _ = []
+    ek = take 1152 (pack coeffs) ++ take 32 (field 5)
+
+-- | The Rust combiner input against 'combinerInputSpec' on 64 generated offers, then every refusal code on one offer:
+-- a classical-only suite and a suite of another level are downgrades (3), a tag naming no suite and a non-hybrid
+-- suite have no domain (4), a wrong-length component is unchecked (5), the CNSA 2.0 profile is unjudged (6), an ek1
+-- with a coefficient equal to q is refused by the key check (7) and profile byte 0 names no profile (8).
+runCombinerInputCorrespondence :: IO Bool
+runCombinerInputCorrespondence = do
+  agreed <- mapM agree [0 .. 63]
+  refused <- mapM refuse cases
+  pure (and agreed && and refused)
+  where
+    tag = 0x11EC
+    agree seed = do
+      let comps = genCombinerOffer seed
+      (code, out) <- rustCombinerInput 1 tag comps
+      let ok = code == 0 && out == combinerInputSpec tag comps
+      when (not ok) $ hPutStrLn stderr ("COMBINER_INPUT_CORRESPONDENCE_FAILURE seed " ++ show seed ++ " code " ++ show code)
+      pure ok
+    base = genCombinerOffer 99
+    setAt i x xs = take i xs ++ [x] ++ drop (i + 1) xs
+    badEk = case base !! 4 of
+      (_ : b1 : rest) -> 0x01 : ((b1 .&. 0xf0) .|. 0x0d) : rest
+      short -> short
+    cases =
+      [ ("classical-only", 1, 0xF00A, base, 3)
+      , ("level mismatch", 1, 0x11ED, base, 3)
+      , ("unknown tag", 1, 0x0000, base, 4)
+      , ("not hybrid", 1, 0xF001, base, 4)
+      , ("k2 empty", 1, tag, setAt 1 [] base, 5)
+      , ("c1 long", 1, tag, setAt 2 (replicate 1089 0) base, 5)
+      , ("cnsa2", 2, tag, base, 6)
+      , ("ek1 coefficient q", 1, tag, setAt 4 badEk base, 7)
+      , ("profile 0", 0, tag, base, 8)
+      ]
+    refuse (what, profile, t, comps, want) = do
+      (code, out) <- rustCombinerInput profile t comps
+      let ok = code == want && null out
+      when (not ok) $ hPutStrLn stderr ("COMBINER_INPUT_REFUSAL_FAILURE " ++ what ++ " code " ++ show code ++ " want " ++ show (want :: Int32))
+      pure ok
+
+-- | The Present names, sorted.
+pqPresentNames :: [String]
+pqPresentNames = sort [n | Present n _ <- pqTable]
+
+foreign import ccall unsafe "umst_ffi_pq_table"
+  c_umst_ffi_pq_table :: IO CString
+
+-- | Prints both tables (@PQ-TABLE-HASKELL:@ and @PQ-TABLE-RUST:@, comma-separated Present names, read by
+-- ffi-bridge/tests/pq_ffi_table.rs), each Absent row with its cell, and runs every Present check. False when the
+-- two tables differ or a check fails; an Absent row is never counted as a pass.
+runPqCorrespondence :: IO Bool
+runPqCorrespondence = do
+  rust <- sort . lines <$> (c_umst_ffi_pq_table >>= peekCString)
+  putStrLn ("PQ-TABLE-HASKELL: " ++ commaJoin pqPresentNames)
+  putStrLn ("PQ-TABLE-RUST: " ++ commaJoin rust)
+  mapM_ (\(n, c) -> putStrLn ("PQ-ABSENT " ++ n ++ " " ++ c)) [(n, c) | Absent n c <- pqTable]
+  let agree = rust == pqPresentNames
+  when (not agree) $ hPutStrLn stderr "PQ table mismatch: Rust and Haskell name different Present functions"
+  results <- mapM (\(n, check) -> do ok <- check; when (not ok) (hPutStrLn stderr ("PQ check failed: " ++ n)); pure ok)
+                  [(n, check) | Present n check <- pqTable]
+  pure (agree && and results)
+  where
+    commaJoin [] = ""
+    commaJoin (x : xs) = x ++ concatMap (',' :) xs

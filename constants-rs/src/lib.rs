@@ -12,6 +12,8 @@ pub mod evidence;
 
 pub use evidence::{BoundedValue, Evidence, EvidenceRefusal, FollowUp, ParityRowId, StampDigest};
 
+pub mod pq_arith;
+
 /// Provenance of a row: cited (a defining constant or cited value), definition (a convention, counted apart from
 /// physics), measured (with standard uncertainty),
 /// derived (a theorem in Lean, Coq and Agda from other rows) or policy (a model choice in a proved range).
@@ -1381,4 +1383,644 @@ mod tests {
             }
         }
     }
+}
+
+/// The exact integer rows of constants/constants.json as typed machine words.
+///
+/// Each row is cited, a definition, a word-size policy or derived by one operation, with the link to the
+/// theorem that proves its property: `Evidence::Derived` once that `formal_parity.json` row is stated in
+/// Lean, Coq, Agda and Haskell, `Evidence::Absent` naming the cell that will prove it until then.
+pub mod integers {
+    use crate::evidence::{Evidence, FollowUp};
+
+    /// The machine word a row is emitted as.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub enum Word {
+        U8,
+        U16,
+        U32,
+        U64,
+        I16,
+        I32,
+        I64,
+    }
+
+    /// How a row's value is fixed; `checked_by` names the operation the generator re-derived it by.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub enum IntegerKind {
+        Cited {
+            authority: &'static str,
+            checked_by: Option<&'static str>,
+        },
+        Definition {
+            authority: &'static str,
+            checked_by: Option<&'static str>,
+        },
+        Policy,
+        Derived {
+            op: &'static str,
+        },
+    }
+
+    /// One integer row.
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub struct IntegerRow {
+        pub id: &'static str,
+        pub symbol: &'static str,
+        pub word: Word,
+        /// The exact value, widened losslessly to `i128`.
+        pub value: i128,
+        pub kind: IntegerKind,
+        /// The `formal_parity.json` statements that prove the row's property.
+        pub theorems: &'static [&'static str],
+        /// The proof link, or `None` for a row no theorem concerns.
+        pub proof: Option<Evidence>,
+    }
+
+    /// A follow-up cell the generator checked is non-empty.
+    const fn follow_up(cell: &'static str) -> FollowUp {
+        FollowUp::from_generated_nonempty(cell)
+    }
+
+    /// q: the ML-KEM modulus, a prime; cited (NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)); pq.mlkem_q_prime, pq.td_check_sound not yet stated in four languages, follow-up FORMAL-PQ-PRIME-FIELDS-AND-ROOTS.
+    pub const PQ_MLKEM_Q: u16 = 3329;
+
+    /// n: the ML-KEM polynomial degree: R_q = Z_q[X]/(X^n + 1); definition (NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)).
+    pub const PQ_MLKEM_N: u16 = 256;
+
+    /// ζ: the ML-KEM primitive 256-th root of unity modulo q; cited (NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)); pq.mlkem_zeta_primitive_256 not yet stated in four languages, follow-up FORMAL-PQ-PRIME-FIELDS-AND-ROOTS.
+    pub const PQ_MLKEM_ZETA: u16 = 17;
+
+    /// q: the ML-DSA modulus, a prime; cited (NIST, FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024)); pq.mldsa_q_prime, pq.td_check_sound not yet stated in four languages, follow-up FORMAL-PQ-PRIME-FIELDS-AND-ROOTS.
+    pub const PQ_MLDSA_Q: u32 = 8380417;
+
+    /// n: the ML-DSA polynomial degree: R_q = Z_q[X]/(X^n + 1); definition (NIST, FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024)).
+    pub const PQ_MLDSA_N: u16 = 256;
+
+    /// ζ: the ML-DSA primitive 512-th root of unity modulo q; cited (NIST, FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024)); pq.mldsa_zeta_primitive_512 not yet stated in four languages, follow-up FORMAL-PQ-PRIME-FIELDS-AND-ROOTS.
+    pub const PQ_MLDSA_ZETA: u32 = 1753;
+
+    /// log₂ R_KEM: the ML-KEM Montgomery word, R = 2^16; policy: the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203; pq.word_range_closed not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLKEM_MONT_LOG2R: u32 = 16;
+
+    /// q⁻¹ mod R_KEM: the inverse of the ML-KEM modulus modulo 2^16, signed; derived: q⁻¹ mod 2^log₂ R_KEM (signed); pq.montgomery_mlkem not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLKEM_MONT_QINV: i16 = -3327;
+
+    /// R_KEM mod q: 2^16 modulo the ML-KEM modulus (the Montgomery form of 1); derived: 2^log₂ R_KEM mod q; pq.montgomery_mlkem not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLKEM_MONT_R: u16 = 2285;
+
+    /// R_KEM² mod q: 2^32 modulo the ML-KEM modulus (into Montgomery form by one reduction); derived: 2^(2·log₂ R_KEM) mod q; pq.montgomery_mlkem not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLKEM_MONT_R2: u16 = 1353;
+
+    /// k_B: the ML-KEM Barrett shift, 2^26; policy: a 16-bit input times the multiplier stays inside a 32-bit product; the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203; pq.word_range_closed not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLKEM_BARRETT_SHIFT: u32 = 26;
+
+    /// v_B: the rounded ML-KEM Barrett multiplier; derived: ⌊(2^k_B + ⌊q/2⌋)/q⌋; pq.barrett_mlkem not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLKEM_BARRETT_V: u16 = 20159;
+
+    /// log₂ R_DSA: the ML-DSA Montgomery word, R = 2^32; policy: the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204; pq.word_range_closed not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLDSA_MONT_LOG2R: u32 = 32;
+
+    /// q⁻¹ mod R_DSA: the inverse of the ML-DSA modulus modulo 2^32, signed; derived: q⁻¹ mod 2^log₂ R_DSA (signed); pq.montgomery_mldsa not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLDSA_MONT_QINV: i32 = 58728449;
+
+    /// R_DSA mod q: 2^32 modulo the ML-DSA modulus (the Montgomery form of 1); derived: 2^log₂ R_DSA mod q; pq.montgomery_mldsa not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLDSA_MONT_R: u32 = 4193792;
+
+    /// R_DSA² mod q: 2^64 modulo the ML-DSA modulus (into Montgomery form by one reduction); derived: 2^(2·log₂ R_DSA) mod q; pq.montgomery_mldsa not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLDSA_MONT_R2: u32 = 2365951;
+
+    /// k_32: the ML-DSA reduce32 shift, t = (a + 2^22) >> 23; policy: the rounding shift of reduce32 on 32-bit lanes; the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204; pq.mldsa_reduce32 not yet stated in four languages, follow-up FORMAL-PQ-MODULAR-REDUCTION-BOUNDS.
+    pub const PQ_MLDSA_REDUCE32SHIFT: u32 = 23;
+
+    /// 128⁻¹: the scale at the end of the ML-KEM inverse NTT, 128⁻¹ mod q; cited (NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)), re-derived as 128⁻¹ mod q; pq.ntt_inverse not yet stated in four languages, follow-up FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION.
+    pub const PQ_MLKEM_NTT_SCALE: u16 = 3303;
+
+    /// 128⁻¹·R_KEM: the ML-KEM inverse-NTT scale in Montgomery form; derived: 128⁻¹·R_KEM mod q mod q; pq.ntt_inverse not yet stated in four languages, follow-up FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION.
+    pub const PQ_MLKEM_NTT_SCALE_MONT: u16 = 512;
+
+    /// 256⁻¹: the scale at the end of the ML-DSA inverse NTT, 256⁻¹ mod q; cited (NIST, FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024)), re-derived as 256⁻¹ mod q; pq.ntt_inverse not yet stated in four languages, follow-up FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION.
+    pub const PQ_MLDSA_NTT_SCALE: u32 = 8347681;
+
+    /// 256⁻¹·R_DSA: the ML-DSA inverse-NTT scale in Montgomery form; derived: 256⁻¹·R_DSA mod q mod q; pq.ntt_inverse not yet stated in four languages, follow-up FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION.
+    pub const PQ_MLDSA_NTT_SCALE_MONT: u32 = 16382;
+
+    /// 0xF001: the wire tag of ML-KEM-768 (FIPS 203), admitted by the NIST level-3 profile; policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown, pq.suite.level3_profile_exact not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_MLKEM768: u16 = 61441;
+
+    /// 0xF002: the wire tag of ML-KEM-1024 (FIPS 203); policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_MLKEM1024: u16 = 61442;
+
+    /// 0xF003: the wire tag of ML-DSA-65 (FIPS 204), admitted by the NIST level-3 profile; policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown, pq.suite.level3_profile_exact not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_MLDSA65: u16 = 61443;
+
+    /// 0xF004: the wire tag of ML-DSA-87 (FIPS 204); policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_MLDSA87: u16 = 61444;
+
+    /// 0xF005: the wire tag of SHA-384; policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_SHA384: u16 = 61445;
+
+    /// 0xF006: the wire tag of SHA-512; policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_SHA512: u16 = 61446;
+
+    /// 0xF007: the wire tag of AES-256; policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_AES256: u16 = 61447;
+
+    /// 0xF008: the wire tag of LMS (SP 800-208); policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_LMS: u16 = 61448;
+
+    /// 0xF009: the wire tag of round-3 Dilithium3 (the pre-standard binding the ucrs tick signs with today), outside the NIST level-3 profile; policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_PRE_STANDARD_DILITHIUM3: u16 = 61449;
+
+    /// 0xF00A: the wire tag of classical-only X25519 key agreement, refused after the NIST IR 8547 disallowance year; policy: an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire; pq.suite.tag_injective, pq.suite.decode_refuses_unknown, pq.suite.classical_refused_after_2035 not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_CLASSICAL_X25519: u16 = 61450;
+
+    /// 0x11EC: the wire tag of the hybrid X25519MLKEM768, its TLS Supported Groups codepoint 0x11EC, admitted by the NIST level-3 profile; cited (IETF, RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 (Internet Standards Track, August 2026), K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan and D. Stebila); pq.suite.tag_injective, pq.suite.decode_refuses_unknown, pq.suite.level3_profile_exact not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_HYBRID_X25519MLKEM768: u16 = 4588;
+
+    /// 0x11ED: the wire tag of the hybrid SecP384r1MLKEM1024, its TLS Supported Groups codepoint 0x11ED, outside the NIST level-3 profile; cited (IETF, RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 (Internet Standards Track, August 2026), K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan and D. Stebila); pq.suite.tag_injective, pq.suite.decode_refuses_unknown not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_SUITE_HYBRID_SECP384R1MLKEM1024: u16 = 4589;
+
+    /// Y_dep: the last year a quantum-vulnerable public-key scheme is acceptable; deprecated after it; cited (NIST, NIST IR 8547, Transition to Post-Quantum Cryptography Standards (October 2026), D. Moody, R. Perlner, A. Regenscheid, A. Robinson and D. Cooper, DOI 10.6028/NIST.IR.8547); pq.suite.classical_refused_after_2035 not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_CLASSICAL_DEPRECATED_AFTER_YEAR: u16 = 2030;
+
+    /// Y_dis: the last year a quantum-vulnerable public-key scheme is admitted; disallowed after it; cited (NIST, NIST IR 8547, Transition to Post-Quantum Cryptography Standards (October 2026), D. Moody, R. Perlner, A. Regenscheid, A. Robinson and D. Cooper, DOI 10.6028/NIST.IR.8547); pq.suite.classical_refused_after_2035 not yet stated in four languages, follow-up FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW.
+    pub const PQ_CLASSICAL_DISALLOWED_AFTER_YEAR: u16 = 2035;
+
+    /// k: the ML-KEM-768 module rank k (FIPS 203 §8 Table 2); definition (NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)).
+    pub const PQ_MLKEM768K: u8 = 3;
+
+    /// k: the ML-KEM-1024 module rank k (FIPS 203 §8 Table 2); definition (NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024)).
+    pub const PQ_MLKEM1024K: u8 = 4;
+
+    /// Every integer row, in table order.
+    pub const INTEGER_ROWS: &[IntegerRow] = &[
+        IntegerRow {
+            id: "pqMlkemQ",
+            symbol: "q",
+            word: Word::U16,
+            value: 3329,
+            kind: IntegerKind::Cited {
+                authority: "FIPS203",
+                checked_by: None,
+            },
+            theorems: &["pq.mlkem_q_prime", "pq.td_check_sound"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemN",
+            symbol: "n",
+            word: Word::U16,
+            value: 256,
+            kind: IntegerKind::Definition {
+                authority: "FIPS203",
+                checked_by: None,
+            },
+            theorems: &[],
+            proof: None,
+        },
+        IntegerRow {
+            id: "pqMlkemZeta",
+            symbol: "ζ",
+            word: Word::U16,
+            value: 17,
+            kind: IntegerKind::Cited {
+                authority: "FIPS203",
+                checked_by: None,
+            },
+            theorems: &["pq.mlkem_zeta_primitive_256"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaQ",
+            symbol: "q",
+            word: Word::U32,
+            value: 8380417,
+            kind: IntegerKind::Cited {
+                authority: "FIPS204",
+                checked_by: None,
+            },
+            theorems: &["pq.mldsa_q_prime", "pq.td_check_sound"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaN",
+            symbol: "n",
+            word: Word::U16,
+            value: 256,
+            kind: IntegerKind::Definition {
+                authority: "FIPS204",
+                checked_by: None,
+            },
+            theorems: &[],
+            proof: None,
+        },
+        IntegerRow {
+            id: "pqMldsaZeta",
+            symbol: "ζ",
+            word: Word::U32,
+            value: 1753,
+            kind: IntegerKind::Cited {
+                authority: "FIPS204",
+                checked_by: None,
+            },
+            theorems: &["pq.mldsa_zeta_primitive_512"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemMontLog2R",
+            symbol: "log₂ R_KEM",
+            word: Word::U32,
+            value: 16,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.word_range_closed"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemMontQinv",
+            symbol: "q⁻¹ mod R_KEM",
+            word: Word::I16,
+            value: -3327,
+            kind: IntegerKind::Derived {
+                op: "inv_mod_pow2_signed",
+            },
+            theorems: &["pq.montgomery_mlkem"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemMontR",
+            symbol: "R_KEM mod q",
+            word: Word::U16,
+            value: 2285,
+            kind: IntegerKind::Derived { op: "pow2_mod" },
+            theorems: &["pq.montgomery_mlkem"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemMontR2",
+            symbol: "R_KEM² mod q",
+            word: Word::U16,
+            value: 1353,
+            kind: IntegerKind::Derived {
+                op: "pow2_squared_mod",
+            },
+            theorems: &["pq.montgomery_mlkem"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemBarrettShift",
+            symbol: "k_B",
+            word: Word::U32,
+            value: 26,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.word_range_closed"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemBarrettV",
+            symbol: "v_B",
+            word: Word::U16,
+            value: 20159,
+            kind: IntegerKind::Derived {
+                op: "barrett_round",
+            },
+            theorems: &["pq.barrett_mlkem"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaMontLog2R",
+            symbol: "log₂ R_DSA",
+            word: Word::U32,
+            value: 32,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.word_range_closed"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaMontQinv",
+            symbol: "q⁻¹ mod R_DSA",
+            word: Word::I32,
+            value: 58728449,
+            kind: IntegerKind::Derived {
+                op: "inv_mod_pow2_signed",
+            },
+            theorems: &["pq.montgomery_mldsa"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaMontR",
+            symbol: "R_DSA mod q",
+            word: Word::U32,
+            value: 4193792,
+            kind: IntegerKind::Derived { op: "pow2_mod" },
+            theorems: &["pq.montgomery_mldsa"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaMontR2",
+            symbol: "R_DSA² mod q",
+            word: Word::U32,
+            value: 2365951,
+            kind: IntegerKind::Derived {
+                op: "pow2_squared_mod",
+            },
+            theorems: &["pq.montgomery_mldsa"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaReduce32Shift",
+            symbol: "k_32",
+            word: Word::U32,
+            value: 23,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.mldsa_reduce32"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemNttScale",
+            symbol: "128⁻¹",
+            word: Word::U16,
+            value: 3303,
+            kind: IntegerKind::Cited {
+                authority: "FIPS203",
+                checked_by: Some("inv_mod"),
+            },
+            theorems: &["pq.ntt_inverse"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkemNttScaleMont",
+            symbol: "128⁻¹·R_KEM",
+            word: Word::U16,
+            value: 512,
+            kind: IntegerKind::Derived { op: "mul_mod" },
+            theorems: &["pq.ntt_inverse"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaNttScale",
+            symbol: "256⁻¹",
+            word: Word::U32,
+            value: 8347681,
+            kind: IntegerKind::Cited {
+                authority: "FIPS204",
+                checked_by: Some("inv_mod"),
+            },
+            theorems: &["pq.ntt_inverse"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMldsaNttScaleMont",
+            symbol: "256⁻¹·R_DSA",
+            word: Word::U32,
+            value: 16382,
+            kind: IntegerKind::Derived { op: "mul_mod" },
+            theorems: &["pq.ntt_inverse"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteMlkem768",
+            symbol: "0xF001",
+            word: Word::U16,
+            value: 61441,
+            kind: IntegerKind::Policy,
+            theorems: &[
+                "pq.suite.tag_injective",
+                "pq.suite.decode_refuses_unknown",
+                "pq.suite.level3_profile_exact",
+            ],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteMlkem1024",
+            symbol: "0xF002",
+            word: Word::U16,
+            value: 61442,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteMldsa65",
+            symbol: "0xF003",
+            word: Word::U16,
+            value: 61443,
+            kind: IntegerKind::Policy,
+            theorems: &[
+                "pq.suite.tag_injective",
+                "pq.suite.decode_refuses_unknown",
+                "pq.suite.level3_profile_exact",
+            ],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteMldsa87",
+            symbol: "0xF004",
+            word: Word::U16,
+            value: 61444,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteSha384",
+            symbol: "0xF005",
+            word: Word::U16,
+            value: 61445,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteSha512",
+            symbol: "0xF006",
+            word: Word::U16,
+            value: 61446,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteAes256",
+            symbol: "0xF007",
+            word: Word::U16,
+            value: 61447,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteLms",
+            symbol: "0xF008",
+            word: Word::U16,
+            value: 61448,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuitePreStandardDilithium3",
+            symbol: "0xF009",
+            word: Word::U16,
+            value: 61449,
+            kind: IntegerKind::Policy,
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteClassicalX25519",
+            symbol: "0xF00A",
+            word: Word::U16,
+            value: 61450,
+            kind: IntegerKind::Policy,
+            theorems: &[
+                "pq.suite.tag_injective",
+                "pq.suite.decode_refuses_unknown",
+                "pq.suite.classical_refused_after_2035",
+            ],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteHybridX25519Mlkem768",
+            symbol: "0x11EC",
+            word: Word::U16,
+            value: 4588,
+            kind: IntegerKind::Cited {
+                authority: "RFC10024",
+                checked_by: None,
+            },
+            theorems: &[
+                "pq.suite.tag_injective",
+                "pq.suite.decode_refuses_unknown",
+                "pq.suite.level3_profile_exact",
+            ],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqSuiteHybridSecp384r1Mlkem1024",
+            symbol: "0x11ED",
+            word: Word::U16,
+            value: 4589,
+            kind: IntegerKind::Cited {
+                authority: "RFC10024",
+                checked_by: None,
+            },
+            theorems: &["pq.suite.tag_injective", "pq.suite.decode_refuses_unknown"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqClassicalDeprecatedAfterYear",
+            symbol: "Y_dep",
+            word: Word::U16,
+            value: 2030,
+            kind: IntegerKind::Cited {
+                authority: "NISTIR8547",
+                checked_by: None,
+            },
+            theorems: &["pq.suite.classical_refused_after_2035"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqClassicalDisallowedAfterYear",
+            symbol: "Y_dis",
+            word: Word::U16,
+            value: 2035,
+            kind: IntegerKind::Cited {
+                authority: "NISTIR8547",
+                checked_by: None,
+            },
+            theorems: &["pq.suite.classical_refused_after_2035"],
+            proof: Some(Evidence::Absent {
+                follow_up: follow_up("FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"),
+            }),
+        },
+        IntegerRow {
+            id: "pqMlkem768K",
+            symbol: "k",
+            word: Word::U8,
+            value: 3,
+            kind: IntegerKind::Definition {
+                authority: "FIPS203",
+                checked_by: None,
+            },
+            theorems: &[],
+            proof: None,
+        },
+        IntegerRow {
+            id: "pqMlkem1024K",
+            symbol: "k",
+            word: Word::U8,
+            value: 4,
+            kind: IntegerKind::Definition {
+                authority: "FIPS203",
+                checked_by: None,
+            },
+            theorems: &[],
+            proof: None,
+        },
+    ];
 }

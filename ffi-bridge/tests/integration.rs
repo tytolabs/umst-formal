@@ -107,8 +107,8 @@ fn test_umst_n_quantile_reference_triple() {
 
 #[test]
 fn test_abi_version_tags() {
-    assert_eq!(umst_ffi_abi_version(), 9);
-    assert_eq!(umst_ffi_abi_version_expected(), 9);
+    assert_eq!(umst_ffi_abi_version(), 10);
+    assert_eq!(umst_ffi_abi_version_expected(), 10);
 }
 
 #[test]
