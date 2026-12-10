@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-10T05:12:09Z",
-  "count": 56,
+  "checked_at_wall": "2026-12-10T05:43:43Z",
+  "count": 57,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -259,6 +259,12 @@
       "module": "UMST.UrgeKleisliRecover",
       "result": "SAFE",
       "sha256": "2e9a53d7713f957b175e643baeb80455cb838afd6e389b834d2e28cfb97f56dd"
+    },
+    {
+      "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+      "module": "UMST.UrgeLatencyBudget",
+      "result": "SAFE",
+      "sha256": "a9076e47f787c02a8815a21133a13e9c06e6d0f5be2cbc38ac2c13f400e9106e"
     },
     {
       "file": "Haskell/UMST/UrgeMergeSafe.hs",

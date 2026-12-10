@@ -19077,6 +19077,538 @@
         "crate": "umst-math",
         "item": "memory_tier::MemoryTier"
       }
+    },
+    {
+      "id": "urge.latency_budget.admissible_latency_budget",
+      "statement": "latency history move admissibility conjunct: gateChecked and typedPredicate and excitementOk",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.admissibleLatencyBudget",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "admissibleLatencyBudget",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "admissibleLatencyBudget",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleLatencyBudget",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "Spec"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge.latency_budget.tier_interactive_budget",
+      "statement": "interactive tier ceiling equals interactiveBudgetMs (16 ms)",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyTier_interactive_budget",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyTier_interactive_budget",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyTier-interactive-budget",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyTierInteractiveBudget",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::budget_witness_for"
+      }
+    },
+    {
+      "id": "urge.latency_budget.tier_local_commit_budget",
+      "statement": "localCommit tier ceiling equals localCommitBudgetMs (100 ms)",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyTier_localCommit_budget",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyTier_localCommit_budget",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyTier-localCommit-budget",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyTierLocalCommitBudget",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::budget_witness_for"
+      }
+    },
+    {
+      "id": "urge.latency_budget.tier_merge_recovery_budget",
+      "statement": "mergeRecovery tier ceiling equals mergeRecoveryBudgetMs (1000 ms)",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyTier_mergeRecovery_budget",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyTier_mergeRecovery_budget",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyTier-mergeRecovery-budget",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyTierMergeRecoveryBudget",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::budget_witness_for"
+      }
+    },
+    {
+      "id": "urge.latency_budget.tier_background_budget",
+      "statement": "background tier ceiling equals backgroundBudgetMs (10000 ms)",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyTier_background_budget",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyTier_background_budget",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyTier-background-budget",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyTierBackgroundBudget",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::budget_witness_for"
+      }
+    },
+    {
+      "id": "urge.latency_budget.budget_witness_for_typed",
+      "statement": "default budgetWitnessFor any tier carries typedPredicate = true",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.budgetWitnessFor_typed",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "budgetWitnessFor_typed",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "budgetWitnessFor-typed",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "budgetWitnessForTyped",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::budget_witness_for"
+      }
+    },
+    {
+      "id": "urge.latency_budget.budget_witness_for_budget",
+      "statement": "default budgetWitnessFor any tier carries budgetMs = latencyTierBudgetMs t",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.budgetWitnessFor_budget",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "budgetWitnessFor_budget",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "budgetWitnessFor-budget",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "budgetWitnessForBudget",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::budget_witness_for"
+      }
+    },
+    {
+      "id": "urge.latency_budget.check_typed_budget_ok",
+      "statement": "checkTypedBudget admits any surrogateMs <= latencyTierBudgetMs t with typed witness",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.checkTypedBudget_ok",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "checkTypedBudget_ok",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "checkTypedBudget-ok",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "checkTypedBudgetOk",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::check_typed_budget"
+      }
+    },
+    {
+      "id": "urge.latency_budget.check_typed_budget_exceeded",
+      "statement": "checkTypedBudget fails closed with budgetExceeded when surrogateMs > latencyTierBudgetMs t",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.checkTypedBudget_exceeded",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "checkTypedBudget_exceeded",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "checkTypedBudget-exceeded",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "checkTypedBudgetExceeded",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::check_typed_budget"
+      }
+    },
+    {
+      "id": "urge.latency_budget.evaluate_wall_clock_sla_refused",
+      "statement": "wall-clock SLA claim evaluates to wallClockSlaRefused",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.evaluate_wall_clock_sla_refused",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "evaluate_wall_clock_sla_refused",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "evaluate-wall-clock-sla-refused",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "evaluateWallClockSlaRefused",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::refuse_wall_clock_sla_theater"
+      }
+    },
+    {
+      "id": "urge.latency_budget.evaluate_wall_clock_sla_ok",
+      "statement": "non-wall-clock typed operation evaluates to admitOk",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.evaluate_wall_clock_sla_ok",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "evaluate_wall_clock_sla_ok",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "evaluate-wall-clock-sla-ok",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "evaluateWallClockSlaOk",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::refuse_wall_clock_sla_theater"
+      }
+    },
+    {
+      "id": "urge.latency_budget.fixture_interactive_admits",
+      "statement": "interactive fixture candidate (10 ms <= 16 ms) is admitted",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyFixture_interactive_admits",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyFixture_interactive_admits",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyFixture-interactive-admits",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyFixtureInteractiveAdmits",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::evaluate_latency_budget_admit"
+      }
+    },
+    {
+      "id": "urge.latency_budget.fixture_local_commit_admits",
+      "statement": "localCommit fixture candidate (80 ms <= 100 ms) is admitted",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyFixture_localCommit_admits",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyFixture_localCommit_admits",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyFixture-localCommit-admits",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyFixtureLocalCommitAdmits",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::evaluate_latency_budget_admit"
+      }
+    },
+    {
+      "id": "urge.latency_budget.fixture_over_budget_refused",
+      "statement": "over-budget fixture candidate (101 ms > 100 ms) is refused with budgetExceeded",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyFixture_over_budget_refused",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyFixture_over_budget_refused",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyFixture-over-budget-refused",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyFixtureOverBudgetRefused",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::evaluate_latency_budget_admit"
+      }
+    },
+    {
+      "id": "urge.latency_budget.fixture_wall_clock_refused",
+      "statement": "wall-clock SLA fixture candidate is refused with wallClockSlaTheater",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyFixture_wall_clock_refused",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyFixture_wall_clock_refused",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyFixture-wall-clock-refused",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyFixtureWallClockRefused",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::evaluate_latency_budget_admit"
+      }
+    },
+    {
+      "id": "urge.latency_budget.fixture_apply_morphism_ok",
+      "statement": "admissible localCommit morphism with excitementSelected = true succeeds",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyFixture_apply_morphism_ok",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyFixture_apply_morphism_ok",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyFixture-apply-morphism-ok",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyFixtureApplyMorphismOk",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::evaluate_latency_budget_admit"
+      }
+    },
+    {
+      "id": "urge.latency_budget.fixture_admit_pred_within_tier",
+      "statement": "latencyBudgetAdmitPred is true for within-tier localCommit fixture",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyFixture_admit_pred_within_tier",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyFixture_admit_pred_within_tier",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyFixture-admit-pred-within-tier",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyFixtureAdmitPredWithinTier",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge.latency_budget.fixture_admit_pred_wall_clock_false",
+      "statement": "latencyBudgetAdmitPred is false for wall-clock SLA fixture",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latencyFixture_admit_pred_wall_clock_false",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latencyFixture_admit_pred_wall_clock_false",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latencyFixture-admit-pred-wall-clock-false",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyFixtureAdmitPredWallClockFalse",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge.latency_budget.positive_refuse_not_silent",
+      "statement": "positive refusal of wall-clock SLA theater is distinct from admitOk",
+      "lean": {
+        "name": "UMST.Urge.LatencyBudget.latency_budget_positive_refuse_not_silent",
+        "file": "Lean/Urge/LatencyBudget.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "latency_budget_positive_refuse_not_silent",
+        "file": "Coq/UrgeLatencyBudget.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "latency-budget-positive-refuse-not-silent",
+        "file": "Agda/UrgeLatencyBudget.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "latencyBudgetPositiveRefuseNotSilent",
+        "file": "Haskell/UMST/UrgeLatencyBudget.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::refuse_wall_clock_sla_theater"
+      }
     }
   ]
 }

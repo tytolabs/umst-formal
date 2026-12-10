@@ -1,5 +1,5 @@
 {
-  "count": 1804,
+  "count": 1785,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -8000,101 +8000,6 @@
       "file": "Lean/Urge/KleisliStatus.lean",
       "kind": "theorem",
       "name": "statusVerbRow_mergeSafeNotRequired"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "def_prop",
-      "name": "admissibleLatencyBudget"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "budgetWitnessFor_budget"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "budgetWitnessFor_typed"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "checkTypedBudget_exceeded"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "checkTypedBudget_ok"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "evaluate_wall_clock_sla_ok"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "evaluate_wall_clock_sla_refused"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyFixture_admit_pred_wall_clock_false"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyFixture_admit_pred_within_tier"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyFixture_apply_morphism_ok"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyFixture_interactive_admits"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyFixture_localCommit_admits"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyFixture_over_budget_refused"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyFixture_wall_clock_refused"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyTier_background_budget"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyTier_interactive_budget"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyTier_localCommit_budget"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latencyTier_mergeRecovery_budget"
-    },
-    {
-      "file": "Lean/Urge/LatencyBudget.lean",
-      "kind": "theorem",
-      "name": "latency_budget_positive_refuse_not_silent"
     },
     {
       "file": "Lean/Urge/MetaReflexive.lean",
