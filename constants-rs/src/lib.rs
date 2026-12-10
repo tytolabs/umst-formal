@@ -135,7 +135,7 @@ pub const WATER_DENSITY: f64 = 1000.0;
 /// ρ_c: density of cement assigned in Powers' model [kg m⁻³]; cited (Bentz2009).
 pub const CEMENT_DENSITY: f64 = 3150.0;
 
-/// ρ_steel: mass density of structural steel [kg m⁻³]; cited (ArcelorMittalOrangeBook).
+/// ρ_steel: mass density of structural steel [kg m⁻³]; cited (EN1993-1-2).
 pub const STRUCTURAL_STEEL_DENSITY: f64 = 7850.0;
 
 /// ρ_Al: mass density of aluminium alloys in structural use [kg m⁻³]; cited (EN1999-1-1).

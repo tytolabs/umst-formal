@@ -136,7 +136,7 @@ waterDensity = 1000 % 1
 cementDensity :: Rational
 cementDensity = 3150 % 1
 
--- | ρ_steel: mass density of structural steel [kg m⁻³], cited (ArcelorMittalOrangeBook).
+-- | ρ_steel: mass density of structural steel [kg m⁻³], cited (EN1993-1-2).
 structuralSteelDensity :: Rational
 structuralSteelDensity = 7850 % 1
 

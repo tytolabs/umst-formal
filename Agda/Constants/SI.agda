@@ -198,7 +198,7 @@ waterDensity = (mkℚᵘ (+ 1000) 0)
 cementDensity : ℚᵘ
 cementDensity = (mkℚᵘ (+ 3150) 0)
 
--- ρ_steel: mass density of structural steel [kg m⁻³], cited (ArcelorMittalOrangeBook)
+-- ρ_steel: mass density of structural steel [kg m⁻³], cited (EN1993-1-2)
 structuralSteelDensity : ℚᵘ
 structuralSteelDensity = (mkℚᵘ (+ 7850) 0)
 

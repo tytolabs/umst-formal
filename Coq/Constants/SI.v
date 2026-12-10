@@ -157,7 +157,7 @@ Definition waterDensity : Q := (Qmake 1000 1).
 (* ρ_c: density of cement assigned in Powers' model [kg m⁻³], cited (Bentz2009) *)
 Definition cementDensity : Q := (Qmake 3150 1).
 
-(* ρ_steel: mass density of structural steel [kg m⁻³], cited (ArcelorMittalOrangeBook) *)
+(* ρ_steel: mass density of structural steel [kg m⁻³], cited (EN1993-1-2) *)
 Definition structuralSteelDensity : Q := (Qmake 7850 1).
 
 (* ρ_Al: mass density of aluminium alloys in structural use [kg m⁻³], cited (EN1999-1-1) *)
