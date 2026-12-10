@@ -55,6 +55,8 @@ library
     UMST.LandauerLaw
     UMST.LearningLoopLaws
     UMST.CoordinationCost
+    UMST.UrgeGateBeforeSync
+    UMST.UrgeCountedConsume
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -375,6 +377,8 @@ library liquid-twins
     UMST.LandauerLaw
     UMST.LearningLoopLaws
     UMST.CoordinationCost
+    UMST.UrgeGateBeforeSync
+    UMST.UrgeCountedConsume
   hs-source-dirs:   .
   build-depends:
     base          >= 4.18 && < 5,

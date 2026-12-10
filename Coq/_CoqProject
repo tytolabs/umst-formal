@@ -118,3 +118,5 @@ BoardNaturalIso.v
 UrgeLatencyBudget.v
 LandauerLaw.v
 CoordinationCost.v
+UrgeGateBeforeSync.v
+UrgeCountedConsume.v

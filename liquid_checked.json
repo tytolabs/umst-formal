@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-10T07:13:51Z",
-  "count": 60,
+  "checked_at_wall": "2026-12-10T08:44:17Z",
+  "count": 62,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -237,6 +237,12 @@
       "sha256": "e589477b9a06c7c27cd73f82dcd136cc9ae0ebeb195ed486cd901afa9b05bfd1"
     },
     {
+      "file": "Haskell/UMST/UrgeCountedConsume.hs",
+      "module": "UMST.UrgeCountedConsume",
+      "result": "SAFE",
+      "sha256": "08b245f0999f1c9a1d313d168a88644bcc932670bf70bb169cd50f0e1bccacda"
+    },
+    {
       "file": "Haskell/UMST/UrgeExactAlgCoeffs.hs",
       "module": "UMST.UrgeExactAlgCoeffs",
       "result": "SAFE",
@@ -259,6 +265,12 @@
       "module": "UMST.UrgeFrugalMi",
       "result": "SAFE",
       "sha256": "d6b0b2f852ac731a8e0afd1026c7f9bd08882da3b264df2e7c99751db1f1e8ff"
+    },
+    {
+      "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+      "module": "UMST.UrgeGateBeforeSync",
+      "result": "SAFE",
+      "sha256": "bf70fc440340fe44ab54bed231dde48fadd4e860564eb5e578c95318e01811bd"
     },
     {
       "file": "Haskell/UMST/UrgeGeometricMemory.hs",

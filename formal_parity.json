@@ -21857,6 +21857,762 @@
         "crate": "umst-constants",
         "item": "BOLTZMANN"
       }
+    },
+    {
+      "id": "urge_gbs.tick_gate_admissible",
+      "statement": "gate admissibility predicate on a sync tick history head move",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.tickGateAdmissible",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "tickGateAdmissible",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "tickGateAdmissible",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "tickGateAdmissible",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.merge_safe_tick",
+      "statement": "MergeSafe predicate lifted to an inbound history sync tick",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.mergeSafeTick",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "mergeSafeTick",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "mergeSafeTick",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mergeSafeTick",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.excitement_preserves_provenance",
+      "statement": "Excitement Kleisli provenance preservation predicate on a sync tick",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.excitementPreservesProvenance",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "excitementPreservesProvenance",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "excitementPreservesProvenance",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "excitementPreservesProvenance",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.admit",
+      "statement": "Kleisli admit predicate: gateCheckBeforeSync && mergeSafeTick && excitementPreservesProvenance",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.admit",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "admit",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "admit",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admit",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.gate_check_sound",
+      "statement": "gateCheckBeforeSync = true implies tickGateAdmissible",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.gateCheckBeforeSync_sound",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gateCheckBeforeSync_sound",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gateCheckBeforeSync-sound",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gateCheckBeforeSyncSound",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.gate_check_complete",
+      "statement": "tickGateAdmissible implies gateCheckBeforeSync = true",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.gateCheckBeforeSync_complete",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gateCheckBeforeSync_complete",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gateCheckBeforeSync-complete",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gateCheckBeforeSyncComplete",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.gate_check_iff",
+      "statement": "gateCheckBeforeSync = true iff tickGateAdmissible",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.gateCheckBeforeSync_iff",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gateCheckBeforeSync_iff",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gateCheckBeforeSync-iff",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gateCheckBeforeSyncIff",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.merge_safe_tick_intro",
+      "statement": "matching memory_id and theorem_id imply mergeSafeTick",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.mergeSafeTick_intro",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mergeSafeTick_intro",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mergeSafeTick-intro",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mergeSafeTickIntro",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.merge_safe_tick_from_merge_safe",
+      "statement": "common theorem witness t and matching memory_id imply mergeSafeTick",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.mergeSafeTick_from_mergeSafe",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mergeSafeTick_from_mergeSafe",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mergeSafeTick-from-mergeSafe",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mergeSafeTickFromMergeSafe",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.admit_intro",
+      "statement": "gate check, mergeSafeTick, and provenance preservation introduce admit",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.admit_intro",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admit_intro",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admit-intro",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admitIntro",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.admit_gate",
+      "statement": "admit implies gateCheckBeforeSync = true",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.admit_gate",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admit_gate",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admit-gate",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admitGate",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.admit_merge_safe",
+      "statement": "admit implies mergeSafeTick",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.admit_mergeSafe",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admit_mergeSafe",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admit-mergeSafe",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admitMergeSafe",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.admit_excitement_preserves_provenance",
+      "statement": "admit implies excitementPreservesProvenance",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.admit_excitementPreservesProvenance",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admit_excitementPreservesProvenance",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admit-excitementPreservesProvenance",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admitExcitementPreservesProvenance",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_gbs.admit_decomposed",
+      "statement": "tickGateAdmissible, mergeSafeTick, and provenance preservation decompose admit",
+      "lean": {
+        "name": "UMST.Urge.GateBeforeSync.admit_decomposed",
+        "file": "Lean/Urge/GateBeforeSync.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admit_decomposed",
+        "file": "Coq/UrgeGateBeforeSync.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admit-decomposed",
+        "file": "Agda/UrgeGateBeforeSync.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admitDecomposed",
+        "file": "Haskell/UMST/UrgeGateBeforeSync.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.admissible_counted_consume",
+      "statement": "admissibility predicate for counted history move: gateChecked && scannerEmitted && provenanceOk",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.admissibleCountedConsume",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "admissibleCountedConsume",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "admissibleCountedConsume",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleCountedConsume",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.author_domain_refused",
+      "statement": "author-constructed domain operation evaluates to authorDomainRefused",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedAuthorDomainRefused",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedAuthorDomainRefused",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedAuthorDomainRefused",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedAuthorDomainRefused",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.scan_ok_when_not_author",
+      "statement": "scanner-emitted domain operation evaluates to scanOk",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedScanOkWhenNotAuthor",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedScanOkWhenNotAuthor",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedScanOkWhenNotAuthor",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedScanOkWhenNotAuthor",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.scan_counting_finalize_empty",
+      "statement": "finalizing an empty scan walk fails closed with emptyScan",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.scanCountingFinalizeEmpty",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "scanCountingFinalizeEmpty",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "scanCountingFinalizeEmpty",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "scanCountingFinalizeEmpty",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.fixture_scanner_emitted_ok",
+      "statement": "scanner-emitted fixture domain passes verifyCountedDomain",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedFixtureScannerEmittedOk",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedFixtureScannerEmittedOk",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedFixtureScannerEmittedOk",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedFixtureScannerEmittedOk",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.fixture_hand_fill_refused",
+      "statement": "hand-filled fixture domain with mismatched cardinality is refused",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedFixtureHandFillRefused",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedFixtureHandFillRefused",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedFixtureHandFillRefused",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedFixtureHandFillRefused",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.fixture_author_domain_refused",
+      "statement": "applyCountedConsumeMorphism refuses author-constructed domain with authorDomainNew",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedFixtureAuthorDomainRefused",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedFixtureAuthorDomainRefused",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedFixtureAuthorDomainRefused",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedFixtureAuthorDomainRefused",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.fixture_apply_morphism_ok",
+      "statement": "applyCountedConsumeMorphism admits valid scanner-emitted claim",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedFixtureApplyMorphismOk",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedFixtureApplyMorphismOk",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedFixtureApplyMorphismOk",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedFixtureApplyMorphismOk",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.fixture_admit_scanned_claim_ok",
+      "statement": "admitScannedClaim admits valid fixture claim",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedFixtureAdmitScannedClaimOk",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedFixtureAdmitScannedClaimOk",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedFixtureAdmitScannedClaimOk",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedFixtureAdmitScannedClaimOk",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.fixture_scan_counting_ok",
+      "statement": "scanCounting produces valid CountedScannedClaim on fixture walk",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedFixtureScanCountingOk",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedFixtureScanCountingOk",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedFixtureScanCountingOk",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedFixtureScanCountingOk",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.fixture_cardinality_matches_scope",
+      "statement": "scanner-emitted fixture cardinality equals scope length",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedFixtureCardinalityMatchesScope",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedFixtureCardinalityMatchesScope",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedFixtureCardinalityMatchesScope",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedFixtureCardinalityMatchesScope",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.admissible_counted_consume_intro",
+      "statement": "gateChecked, scannerEmitted, and provenanceOk introduce admissibleCountedConsume",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.admissibleCountedConsume_intro",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "admissibleCountedConsume_intro",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "admissibleCountedConsume-intro",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "admissibleCountedConsumeIntro",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
+    },
+    {
+      "id": "urge_cc.positive_refuse_not_silent",
+      "statement": "author-constructed refusal verdict is strictly distinct from scanOk",
+      "lean": {
+        "name": "UMST.Urge.CountedConsume.countedConsumePositiveRefuseNotSilent",
+        "file": "Lean/Urge/CountedConsume.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "countedConsumePositiveRefuseNotSilent",
+        "file": "Coq/UrgeCountedConsume.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "countedConsumePositiveRefuseNotSilent",
+        "file": "Agda/UrgeCountedConsume.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "countedConsumePositiveRefuseNotSilent",
+        "file": "Haskell/UMST/UrgeCountedConsume.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-urge",
+        "item": "latency_budget::latency_budget_admit_pred"
+      }
     }
   ]
 }

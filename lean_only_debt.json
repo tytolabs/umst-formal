@@ -1,5 +1,5 @@
 {
-  "count": 1685,
+  "count": 1658,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -6507,71 +6507,6 @@
       "name": "contentHashFixture_provenance_missing_refused"
     },
     {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "def_prop",
-      "name": "admissibleCountedConsume"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "admissibleCountedConsume_intro"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedAuthorDomainRefused"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedConsumePositiveRefuseNotSilent"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedFixtureAdmitScannedClaimOk"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedFixtureApplyMorphismOk"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedFixtureAuthorDomainRefused"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedFixtureCardinalityMatchesScope"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedFixtureHandFillRefused"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedFixtureScanCountingOk"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedFixtureScannerEmittedOk"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "countedScanOkWhenNotAuthor"
-    },
-    {
-      "file": "Lean/Urge/CountedConsume.lean",
-      "kind": "theorem",
-      "name": "scanCountingFinalizeEmpty"
-    },
-    {
       "file": "Lean/Urge/CryptoCompose.lean",
       "kind": "def_prop",
       "name": "admissibleCryptoCompose"
@@ -6875,76 +6810,6 @@
       "file": "Lean/Urge/FastPathAdmit.lean",
       "kind": "theorem",
       "name": "slowPathRecovery_eq_urgeRecovery"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "def_prop",
-      "name": "admit"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "admit_decomposed"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "admit_excitementPreservesProvenance"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "admit_gate"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "admit_intro"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "admit_mergeSafe"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "def_prop",
-      "name": "excitementPreservesProvenance"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "gateCheckBeforeSync_complete"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "gateCheckBeforeSync_iff"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "gateCheckBeforeSync_sound"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "def_prop",
-      "name": "mergeSafeTick"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "mergeSafeTick_from_mergeSafe"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "theorem",
-      "name": "mergeSafeTick_intro"
-    },
-    {
-      "file": "Lean/Urge/GateBeforeSync.lean",
-      "kind": "def_prop",
-      "name": "tickGateAdmissible"
     },
     {
       "file": "Lean/Urge/GossipTick.lean",
