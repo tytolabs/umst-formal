@@ -29,6 +29,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4 # v4
 
+      - name: Checkout sibling umst-manifold (public MIT, umst-math path dep)
+        run: |
+          if [ ! -d ../umst-manifold ]; then
+            git clone --depth 1 https://github.com/tytolabs/umst-manifold.git ../umst-manifold
+          fi
+
       - name: No ignored build artefacts are tracked
         run: bash scripts/check_tracked_build_artefacts.sh
 

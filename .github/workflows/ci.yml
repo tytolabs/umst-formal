@@ -56,6 +56,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4 # v4
 
+      - name: Checkout sibling umst-manifold (public MIT, umst-math path dep)
+        run: |
+          if [ ! -d ../umst-manifold ]; then
+            git clone --depth 1 https://github.com/tytolabs/umst-manifold.git ../umst-manifold
+          fi
+
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@3c5f7ea28cd621ae0bf5283f0e981fb97b8a7af9 # master
         with:
@@ -110,6 +116,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4 # v4
 
+      - name: Checkout sibling umst-manifold (public MIT, umst-math path dep)
+        run: |
+          if [ ! -d ../umst-manifold ]; then
+            git clone --depth 1 https://github.com/tytolabs/umst-manifold.git ../umst-manifold
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
@@ -131,6 +143,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4 # v4
+
+      - name: Checkout sibling umst-manifold (public MIT, umst-math path dep)
+        run: |
+          if [ ! -d ../umst-manifold ]; then
+            git clone --depth 1 https://github.com/tytolabs/umst-manifold.git ../umst-manifold
+          fi
 
       - name: Set up Lean 4 + Mathlib cache
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1

@@ -173,8 +173,8 @@ fn every_table_name_is_an_exported_symbol_of_the_cdylib() {
     nm.args(["-gU"]).arg(&lib_path);
     #[cfg(not(target_os = "macos"))]
     nm.args(["-D", "--defined-only"]).arg(&lib_path);
-    let symbols = bounded(nm, "nm", "nm", Duration::from_secs(120))
-        .unwrap_or_else(|r| panic!("{r}"));
+    let symbols =
+        bounded(nm, "nm", "nm", Duration::from_secs(120)).unwrap_or_else(|r| panic!("{r}"));
     let exported: Vec<&str> = symbols
         .lines()
         .filter_map(|l| l.split_whitespace().last())

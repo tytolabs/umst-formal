@@ -11,11 +11,11 @@ mod agap_2350_l2_attestation;
 mod agap_2350_l6_attestation;
 mod extract_runtime;
 mod helmholtz_witness;
-pub mod pq;
 mod lcert;
 mod lcert_capstone;
 mod lean_l1_bridge_prep;
 mod lean_l1_stiffness_adopt;
+pub mod pq;
 mod theorem_crosswalk_shim;
 
 pub use agap_2350_l1_inventory::{

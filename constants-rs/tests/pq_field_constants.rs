@@ -44,8 +44,14 @@ fn order(z: u64, q: u64) -> u64 {
 
 #[test]
 fn the_roots_have_exactly_the_orders_the_transforms_need() {
-    assert_eq!(order(u64::from(PQ_MLKEM_ZETA), u64::from(PQ_MLKEM_Q)), u64::from(PQ_MLKEM_N));
-    assert_eq!(order(u64::from(PQ_MLDSA_ZETA), u64::from(PQ_MLDSA_Q)), 2 * u64::from(PQ_MLDSA_N));
+    assert_eq!(
+        order(u64::from(PQ_MLKEM_ZETA), u64::from(PQ_MLKEM_Q)),
+        u64::from(PQ_MLKEM_N)
+    );
+    assert_eq!(
+        order(u64::from(PQ_MLDSA_ZETA), u64::from(PQ_MLDSA_Q)),
+        2 * u64::from(PQ_MLDSA_N)
+    );
     // the design's planted fault: ζ = 16 is not a primitive 256-th root modulo 3329
     assert_ne!(order(16, u64::from(PQ_MLKEM_Q)), 256);
 }

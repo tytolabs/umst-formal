@@ -158,7 +158,13 @@ lean_lib «UMST» where
     -- AT2 fracture as SecondLaw instances (FRACTURE-AT2-FORMAL).
     `Concrete.FractureAT2,
     `Web, `Web.WebMat,
-    `BoardNaturalIso]
+    `BoardNaturalIso,
+    `HomogenisationBounds,
+    `KleisliSaga,
+    `LaminateAbd,
+    `OverlapRelations,
+    `ShapeAdmissibleRegion,
+    `SupersessionDag]
   srcDir := "."
 
 /-!

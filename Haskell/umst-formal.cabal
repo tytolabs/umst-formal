@@ -39,6 +39,7 @@ library
     UMST.Chem
     UMST.Chem.Kleisli
     UMST.Constants.SI
+    UMST.Constants.Integers
     UMST.Constants.Evidence
     UMST.Constants.Bounds
     UMST.Constants.SecondLawLandauerFactor
@@ -264,6 +265,18 @@ test-suite meaning-state-kleisli-props
     QuickCheck >= 2.14 && < 2.16,
     umst-formal
   ghc-options:      -Wall
+  default-language: Haskell2010
+
+-- Costed lax discretisation functor properties (UNFOLD-LAX-DISCRETISATION; proof authority is Lean, Coq, Agda and LiquidHaskell).
+test-suite unfold-lax-discretisation-props
+  type:             exitcode-stdio-1.0
+  main-is:          UnfoldLaxDiscretisationProps.hs
+  hs-source-dirs:   test
+  build-depends:
+    base       >= 4.18 && < 5,
+    QuickCheck >= 2.14 && < 2.16,
+    umst-formal
+  ghc-options:      -Wall -main-is UnfoldLaxDiscretisationProps
   default-language: Haskell2010
 
 -- Optional: Haskell pure gate vs Rust C-ABI gate (requires libumst_ffi from ffi-bridge).

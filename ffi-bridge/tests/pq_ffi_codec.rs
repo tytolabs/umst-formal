@@ -100,10 +100,7 @@ fn a_null_pointer_is_a_code_and_nothing_is_written() {
             umst_pq_byte_encode12(f.as_ptr(), out.as_mut_ptr(), std::ptr::null_mut()),
             -1
         );
-        assert_eq!(
-            umst_pq_byte_decode12(std::ptr::null(), g.as_mut_ptr()),
-            -1
-        );
+        assert_eq!(umst_pq_byte_decode12(std::ptr::null(), g.as_mut_ptr()), -1);
         assert_eq!(
             umst_pq_byte_decode12(out.as_ptr(), std::ptr::null_mut()),
             -1
