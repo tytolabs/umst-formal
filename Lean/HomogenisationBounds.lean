@@ -95,19 +95,23 @@ theorem hill_bounds_bracket {f₁ f₂ E₁ E₂ E_eff : ℝ}
    hLo, hHi, reuss_le_voigt hf₁ hf₂ hsum hE₁ hE₂⟩
 
 /-- **3. `homogenisation.hill_effective_passive_secondLaw`**: an effective elastic step
-    with `E_eff ∈ [E_R, E_V]` and non-negative viscous dissipation enters the passive route
-    (`Convex.PassiveRoute.passive_inequality_secondLaw`) as a `SecondLaw .transition`. -/
-theorem hill_effective_passive_secondLaw {f₁ f₂ E₁ E₂ E_eff D : ℝ}
+    with `E_eff ∈ [E_R, E_V]` and strain increment `Δε` has strictly positive effective stiffness
+    (by `hill_bounds_bracket`), hence non-negative elastic dissipation `(1/2) * E_eff * Δε^2 ≥ 0`,
+    and therefore enters the passive route (`Convex.PassiveRoute.passive_inequality_secondLaw`)
+    as a `SecondLaw .transition`. -/
+theorem hill_effective_passive_secondLaw {f₁ f₂ E₁ E₂ E_eff Δε : ℝ}
     (hf₁ : 0 ≤ f₁) (hf₂ : 0 ≤ f₂) (hsum : f₁ + f₂ = 1)
     (hE₁ : 0 < E₁) (hE₂ : 0 < E₂)
     (hLo : reussMean f₁ f₂ E₁ E₂ ≤ E_eff)
     (hHi : E_eff ≤ voigtMean f₁ f₂ E₁ E₂)
-    (hD : 0 ≤ D)
     {old new : RealThermodynamicState}
     (hm : CoreMassCond ℝ RealThermodynamicState old new)
-    (hb : (new.freeEnergy - old.freeEnergy) + D ≤ 0) :
-    0 < E_eff ∧ SecondLaw .transition (.thermodynamic old new) :=
-  ⟨(hill_bounds_bracket hf₁ hf₂ hsum hE₁ hE₂ hLo hHi).1,
-   passive_inequality_secondLaw hm hD hb⟩
+    (hb : (new.freeEnergy - old.freeEnergy) + (1 / 2 : ℝ) * E_eff * Δε ^ 2 ≤ 0) :
+    SecondLaw .transition (.thermodynamic old new) := by
+  have hE_pos : 0 < E_eff := (hill_bounds_bracket hf₁ hf₂ hsum hE₁ hE₂ hLo hHi).1
+  have hhalf : (0 : ℝ) ≤ 1 / 2 := by linarith
+  have hD : 0 ≤ (1 / 2 : ℝ) * E_eff * Δε ^ 2 :=
+    mul_nonneg (mul_nonneg hhalf (le_of_lt hE_pos)) (sq_nonneg Δε)
+  exact passive_inequality_secondLaw hm hD hb
 
 end UMST.HomogenisationBounds

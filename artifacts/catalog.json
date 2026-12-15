@@ -92,6 +92,38 @@
       "module": "Behavior.SDFCanonical"
     },
     {
+      "path": "BoardNaturalIso.lean",
+      "content_sha256": "2222ad0008b5decaf49dba3a7b5a602c76019914c5f1f3506187399c89ca0723",
+      "declarations": {
+        "structure": [
+          "SchemaInstance",
+          "BoardView",
+          "DevView",
+          "LeftInvEncoding"
+        ],
+        "def": [
+          "mapEntries",
+          "toBoard",
+          "toDev",
+          "mapBoard",
+          "mapDev",
+          "latest",
+          "inducedEdge"
+        ],
+        "theorem": [
+          "natural_iso",
+          "latest_is_projection",
+          "decode_encode_id",
+          "encode_decode_on_image",
+          "edge_map_commutes"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "BoardNaturalIso"
+    },
+    {
       "path": "Chem/Conservation.lean",
       "content_sha256": "373a0550f57e32b99351a1c697f6e66f1ad0bf870c31c0c3bc71f5f6a4cb8f0c",
       "declarations": {
@@ -1846,8 +1878,55 @@
       "module": "Constants.Evidence"
     },
     {
+      "path": "Constants/Integers.lean",
+      "content_sha256": "b1bd24bcdc2bddc10b977bbc47efa7ed9b461bdf697f75a49ffbb20889d2dfa4",
+      "declarations": {
+        "def": [
+          "pqMlkemQ",
+          "pqMlkemN",
+          "pqMlkemZeta",
+          "pqMldsaQ",
+          "pqMldsaN",
+          "pqMldsaZeta",
+          "pqMlkemMontLog2R",
+          "pqMlkemMontQinv",
+          "pqMlkemMontR",
+          "pqMlkemMontR2",
+          "pqMlkemBarrettShift",
+          "pqMlkemBarrettV",
+          "pqMldsaMontLog2R",
+          "pqMldsaMontQinv",
+          "pqMldsaMontR",
+          "pqMldsaMontR2",
+          "pqMldsaReduce32Shift",
+          "pqMlkemNttScale",
+          "pqMlkemNttScaleMont",
+          "pqMldsaNttScale",
+          "pqMldsaNttScaleMont",
+          "pqSuiteMlkem768",
+          "pqSuiteMlkem1024",
+          "pqSuiteMldsa65",
+          "pqSuiteMldsa87",
+          "pqSuiteSha384",
+          "pqSuiteSha512",
+          "pqSuiteAes256",
+          "pqSuiteLms",
+          "pqSuitePreStandardDilithium3",
+          "pqSuiteClassicalX25519",
+          "pqSuiteHybridX25519Mlkem768",
+          "pqSuiteHybridSecp384r1Mlkem1024",
+          "pqClassicalDeprecatedAfterYear",
+          "pqClassicalDisallowedAfterYear",
+          "pqMlkem768K",
+          "pqMlkem1024K"
+        ]
+      },
+      "import_lines": [],
+      "module": "Constants.Integers"
+    },
+    {
       "path": "Constants/SI.lean",
-      "content_sha256": "66ac26e2a811f9e1547caa4cb0188d88a925de20bff26d5c1afb7466d4a18df3",
+      "content_sha256": "0b73de25ffd72a02dded25fdeb08fda9b2292b7a4185e1abe6bd6850b9c39bda",
       "declarations": {
         "def": [
           "caesiumHyperfineFrequency",
@@ -3768,6 +3847,31 @@
       "module": "Generic.EntropyProduction"
     },
     {
+      "path": "HomogenisationBounds.lean",
+      "content_sha256": "f6c8f7741b692ee34d6db0e909c5d3c46ae4878415fa030d5be268ed983dcc20",
+      "declarations": {
+        "def": [
+          "voigtMean",
+          "reussDenom",
+          "reussMean"
+        ],
+        "theorem": [
+          "reussDenom_pos",
+          "reussMean_pos",
+          "voigt_reuss_gap_identity",
+          "reuss_le_voigt",
+          "hill_bounds_bracket",
+          "hill_effective_passive_secondLaw"
+        ]
+      },
+      "import_lines": [
+        "Convex.PassiveRoute",
+        "Mathlib.Tactic",
+        "Process"
+      ],
+      "module": "HomogenisationBounds"
+    },
+    {
       "path": "InfoTheory.lean",
       "content_sha256": "c0bc3dc3f83c00b7deefbac07145a1c11796043040524292a438bc22b20ce465",
       "declarations": {
@@ -3858,6 +3962,33 @@
         "Mathlib.Tactic"
       ],
       "module": "JenningsGelSpace"
+    },
+    {
+      "path": "KleisliSaga.lean",
+      "content_sha256": "ffefbd02e676375761c955c0a43331efcacc4c7285350ddf7b957aedd514db61",
+      "declarations": {
+        "inductive": [
+          "StageResult"
+        ],
+        "def": [
+          "bindStage",
+          "kleisliComp",
+          "runStages",
+          "runSaga"
+        ],
+        "theorem": [
+          "short_circuit_first_refusal",
+          "runSaga_refusal_restores",
+          "act_then_undo_is_id"
+        ],
+        "structure": [
+          "SagaStep"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "KleisliSaga"
     },
     {
       "path": "LaminateAbd.lean",
@@ -4392,6 +4523,27 @@
       "module": "Origin"
     },
     {
+      "path": "OverlapRelations.lean",
+      "content_sha256": "b76a7dfe00d2fe90b19275c3fc6acfb685eeef5213c3909a18e67abe0f531259",
+      "declarations": {
+        "def": [
+          "Duplicate",
+          "Composes",
+          "FunctionalOverlap"
+        ],
+        "theorem": [
+          "duplicate_equivalence",
+          "composes_preorder",
+          "functional_overlap_symmetric"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Init",
+        "Mathlib.Tactic"
+      ],
+      "module": "OverlapRelations"
+    },
+    {
       "path": "OwnershipFlow.lean",
       "content_sha256": "f00e19f3085ad6ed20a7f18adfe4a58f4e8ecbe2b2cc88303dc73a7226dff37c",
       "declarations": {
@@ -4882,6 +5034,34 @@
       "module": "SeparationBound"
     },
     {
+      "path": "ShapeAdmissibleRegion.lean",
+      "content_sha256": "a69d919c7f8cb235d2c2eb60a5953d4e15e323a3c25a501a73e1904fd3a313b3",
+      "declarations": {
+        "def": [
+          "secondLawResidual",
+          "inFRepSolid",
+          "frepIntersect",
+          "frepUnion"
+        ],
+        "theorem": [
+          "residual_sublevel_admissible",
+          "passive_residual_secondLaw",
+          "frep_intersect_iff_conjunction",
+          "frep_union_iff_disjunction",
+          "sdf_lipschitz_and_boundary"
+        ],
+        "structure": [
+          "SignedDistance"
+        ]
+      },
+      "import_lines": [
+        "Convex.PassiveRoute",
+        "Mathlib.Tactic",
+        "Process"
+      ],
+      "module": "ShapeAdmissibleRegion"
+    },
+    {
       "path": "Solver/CombinatorLaws.lean",
       "content_sha256": "2fcddcf01d35f1dc07f73237f497f606de81b44bb59d866bb5f73ce1e2fc3fba",
       "declarations": {
@@ -4916,6 +5096,35 @@
       },
       "import_lines": [],
       "module": "Solver.ProblemSize"
+    },
+    {
+      "path": "SupersessionDag.lean",
+      "content_sha256": "802dc4727be898d73f3f1e1b150ba1f248d4d8becf67943c1cceaa3d0085330d",
+      "declarations": {
+        "inductive": [
+          "Reachable"
+        ],
+        "theorem": [
+          "reachable_rank_lt",
+          "acyclic",
+          "monotone_on_comparable",
+          "mem_le_maxId",
+          "compensation_is_new_node"
+        ],
+        "structure": [
+          "PartialStamp"
+        ],
+        "def": [
+          "Comparable",
+          "StampLe",
+          "maxId",
+          "compensationNodeId"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "SupersessionDag"
     },
     {
       "path": "UMST/GateSoundnessBounds.lean",
@@ -8289,7 +8498,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "9f791647646e2c4163089fd76a7447bf02805c15f5cca8bb39e6f744f2d96d05",
+      "content_sha256": "4692292c51e9e86863ea2462552fd7735f830c858d2cc45596afc2f6cfe305d8",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8360,6 +8569,11 @@
     },
     {
       "from": "Adjoint",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "BoardNaturalIso",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
     },
@@ -9664,6 +9878,21 @@
       "to_approx": "Process"
     },
     {
+      "from": "HomogenisationBounds",
+      "import": "Convex.PassiveRoute",
+      "to_approx": "Convex.PassiveRoute"
+    },
+    {
+      "from": "HomogenisationBounds",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "HomogenisationBounds",
+      "import": "Process",
+      "to_approx": "Process"
+    },
+    {
       "from": "InfoTheory",
       "import": "LandauerLaw",
       "to_approx": "LandauerLaw"
@@ -9700,6 +9929,11 @@
     },
     {
       "from": "JenningsGelSpace",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "KleisliSaga",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
     },
@@ -9877,6 +10111,16 @@
       "from": "Origin",
       "import": "DualLedger",
       "to_approx": "DualLedger"
+    },
+    {
+      "from": "OverlapRelations",
+      "import": "Mathlib.Data.Rat.Init",
+      "to_approx": "Mathlib.Data.Rat.Init"
+    },
+    {
+      "from": "OverlapRelations",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "OwnershipFlow",
@@ -10127,6 +10371,26 @@
       "from": "SeparationBound",
       "import": "Mathlib.Tactic.Ring",
       "to_approx": "Mathlib.Tactic.Ring"
+    },
+    {
+      "from": "ShapeAdmissibleRegion",
+      "import": "Convex.PassiveRoute",
+      "to_approx": "Convex.PassiveRoute"
+    },
+    {
+      "from": "ShapeAdmissibleRegion",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "ShapeAdmissibleRegion",
+      "import": "Process",
+      "to_approx": "Process"
+    },
+    {
+      "from": "SupersessionDag",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "UMST.GateSoundnessBounds",
@@ -11329,5 +11593,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "09e8d9874c99541104e7336ef4baff40900ef0caa507d608ee20a1314490fb3d"
+  "digest": "22ca1702d6e7d2fe952288adc1bf937159900dd9d9063780fb271e9e5c20a1fc"
 }

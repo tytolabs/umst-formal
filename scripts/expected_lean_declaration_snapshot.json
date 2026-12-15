@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 121,
+  "lake_roots_count": 128,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -122,17 +122,24 @@
     "Concrete.ShrinkageB4",
     "Concrete.FractureAT2",
     "Web",
-    "Web.WebMat"
+    "Web.WebMat",
+    "BoardNaturalIso",
+    "HomogenisationBounds",
+    "KleisliSaga",
+    "LaminateAbd",
+    "OverlapRelations",
+    "ShapeAdmissibleRegion",
+    "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 930,
+    "theorem": 969,
     "lemma": 62,
-    "total": 992
+    "total": 1031
   },
   "all_lean_glob": {
-    "theorem": 1815,
+    "theorem": 1842,
     "lemma": 62,
-    "total": 1877
+    "total": 1904
   },
   "per_root": {
     "Core.Scalar": {
@@ -617,6 +624,34 @@
     },
     "Web.WebMat": {
       "theorem": 20,
+      "lemma": 0
+    },
+    "BoardNaturalIso": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "HomogenisationBounds": {
+      "theorem": 6,
+      "lemma": 0
+    },
+    "KleisliSaga": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "LaminateAbd": {
+      "theorem": 12,
+      "lemma": 0
+    },
+    "OverlapRelations": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "ShapeAdmissibleRegion": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "SupersessionDag": {
+      "theorem": 5,
       "lemma": 0
     }
   },
