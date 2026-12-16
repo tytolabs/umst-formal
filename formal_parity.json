@@ -23637,6 +23637,314 @@
         "crate": "umst-urge",
         "item": "closed_loop_witness::witness_closed_loop_step"
       }
+    },
+    {
+      "id": "convex_phi_channels.multi_dissipation_nonneg",
+      "statement": "every convex dissipation potential channel is nonnegative and pinned at zero, so total multi-channel dissipation power is nonnegative",
+      "lean": {
+        "name": "UMST.ConvexPhiChannels.multi_dissipation_nonneg",
+        "file": "Lean/ConvexPhiChannels.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multi_dissipation_nonneg",
+        "file": "Coq/ConvexPhiChannels.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multi-dissipation-nonneg",
+        "file": "Agda/ConvexPhiChannels.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiDissipationNonneg",
+        "file": "Haskell/UMST/PhiChannelsQ.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::prony_admissible"
+      }
+    },
+    {
+      "id": "convex_phi_channels.inequality_secondLaw",
+      "statement": "a passive inequality energy balance Delta psi + D <= 0 with D >= 0 and mass conservation is a SecondLaw transition",
+      "lean": {
+        "name": "UMST.ConvexPhiChannels.inequality_secondLaw",
+        "file": "Lean/ConvexPhiChannels.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "inequality_secondLaw",
+        "file": "Coq/ConvexPhiChannels.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "inequality-secondLaw",
+        "file": "Agda/ConvexPhiChannels.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "inequalitySecondLaw",
+        "file": "Haskell/UMST/PhiChannelsQ.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::prony_admissible"
+      }
+    },
+    {
+      "id": "convex_phi_channels.supplied_inequality_secondLaw",
+      "statement": "an open step with supplied power P covered by dissipation (P <= D) and Delta psi + D <= P inside the mass ball is a SecondLaw transition",
+      "lean": {
+        "name": "UMST.ConvexPhiChannels.supplied_inequality_secondLaw",
+        "file": "Lean/ConvexPhiChannels.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "supplied_inequality_secondLaw",
+        "file": "Coq/ConvexPhiChannels.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "supplied-inequality-secondLaw",
+        "file": "Agda/ConvexPhiChannels.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "suppliedInequalitySecondLaw",
+        "file": "Haskell/UMST/PhiChannelsQ.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::prony_admissible"
+      }
+    },
+    {
+      "id": "convex_phi_channels.multi_secondLaw",
+      "statement": "several convex dissipation channels under the passive inequality balance satisfy the transition case of SecondLaw",
+      "lean": {
+        "name": "UMST.ConvexPhiChannels.multi_secondLaw",
+        "file": "Lean/ConvexPhiChannels.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "multi_secondLaw",
+        "file": "Coq/ConvexPhiChannels.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "multi-secondLaw",
+        "file": "Agda/ConvexPhiChannels.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "multiSecondLaw",
+        "file": "Haskell/UMST/PhiChannelsQ.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::prony_admissible"
+      }
+    },
+    {
+      "id": "convex_phi_channels.prony_dissipationPower_eq",
+      "statement": "one Maxwell (Prony) arm with modulus E >= 0 and relaxation time tau >= 0 has dissipation power E * tau * x^2",
+      "lean": {
+        "name": "UMST.ConvexPhiChannels.prony_dissipationPower_eq",
+        "file": "Lean/ConvexPhiChannels.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "prony_dissipationPower_eq",
+        "file": "Coq/ConvexPhiChannels.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "prony-dissipationPower-eq",
+        "file": "Agda/ConvexPhiChannels.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "pronyDissipationPowerEq",
+        "file": "Haskell/UMST/PhiChannelsQ.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::prony_admissible"
+      }
+    },
+    {
+      "id": "convex_phi_channels.prony_dissipation_nonneg",
+      "statement": "finite Prony series dissipation sum_i E_i * tau_i * x_i^2 is nonnegative for E_i >= 0 and tau_i >= 0",
+      "lean": {
+        "name": "UMST.ConvexPhiChannels.prony_dissipation_nonneg",
+        "file": "Lean/ConvexPhiChannels.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "prony_dissipation_nonneg",
+        "file": "Coq/ConvexPhiChannels.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "prony-dissipation-nonneg",
+        "file": "Agda/ConvexPhiChannels.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "pronyDissipationNonneg",
+        "file": "Haskell/UMST/PhiChannelsQ.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::prony_admissible"
+      }
+    },
+    {
+      "id": "convex_phi_channels.prony_secondLaw",
+      "statement": "a viscoelastic step with Prony arms under the passive inequality balance satisfies the transition case of SecondLaw",
+      "lean": {
+        "name": "UMST.ConvexPhiChannels.prony_secondLaw",
+        "file": "Lean/ConvexPhiChannels.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "prony_secondLaw",
+        "file": "Coq/ConvexPhiChannels.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "prony-secondLaw",
+        "file": "Agda/ConvexPhiChannels.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "pronySecondLaw",
+        "file": "Haskell/UMST/PhiChannelsQ.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::prony_admissible"
+      }
+    },
+    {
+      "id": "layered_shell.layer_convex_step_bound",
+      "statement": "a layer with free energy psi convex in thickness t satisfies the secant-tangent upper bound psi(t_new) - psi(t_old) <= psi'(t_new) * (t_new - t_old)",
+      "lean": {
+        "name": "UMST.LayeredShell.layer_convex_step_bound",
+        "file": "Lean/LayeredShell.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "layer_convex_step_bound",
+        "file": "Coq/LayeredShell.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "layer-convex-step-bound",
+        "file": "Agda/LayeredShell.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "layerConvexStepBound",
+        "file": "Haskell/UMST/LayeredShell.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "membrane_psi::MembraneSkin"
+      }
+    },
+    {
+      "id": "layered_shell.layered_shell_convex_sum",
+      "statement": "summing thickness convexity across all layers of a layered shell bounds total free-energy change by membrane compressive traction work",
+      "lean": {
+        "name": "UMST.LayeredShell.layered_shell_convex_sum",
+        "file": "Lean/LayeredShell.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "layered_shell_convex_sum",
+        "file": "Coq/LayeredShell.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "layered-shell-convex-sum",
+        "file": "Agda/LayeredShell.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "layeredShellConvexSum",
+        "file": "Haskell/UMST/LayeredShell.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "membrane_psi::MembraneSkin"
+      }
+    },
+    {
+      "id": "layered_shell.layered_shell_membrane_transition",
+      "statement": "a layered shell with free energy convex in thickness compressed by a membrane with nonnegative passive dissipation D inside the mass ball is a SecondLaw transition",
+      "lean": {
+        "name": "UMST.LayeredShell.layered_shell_membrane_transition",
+        "file": "Lean/LayeredShell.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "layered_shell_membrane_transition",
+        "file": "Coq/LayeredShell.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "layered-shell-membrane-transition",
+        "file": "Agda/LayeredShell.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "layeredShellMembraneTransition",
+        "file": "Haskell/UMST/LayeredShell.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "membrane_psi::MembraneSkin"
+      }
+    },
+    {
+      "id": "layered_shell.layered_shell_multichannel_transition",
+      "statement": "a membrane-compressed thickness-convex layered shell with multi-channel convex GSM dissipation satisfies the transition case of SecondLaw",
+      "lean": {
+        "name": "UMST.LayeredShell.layered_shell_multichannel_transition",
+        "file": "Lean/LayeredShell.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "layered_shell_multichannel_transition",
+        "file": "Coq/LayeredShell.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "layered-shell-multichannel-transition",
+        "file": "Agda/LayeredShell.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "layeredShellMultichannelTransition",
+        "file": "Haskell/UMST/LayeredShell.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "membrane_psi::MembraneSkin"
+      }
     }
   ]
 }

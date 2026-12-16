@@ -1,5 +1,5 @@
 {
-  "count": 1600,
+  "count": 1565,
   "entries": [
     {
       "file": "Lean/AdaptiveSeamLensLaws.lean",
@@ -3569,47 +3569,12 @@
     {
       "file": "Lean/ConvexPhiChannels.lean",
       "kind": "theorem",
-      "name": "inequality_secondLaw"
-    },
-    {
-      "file": "Lean/ConvexPhiChannels.lean",
-      "kind": "theorem",
-      "name": "multi_dissipation_nonneg"
-    },
-    {
-      "file": "Lean/ConvexPhiChannels.lean",
-      "kind": "theorem",
-      "name": "multi_secondLaw"
-    },
-    {
-      "file": "Lean/ConvexPhiChannels.lean",
-      "kind": "theorem",
-      "name": "prony_dissipationPower_eq"
-    },
-    {
-      "file": "Lean/ConvexPhiChannels.lean",
-      "kind": "theorem",
-      "name": "prony_dissipation_nonneg"
-    },
-    {
-      "file": "Lean/ConvexPhiChannels.lean",
-      "kind": "theorem",
-      "name": "prony_secondLaw"
-    },
-    {
-      "file": "Lean/ConvexPhiChannels.lean",
-      "kind": "theorem",
       "name": "restitution_energy_loss_nonneg"
     },
     {
       "file": "Lean/ConvexPhiChannels.lean",
       "kind": "theorem",
       "name": "restitution_le_one"
-    },
-    {
-      "file": "Lean/ConvexPhiChannels.lean",
-      "kind": "theorem",
-      "name": "supplied_inequality_secondLaw"
     },
     {
       "file": "Lean/ConvexPhiDissipation.lean",
@@ -4097,19 +4062,9 @@
       "name": "greedy_nonneg"
     },
     {
-      "file": "Lean/Crypto/Collision.lean",
-      "kind": "theorem",
-      "name": "SHA3Resistance"
-    },
-    {
       "file": "Lean/Crypto/Composability.lean",
       "kind": "theorem",
       "name": "TrustAlgebra"
-    },
-    {
-      "file": "Lean/Crypto/EUF_CMA.lean",
-      "kind": "theorem",
-      "name": "MLDSAUnforgeability"
     },
     {
       "file": "Lean/Crypto/LWE.lean",
@@ -6132,61 +6087,6 @@
       "name": "kleisliRightUnitAt"
     },
     {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "def_prop",
-      "name": "admissibleAntichainIndependent"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "admissibleAntichainIndependent_intro"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "aiFixture_acceptOnlyIndependent"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "aiFixture_acceptRefuseA_conflicts"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "aiFixture_acceptRefuseB_conflicts"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "aiFixture_conjunctAdmits"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "aiFixture_notIndependentPair"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "aiFixture_pathsConflict_acceptA"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "antichainIndependent_positiveRefuseNotSilent"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "evaluateAntichainOperation_forkRefused"
-    },
-    {
-      "file": "Lean/Urge/AntichainIndependent.lean",
-      "kind": "theorem",
-      "name": "evaluateAntichainOperation_witnessAdmit"
-    },
-    {
       "file": "Lean/Urge/CobSocialGraph.lean",
       "kind": "def_prop",
       "name": "admissibleCobSocialGraph"
@@ -7367,81 +7267,6 @@
       "name": "origin_fixture_github_compose_refused"
     },
     {
-      "file": "Lean/Urge/ProvenancePreserve.lean",
-      "kind": "theorem",
-      "name": "postProvenance_preserves"
-    },
-    {
-      "file": "Lean/Urge/ProvenancePreserve.lean",
-      "kind": "def_prop",
-      "name": "preserves"
-    },
-    {
-      "file": "Lean/Urge/ProvenancePreserve.lean",
-      "kind": "theorem",
-      "name": "preserves_chain_append"
-    },
-    {
-      "file": "Lean/Urge/ProvenancePreserve.lean",
-      "kind": "theorem",
-      "name": "preserves_witness_retained"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "def_prop",
-      "name": "advertises"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "def_prop",
-      "name": "contentConflict"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "theorem",
-      "name": "contentConflict_not_admissible"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "def_prop",
-      "name": "digestsAgree"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "theorem",
-      "name": "fixture_conflict_blocks_admit"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "theorem",
-      "name": "fixture_conflict_refused"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "theorem",
-      "name": "fixture_union_preserving"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "def_prop",
-      "name": "inUnion"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "def_prop",
-      "name": "reconcileAdmissible"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "def_prop",
-      "name": "unionPreserving"
-    },
-    {
-      "file": "Lean/Urge/Reconcile.lean",
-      "kind": "theorem",
-      "name": "unionPreserving_trivial"
-    },
-    {
       "file": "Lean/Urge/ReplicaClass.lean",
       "kind": "theorem",
       "name": "replicaClassDarwinScratchEgressEmpty"
@@ -8002,7 +7827,7 @@
       "name": "cement_thermo_minimiser_unique_strict"
     }
   ],
-  "generated_from": "83074ecaf3fdd16b50523710f96c2fd0ef2263d8",
+  "generated_from": "1c93620837d172b717da4b8134278a43ab6a8283",
   "rebaselines": [
     {
       "count": 14,

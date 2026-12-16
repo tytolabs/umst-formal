@@ -1,5 +1,5 @@
 -- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
--- SPDX-License-Identifier: MIT
+-- SPDX-License-Identifier: Apache-2.0
 
 import Lake
 open Lake DSL
@@ -87,7 +87,7 @@ lean_lib «UMST» where
     `Compat.Gate, `Compat.Constitutional,
     `MaterialClass, `DIBKleisli, `FormalFoundations,
     `LandauerEinsteinBridge,
-    `LandauerLaw, `Process, `OneInequalitySecondLaw, `Convex.PassiveRoute, `FluctuationTheorem, `UncertaintyRelation, `ConvexPhiDissipation, `ConvexPhiChannels, `FreeFall, `Convex.PhiGrammar,
+    `LandauerLaw, `Process, `OneInequalitySecondLaw, `Convex.PassiveRoute, `FluctuationTheorem, `UncertaintyRelation, `ConvexPhiDissipation, `ConvexPhiChannels, `LayeredShell, `FreeFall, `Convex.PhiGrammar,
     `FreeEnergyLandscape,
     `Generic.EntropyProduction, `Composition.GsmMonoid, `CostOfInformation,
     `CoarseGraining, `InfoTheory, `SemanticSecondLaw, `MeaningState, `SemanticFormal, `InterpretationFunctor, `SemanticEconomicModules,

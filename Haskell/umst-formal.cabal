@@ -61,6 +61,8 @@ library
     UMST.Coordination.AgentColimitExact
     UMST.UrgeOverlayAdmit
     UMST.UrgeClosedLoopWitness
+    UMST.PhiChannelsQ
+    UMST.LayeredShell
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -398,6 +400,14 @@ library liquid-twins
     UMST.Coordination.AgentColimitExact
     UMST.UrgeOverlayAdmit
     UMST.UrgeClosedLoopWitness
+    UMST.PhiChannelsQ
+    UMST.LayeredShell
+    Core.PrimeLog
+    Core.RealBridge
+    UMST.KleisliSaga
+    UMST.OverlapRelations
+    UMST.ShapeAdmissibleRegion
+    UMST.SupersessionDag
   hs-source-dirs:   .
   build-depends:
     base          >= 4.18 && < 5,

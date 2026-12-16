@@ -123,3 +123,5 @@ UrgeGateBeforeSync.v
 UrgeCountedConsume.v
 UrgeOverlayAdmit.v
 UrgeClosedLoopWitness.v
+ConvexPhiChannels.v
+LayeredShell.v

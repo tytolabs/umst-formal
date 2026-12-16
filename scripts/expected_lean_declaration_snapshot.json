@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 128,
+  "lake_roots_count": 129,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -37,6 +37,7 @@
     "UncertaintyRelation",
     "ConvexPhiDissipation",
     "ConvexPhiChannels",
+    "LayeredShell",
     "FreeFall",
     "Convex.PhiGrammar",
     "FreeEnergyLandscape",
@@ -132,14 +133,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 969,
+    "theorem": 973,
     "lemma": 62,
-    "total": 1031
+    "total": 1035
   },
   "all_lean_glob": {
-    "theorem": 1842,
+    "theorem": 1846,
     "lemma": 62,
-    "total": 1904
+    "total": 1908
   },
   "per_root": {
     "Core.Scalar": {
@@ -280,6 +281,10 @@
     },
     "ConvexPhiChannels": {
       "theorem": 9,
+      "lemma": 0
+    },
+    "LayeredShell": {
+      "theorem": 4,
       "lemma": 0
     },
     "FreeFall": {

@@ -4136,6 +4136,30 @@
       "module": "LandauerLaw"
     },
     {
+      "path": "LayeredShell.lean",
+      "content_sha256": "426cdd9d1c066ee571a4b42eabb0f1e163a26556bbbfb92f413cb48c50cab52e",
+      "declarations": {
+        "structure": [
+          "ThicknessConvexLayer",
+          "LayeredShellSpec"
+        ],
+        "theorem": [
+          "layer_convex_step_bound",
+          "layered_shell_convex_sum",
+          "layered_shell_membrane_transition",
+          "layered_shell_multichannel_transition"
+        ],
+        "def": [
+          "shellFreeEnergy",
+          "membraneTractionWork"
+        ]
+      },
+      "import_lines": [
+        "ConvexPhiChannels"
+      ],
+      "module": "LayeredShell"
+    },
+    {
       "path": "LearningLoopLaws.lean",
       "content_sha256": "92b4a6548700a87829a42cc559f87eb1493a9d7d5eb076db899f0e68a8533ea6",
       "declarations": {
@@ -8498,7 +8522,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "4692292c51e9e86863ea2462552fd7735f830c858d2cc45596afc2f6cfe305d8",
+      "content_sha256": "d0bc8595dea65dc1c0d8bd266b141da0e990833830a9ab3621a3cb63a990915b",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -9996,6 +10020,11 @@
       "from": "LandauerLaw",
       "import": "Mathlib.Data.Complex.ExponentialBounds",
       "to_approx": "Mathlib.Data.Complex.ExponentialBounds"
+    },
+    {
+      "from": "LayeredShell",
+      "import": "ConvexPhiChannels",
+      "to_approx": "ConvexPhiChannels"
     },
     {
       "from": "LearningLoopLaws",
@@ -11593,5 +11622,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "22ca1702d6e7d2fe952288adc1bf937159900dd9d9063780fb271e9e5c20a1fc"
+  "digest": "9b3ab7c07cdd751812184fbdb942bc2ee4ff1d8f7aa9d85dd2f733fd11c5c27f"
 }

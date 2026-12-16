@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar -->
-<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 
 <!--
 -->
@@ -533,10 +533,10 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 <!-- census:begin -->
 | Language | Files | Proved | Laws (over variables or hypotheses) | Closed computations | Open (sorry, admit, axiom, postulate) |
 |---|---:|---:|---:|---:|---:|
-| Lean | 221 | 1956 | 1642 | 314 | 0 |
-| Coq | 108 | 995 | 885 | 110 | 0 |
-| Agda | 112 | 990 | 944 | 46 | 0 |
-| Haskell | 144 | 431 checked | 431 | 0 | 0 |
+| Lean | 229 | 1987 | 1673 | 314 | 0 |
+| Coq | 124 | 1166 | 1019 | 147 | 0 |
+| Agda | 127 | 1128 | 1059 | 69 | 0 |
+| Haskell | 163 | 431 checked | 431 | 0 | 0 |
 <!-- census:end -->
 
 ### Parity
@@ -616,7 +616,9 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `urge_cc` | 13 | 13 | 13 | 13 | 13 |
 | `urge_overlay` | 13 | 13 | 13 | 13 | 13 |
 | `urge_closed_loop` | 15 | 15 | 15 | 15 | 15 |
-| **all** | **866** | **866** | **866** | **866** | **866** |
+| `convex_phi_channels` | 7 | 7 | 7 | 7 | 7 |
+| `layered_shell` | 4 | 4 | 4 | 4 | 4 |
+| **all** | **877** | **877** | **877** | **877** | **877** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 
