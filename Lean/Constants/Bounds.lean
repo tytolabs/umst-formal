@@ -16,6 +16,7 @@ import Constants.SecondLawElectromagnetic
 import Constants.SecondLawPoroContinuum
 import Constants.SecondLawSolidInelastic
 import ConvexPhiChannels
+import ConvexPhiDissipation
 
 namespace UMST.Constants.Bounds
 
@@ -209,5 +210,13 @@ alias frictionalBondPrefactorNonneg_theorem := UMST.Constants.SecondLawSolidInel
     A·(k·g)·dt and obeys the second law only when k ≥ 0). -/
 def reactionRateConstantNonneg_lower : ℚ := (0 : ℚ)
 alias reactionRateConstantNonneg_theorem := UMST.Constants.SecondLawPoroContinuum.reaction_rate_constant_nonneg
+
+/-- H_steel: the elastoplastic hardening modulus H of structural steel on the passive SecondLaw route [Pa] lies in
+    [0, ∞); proved by UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw
+    (passive_route.gsm_cartridge_passive_secondLaw: the passive cartridge law: a GSM cartridge (φ convex, φ ≥ 0,
+    φ(0) = 0) under its passive energy balance Δψ + ṡ·φ′(ṡ) = 0 is a SecondLaw transition step, through
+    passive_route.secondLaw_iff). -/
+def steelHardeningModulusNonneg_lower : ℚ := (0 : ℚ)
+alias steelHardeningModulusNonneg_theorem := UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw
 
 end UMST.Constants.Bounds

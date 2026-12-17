@@ -224,9 +224,18 @@ reactionRateConstantNonneg :: Bound
 reactionRateConstantNonneg = Bound "reactionRateConstantNonneg" "k" Nothing (Just (Endpoint (0 % 1) False)) Nothing
   "UMST.Constants.SecondLawPoroContinuum.reaction_rate_constant_nonneg" ["lean", "coq", "agda", "haskell"]
 
+-- | H_steel: the elastoplastic hardening modulus H of structural steel on the passive SecondLaw route [Pa] lies in
+-- [0, ∞); proved by UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw
+-- (passive_route.gsm_cartridge_passive_secondLaw: the passive cartridge law: a GSM cartridge (φ convex, φ ≥ 0,
+-- φ(0) = 0) under its passive energy balance Δψ + ṡ·φ′(ṡ) = 0 is a SecondLaw transition step, through
+-- passive_route.secondLaw_iff).
+steelHardeningModulusNonneg :: Bound
+steelHardeningModulusNonneg = Bound "steelHardeningModulusNonneg" "H_steel" (Just "Pa") (Just (Endpoint (0 % 1) False)) Nothing
+  "UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw" ["lean", "coq", "agda", "haskell"]
+
 -- | Every bound, in table order.
 bounds :: [Bound]
-bounds = [elasticModulusPositive, quadraticStiffnessNonneg, isotropicPoissonRatio, isotropicYoungModulusNonneg, relaxedModulusNonneg, dissipationCoefficientNonneg, viscosityNonneg, binghamYieldStressNonneg, binghamPlasticViscosityNonneg, lossModulusNonneg, restitutionAtMostOne, permittivityNonneg, permeabilityPositive, conductanceNonneg, resistanceNonneg, coupledWellModulusPositive, coupledWellCrossCoupling, doubleWellModulusNonneg, griffithFractureEnergyNonneg, fractureToughnessNonneg, nortonCoefficientNonneg, parabolicRateConstantNonneg, frictionalBondPrefactorNonneg, reactionRateConstantNonneg]
+bounds = [elasticModulusPositive, quadraticStiffnessNonneg, isotropicPoissonRatio, isotropicYoungModulusNonneg, relaxedModulusNonneg, dissipationCoefficientNonneg, viscosityNonneg, binghamYieldStressNonneg, binghamPlasticViscosityNonneg, lossModulusNonneg, restitutionAtMostOne, permittivityNonneg, permeabilityPositive, conductanceNonneg, resistanceNonneg, coupledWellModulusPositive, coupledWellCrossCoupling, doubleWellModulusNonneg, griffithFractureEnergyNonneg, fractureToughnessNonneg, nortonCoefficientNonneg, parabolicRateConstantNonneg, frictionalBondPrefactorNonneg, reactionRateConstantNonneg, steelHardeningModulusNonneg]
 
 -- | Each bound on a table row against the row's exact value.
 boundChecks :: [(String, Bool)]

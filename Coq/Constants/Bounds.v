@@ -13,6 +13,7 @@ Require UMSTFormal.Constants.SecondLawElectromagnetic.
 Require UMSTFormal.Constants.SecondLawPoroContinuum.
 Require UMSTFormal.Constants.SecondLawRestitution.
 Require UMSTFormal.Constants.SecondLawSolidInelastic.
+Require UMSTFormal.Convex.PassiveRoute.
 Open Scope Q_scope.
 
 (* E: an elastic modulus holding a body at a nonzero stress (Young's modulus in uniaxial stress, the shear modulus
@@ -192,3 +193,11 @@ Definition frictionalBondPrefactorNonneg_theorem := @UMSTFormal.Constants.Second
    A·(k·g)·dt and obeys the second law only when k ≥ 0). *)
 Definition reactionRateConstantNonneg_lower : Q := (Qmake 0 1).
 Definition reactionRateConstantNonneg_theorem := @UMSTFormal.Constants.SecondLawPoroContinuum.reaction_rate_constant_nonneg.
+
+(* H_steel: the elastoplastic hardening modulus H of structural steel on the passive SecondLaw route [Pa] lies in
+   [0, ∞); proved by UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw
+   (passive_route.gsm_cartridge_passive_secondLaw: the passive cartridge law: a GSM cartridge (φ convex, φ ≥ 0, φ(0)
+   = 0) under its passive energy balance Δψ + ṡ·φ′(ṡ) = 0 is a SecondLaw transition step, through
+   passive_route.secondLaw_iff). *)
+Definition steelHardeningModulusNonneg_lower : Q := (Qmake 0 1).
+Definition steelHardeningModulusNonneg_theorem := @UMSTFormal.Convex.PassiveRoute.gsmCartridge_passive_secondLaw.

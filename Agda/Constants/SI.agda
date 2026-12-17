@@ -313,3 +313,39 @@ logTwoEnclosureLower = (mkℚᵘ (+ 6931471803) 9999999999)
 -- ln2_hi: upper end of the rational enclosure of ln 2 [1], cited (MathlibLogTwoBounds)
 logTwoEnclosureUpper : ℚᵘ
 logTwoEnclosureUpper = (mkℚᵘ (+ 108304247) 156249999)
+
+-- sigma_0_steel: structural steel Hall-Petch lattice friction stress [Pa], cited (Hall1951)
+steelHallPetchFrictionStress : ℚᵘ
+steelHallPetchFrictionStress = (mkℚᵘ (+ 70000000) 0)
+steelHallPetchFrictionStressUncertainty : ℚᵘ
+steelHallPetchFrictionStressUncertainty = (mkℚᵘ (+ 10000000) 0)
+
+-- k_y_steel: structural steel Hall-Petch grain-size strengthening coefficient [Pa*m^(1/2)], cited (Petch1953)
+steelHallPetchSlope : ℚᵘ
+steelHallPetchSlope = (mkℚᵘ (+ 600000) 0)
+steelHallPetchSlopeUncertainty : ℚᵘ
+steelHallPetchSlopeUncertainty = (mkℚᵘ (+ 50000) 0)
+
+-- theta_0_over_mu_km: Kocks-Mecking Stage II athermal dislocation storage slope (Table 1) [1], cited (KocksMecking2003)
+steelKocksMeckingStorage : ℚᵘ
+steelKocksMeckingStorage = (mkℚᵘ (+ 1) 199)
+steelKocksMeckingStorageUncertainty : ℚᵘ
+steelKocksMeckingStorageUncertainty = (mkℚᵘ (+ 1) 1999)
+
+-- k_2_km: Kocks-Mecking dynamic recovery coefficient (Table 1) [1], cited (KocksMecking2003)
+steelKocksMeckingRecovery : ℚᵘ
+steelKocksMeckingRecovery = (mkℚᵘ (+ 10) 0)
+steelKocksMeckingRecoveryUncertainty : ℚᵘ
+steelKocksMeckingRecoveryUncertainty = (mkℚᵘ (+ 2) 0)
+
+-- C_af_steel: Armstrong-Frederick kinematic hardening modulus of structural steel [Pa], cited (ArmstrongFrederick1966)
+steelArmstrongFrederickModulus : ℚᵘ
+steelArmstrongFrederickModulus = (mkℚᵘ (+ 2000000000) 0)
+steelArmstrongFrederickModulusUncertainty : ℚᵘ
+steelArmstrongFrederickModulusUncertainty = (mkℚᵘ (+ 200000000) 0)
+
+-- gamma_af_steel: Armstrong-Frederick kinematic hardening recall coefficient [1], cited (ArmstrongFrederick1966)
+steelArmstrongFrederickRecall : ℚᵘ
+steelArmstrongFrederickRecall = (mkℚᵘ (+ 10) 0)
+steelArmstrongFrederickRecallUncertainty : ℚᵘ
+steelArmstrongFrederickRecallUncertainty = (mkℚᵘ (+ 2) 0)

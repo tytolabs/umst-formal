@@ -7,6 +7,7 @@ module ConstantsBoundsProps (boundProperties) where
 
 import Test.QuickCheck (Property)
 
+import PassiveRouteProps (prop_gsm_cartridge_passive_secondLaw)
 import SecondLawBoundsProps (prop_bound_modulus_pos, prop_bound_stiffness_nonneg, prop_bound_isotropic_poisson, prop_bound_isotropic_young, prop_bound_sls_relaxed, prop_bound_dissipation_coefficient, prop_bound_viscosity, prop_bound_bingham, prop_bound_loss_modulus, prop_bound_restitution)
 import SecondLawConstantsProps (prop_bound_electric_relaxation, prop_bound_magnetic_relaxation, prop_bound_conductance_dissipation, prop_bound_resistance_dissipation)
 import SecondLawPoroContinuumProps (prop_bound_reaction_rate_constant)
@@ -39,4 +40,5 @@ boundProperties =
   , ("parabolicRateConstantNonneg", prop_bound_parabolic_rate)
   , ("frictionalBondPrefactorNonneg", prop_bound_frictional_bond)
   , ("reactionRateConstantNonneg", prop_bound_reaction_rate_constant)
+  , ("steelHardeningModulusNonneg", prop_gsm_cartridge_passive_secondLaw)
   ]

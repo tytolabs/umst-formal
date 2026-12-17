@@ -1,1644 +1,1747 @@
 {
- "schema": "umst_constants_v1",
- "rule": "Every constant is cited (a defining constant of the SI, with its authority), measured (a cited measurement with its standard uncertainty), or derived (a theorem in Lean, Coq and Agda and a property in Haskell from cited or measured rows). A policy row is a documented model choice, never a constant: its value, its reason, and the range of table rows it must lie in, proved in each language. Values are exact rationals. scripts/gen_constants.py generates every language's module and both README tables from this file; --check fails on drift. A bound row (in \"bounds\") is a second-law bound, never a value: the interval, with exact rational endpoints, that a theorem stated in four languages confines a quantity to; the quantity's value stays cited, measured or chosen, and a bound on a row of this table proves that row's value lies inside.",
- "authorities": {
-  "SI2019": "BIPM, The International System of Units (SI), 9th edition (2019), Table 1: the seven defining constants are exact by definition",
-  "CODATA2022": "Mohr, Tiesinga, Newell and Taylor, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97 (2025)",
-  "Bentz2009": "D. P. Bentz, E. F. Irassar, B. E. Bucher and W. J. Weiss, Limestone Fillers Conserve Cement, Part 1: An analysis based on Powers' model, Concrete International, November 2009: Powers' model applied with the values assumed by Jensen and Hansen, in mass of water per mass of cement reacted (non-evaporable water 0.23, chemical shrinkage 0.064, gel water 0.19), and densities of water and cement assigned 1000 and 3150 kg/m^3",
-  "Powers1958": "T. C. Powers, Structure and Physical Properties of Hardened Portland Cement Paste, Journal of the American Ceramic Society (1958), doi:10.1111/j.1151-2916.1958.tb13494.x: compressive strength fc = A x^n of the gel-space ratio x, with A = 234 MPa and n = 3 for the cements and specimens examined",
-  "Taylor1997": "H. F. W. Taylor, Cement Chemistry, Thomas Telford, London (1997), enthalpies of complete hydration of the clinker phases as tabulated by P. Stutzman, S. Leigh and K. Dolly, Statistical Modeling Cement Heat of Hydration (NIST), Table 1: C3S -517 ± 13, C2S -262, C3A -1144 (to AFm) and -1672 (to AFt), C4AF -418 kJ/kg; the heat released is the negative of the enthalpy",
-  "CGPM1901": "3rd CGPM (1901), Declaration on the unit of mass and on the definition of weight; conventional value of g_n: the standard acceleration of free fall is 980.665 cm s⁻², exact by convention, reproduced in BIPM, The International System of Units (SI), 9th edition (2019), Appendix 1",
-  "NGA2014": "NGA.STND.0036_1.0.0_WGS84, Department of Defense World Geodetic System 1984, version 1.0.0 (8 July 2014), Table 3.1: the four defining parameters a, 1/f, GM and ω",
-  "EN1993-1-2": "CEN, EN 1993-1-2:2005 Eurocode 3: Design of steel structures, Part 1-2: General rules — Structural fire design, Section 3.4.1 (Carbon steels), clause 3.4.1.2 (Unit mass): the unit mass of structural carbon steel ρ_a is specified as 7 850 kg/m³ and considered independent of the steel temperature; no spread across carbon steel grades is stated in the clause, so the row carries no uncertainty",
-  "EN1999-1-1": "CEN, EN 1999-1-1:2007 Eurocode 9 Design of aluminium structures, Part 1-1 General structural rules, clause 3.2.5(1) Design values of material constants for the aluminium alloys the standard covers: unit mass 2 700 kg/m3, read 17 October 2026 in two reproductions of the clause (DSTU-N B EN 1999-1-1:2010, dnaop.com; SCIA Eurocode Training EN 1999-1-1, 2015); the clause and EN 1991-1-1:2002 Table A.4 (aluminium 27,0 kN/m3) each state one value for all covered alloys with no spread, so the row carries no uncertainty",
-  "MathlibLogTwoBounds": "Mathlib, Mathlib/Data/Complex/ExponentialBounds.lean at the revision umst-formal pins in Lean/lake-manifest.json: Real.log_two_gt_d9 states 0.6931471803 < log 2 and Real.log_two_lt_d9 states log 2 < 0.6931471808; umst-formal re-proves the lower end against its rational value in UnfoldTermination.ln2Lower_lt_log_two",
-  "FIPS203": "NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024): DOI 10.6028/NIST.FIPS.203; §2.3 and §3.2 (n = 256, q = 3329 = 2^8·13 + 1), §8 Table 2, §4.3 (ζ = 17 a primitive 256-th root of unity modulo q; Algorithms 9 to 12), Algorithm 10 line 14 (3303 ≡ 128⁻¹ mod q), Appendix A (ζ^BitRev7(i) and ζ^(2·BitRev7(i)+1) mod q)",
-  "FIPS204": "NIST, FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024): DOI 10.6028/NIST.FIPS.204; §2.3 (q = 2^23 − 2^13 + 1 = 8380417), §4 Table 1 (q; ζ = 1753 a 512-th root of unity), §2.5 and §7.5 (NTT, Algorithms 41 to 43), Algorithm 42 line 21 (f = 8347681 = 256⁻¹ mod q), Appendix B (zetas)",
-  "RFC10024": "IETF, RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 (Internet Standards Track, August 2026), K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan and D. Stebila: opened 2026-12-07 at rfc-editor.org/rfc/rfc10024.txt; section 7 (TLS Supported Groups registry): 7.1 X25519MLKEM768, value 4588 (0x11EC); 7.2 SecP256r1MLKEM768, value 4587 (0x11EB); 7.3 SecP384r1MLKEM1024, value 4589 (0x11ED)",
-  "NISTIR8547": "NIST, NIST IR 8547, Transition to Post-Quantum Cryptography Standards (October 2026), D. Moody, R. Perlner, A. Regenscheid, A. Robinson and D. Cooper, DOI 10.6028/NIST.IR.8547: opened 2026-12-07 at nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf; section 4 (printed p. 13): NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035; section 4.1.1 Table 2 (p. 15): ECDSA and RSA at >= 112 bits and EdDSA at >= 128 bits of classical security strength, deprecated after 2030, disallowed after 2035; section 4.1.2 Table 4 (pp. 16-17): finite-field DH and MQV, elliptic-curve DH and MQV and RSA key establishment at >= 112 bits, deprecated after 2030, disallowed after 2035"
- },
- "constants": [
-  {
-   "id": "caesiumHyperfineFrequency",
-   "symbol": "ΔνCs",
-   "name": "caesium-133 hyperfine transition frequency",
-   "unit": "Hz",
-   "status": "cited",
-   "authority": "SI2019",
-   "num": "9192631770",
-   "den": "1",
-   "fibre": "both"
-  },
-  {
-   "id": "speedOfLight",
-   "symbol": "c",
-   "name": "speed of light in vacuum",
-   "unit": "m s⁻¹",
-   "status": "cited",
-   "authority": "SI2019",
-   "num": "299792458",
-   "den": "1",
-   "fibre": "both"
-  },
-  {
-   "id": "planck",
-   "symbol": "h",
-   "name": "Planck constant",
-   "unit": "J s",
-   "status": "cited",
-   "authority": "SI2019",
-   "num": "662607015",
-   "den": "10^42",
-   "fibre": "both"
-  },
-  {
-   "id": "elementaryCharge",
-   "symbol": "e",
-   "name": "elementary charge",
-   "unit": "C",
-   "status": "cited",
-   "authority": "SI2019",
-   "num": "1602176634",
-   "den": "10^28",
-   "fibre": "both"
-  },
-  {
-   "id": "boltzmann",
-   "symbol": "k_B",
-   "name": "Boltzmann constant",
-   "unit": "J K⁻¹",
-   "status": "cited",
-   "authority": "SI2019",
-   "num": "1380649",
-   "den": "10^29",
-   "fibre": "both",
-   "second_law": "under the second law in SI form, erasing one bit at temperature T costs at least k_B T ln 2 joules (Constants.SIBridge.landauerBoundSI), and the bound is attained (LandauerLaw.SecondLaw_landauerTight, in units of k_B)"
-  },
-  {
-   "id": "avogadro",
-   "symbol": "N_A",
-   "name": "Avogadro constant",
-   "unit": "mol⁻¹",
-   "status": "cited",
-   "authority": "SI2019",
-   "num": "602214076*10^15",
-   "den": "1",
-   "fibre": "both"
-  },
-  {
-   "id": "luminousEfficacy",
-   "symbol": "K_cd",
-   "name": "luminous efficacy of 540 THz radiation",
-   "unit": "lm W⁻¹",
-   "status": "cited",
-   "authority": "SI2019",
-   "num": "683",
-   "den": "1",
-   "fibre": "both"
-  },
-  {
-   "id": "gasConstant",
-   "symbol": "R",
-   "name": "molar gas constant",
-   "unit": "J mol⁻¹ K⁻¹",
-   "status": "derived",
-   "formula": "avogadro * boltzmann",
-   "fibre": "acting",
-   "second_law": "under the second law in SI form, erasing one mole of bits at temperature T costs at least R T ln 2 joules (Constants.SIBridge.molarLandauerBoundSI, with R = N_A k_B from Constants.SIBridge.molarLandauer)"
-  },
-  {
-   "id": "faraday",
-   "symbol": "F",
-   "name": "Faraday constant",
-   "unit": "C mol⁻¹",
-   "status": "derived",
-   "formula": "avogadro * elementaryCharge",
-   "fibre": "acting"
-  },
-  {
-   "id": "speedOfLightSquared",
-   "symbol": "c²",
-   "name": "mass–energy conversion factor",
-   "unit": "m² s⁻²",
-   "status": "derived",
-   "formula": "speedOfLight * speedOfLight",
-   "fibre": "acting",
-   "second_law": "the mass equivalent of the Landauer energy is k_B T ln 2 / c² (Constants.SIBridge.massEquivalent_eq)"
-  },
-  {
-   "id": "josephson",
-   "symbol": "K_J",
-   "name": "Josephson constant",
-   "unit": "Hz V⁻¹",
-   "status": "derived",
-   "formula": "2 * elementaryCharge / planck",
-   "fibre": "knowing"
-  },
-  {
-   "id": "vonKlitzing",
-   "symbol": "R_K",
-   "name": "von Klitzing constant",
-   "unit": "Ω",
-   "status": "derived",
-   "formula": "planck / (elementaryCharge * elementaryCharge)",
-   "fibre": "knowing"
-  },
-  {
-   "id": "fluxQuantum",
-   "symbol": "Φ₀",
-   "name": "magnetic flux quantum",
-   "unit": "Wb",
-   "status": "derived",
-   "formula": "planck / (2 * elementaryCharge)",
-   "fibre": "knowing"
-  },
-  {
-   "id": "conductanceQuantum",
-   "symbol": "G₀",
-   "name": "conductance quantum",
-   "unit": "S",
-   "status": "derived",
-   "formula": "2 * elementaryCharge * elementaryCharge / planck",
-   "fibre": "knowing"
-  },
-  {
-   "id": "fineStructure",
-   "symbol": "α",
-   "name": "fine-structure constant",
-   "unit": "1",
-   "status": "measured",
-   "authority": "CODATA2022",
-   "num": "72973525643",
-   "den": "10^13",
-   "uncertainty_num": "11",
-   "uncertainty_den": "10^13",
-   "fibre": "knowing"
-  },
-  {
-   "id": "electronMass",
-   "symbol": "m_e",
-   "name": "electron mass",
-   "unit": "kg",
-   "status": "measured",
-   "authority": "CODATA2022",
-   "num": "91093837139",
-   "den": "10^41",
-   "uncertainty_num": "28",
-   "uncertainty_den": "10^41",
-   "fibre": "knowing"
-  },
-  {
-   "id": "rydberg",
-   "symbol": "R∞",
-   "name": "Rydberg constant",
-   "unit": "m^-1",
-   "status": "derived",
-   "formula": "fineStructure * fineStructure * electronMass * speedOfLight / (2 * planck)",
-   "fibre": "knowing",
-   "crosscheck": {
-    "authority": "CODATA2022",
-    "num": "10973731568157",
-    "den": "10^6",
-    "uncertainty_num": "12",
-    "uncertainty_den": "10^6",
-    "bound": "propagated"
-   }
-  },
-  {
-   "id": "hartreeEnergy",
-   "symbol": "E_h",
-   "name": "Hartree energy",
-   "unit": "J",
-   "status": "derived",
-   "formula": "fineStructure * fineStructure * electronMass * speedOfLight * speedOfLight",
-   "fibre": "knowing",
-   "crosscheck": {
-    "authority": "CODATA2022",
-    "num": "43597447222060",
-    "den": "10^31",
-    "uncertainty_num": "48",
-    "uncertainty_den": "10^31",
-    "bound": "propagated"
-   }
-  },
-  {
-   "id": "comptonWavelength",
-   "symbol": "λ_C",
-   "name": "Compton wavelength",
-   "unit": "m",
-   "status": "derived",
-   "formula": "planck / (electronMass * speedOfLight)",
-   "fibre": "knowing",
-   "crosscheck": {
-    "authority": "CODATA2022",
-    "num": "242631023538",
-    "den": "10^23",
-    "uncertainty_num": "76",
-    "uncertainty_den": "10^23"
-   }
-  },
-  {
-   "id": "vacuumPermittivity",
-   "symbol": "ε₀",
-   "name": "vacuum electric permittivity",
-   "unit": "F m⁻¹",
-   "status": "derived",
-   "formula": "elementaryCharge * elementaryCharge / (2 * fineStructure * planck * speedOfLight)",
-   "fibre": "knowing",
-   "crosscheck": {
-    "authority": "CODATA2022",
-    "num": "88541878188",
-    "den": "10^22",
-    "uncertainty_num": "14",
-    "uncertainty_den": "10^22"
-   }
-  },
-  {
-   "id": "vacuumPermeability",
-   "symbol": "μ₀",
-   "name": "vacuum magnetic permeability",
-   "unit": "N A⁻²",
-   "status": "derived",
-   "formula": "2 * fineStructure * planck / (elementaryCharge * elementaryCharge * speedOfLight)",
-   "fibre": "knowing",
-   "crosscheck": {
-    "authority": "CODATA2022",
-    "num": "125663706127",
-    "den": "10^17",
-    "uncertainty_num": "20",
-    "uncertainty_den": "10^17"
-   }
-  },
-  {
-   "id": "standardGravity",
-   "symbol": "g_n",
-   "name": "standard acceleration of free fall",
-   "unit": "m s⁻²",
-   "status": "definition",
-   "authority": "CGPM1901",
-   "num": "980665",
-   "den": "10^5",
-   "fibre": "acting"
-  },
-  {
-   "id": "wgs84SemiMajorAxis",
-   "symbol": "a",
-   "name": "WGS 84 semi-major axis",
-   "unit": "m",
-   "status": "definition",
-   "authority": "NGA2014",
-   "num": "6378137",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "wgs84InverseFlattening",
-   "symbol": "1/f",
-   "name": "WGS 84 inverse flattening",
-   "unit": "1",
-   "status": "definition",
-   "authority": "NGA2014",
-   "num": "298257223563",
-   "den": "10^9",
-   "fibre": "acting"
-  },
-  {
-   "id": "wgs84GM",
-   "symbol": "GM",
-   "name": "WGS 84 geocentric gravitational constant",
-   "unit": "m³ s⁻²",
-   "status": "definition",
-   "authority": "NGA2014",
-   "num": "3986004418*10^5",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "wgs84AngularVelocity",
-   "symbol": "ω",
-   "name": "WGS 84 nominal mean angular velocity of the Earth",
-   "unit": "rad s⁻¹",
-   "status": "definition",
-   "authority": "NGA2014",
-   "num": "7292115",
-   "den": "10^11",
-   "fibre": "acting"
-  },
-  {
-   "id": "nonEvaporableWater",
-   "symbol": "w_n",
-   "name": "non-evaporable water at complete hydration (Powers' model)",
-   "unit": "kg per kg cement",
-   "status": "cited",
-   "authority": "Bentz2009",
-   "num": "23",
-   "den": "100",
-   "fibre": "acting"
-  },
-  {
-   "id": "chemicalShrinkage",
-   "symbol": "w_cs",
-   "name": "chemical shrinkage at complete hydration (Powers' model)",
-   "unit": "kg water per kg cement",
-   "status": "cited",
-   "authority": "Bentz2009",
-   "num": "64",
-   "den": "1000",
-   "fibre": "acting"
-  },
-  {
-   "id": "gelWater",
-   "symbol": "w_g",
-   "name": "gel water at complete hydration (Powers' model)",
-   "unit": "kg per kg cement",
-   "status": "cited",
-   "authority": "Bentz2009",
-   "num": "19",
-   "den": "100",
-   "fibre": "acting"
-  },
-  {
-   "id": "waterDensity",
-   "symbol": "ρ_w",
-   "name": "density of water assigned in Powers' model",
-   "unit": "kg m⁻³",
-   "status": "cited",
-   "authority": "Bentz2009",
-   "num": "1000",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "cementDensity",
-   "symbol": "ρ_c",
-   "name": "density of cement assigned in Powers' model",
-   "unit": "kg m⁻³",
-   "status": "cited",
-   "authority": "Bentz2009",
-   "num": "3150",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "structuralSteelDensity",
-   "symbol": "ρ_steel",
-   "name": "mass density of structural steel",
-   "unit": "kg m⁻³",
-   "status": "cited",
-   "authority": "EN1993-1-2",
-   "num": "7850",
-   "den": "1",
-   "fibre": "acting",
-   "uncertainty_absent": "a measured or stated spread of the mass density for the steel grades a consumer uses, from a mill certificate, an EN 10025 grade table or a handbook table"
-  },
-  {
-   "id": "aluminiumAlloyDensity",
-   "symbol": "ρ_Al",
-   "name": "mass density of aluminium alloys in structural use",
-   "unit": "kg m⁻³",
-   "status": "cited",
-   "authority": "EN1999-1-1",
-   "num": "2700",
-   "den": "1",
-   "fibre": "acting",
-   "uncertainty_absent": "a stated spread of the mass density across the aluminium alloys a consumer uses, from a handbook or alloy data table"
-  },
-  {
-   "id": "criticalWcSealed",
-   "symbol": "(w/c)*",
-   "name": "water-cement ratio at which sealed paste just hydrates completely",
-   "unit": "1",
-   "status": "derived",
-   "formula": "nonEvaporableWater + gelWater",
-   "fibre": "acting"
-  },
-  {
-   "id": "criticalWcSpace",
-   "symbol": "(w/c)_s",
-   "name": "water-cement ratio below which space limits complete hydration",
-   "unit": "1",
-   "status": "derived",
-   "formula": "nonEvaporableWater + gelWater - chemicalShrinkage",
-   "fibre": "acting"
-  },
-  {
-   "id": "densityRatio",
-   "symbol": "ρ_c/ρ_w",
-   "name": "specific gravity of cement in Powers' model",
-   "unit": "1",
-   "status": "derived",
-   "formula": "cementDensity / waterDensity",
-   "fibre": "acting"
-  },
-  {
-   "id": "shrinkageVolume",
-   "symbol": "v_cs",
-   "name": "chemical-shrinkage volume per volume of cement reacted",
-   "unit": "1",
-   "status": "derived",
-   "formula": "chemicalShrinkage * densityRatio",
-   "fibre": "acting"
-  },
-  {
-   "id": "gelWaterVolume",
-   "symbol": "v_gw",
-   "name": "gel-water volume per volume of cement reacted",
-   "unit": "1",
-   "status": "derived",
-   "formula": "gelWater * densityRatio",
-   "fibre": "acting"
-  },
-  {
-   "id": "capillaryConsumption",
-   "symbol": "v_cw",
-   "name": "capillary water consumed per volume of cement reacted",
-   "unit": "1",
-   "status": "derived",
-   "formula": "criticalWcSealed * densityRatio",
-   "fibre": "acting"
-  },
-  {
-   "id": "boundWater",
-   "symbol": "w_n − w_cs",
-   "name": "water bound into gel solids per mass of cement reacted",
-   "unit": "kg per kg cement",
-   "status": "derived",
-   "formula": "nonEvaporableWater - chemicalShrinkage",
-   "fibre": "acting"
-  },
-  {
-   "id": "boundWaterVolume",
-   "symbol": "v_b",
-   "name": "volume of water bound into gel solids per volume of cement reacted",
-   "unit": "1",
-   "status": "derived",
-   "formula": "boundWater * densityRatio",
-   "fibre": "acting"
-  },
-  {
-   "id": "gelSolidsVolume",
-   "symbol": "v_gs",
-   "name": "gel-solids volume per volume of cement reacted",
-   "unit": "1",
-   "status": "derived",
-   "formula": "1 + boundWaterVolume",
-   "fibre": "acting"
-  },
-  {
-   "id": "powersGelStrength",
-   "symbol": "A",
-   "name": "intrinsic strength of the gel in Powers' gel-space law",
-   "unit": "MPa",
-   "status": "cited",
-   "authority": "Powers1958",
-   "num": "234",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "powersGelExponent",
-   "symbol": "n",
-   "name": "exponent of Powers' gel-space law",
-   "unit": "1",
-   "status": "cited",
-   "authority": "Powers1958",
-   "num": "3",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "hydrationHeatC3S",
-   "symbol": "Q_C3S",
-   "name": "heat released by complete hydration of tricalcium silicate (alite)",
-   "unit": "J/g",
-   "status": "measured",
-   "authority": "Taylor1997",
-   "num": "517",
-   "den": "1",
-   "fibre": "acting",
-   "uncertainty_num": "13",
-   "uncertainty_den": "1"
-  },
-  {
-   "id": "hydrationHeatC2S",
-   "symbol": "Q_C2S",
-   "name": "heat released by complete hydration of dicalcium silicate (belite)",
-   "unit": "J/g",
-   "status": "cited",
-   "authority": "Taylor1997",
-   "num": "262",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "hydrationHeatC3AtoAFm",
-   "symbol": "Q_C3A,AFm",
-   "name": "heat released by complete hydration of tricalcium aluminate to AFm",
-   "unit": "J/g",
-   "status": "cited",
-   "authority": "Taylor1997",
-   "num": "1144",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "hydrationHeatC3AtoAFt",
-   "symbol": "Q_C3A,AFt",
-   "name": "heat released by complete hydration of tricalcium aluminate to AFt",
-   "unit": "J/g",
-   "status": "cited",
-   "authority": "Taylor1997",
-   "num": "1672",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "hydrationHeatC4AF",
-   "symbol": "Q_C4AF",
-   "name": "heat released by complete hydration of tetracalcium aluminoferrite",
-   "unit": "J/g",
-   "status": "cited",
-   "authority": "Taylor1997",
-   "num": "418",
-   "den": "1",
-   "fibre": "acting"
-  },
-  {
-   "id": "hydrationHeatDefault",
-   "symbol": "Q_hyd",
-   "name": "heat of complete hydration of a portland cement (model default)",
-   "unit": "J/g",
-   "status": "policy",
-   "num": "450",
-   "den": "1",
-   "fibre": "acting",
-   "reason": "a cement's heat of complete hydration is the mass-weighted sum of its phases' heats, so for a clinker of the four phases it lies between the least and the greatest phase heat; 450 is the gate's default for an unspecified portland cement",
-   "range": {
-    "low": "hydrationHeatC2S",
-    "high": "hydrationHeatC3AtoAFt"
-   }
-  },
-  {
-   "id": "logTwoEnclosureLower",
-   "symbol": "ln2_lo",
-   "name": "lower end of the rational enclosure of ln 2",
-   "unit": "1",
-   "status": "cited",
-   "authority": "MathlibLogTwoBounds",
-   "num": "6931471803",
-   "den": "10^10",
-   "fibre": "both"
-  },
-  {
-   "id": "logTwoEnclosureUpper",
-   "symbol": "ln2_hi",
-   "name": "upper end of the rational enclosure of ln 2",
-   "unit": "1",
-   "status": "cited",
-   "authority": "MathlibLogTwoBounds",
-   "num": "6931471808",
-   "den": "10^10",
-   "fibre": "both"
-  }
- ],
- "bounds": [
-  {
-   "id": "elasticModulusPositive",
-   "kind": "bound",
-   "symbol": "E",
-   "quantity": "an elastic modulus holding a body at a nonzero stress (Young's modulus in uniaxial stress, the shear modulus in pure shear)",
-   "unit": "Pa",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": true
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElastic.relaxation_modulus_pos",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "quadraticStiffnessNonneg",
-   "kind": "bound",
-   "symbol": "k",
-   "quantity": "the stiffness of a mode storing ½·k·s²",
-   "unit": null,
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElastic.relaxation_stiffness_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "isotropicPoissonRatio",
-   "kind": "bound",
-   "symbol": "ν",
-   "quantity": "the Poisson ratio of an isotropic solid with 3K + G > 0",
-   "unit": "1",
-   "lower": {
-    "num": "-1",
-    "den": "1",
-    "strict": false
-   },
-   "upper": {
-    "num": "1",
-    "den": "2",
-    "strict": false
-   },
-   "theorem": "UMST.Constants.SecondLawElastic.isotropic_poisson_bounds",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "isotropicYoungModulusNonneg",
-   "kind": "bound",
-   "symbol": "E",
-   "quantity": "Young's modulus 9KG/(3K + G) of an isotropic solid with 3K + G > 0",
-   "unit": "Pa",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElastic.isotropic_young_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "relaxedModulusNonneg",
-   "kind": "bound",
-   "symbol": "G∞",
-   "quantity": "the relaxed modulus of a standard linear solid (it is also at most the instantaneous modulus G∞ + G₁)",
-   "unit": "Pa",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElastic.sls_relaxed_le_instantaneous",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "dissipationCoefficientNonneg",
-   "kind": "bound",
-   "symbol": "c",
-   "quantity": "a dissipation coefficient c in a dissipated energy c·q, q > 0",
-   "unit": null,
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawDissipation.dissipation_coefficient_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "viscosityNonneg",
-   "kind": "bound",
-   "symbol": "η",
-   "quantity": "a dashpot viscosity",
-   "unit": "Pa s",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawDissipation.viscosity_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "binghamYieldStressNonneg",
-   "kind": "bound",
-   "symbol": "τ₀",
-   "quantity": "the yield stress of a Bingham fluid",
-   "unit": "Pa",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawDissipation.bingham_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "binghamPlasticViscosityNonneg",
-   "kind": "bound",
-   "symbol": "η_p",
-   "quantity": "the plastic viscosity of a Bingham fluid",
-   "unit": "Pa s",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawDissipation.bingham_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "lossModulusNonneg",
-   "kind": "bound",
-   "symbol": "E″",
-   "quantity": "the loss modulus of a harmonic strain cycle",
-   "unit": "Pa",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawDissipation.lossModulus_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "restitutionAtMostOne",
-   "kind": "bound",
-   "symbol": "e",
-   "quantity": "a coefficient of restitution e ≥ 0 of a passive impact",
-   "unit": "1",
-   "lower": null,
-   "upper": {
-    "num": "1",
-    "den": "1",
-    "strict": false
-   },
-   "theorem": "UMST.ConvexPhiChannels.restitution_le_one",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "permittivityNonneg",
-   "kind": "bound",
-   "symbol": "ε",
-   "quantity": "the permittivity of a medium storing the field energy ½·ε·E² that relaxes passively from every field",
-   "unit": "F m⁻¹",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElectromagnetic.electricRelaxation_secondLaw_iff",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ],
-   "row": "vacuumPermittivity"
-  },
-  {
-   "id": "permeabilityPositive",
-   "kind": "bound",
-   "symbol": "μ",
-   "quantity": "the permeability of a medium storing the field energy B²/(2μ) that relaxes passively from every flux density",
-   "unit": "N A⁻²",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": true
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElectromagnetic.magneticRelaxation_secondLaw_iff",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ],
-   "row": "vacuumPermeability"
-  },
-  {
-   "id": "conductanceNonneg",
-   "kind": "bound",
-   "symbol": "G",
-   "quantity": "the conductance of a Joule step dissipating G·V²·dt",
-   "unit": "S",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElectromagnetic.conductanceDissipation_secondLaw_iff",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ],
-   "row": "conductanceQuantum"
-  },
-  {
-   "id": "resistanceNonneg",
-   "kind": "bound",
-   "symbol": "R",
-   "quantity": "the resistance of a Joule step dissipating R·I²·dt",
-   "unit": "Ω",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawElectromagnetic.resistanceDissipation_secondLaw_iff",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ],
-   "row": "vonKlitzing"
-  },
-  {
-   "id": "coupledWellModulusPositive",
-   "kind": "bound",
-   "symbol": "k",
-   "quantity": "the modulus k of a plastic and hardening free energy ½·k·(x² + y² + 2c·x·y) that relaxes from every state",
-   "unit": "J m⁻³",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": true
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.coupledWell_bounds",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "coupledWellCrossCoupling",
-   "kind": "bound",
-   "symbol": "c",
-   "quantity": "the cross coupling c of a plastic and hardening free energy ½·k·(x² + y² + 2c·x·y) that relaxes from every state",
-   "unit": "1",
-   "lower": {
-    "num": "-1",
-    "den": "1",
-    "strict": false
-   },
-   "upper": {
-    "num": "1",
-    "den": "1",
-    "strict": false
-   },
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.coupledWell_bounds",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "doubleWellModulusNonneg",
-   "kind": "bound",
-   "symbol": "k",
-   "quantity": "the modulus k of a phase-field double well k·φ²·(1 − φ)² that relaxes",
-   "unit": "J m⁻³",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.doubleWell_modulus_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "griffithFractureEnergyNonneg",
-   "kind": "bound",
-   "symbol": "G_c",
-   "quantity": "the Griffith fracture energy dissipated per unit crack area",
-   "unit": "J m⁻²",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.griffith_fracture_energy_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "fractureToughnessNonneg",
-   "kind": "bound",
-   "symbol": "K",
-   "quantity": "the fracture toughness K = √(E·G_c)",
-   "unit": "Pa m^(1/2)",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.griffith_toughness_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "nortonCoefficientNonneg",
-   "kind": "bound",
-   "symbol": "A",
-   "quantity": "the Norton creep coefficient A of the rate A·σⁿ, for every exponent n",
-   "unit": null,
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.norton_coefficient_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "parabolicRateConstantNonneg",
-   "kind": "bound",
-   "symbol": "k_p",
-   "quantity": "the parabolic scaling constant k_p of a scale growing at k_p/(2x) under a positive affinity",
-   "unit": "m² s⁻¹",
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.parabolic_rate_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "frictionalBondPrefactorNonneg",
-   "kind": "bound",
-   "symbol": "b",
-   "quantity": "the prefactor b of a frictional fibre bond stress b·√f_c",
-   "unit": null,
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawSolidInelastic.frictional_bond_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  },
-  {
-   "id": "reactionRateConstantNonneg",
-   "kind": "bound",
-   "symbol": "k",
-   "quantity": "the rate constant k of a reaction advancing at k·g under a positive affinity and a positive driving factor g",
-   "unit": null,
-   "lower": {
-    "num": "0",
-    "den": "1",
-    "strict": false
-   },
-   "upper": null,
-   "theorem": "UMST.Constants.SecondLawPoroContinuum.reaction_rate_constant_nonneg",
-   "languages": [
-    "lean",
-    "coq",
-    "agda",
-    "haskell"
-   ]
-  }
- ],
- "integers": [
-  {
-   "id": "pqMlkemQ",
-   "symbol": "q",
-   "name": "the ML-KEM modulus, a prime",
-   "word": "u16",
-   "status": "cited",
-   "authority": "FIPS203",
-   "value": "3329",
-   "theorems": [
-    "pq.mlkem_q_prime",
-    "pq.td_check_sound"
-   ],
-   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
-  },
-  {
-   "id": "pqMlkemN",
-   "symbol": "n",
-   "name": "the ML-KEM polynomial degree: R_q = Z_q[X]/(X^n + 1)",
-   "word": "u16",
-   "status": "definition",
-   "authority": "FIPS203",
-   "value": "256"
-  },
-  {
-   "id": "pqMlkemZeta",
-   "symbol": "ζ",
-   "name": "the ML-KEM primitive 256-th root of unity modulo q",
-   "word": "u16",
-   "status": "cited",
-   "authority": "FIPS203",
-   "value": "17",
-   "theorems": [
-    "pq.mlkem_zeta_primitive_256"
-   ],
-   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
-  },
-  {
-   "id": "pqMldsaQ",
-   "symbol": "q",
-   "name": "the ML-DSA modulus, a prime",
-   "word": "u32",
-   "status": "cited",
-   "authority": "FIPS204",
-   "value": "8380417",
-   "theorems": [
-    "pq.mldsa_q_prime",
-    "pq.td_check_sound"
-   ],
-   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
-  },
-  {
-   "id": "pqMldsaN",
-   "symbol": "n",
-   "name": "the ML-DSA polynomial degree: R_q = Z_q[X]/(X^n + 1)",
-   "word": "u16",
-   "status": "definition",
-   "authority": "FIPS204",
-   "value": "256"
-  },
-  {
-   "id": "pqMldsaZeta",
-   "symbol": "ζ",
-   "name": "the ML-DSA primitive 512-th root of unity modulo q",
-   "word": "u32",
-   "status": "cited",
-   "authority": "FIPS204",
-   "value": "1753",
-   "theorems": [
-    "pq.mldsa_zeta_primitive_512"
-   ],
-   "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
-  },
-  {
-   "id": "pqMlkemMontLog2R",
-   "symbol": "log₂ R_KEM",
-   "name": "the ML-KEM Montgomery word, R = 2^16",
-   "word": "u32",
-   "status": "policy",
-   "value": "16",
-   "reason": "the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203",
-   "theorems": [
-    "pq.word_range_closed"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMlkemMontQinv",
-   "symbol": "q⁻¹ mod R_KEM",
-   "name": "the inverse of the ML-KEM modulus modulo 2^16, signed",
-   "word": "i16",
-   "status": "derived",
-   "derive": {
-    "op": "inv_mod_pow2_signed",
-    "args": [
-     "pqMlkemQ",
-     "pqMlkemMontLog2R"
-    ]
-   },
-   "theorems": [
-    "pq.montgomery_mlkem"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMlkemMontR",
-   "symbol": "R_KEM mod q",
-   "name": "2^16 modulo the ML-KEM modulus (the Montgomery form of 1)",
-   "word": "u16",
-   "status": "derived",
-   "derive": {
-    "op": "pow2_mod",
-    "args": [
-     "pqMlkemMontLog2R",
-     "pqMlkemQ"
-    ]
-   },
-   "theorems": [
-    "pq.montgomery_mlkem"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMlkemMontR2",
-   "symbol": "R_KEM² mod q",
-   "name": "2^32 modulo the ML-KEM modulus (into Montgomery form by one reduction)",
-   "word": "u16",
-   "status": "derived",
-   "derive": {
-    "op": "pow2_squared_mod",
-    "args": [
-     "pqMlkemMontLog2R",
-     "pqMlkemQ"
-    ]
-   },
-   "theorems": [
-    "pq.montgomery_mlkem"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMlkemBarrettShift",
-   "symbol": "k_B",
-   "name": "the ML-KEM Barrett shift, 2^26",
-   "word": "u32",
-   "status": "policy",
-   "value": "26",
-   "reason": "a 16-bit input times the multiplier stays inside a 32-bit product; the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203",
-   "theorems": [
-    "pq.word_range_closed"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMlkemBarrettV",
-   "symbol": "v_B",
-   "name": "the rounded ML-KEM Barrett multiplier",
-   "word": "u16",
-   "status": "derived",
-   "derive": {
-    "op": "barrett_round",
-    "args": [
-     "pqMlkemBarrettShift",
-     "pqMlkemQ"
-    ]
-   },
-   "theorems": [
-    "pq.barrett_mlkem"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMldsaMontLog2R",
-   "symbol": "log₂ R_DSA",
-   "name": "the ML-DSA Montgomery word, R = 2^32",
-   "word": "u32",
-   "status": "policy",
-   "value": "32",
-   "reason": "the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204",
-   "theorems": [
-    "pq.word_range_closed"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMldsaMontQinv",
-   "symbol": "q⁻¹ mod R_DSA",
-   "name": "the inverse of the ML-DSA modulus modulo 2^32, signed",
-   "word": "i32",
-   "status": "derived",
-   "derive": {
-    "op": "inv_mod_pow2_signed",
-    "args": [
-     "pqMldsaQ",
-     "pqMldsaMontLog2R"
-    ]
-   },
-   "theorems": [
-    "pq.montgomery_mldsa"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMldsaMontR",
-   "symbol": "R_DSA mod q",
-   "name": "2^32 modulo the ML-DSA modulus (the Montgomery form of 1)",
-   "word": "u32",
-   "status": "derived",
-   "derive": {
-    "op": "pow2_mod",
-    "args": [
-     "pqMldsaMontLog2R",
-     "pqMldsaQ"
-    ]
-   },
-   "theorems": [
-    "pq.montgomery_mldsa"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMldsaMontR2",
-   "symbol": "R_DSA² mod q",
-   "name": "2^64 modulo the ML-DSA modulus (into Montgomery form by one reduction)",
-   "word": "u32",
-   "status": "derived",
-   "derive": {
-    "op": "pow2_squared_mod",
-    "args": [
-     "pqMldsaMontLog2R",
-     "pqMldsaQ"
-    ]
-   },
-   "theorems": [
-    "pq.montgomery_mldsa"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMldsaReduce32Shift",
-   "symbol": "k_32",
-   "name": "the ML-DSA reduce32 shift, t = (a + 2^22) >> 23",
-   "word": "u32",
-   "status": "policy",
-   "value": "23",
-   "reason": "the rounding shift of reduce32 on 32-bit lanes; the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204",
-   "theorems": [
-    "pq.mldsa_reduce32"
-   ],
-   "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
-  },
-  {
-   "id": "pqMlkemNttScale",
-   "symbol": "128⁻¹",
-   "name": "the scale at the end of the ML-KEM inverse NTT, 128⁻¹ mod q",
-   "word": "u16",
-   "status": "cited",
-   "authority": "FIPS203",
-   "value": "3303",
-   "derive": {
-    "op": "inv_mod",
-    "args": [
-     "128",
-     "pqMlkemQ"
-    ]
-   },
-   "theorems": [
-    "pq.ntt_inverse"
-   ],
-   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
-  },
-  {
-   "id": "pqMlkemNttScaleMont",
-   "symbol": "128⁻¹·R_KEM",
-   "name": "the ML-KEM inverse-NTT scale in Montgomery form",
-   "word": "u16",
-   "status": "derived",
-   "derive": {
-    "op": "mul_mod",
-    "args": [
-     "pqMlkemNttScale",
-     "pqMlkemMontR",
-     "pqMlkemQ"
-    ]
-   },
-   "theorems": [
-    "pq.ntt_inverse"
-   ],
-   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
-  },
-  {
-   "id": "pqMldsaNttScale",
-   "symbol": "256⁻¹",
-   "name": "the scale at the end of the ML-DSA inverse NTT, 256⁻¹ mod q",
-   "word": "u32",
-   "status": "cited",
-   "authority": "FIPS204",
-   "value": "8347681",
-   "derive": {
-    "op": "inv_mod",
-    "args": [
-     "256",
-     "pqMldsaQ"
-    ]
-   },
-   "theorems": [
-    "pq.ntt_inverse"
-   ],
-   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
-  },
-  {
-   "id": "pqMldsaNttScaleMont",
-   "symbol": "256⁻¹·R_DSA",
-   "name": "the ML-DSA inverse-NTT scale in Montgomery form",
-   "word": "u32",
-   "status": "derived",
-   "derive": {
-    "op": "mul_mod",
-    "args": [
-     "pqMldsaNttScale",
-     "pqMldsaMontR",
-     "pqMldsaQ"
-    ]
-   },
-   "theorems": [
-    "pq.ntt_inverse"
-   ],
-   "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
-  },
-  {
-   "id": "pqSuiteMlkem768",
-   "symbol": "0xF001",
-   "name": "the wire tag of ML-KEM-768 (FIPS 203), admitted by the NIST level-3 profile",
-   "word": "u16",
-   "status": "policy",
-   "value": "61441",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown",
-    "pq.suite.level3_profile_exact"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteMlkem1024",
-   "symbol": "0xF002",
-   "name": "the wire tag of ML-KEM-1024 (FIPS 203)",
-   "word": "u16",
-   "status": "policy",
-   "value": "61442",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteMldsa65",
-   "symbol": "0xF003",
-   "name": "the wire tag of ML-DSA-65 (FIPS 204), admitted by the NIST level-3 profile",
-   "word": "u16",
-   "status": "policy",
-   "value": "61443",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown",
-    "pq.suite.level3_profile_exact"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteMldsa87",
-   "symbol": "0xF004",
-   "name": "the wire tag of ML-DSA-87 (FIPS 204)",
-   "word": "u16",
-   "status": "policy",
-   "value": "61444",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteSha384",
-   "symbol": "0xF005",
-   "name": "the wire tag of SHA-384",
-   "word": "u16",
-   "status": "policy",
-   "value": "61445",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteSha512",
-   "symbol": "0xF006",
-   "name": "the wire tag of SHA-512",
-   "word": "u16",
-   "status": "policy",
-   "value": "61446",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteAes256",
-   "symbol": "0xF007",
-   "name": "the wire tag of AES-256",
-   "word": "u16",
-   "status": "policy",
-   "value": "61447",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteLms",
-   "symbol": "0xF008",
-   "name": "the wire tag of LMS (SP 800-208)",
-   "word": "u16",
-   "status": "policy",
-   "value": "61448",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuitePreStandardDilithium3",
-   "symbol": "0xF009",
-   "name": "the wire tag of round-3 Dilithium3 (the pre-standard binding the ucrs tick signs with today), outside the NIST level-3 profile",
-   "word": "u16",
-   "status": "policy",
-   "value": "61449",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteClassicalX25519",
-   "symbol": "0xF00A",
-   "name": "the wire tag of classical-only X25519 key agreement, refused after the NIST IR 8547 disallowance year",
-   "word": "u16",
-   "status": "policy",
-   "value": "61450",
-   "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown",
-    "pq.suite.classical_refused_after_2035"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteHybridX25519Mlkem768",
-   "symbol": "0x11EC",
-   "name": "the wire tag of the hybrid X25519MLKEM768, its TLS Supported Groups codepoint 0x11EC, admitted by the NIST level-3 profile",
-   "word": "u16",
-   "status": "cited",
-   "authority": "RFC10024",
-   "value": "4588",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown",
-    "pq.suite.level3_profile_exact"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqSuiteHybridSecp384r1Mlkem1024",
-   "symbol": "0x11ED",
-   "name": "the wire tag of the hybrid SecP384r1MLKEM1024, its TLS Supported Groups codepoint 0x11ED, outside the NIST level-3 profile",
-   "word": "u16",
-   "status": "cited",
-   "authority": "RFC10024",
-   "value": "4589",
-   "theorems": [
-    "pq.suite.tag_injective",
-    "pq.suite.decode_refuses_unknown"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqClassicalDeprecatedAfterYear",
-   "symbol": "Y_dep",
-   "name": "the last year a quantum-vulnerable public-key scheme is acceptable; deprecated after it",
-   "word": "u16",
-   "status": "cited",
-   "authority": "NISTIR8547",
-   "value": "2030",
-   "theorems": [
-    "pq.suite.classical_refused_after_2035"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqClassicalDisallowedAfterYear",
-   "symbol": "Y_dis",
-   "name": "the last year a quantum-vulnerable public-key scheme is admitted; disallowed after it",
-   "word": "u16",
-   "status": "cited",
-   "authority": "NISTIR8547",
-   "value": "2035",
-   "theorems": [
-    "pq.suite.classical_refused_after_2035"
-   ],
-   "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
-  },
-  {
-   "id": "pqMlkem768K",
-   "symbol": "k",
-   "name": "the ML-KEM-768 module rank k (FIPS 203 §8 Table 2)",
-   "word": "u8",
-   "status": "definition",
-   "authority": "FIPS203",
-   "value": "3"
-  },
-  {
-   "id": "pqMlkem1024K",
-   "symbol": "k",
-   "name": "the ML-KEM-1024 module rank k (FIPS 203 §8 Table 2)",
-   "word": "u8",
-   "status": "definition",
-   "authority": "FIPS203",
-   "value": "4"
-  }
- ]
+  "schema": "umst_constants_v1",
+  "rule": "Every constant is cited (a defining constant of the SI, with its authority), measured (a cited measurement with its standard uncertainty), or derived (a theorem in Lean, Coq and Agda and a property in Haskell from cited or measured rows). A policy row is a documented model choice, never a constant: its value, its reason, and the range of table rows it must lie in, proved in each language. Values are exact rationals. scripts/gen_constants.py generates every language's module and both README tables from this file; --check fails on drift. A bound row (in \"bounds\") is a second-law bound, never a value: the interval, with exact rational endpoints, that a theorem stated in four languages confines a quantity to; the quantity's value stays cited, measured or chosen, and a bound on a row of this table proves that row's value lies inside.",
+  "authorities": {
+    "SI2019": "BIPM, The International System of Units (SI), 9th edition (2019), Table 1: the seven defining constants are exact by definition",
+    "CODATA2022": "Mohr, Tiesinga, Newell and Taylor, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97 (2025)",
+    "Bentz2009": "D. P. Bentz, E. F. Irassar, B. E. Bucher and W. J. Weiss, Limestone Fillers Conserve Cement, Part 1: An analysis based on Powers' model, Concrete International, November 2009: Powers' model applied with the values assumed by Jensen and Hansen, in mass of water per mass of cement reacted (non-evaporable water 0.23, chemical shrinkage 0.064, gel water 0.19), and densities of water and cement assigned 1000 and 3150 kg/m^3",
+    "Powers1958": "T. C. Powers, Structure and Physical Properties of Hardened Portland Cement Paste, Journal of the American Ceramic Society (1958), doi:10.1111/j.1151-2916.1958.tb13494.x: compressive strength fc = A x^n of the gel-space ratio x, with A = 234 MPa and n = 3 for the cements and specimens examined",
+    "Taylor1997": "H. F. W. Taylor, Cement Chemistry, Thomas Telford, London (1997), enthalpies of complete hydration of the clinker phases as tabulated by P. Stutzman, S. Leigh and K. Dolly, Statistical Modeling Cement Heat of Hydration (NIST), Table 1: C3S -517 ± 13, C2S -262, C3A -1144 (to AFm) and -1672 (to AFt), C4AF -418 kJ/kg; the heat released is the negative of the enthalpy",
+    "CGPM1901": "3rd CGPM (1901), Declaration on the unit of mass and on the definition of weight; conventional value of g_n: the standard acceleration of free fall is 980.665 cm s⁻², exact by convention, reproduced in BIPM, The International System of Units (SI), 9th edition (2019), Appendix 1",
+    "NGA2014": "NGA.STND.0036_1.0.0_WGS84, Department of Defense World Geodetic System 1984, version 1.0.0 (8 July 2014), Table 3.1: the four defining parameters a, 1/f, GM and ω",
+    "EN1993-1-2": "CEN, EN 1993-1-2:2005 Eurocode 3: Design of steel structures, Part 1-2: General rules — Structural fire design, Section 3.4.1 (Carbon steels), clause 3.4.1.2 (Unit mass): the unit mass of structural carbon steel ρ_a is specified as 7 850 kg/m³ and considered independent of the steel temperature; no spread across carbon steel grades is stated in the clause, so the row carries no uncertainty",
+    "EN1999-1-1": "CEN, EN 1999-1-1:2007 Eurocode 9 Design of aluminium structures, Part 1-1 General structural rules, clause 3.2.5(1) Design values of material constants for the aluminium alloys the standard covers: unit mass 2 700 kg/m3, read 17 October 2026 in two reproductions of the clause (DSTU-N B EN 1999-1-1:2010, dnaop.com; SCIA Eurocode Training EN 1999-1-1, 2015); the clause and EN 1991-1-1:2002 Table A.4 (aluminium 27,0 kN/m3) each state one value for all covered alloys with no spread, so the row carries no uncertainty",
+    "MathlibLogTwoBounds": "Mathlib, Mathlib/Data/Complex/ExponentialBounds.lean at the revision umst-formal pins in Lean/lake-manifest.json: Real.log_two_gt_d9 states 0.6931471803 < log 2 and Real.log_two_lt_d9 states log 2 < 0.6931471808; umst-formal re-proves the lower end against its rational value in UnfoldTermination.ln2Lower_lt_log_two",
+    "FIPS203": "NIST, FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (13 August 2024): DOI 10.6028/NIST.FIPS.203; §2.3 and §3.2 (n = 256, q = 3329 = 2^8·13 + 1), §8 Table 2, §4.3 (ζ = 17 a primitive 256-th root of unity modulo q; Algorithms 9 to 12), Algorithm 10 line 14 (3303 ≡ 128⁻¹ mod q), Appendix A (ζ^BitRev7(i) and ζ^(2·BitRev7(i)+1) mod q)",
+    "FIPS204": "NIST, FIPS 204, Module-Lattice-Based Digital Signature Standard (13 August 2024): DOI 10.6028/NIST.FIPS.204; §2.3 (q = 2^23 − 2^13 + 1 = 8380417), §4 Table 1 (q; ζ = 1753 a 512-th root of unity), §2.5 and §7.5 (NTT, Algorithms 41 to 43), Algorithm 42 line 21 (f = 8347681 = 256⁻¹ mod q), Appendix B (zetas)",
+    "RFC10024": "IETF, RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 (Internet Standards Track, August 2026), K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan and D. Stebila: opened 2026-12-07 at rfc-editor.org/rfc/rfc10024.txt; section 7 (TLS Supported Groups registry): 7.1 X25519MLKEM768, value 4588 (0x11EC); 7.2 SecP256r1MLKEM768, value 4587 (0x11EB); 7.3 SecP384r1MLKEM1024, value 4589 (0x11ED)",
+    "NISTIR8547": "NIST, NIST IR 8547, Transition to Post-Quantum Cryptography Standards (October 2026), D. Moody, R. Perlner, A. Regenscheid, A. Robinson and D. Cooper, DOI 10.6028/NIST.IR.8547: opened 2026-12-07 at nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf; section 4 (printed p. 13): NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035; section 4.1.1 Table 2 (p. 15): ECDSA and RSA at >= 112 bits and EdDSA at >= 128 bits of classical security strength, deprecated after 2030, disallowed after 2035; section 4.1.2 Table 4 (pp. 16-17): finite-field DH and MQV, elliptic-curve DH and MQV and RSA key establishment at >= 112 bits, deprecated after 2030, disallowed after 2035",
+    "ArcelorMittalOrangeBook": "ArcelorMittal, Orange Book (online catalogue of cold formed sections), Explanatory Notes, Dimensions of sections, orangebook.arcelormittal.com/node/178, read 17 October 2026: \"The mass per metre has been calculated assuming that the density of steel is 7850 kg/m3\"; the value is the catalogue's assumed density, with no stated spread; neither EN 1993-1-1:2005 clause 3.2.6 nor EN 1991-1-1:2002 Table A.4 states a steel mass density in kg/m3 (Table A.4 gives unit weight, 77,0 to 78,5 kN/m3)",
+    "Hall1951": "E. O. Hall, The Deformation and Ageing of Mild Steel: III Discussion of Results, Proc. Phys. Soc. B 64 (1951) 747-753, eq. 1, DOI 10.1088/0370-1301/64/9/303: Hall-Petch yield stress sigma_y = sigma_0 + k_y d^(-1/2) for mild/structural steel, friction stress sigma_0 = 70 +/- 10 MPa",
+    "Petch1953": "N. J. Petch, The Cleavage Strength of Polycrystals, J. Iron Steel Inst. 174 (1953) 25-28, eq. 1: polycrystalline mild/structural steel Hall-Petch grain-boundary strengthening coefficient k_y = 0.60 +/- 0.05 MPa*m^(1/2) (600000 +/- 50000 Pa*m^(1/2))",
+    "KocksMecking2003": "U. F. Kocks and H. Mecking, Physics and phenomenology of strain hardening: the FCC case, Prog. Mater. Sci. 48 (2003) 171-273, DOI 10.1016/S0079-6425(02)00003-8, Table 1 and Section 3.2: dimensionless Stage II athermal dislocation storage slope theta_0/mu = 1/200 +/- 1/2000 and Voce dynamic recovery coefficient k_2 = 10 +/- 2",
+    "ArmstrongFrederick1966": "P. J. Armstrong and C. O. Frederick, A mathematical representation of the multiaxial Bauschinger effect, CEGB Report RD/B/N731 (1966), republished Mater. High Temp. 24 (2007) 1-26, DOI 10.3184/096034007X207589, Section 3 and Fig. 4: structural steel kinematic hardening modulus C_AF = 2000 +/- 200 MPa and dynamic recall coefficient gamma_AF = 10 +/- 2"
+  },
+  "constants": [
+    {
+      "id": "caesiumHyperfineFrequency",
+      "symbol": "ΔνCs",
+      "name": "caesium-133 hyperfine transition frequency",
+      "unit": "Hz",
+      "status": "cited",
+      "authority": "SI2019",
+      "num": "9192631770",
+      "den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "speedOfLight",
+      "symbol": "c",
+      "name": "speed of light in vacuum",
+      "unit": "m s⁻¹",
+      "status": "cited",
+      "authority": "SI2019",
+      "num": "299792458",
+      "den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "planck",
+      "symbol": "h",
+      "name": "Planck constant",
+      "unit": "J s",
+      "status": "cited",
+      "authority": "SI2019",
+      "num": "662607015",
+      "den": "10^42",
+      "fibre": "both"
+    },
+    {
+      "id": "elementaryCharge",
+      "symbol": "e",
+      "name": "elementary charge",
+      "unit": "C",
+      "status": "cited",
+      "authority": "SI2019",
+      "num": "1602176634",
+      "den": "10^28",
+      "fibre": "both"
+    },
+    {
+      "id": "boltzmann",
+      "symbol": "k_B",
+      "name": "Boltzmann constant",
+      "unit": "J K⁻¹",
+      "status": "cited",
+      "authority": "SI2019",
+      "num": "1380649",
+      "den": "10^29",
+      "fibre": "both",
+      "second_law": "under the second law in SI form, erasing one bit at temperature T costs at least k_B T ln 2 joules (Constants.SIBridge.landauerBoundSI), and the bound is attained (LandauerLaw.SecondLaw_landauerTight, in units of k_B)"
+    },
+    {
+      "id": "avogadro",
+      "symbol": "N_A",
+      "name": "Avogadro constant",
+      "unit": "mol⁻¹",
+      "status": "cited",
+      "authority": "SI2019",
+      "num": "602214076*10^15",
+      "den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "luminousEfficacy",
+      "symbol": "K_cd",
+      "name": "luminous efficacy of 540 THz radiation",
+      "unit": "lm W⁻¹",
+      "status": "cited",
+      "authority": "SI2019",
+      "num": "683",
+      "den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "gasConstant",
+      "symbol": "R",
+      "name": "molar gas constant",
+      "unit": "J mol⁻¹ K⁻¹",
+      "status": "derived",
+      "formula": "avogadro * boltzmann",
+      "fibre": "acting",
+      "second_law": "under the second law in SI form, erasing one mole of bits at temperature T costs at least R T ln 2 joules (Constants.SIBridge.molarLandauerBoundSI, with R = N_A k_B from Constants.SIBridge.molarLandauer)"
+    },
+    {
+      "id": "faraday",
+      "symbol": "F",
+      "name": "Faraday constant",
+      "unit": "C mol⁻¹",
+      "status": "derived",
+      "formula": "avogadro * elementaryCharge",
+      "fibre": "acting"
+    },
+    {
+      "id": "speedOfLightSquared",
+      "symbol": "c²",
+      "name": "mass–energy conversion factor",
+      "unit": "m² s⁻²",
+      "status": "derived",
+      "formula": "speedOfLight * speedOfLight",
+      "fibre": "acting",
+      "second_law": "the mass equivalent of the Landauer energy is k_B T ln 2 / c² (Constants.SIBridge.massEquivalent_eq)"
+    },
+    {
+      "id": "josephson",
+      "symbol": "K_J",
+      "name": "Josephson constant",
+      "unit": "Hz V⁻¹",
+      "status": "derived",
+      "formula": "2 * elementaryCharge / planck",
+      "fibre": "knowing"
+    },
+    {
+      "id": "vonKlitzing",
+      "symbol": "R_K",
+      "name": "von Klitzing constant",
+      "unit": "Ω",
+      "status": "derived",
+      "formula": "planck / (elementaryCharge * elementaryCharge)",
+      "fibre": "knowing"
+    },
+    {
+      "id": "fluxQuantum",
+      "symbol": "Φ₀",
+      "name": "magnetic flux quantum",
+      "unit": "Wb",
+      "status": "derived",
+      "formula": "planck / (2 * elementaryCharge)",
+      "fibre": "knowing"
+    },
+    {
+      "id": "conductanceQuantum",
+      "symbol": "G₀",
+      "name": "conductance quantum",
+      "unit": "S",
+      "status": "derived",
+      "formula": "2 * elementaryCharge * elementaryCharge / planck",
+      "fibre": "knowing"
+    },
+    {
+      "id": "fineStructure",
+      "symbol": "α",
+      "name": "fine-structure constant",
+      "unit": "1",
+      "status": "measured",
+      "authority": "CODATA2022",
+      "num": "72973525643",
+      "den": "10^13",
+      "uncertainty_num": "11",
+      "uncertainty_den": "10^13",
+      "fibre": "knowing"
+    },
+    {
+      "id": "electronMass",
+      "symbol": "m_e",
+      "name": "electron mass",
+      "unit": "kg",
+      "status": "measured",
+      "authority": "CODATA2022",
+      "num": "91093837139",
+      "den": "10^41",
+      "uncertainty_num": "28",
+      "uncertainty_den": "10^41",
+      "fibre": "knowing"
+    },
+    {
+      "id": "rydberg",
+      "symbol": "R∞",
+      "name": "Rydberg constant",
+      "unit": "m^-1",
+      "status": "derived",
+      "formula": "fineStructure * fineStructure * electronMass * speedOfLight / (2 * planck)",
+      "fibre": "knowing",
+      "crosscheck": {
+        "authority": "CODATA2022",
+        "num": "10973731568157",
+        "den": "10^6",
+        "uncertainty_num": "12",
+        "uncertainty_den": "10^6",
+        "bound": "propagated"
+      }
+    },
+    {
+      "id": "hartreeEnergy",
+      "symbol": "E_h",
+      "name": "Hartree energy",
+      "unit": "J",
+      "status": "derived",
+      "formula": "fineStructure * fineStructure * electronMass * speedOfLight * speedOfLight",
+      "fibre": "knowing",
+      "crosscheck": {
+        "authority": "CODATA2022",
+        "num": "43597447222060",
+        "den": "10^31",
+        "uncertainty_num": "48",
+        "uncertainty_den": "10^31",
+        "bound": "propagated"
+      }
+    },
+    {
+      "id": "comptonWavelength",
+      "symbol": "λ_C",
+      "name": "Compton wavelength",
+      "unit": "m",
+      "status": "derived",
+      "formula": "planck / (electronMass * speedOfLight)",
+      "fibre": "knowing",
+      "crosscheck": {
+        "authority": "CODATA2022",
+        "num": "242631023538",
+        "den": "10^23",
+        "uncertainty_num": "76",
+        "uncertainty_den": "10^23"
+      }
+    },
+    {
+      "id": "vacuumPermittivity",
+      "symbol": "ε₀",
+      "name": "vacuum electric permittivity",
+      "unit": "F m⁻¹",
+      "status": "derived",
+      "formula": "elementaryCharge * elementaryCharge / (2 * fineStructure * planck * speedOfLight)",
+      "fibre": "knowing",
+      "crosscheck": {
+        "authority": "CODATA2022",
+        "num": "88541878188",
+        "den": "10^22",
+        "uncertainty_num": "14",
+        "uncertainty_den": "10^22"
+      }
+    },
+    {
+      "id": "vacuumPermeability",
+      "symbol": "μ₀",
+      "name": "vacuum magnetic permeability",
+      "unit": "N A⁻²",
+      "status": "derived",
+      "formula": "2 * fineStructure * planck / (elementaryCharge * elementaryCharge * speedOfLight)",
+      "fibre": "knowing",
+      "crosscheck": {
+        "authority": "CODATA2022",
+        "num": "125663706127",
+        "den": "10^17",
+        "uncertainty_num": "20",
+        "uncertainty_den": "10^17"
+      }
+    },
+    {
+      "id": "standardGravity",
+      "symbol": "g_n",
+      "name": "standard acceleration of free fall",
+      "unit": "m s⁻²",
+      "status": "definition",
+      "authority": "CGPM1901",
+      "num": "980665",
+      "den": "10^5",
+      "fibre": "acting"
+    },
+    {
+      "id": "wgs84SemiMajorAxis",
+      "symbol": "a",
+      "name": "WGS 84 semi-major axis",
+      "unit": "m",
+      "status": "definition",
+      "authority": "NGA2014",
+      "num": "6378137",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "wgs84InverseFlattening",
+      "symbol": "1/f",
+      "name": "WGS 84 inverse flattening",
+      "unit": "1",
+      "status": "definition",
+      "authority": "NGA2014",
+      "num": "298257223563",
+      "den": "10^9",
+      "fibre": "acting"
+    },
+    {
+      "id": "wgs84GM",
+      "symbol": "GM",
+      "name": "WGS 84 geocentric gravitational constant",
+      "unit": "m³ s⁻²",
+      "status": "definition",
+      "authority": "NGA2014",
+      "num": "3986004418*10^5",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "wgs84AngularVelocity",
+      "symbol": "ω",
+      "name": "WGS 84 nominal mean angular velocity of the Earth",
+      "unit": "rad s⁻¹",
+      "status": "definition",
+      "authority": "NGA2014",
+      "num": "7292115",
+      "den": "10^11",
+      "fibre": "acting"
+    },
+    {
+      "id": "nonEvaporableWater",
+      "symbol": "w_n",
+      "name": "non-evaporable water at complete hydration (Powers' model)",
+      "unit": "kg per kg cement",
+      "status": "cited",
+      "authority": "Bentz2009",
+      "num": "23",
+      "den": "100",
+      "fibre": "acting"
+    },
+    {
+      "id": "chemicalShrinkage",
+      "symbol": "w_cs",
+      "name": "chemical shrinkage at complete hydration (Powers' model)",
+      "unit": "kg water per kg cement",
+      "status": "cited",
+      "authority": "Bentz2009",
+      "num": "64",
+      "den": "1000",
+      "fibre": "acting"
+    },
+    {
+      "id": "gelWater",
+      "symbol": "w_g",
+      "name": "gel water at complete hydration (Powers' model)",
+      "unit": "kg per kg cement",
+      "status": "cited",
+      "authority": "Bentz2009",
+      "num": "19",
+      "den": "100",
+      "fibre": "acting"
+    },
+    {
+      "id": "waterDensity",
+      "symbol": "ρ_w",
+      "name": "density of water assigned in Powers' model",
+      "unit": "kg m⁻³",
+      "status": "cited",
+      "authority": "Bentz2009",
+      "num": "1000",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "cementDensity",
+      "symbol": "ρ_c",
+      "name": "density of cement assigned in Powers' model",
+      "unit": "kg m⁻³",
+      "status": "cited",
+      "authority": "Bentz2009",
+      "num": "3150",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "structuralSteelDensity",
+      "symbol": "ρ_steel",
+      "name": "mass density of structural steel",
+      "unit": "kg m⁻³",
+      "status": "cited",
+      "authority": "EN1993-1-2",
+      "num": "7850",
+      "den": "1",
+      "fibre": "acting",
+      "uncertainty_absent": "a measured or stated spread of the mass density for the steel grades a consumer uses, from a mill certificate, an EN 10025 grade table or a handbook table"
+    },
+    {
+      "id": "aluminiumAlloyDensity",
+      "symbol": "ρ_Al",
+      "name": "mass density of aluminium alloys in structural use",
+      "unit": "kg m⁻³",
+      "status": "cited",
+      "authority": "EN1999-1-1",
+      "num": "2700",
+      "den": "1",
+      "fibre": "acting",
+      "uncertainty_absent": "a stated spread of the mass density across the aluminium alloys a consumer uses, from a handbook or alloy data table"
+    },
+    {
+      "id": "criticalWcSealed",
+      "symbol": "(w/c)*",
+      "name": "water-cement ratio at which sealed paste just hydrates completely",
+      "unit": "1",
+      "status": "derived",
+      "formula": "nonEvaporableWater + gelWater",
+      "fibre": "acting"
+    },
+    {
+      "id": "criticalWcSpace",
+      "symbol": "(w/c)_s",
+      "name": "water-cement ratio below which space limits complete hydration",
+      "unit": "1",
+      "status": "derived",
+      "formula": "nonEvaporableWater + gelWater - chemicalShrinkage",
+      "fibre": "acting"
+    },
+    {
+      "id": "densityRatio",
+      "symbol": "ρ_c/ρ_w",
+      "name": "specific gravity of cement in Powers' model",
+      "unit": "1",
+      "status": "derived",
+      "formula": "cementDensity / waterDensity",
+      "fibre": "acting"
+    },
+    {
+      "id": "shrinkageVolume",
+      "symbol": "v_cs",
+      "name": "chemical-shrinkage volume per volume of cement reacted",
+      "unit": "1",
+      "status": "derived",
+      "formula": "chemicalShrinkage * densityRatio",
+      "fibre": "acting"
+    },
+    {
+      "id": "gelWaterVolume",
+      "symbol": "v_gw",
+      "name": "gel-water volume per volume of cement reacted",
+      "unit": "1",
+      "status": "derived",
+      "formula": "gelWater * densityRatio",
+      "fibre": "acting"
+    },
+    {
+      "id": "capillaryConsumption",
+      "symbol": "v_cw",
+      "name": "capillary water consumed per volume of cement reacted",
+      "unit": "1",
+      "status": "derived",
+      "formula": "criticalWcSealed * densityRatio",
+      "fibre": "acting"
+    },
+    {
+      "id": "boundWater",
+      "symbol": "w_n − w_cs",
+      "name": "water bound into gel solids per mass of cement reacted",
+      "unit": "kg per kg cement",
+      "status": "derived",
+      "formula": "nonEvaporableWater - chemicalShrinkage",
+      "fibre": "acting"
+    },
+    {
+      "id": "boundWaterVolume",
+      "symbol": "v_b",
+      "name": "volume of water bound into gel solids per volume of cement reacted",
+      "unit": "1",
+      "status": "derived",
+      "formula": "boundWater * densityRatio",
+      "fibre": "acting"
+    },
+    {
+      "id": "gelSolidsVolume",
+      "symbol": "v_gs",
+      "name": "gel-solids volume per volume of cement reacted",
+      "unit": "1",
+      "status": "derived",
+      "formula": "1 + boundWaterVolume",
+      "fibre": "acting"
+    },
+    {
+      "id": "powersGelStrength",
+      "symbol": "A",
+      "name": "intrinsic strength of the gel in Powers' gel-space law",
+      "unit": "MPa",
+      "status": "cited",
+      "authority": "Powers1958",
+      "num": "234",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "powersGelExponent",
+      "symbol": "n",
+      "name": "exponent of Powers' gel-space law",
+      "unit": "1",
+      "status": "cited",
+      "authority": "Powers1958",
+      "num": "3",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "hydrationHeatC3S",
+      "symbol": "Q_C3S",
+      "name": "heat released by complete hydration of tricalcium silicate (alite)",
+      "unit": "J/g",
+      "status": "measured",
+      "authority": "Taylor1997",
+      "num": "517",
+      "den": "1",
+      "fibre": "acting",
+      "uncertainty_num": "13",
+      "uncertainty_den": "1"
+    },
+    {
+      "id": "hydrationHeatC2S",
+      "symbol": "Q_C2S",
+      "name": "heat released by complete hydration of dicalcium silicate (belite)",
+      "unit": "J/g",
+      "status": "cited",
+      "authority": "Taylor1997",
+      "num": "262",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "hydrationHeatC3AtoAFm",
+      "symbol": "Q_C3A,AFm",
+      "name": "heat released by complete hydration of tricalcium aluminate to AFm",
+      "unit": "J/g",
+      "status": "cited",
+      "authority": "Taylor1997",
+      "num": "1144",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "hydrationHeatC3AtoAFt",
+      "symbol": "Q_C3A,AFt",
+      "name": "heat released by complete hydration of tricalcium aluminate to AFt",
+      "unit": "J/g",
+      "status": "cited",
+      "authority": "Taylor1997",
+      "num": "1672",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "hydrationHeatC4AF",
+      "symbol": "Q_C4AF",
+      "name": "heat released by complete hydration of tetracalcium aluminoferrite",
+      "unit": "J/g",
+      "status": "cited",
+      "authority": "Taylor1997",
+      "num": "418",
+      "den": "1",
+      "fibre": "acting"
+    },
+    {
+      "id": "hydrationHeatDefault",
+      "symbol": "Q_hyd",
+      "name": "heat of complete hydration of a portland cement (model default)",
+      "unit": "J/g",
+      "status": "policy",
+      "num": "450",
+      "den": "1",
+      "fibre": "acting",
+      "reason": "a cement's heat of complete hydration is the mass-weighted sum of its phases' heats, so for a clinker of the four phases it lies between the least and the greatest phase heat; 450 is the gate's default for an unspecified portland cement",
+      "range": {
+        "low": "hydrationHeatC2S",
+        "high": "hydrationHeatC3AtoAFt"
+      }
+    },
+    {
+      "id": "logTwoEnclosureLower",
+      "symbol": "ln2_lo",
+      "name": "lower end of the rational enclosure of ln 2",
+      "unit": "1",
+      "status": "cited",
+      "authority": "MathlibLogTwoBounds",
+      "num": "6931471803",
+      "den": "10^10",
+      "fibre": "both"
+    },
+    {
+      "id": "logTwoEnclosureUpper",
+      "symbol": "ln2_hi",
+      "name": "upper end of the rational enclosure of ln 2",
+      "unit": "1",
+      "status": "cited",
+      "authority": "MathlibLogTwoBounds",
+      "num": "6931471808",
+      "den": "10^10",
+      "fibre": "both"
+    },
+    {
+      "id": "steelHallPetchFrictionStress",
+      "symbol": "sigma_0_steel",
+      "name": "structural steel Hall-Petch lattice friction stress",
+      "unit": "Pa",
+      "status": "cited",
+      "authority": "Hall1951",
+      "num": "70000000",
+      "den": "1",
+      "uncertainty_num": "10000000",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "steelHallPetchSlope",
+      "symbol": "k_y_steel",
+      "name": "structural steel Hall-Petch grain-size strengthening coefficient",
+      "unit": "Pa*m^(1/2)",
+      "status": "cited",
+      "authority": "Petch1953",
+      "num": "600000",
+      "den": "1",
+      "uncertainty_num": "50000",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "steelKocksMeckingStorage",
+      "symbol": "theta_0_over_mu_km",
+      "name": "Kocks-Mecking Stage II athermal dislocation storage slope (Table 1)",
+      "unit": "1",
+      "status": "cited",
+      "authority": "KocksMecking2003",
+      "num": "1",
+      "den": "200",
+      "uncertainty_num": "1",
+      "uncertainty_den": "2000",
+      "fibre": "both"
+    },
+    {
+      "id": "steelKocksMeckingRecovery",
+      "symbol": "k_2_km",
+      "name": "Kocks-Mecking dynamic recovery coefficient (Table 1)",
+      "unit": "1",
+      "status": "cited",
+      "authority": "KocksMecking2003",
+      "num": "10",
+      "den": "1",
+      "uncertainty_num": "2",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "steelArmstrongFrederickModulus",
+      "symbol": "C_af_steel",
+      "name": "Armstrong-Frederick kinematic hardening modulus of structural steel",
+      "unit": "Pa",
+      "status": "cited",
+      "authority": "ArmstrongFrederick1966",
+      "num": "2000000000",
+      "den": "1",
+      "uncertainty_num": "200000000",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "steelArmstrongFrederickRecall",
+      "symbol": "gamma_af_steel",
+      "name": "Armstrong-Frederick kinematic hardening recall coefficient",
+      "unit": "1",
+      "status": "cited",
+      "authority": "ArmstrongFrederick1966",
+      "num": "10",
+      "den": "1",
+      "uncertainty_num": "2",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    }
+  ],
+  "bounds": [
+    {
+      "id": "elasticModulusPositive",
+      "kind": "bound",
+      "symbol": "E",
+      "quantity": "an elastic modulus holding a body at a nonzero stress (Young's modulus in uniaxial stress, the shear modulus in pure shear)",
+      "unit": "Pa",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": true
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElastic.relaxation_modulus_pos",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "quadraticStiffnessNonneg",
+      "kind": "bound",
+      "symbol": "k",
+      "quantity": "the stiffness of a mode storing ½·k·s²",
+      "unit": null,
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElastic.relaxation_stiffness_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "isotropicPoissonRatio",
+      "kind": "bound",
+      "symbol": "ν",
+      "quantity": "the Poisson ratio of an isotropic solid with 3K + G > 0",
+      "unit": "1",
+      "lower": {
+        "num": "-1",
+        "den": "1",
+        "strict": false
+      },
+      "upper": {
+        "num": "1",
+        "den": "2",
+        "strict": false
+      },
+      "theorem": "UMST.Constants.SecondLawElastic.isotropic_poisson_bounds",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "isotropicYoungModulusNonneg",
+      "kind": "bound",
+      "symbol": "E",
+      "quantity": "Young's modulus 9KG/(3K + G) of an isotropic solid with 3K + G > 0",
+      "unit": "Pa",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElastic.isotropic_young_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "relaxedModulusNonneg",
+      "kind": "bound",
+      "symbol": "G∞",
+      "quantity": "the relaxed modulus of a standard linear solid (it is also at most the instantaneous modulus G∞ + G₁)",
+      "unit": "Pa",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElastic.sls_relaxed_le_instantaneous",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "dissipationCoefficientNonneg",
+      "kind": "bound",
+      "symbol": "c",
+      "quantity": "a dissipation coefficient c in a dissipated energy c·q, q > 0",
+      "unit": null,
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawDissipation.dissipation_coefficient_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "viscosityNonneg",
+      "kind": "bound",
+      "symbol": "η",
+      "quantity": "a dashpot viscosity",
+      "unit": "Pa s",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawDissipation.viscosity_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "binghamYieldStressNonneg",
+      "kind": "bound",
+      "symbol": "τ₀",
+      "quantity": "the yield stress of a Bingham fluid",
+      "unit": "Pa",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawDissipation.bingham_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "binghamPlasticViscosityNonneg",
+      "kind": "bound",
+      "symbol": "η_p",
+      "quantity": "the plastic viscosity of a Bingham fluid",
+      "unit": "Pa s",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawDissipation.bingham_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "lossModulusNonneg",
+      "kind": "bound",
+      "symbol": "E″",
+      "quantity": "the loss modulus of a harmonic strain cycle",
+      "unit": "Pa",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawDissipation.lossModulus_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "restitutionAtMostOne",
+      "kind": "bound",
+      "symbol": "e",
+      "quantity": "a coefficient of restitution e ≥ 0 of a passive impact",
+      "unit": "1",
+      "lower": null,
+      "upper": {
+        "num": "1",
+        "den": "1",
+        "strict": false
+      },
+      "theorem": "UMST.ConvexPhiChannels.restitution_le_one",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "permittivityNonneg",
+      "kind": "bound",
+      "symbol": "ε",
+      "quantity": "the permittivity of a medium storing the field energy ½·ε·E² that relaxes passively from every field",
+      "unit": "F m⁻¹",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElectromagnetic.electricRelaxation_secondLaw_iff",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ],
+      "row": "vacuumPermittivity"
+    },
+    {
+      "id": "permeabilityPositive",
+      "kind": "bound",
+      "symbol": "μ",
+      "quantity": "the permeability of a medium storing the field energy B²/(2μ) that relaxes passively from every flux density",
+      "unit": "N A⁻²",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": true
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElectromagnetic.magneticRelaxation_secondLaw_iff",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ],
+      "row": "vacuumPermeability"
+    },
+    {
+      "id": "conductanceNonneg",
+      "kind": "bound",
+      "symbol": "G",
+      "quantity": "the conductance of a Joule step dissipating G·V²·dt",
+      "unit": "S",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElectromagnetic.conductanceDissipation_secondLaw_iff",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ],
+      "row": "conductanceQuantum"
+    },
+    {
+      "id": "resistanceNonneg",
+      "kind": "bound",
+      "symbol": "R",
+      "quantity": "the resistance of a Joule step dissipating R·I²·dt",
+      "unit": "Ω",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawElectromagnetic.resistanceDissipation_secondLaw_iff",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ],
+      "row": "vonKlitzing"
+    },
+    {
+      "id": "coupledWellModulusPositive",
+      "kind": "bound",
+      "symbol": "k",
+      "quantity": "the modulus k of a plastic and hardening free energy ½·k·(x² + y² + 2c·x·y) that relaxes from every state",
+      "unit": "J m⁻³",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": true
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.coupledWell_bounds",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "coupledWellCrossCoupling",
+      "kind": "bound",
+      "symbol": "c",
+      "quantity": "the cross coupling c of a plastic and hardening free energy ½·k·(x² + y² + 2c·x·y) that relaxes from every state",
+      "unit": "1",
+      "lower": {
+        "num": "-1",
+        "den": "1",
+        "strict": false
+      },
+      "upper": {
+        "num": "1",
+        "den": "1",
+        "strict": false
+      },
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.coupledWell_bounds",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "doubleWellModulusNonneg",
+      "kind": "bound",
+      "symbol": "k",
+      "quantity": "the modulus k of a phase-field double well k·φ²·(1 − φ)² that relaxes",
+      "unit": "J m⁻³",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.doubleWell_modulus_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "griffithFractureEnergyNonneg",
+      "kind": "bound",
+      "symbol": "G_c",
+      "quantity": "the Griffith fracture energy dissipated per unit crack area",
+      "unit": "J m⁻²",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.griffith_fracture_energy_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "fractureToughnessNonneg",
+      "kind": "bound",
+      "symbol": "K",
+      "quantity": "the fracture toughness K = √(E·G_c)",
+      "unit": "Pa m^(1/2)",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.griffith_toughness_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "nortonCoefficientNonneg",
+      "kind": "bound",
+      "symbol": "A",
+      "quantity": "the Norton creep coefficient A of the rate A·σⁿ, for every exponent n",
+      "unit": null,
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.norton_coefficient_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "parabolicRateConstantNonneg",
+      "kind": "bound",
+      "symbol": "k_p",
+      "quantity": "the parabolic scaling constant k_p of a scale growing at k_p/(2x) under a positive affinity",
+      "unit": "m² s⁻¹",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.parabolic_rate_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "frictionalBondPrefactorNonneg",
+      "kind": "bound",
+      "symbol": "b",
+      "quantity": "the prefactor b of a frictional fibre bond stress b·√f_c",
+      "unit": null,
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawSolidInelastic.frictional_bond_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "reactionRateConstantNonneg",
+      "kind": "bound",
+      "symbol": "k",
+      "quantity": "the rate constant k of a reaction advancing at k·g under a positive affinity and a positive driving factor g",
+      "unit": null,
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.Constants.SecondLawPoroContinuum.reaction_rate_constant_nonneg",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    },
+    {
+      "id": "steelHardeningModulusNonneg",
+      "kind": "bound",
+      "symbol": "H_steel",
+      "quantity": "the elastoplastic hardening modulus H of structural steel on the passive SecondLaw route",
+      "unit": "Pa",
+      "lower": {
+        "num": "0",
+        "den": "1",
+        "strict": false
+      },
+      "upper": null,
+      "theorem": "UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw",
+      "languages": [
+        "lean",
+        "coq",
+        "agda",
+        "haskell"
+      ]
+    }
+  ],
+  "integers": [
+    {
+      "id": "pqMlkemQ",
+      "symbol": "q",
+      "name": "the ML-KEM modulus, a prime",
+      "word": "u16",
+      "status": "cited",
+      "authority": "FIPS203",
+      "value": "3329",
+      "theorems": [
+        "pq.mlkem_q_prime",
+        "pq.td_check_sound"
+      ],
+      "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+    },
+    {
+      "id": "pqMlkemN",
+      "symbol": "n",
+      "name": "the ML-KEM polynomial degree: R_q = Z_q[X]/(X^n + 1)",
+      "word": "u16",
+      "status": "definition",
+      "authority": "FIPS203",
+      "value": "256"
+    },
+    {
+      "id": "pqMlkemZeta",
+      "symbol": "ζ",
+      "name": "the ML-KEM primitive 256-th root of unity modulo q",
+      "word": "u16",
+      "status": "cited",
+      "authority": "FIPS203",
+      "value": "17",
+      "theorems": [
+        "pq.mlkem_zeta_primitive_256"
+      ],
+      "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+    },
+    {
+      "id": "pqMldsaQ",
+      "symbol": "q",
+      "name": "the ML-DSA modulus, a prime",
+      "word": "u32",
+      "status": "cited",
+      "authority": "FIPS204",
+      "value": "8380417",
+      "theorems": [
+        "pq.mldsa_q_prime",
+        "pq.td_check_sound"
+      ],
+      "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+    },
+    {
+      "id": "pqMldsaN",
+      "symbol": "n",
+      "name": "the ML-DSA polynomial degree: R_q = Z_q[X]/(X^n + 1)",
+      "word": "u16",
+      "status": "definition",
+      "authority": "FIPS204",
+      "value": "256"
+    },
+    {
+      "id": "pqMldsaZeta",
+      "symbol": "ζ",
+      "name": "the ML-DSA primitive 512-th root of unity modulo q",
+      "word": "u32",
+      "status": "cited",
+      "authority": "FIPS204",
+      "value": "1753",
+      "theorems": [
+        "pq.mldsa_zeta_primitive_512"
+      ],
+      "cell": "FORMAL-PQ-PRIME-FIELDS-AND-ROOTS"
+    },
+    {
+      "id": "pqMlkemMontLog2R",
+      "symbol": "log₂ R_KEM",
+      "name": "the ML-KEM Montgomery word, R = 2^16",
+      "word": "u32",
+      "status": "policy",
+      "value": "16",
+      "reason": "the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203",
+      "theorems": [
+        "pq.word_range_closed"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMlkemMontQinv",
+      "symbol": "q⁻¹ mod R_KEM",
+      "name": "the inverse of the ML-KEM modulus modulo 2^16, signed",
+      "word": "i16",
+      "status": "derived",
+      "derive": {
+        "op": "inv_mod_pow2_signed",
+        "args": [
+          "pqMlkemQ",
+          "pqMlkemMontLog2R"
+        ]
+      },
+      "theorems": [
+        "pq.montgomery_mlkem"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMlkemMontR",
+      "symbol": "R_KEM mod q",
+      "name": "2^16 modulo the ML-KEM modulus (the Montgomery form of 1)",
+      "word": "u16",
+      "status": "derived",
+      "derive": {
+        "op": "pow2_mod",
+        "args": [
+          "pqMlkemMontLog2R",
+          "pqMlkemQ"
+        ]
+      },
+      "theorems": [
+        "pq.montgomery_mlkem"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMlkemMontR2",
+      "symbol": "R_KEM² mod q",
+      "name": "2^32 modulo the ML-KEM modulus (into Montgomery form by one reduction)",
+      "word": "u16",
+      "status": "derived",
+      "derive": {
+        "op": "pow2_squared_mod",
+        "args": [
+          "pqMlkemMontLog2R",
+          "pqMlkemQ"
+        ]
+      },
+      "theorems": [
+        "pq.montgomery_mlkem"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMlkemBarrettShift",
+      "symbol": "k_B",
+      "name": "the ML-KEM Barrett shift, 2^26",
+      "word": "u32",
+      "status": "policy",
+      "value": "26",
+      "reason": "a 16-bit input times the multiplier stays inside a 32-bit product; the ML-KEM lane width the reduction proofs state (16-bit lanes, 32-bit products); a word-size choice of the implementation, not a value of FIPS 203",
+      "theorems": [
+        "pq.word_range_closed"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMlkemBarrettV",
+      "symbol": "v_B",
+      "name": "the rounded ML-KEM Barrett multiplier",
+      "word": "u16",
+      "status": "derived",
+      "derive": {
+        "op": "barrett_round",
+        "args": [
+          "pqMlkemBarrettShift",
+          "pqMlkemQ"
+        ]
+      },
+      "theorems": [
+        "pq.barrett_mlkem"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMldsaMontLog2R",
+      "symbol": "log₂ R_DSA",
+      "name": "the ML-DSA Montgomery word, R = 2^32",
+      "word": "u32",
+      "status": "policy",
+      "value": "32",
+      "reason": "the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204",
+      "theorems": [
+        "pq.word_range_closed"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMldsaMontQinv",
+      "symbol": "q⁻¹ mod R_DSA",
+      "name": "the inverse of the ML-DSA modulus modulo 2^32, signed",
+      "word": "i32",
+      "status": "derived",
+      "derive": {
+        "op": "inv_mod_pow2_signed",
+        "args": [
+          "pqMldsaQ",
+          "pqMldsaMontLog2R"
+        ]
+      },
+      "theorems": [
+        "pq.montgomery_mldsa"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMldsaMontR",
+      "symbol": "R_DSA mod q",
+      "name": "2^32 modulo the ML-DSA modulus (the Montgomery form of 1)",
+      "word": "u32",
+      "status": "derived",
+      "derive": {
+        "op": "pow2_mod",
+        "args": [
+          "pqMldsaMontLog2R",
+          "pqMldsaQ"
+        ]
+      },
+      "theorems": [
+        "pq.montgomery_mldsa"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMldsaMontR2",
+      "symbol": "R_DSA² mod q",
+      "name": "2^64 modulo the ML-DSA modulus (into Montgomery form by one reduction)",
+      "word": "u32",
+      "status": "derived",
+      "derive": {
+        "op": "pow2_squared_mod",
+        "args": [
+          "pqMldsaMontLog2R",
+          "pqMldsaQ"
+        ]
+      },
+      "theorems": [
+        "pq.montgomery_mldsa"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMldsaReduce32Shift",
+      "symbol": "k_32",
+      "name": "the ML-DSA reduce32 shift, t = (a + 2^22) >> 23",
+      "word": "u32",
+      "status": "policy",
+      "value": "23",
+      "reason": "the rounding shift of reduce32 on 32-bit lanes; the ML-DSA lane width the reduction proofs state (32-bit lanes, 64-bit products); a word-size choice of the implementation, not a value of FIPS 204",
+      "theorems": [
+        "pq.mldsa_reduce32"
+      ],
+      "cell": "FORMAL-PQ-MODULAR-REDUCTION-BOUNDS"
+    },
+    {
+      "id": "pqMlkemNttScale",
+      "symbol": "128⁻¹",
+      "name": "the scale at the end of the ML-KEM inverse NTT, 128⁻¹ mod q",
+      "word": "u16",
+      "status": "cited",
+      "authority": "FIPS203",
+      "value": "3303",
+      "derive": {
+        "op": "inv_mod",
+        "args": [
+          "128",
+          "pqMlkemQ"
+        ]
+      },
+      "theorems": [
+        "pq.ntt_inverse"
+      ],
+      "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+    },
+    {
+      "id": "pqMlkemNttScaleMont",
+      "symbol": "128⁻¹·R_KEM",
+      "name": "the ML-KEM inverse-NTT scale in Montgomery form",
+      "word": "u16",
+      "status": "derived",
+      "derive": {
+        "op": "mul_mod",
+        "args": [
+          "pqMlkemNttScale",
+          "pqMlkemMontR",
+          "pqMlkemQ"
+        ]
+      },
+      "theorems": [
+        "pq.ntt_inverse"
+      ],
+      "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+    },
+    {
+      "id": "pqMldsaNttScale",
+      "symbol": "256⁻¹",
+      "name": "the scale at the end of the ML-DSA inverse NTT, 256⁻¹ mod q",
+      "word": "u32",
+      "status": "cited",
+      "authority": "FIPS204",
+      "value": "8347681",
+      "derive": {
+        "op": "inv_mod",
+        "args": [
+          "256",
+          "pqMldsaQ"
+        ]
+      },
+      "theorems": [
+        "pq.ntt_inverse"
+      ],
+      "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+    },
+    {
+      "id": "pqMldsaNttScaleMont",
+      "symbol": "256⁻¹·R_DSA",
+      "name": "the ML-DSA inverse-NTT scale in Montgomery form",
+      "word": "u32",
+      "status": "derived",
+      "derive": {
+        "op": "mul_mod",
+        "args": [
+          "pqMldsaNttScale",
+          "pqMldsaMontR",
+          "pqMldsaQ"
+        ]
+      },
+      "theorems": [
+        "pq.ntt_inverse"
+      ],
+      "cell": "FORMAL-PQ-NTT-IS-NEGACYCLIC-MULTIPLICATION"
+    },
+    {
+      "id": "pqSuiteMlkem768",
+      "symbol": "0xF001",
+      "name": "the wire tag of ML-KEM-768 (FIPS 203), admitted by the NIST level-3 profile",
+      "word": "u16",
+      "status": "policy",
+      "value": "61441",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown",
+        "pq.suite.level3_profile_exact"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteMlkem1024",
+      "symbol": "0xF002",
+      "name": "the wire tag of ML-KEM-1024 (FIPS 203)",
+      "word": "u16",
+      "status": "policy",
+      "value": "61442",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteMldsa65",
+      "symbol": "0xF003",
+      "name": "the wire tag of ML-DSA-65 (FIPS 204), admitted by the NIST level-3 profile",
+      "word": "u16",
+      "status": "policy",
+      "value": "61443",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown",
+        "pq.suite.level3_profile_exact"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteMldsa87",
+      "symbol": "0xF004",
+      "name": "the wire tag of ML-DSA-87 (FIPS 204)",
+      "word": "u16",
+      "status": "policy",
+      "value": "61444",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteSha384",
+      "symbol": "0xF005",
+      "name": "the wire tag of SHA-384",
+      "word": "u16",
+      "status": "policy",
+      "value": "61445",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteSha512",
+      "symbol": "0xF006",
+      "name": "the wire tag of SHA-512",
+      "word": "u16",
+      "status": "policy",
+      "value": "61446",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteAes256",
+      "symbol": "0xF007",
+      "name": "the wire tag of AES-256",
+      "word": "u16",
+      "status": "policy",
+      "value": "61447",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteLms",
+      "symbol": "0xF008",
+      "name": "the wire tag of LMS (SP 800-208)",
+      "word": "u16",
+      "status": "policy",
+      "value": "61448",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuitePreStandardDilithium3",
+      "symbol": "0xF009",
+      "name": "the wire tag of round-3 Dilithium3 (the pre-standard binding the ucrs tick signs with today), outside the NIST level-3 profile",
+      "word": "u16",
+      "status": "policy",
+      "value": "61449",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteClassicalX25519",
+      "symbol": "0xF00A",
+      "name": "the wire tag of classical-only X25519 key agreement, refused after the NIST IR 8547 disallowance year",
+      "word": "u16",
+      "status": "policy",
+      "value": "61450",
+      "reason": "an internal UMST wire tag, not an IANA codepoint: the internal tags are 0xF001 to 0xF00A in one run, distinct from each other and from the RFC 10024 codepoints 0x11EC and 0x11ED, so the tag map is injective; a tag is fixed once a row carries it on the wire",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown",
+        "pq.suite.classical_refused_after_2035"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteHybridX25519Mlkem768",
+      "symbol": "0x11EC",
+      "name": "the wire tag of the hybrid X25519MLKEM768, its TLS Supported Groups codepoint 0x11EC, admitted by the NIST level-3 profile",
+      "word": "u16",
+      "status": "cited",
+      "authority": "RFC10024",
+      "value": "4588",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown",
+        "pq.suite.level3_profile_exact"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqSuiteHybridSecp384r1Mlkem1024",
+      "symbol": "0x11ED",
+      "name": "the wire tag of the hybrid SecP384r1MLKEM1024, its TLS Supported Groups codepoint 0x11ED, outside the NIST level-3 profile",
+      "word": "u16",
+      "status": "cited",
+      "authority": "RFC10024",
+      "value": "4589",
+      "theorems": [
+        "pq.suite.tag_injective",
+        "pq.suite.decode_refuses_unknown"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqClassicalDeprecatedAfterYear",
+      "symbol": "Y_dep",
+      "name": "the last year a quantum-vulnerable public-key scheme is acceptable; deprecated after it",
+      "word": "u16",
+      "status": "cited",
+      "authority": "NISTIR8547",
+      "value": "2030",
+      "theorems": [
+        "pq.suite.classical_refused_after_2035"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqClassicalDisallowedAfterYear",
+      "symbol": "Y_dis",
+      "name": "the last year a quantum-vulnerable public-key scheme is admitted; disallowed after it",
+      "word": "u16",
+      "status": "cited",
+      "authority": "NISTIR8547",
+      "value": "2035",
+      "theorems": [
+        "pq.suite.classical_refused_after_2035"
+      ],
+      "cell": "FORMAL-PQ-SUITE-ID-TYPED-ON-EVERY-WIRE-ROW"
+    },
+    {
+      "id": "pqMlkem768K",
+      "symbol": "k",
+      "name": "the ML-KEM-768 module rank k (FIPS 203 §8 Table 2)",
+      "word": "u8",
+      "status": "definition",
+      "authority": "FIPS203",
+      "value": "3"
+    },
+    {
+      "id": "pqMlkem1024K",
+      "symbol": "k",
+      "name": "the ML-KEM-1024 module rank k (FIPS 203 §8 Table 2)",
+      "word": "u8",
+      "status": "definition",
+      "authority": "FIPS203",
+      "value": "4"
+    }
+  ]
 }

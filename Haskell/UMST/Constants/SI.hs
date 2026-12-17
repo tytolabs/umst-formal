@@ -222,6 +222,42 @@ logTwoEnclosureLower = 6931471803 % 10000000000
 logTwoEnclosureUpper :: Rational
 logTwoEnclosureUpper = 108304247 % 156250000
 
+-- | sigma_0_steel: structural steel Hall-Petch lattice friction stress [Pa], cited (Hall1951).
+steelHallPetchFrictionStress :: Rational
+steelHallPetchFrictionStress = 70000000 % 1
+steelHallPetchFrictionStressUncertainty :: Rational
+steelHallPetchFrictionStressUncertainty = 10000000 % 1
+
+-- | k_y_steel: structural steel Hall-Petch grain-size strengthening coefficient [Pa*m^(1/2)], cited (Petch1953).
+steelHallPetchSlope :: Rational
+steelHallPetchSlope = 600000 % 1
+steelHallPetchSlopeUncertainty :: Rational
+steelHallPetchSlopeUncertainty = 50000 % 1
+
+-- | theta_0_over_mu_km: Kocks-Mecking Stage II athermal dislocation storage slope (Table 1) [1], cited (KocksMecking2003).
+steelKocksMeckingStorage :: Rational
+steelKocksMeckingStorage = 1 % 200
+steelKocksMeckingStorageUncertainty :: Rational
+steelKocksMeckingStorageUncertainty = 1 % 2000
+
+-- | k_2_km: Kocks-Mecking dynamic recovery coefficient (Table 1) [1], cited (KocksMecking2003).
+steelKocksMeckingRecovery :: Rational
+steelKocksMeckingRecovery = 10 % 1
+steelKocksMeckingRecoveryUncertainty :: Rational
+steelKocksMeckingRecoveryUncertainty = 2 % 1
+
+-- | C_af_steel: Armstrong-Frederick kinematic hardening modulus of structural steel [Pa], cited (ArmstrongFrederick1966).
+steelArmstrongFrederickModulus :: Rational
+steelArmstrongFrederickModulus = 2000000000 % 1
+steelArmstrongFrederickModulusUncertainty :: Rational
+steelArmstrongFrederickModulusUncertainty = 200000000 % 1
+
+-- | gamma_af_steel: Armstrong-Frederick kinematic hardening recall coefficient [1], cited (ArmstrongFrederick1966).
+steelArmstrongFrederickRecall :: Rational
+steelArmstrongFrederickRecall = 10 % 1
+steelArmstrongFrederickRecallUncertainty :: Rational
+steelArmstrongFrederickRecallUncertainty = 2 % 1
+
 -- | Each derived constant against its exact value, and each cross-check against its published value.
 derivations :: [(String, Bool)]
 derivations =

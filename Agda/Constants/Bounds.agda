@@ -19,6 +19,7 @@ import Constants.SecondLawElectromagnetic
 import Constants.SecondLawPoroContinuum
 import Constants.SecondLawRestitution
 import Constants.SecondLawSolidInelastic
+import Convex.PassiveRoute
 
 -- E: an elastic modulus holding a body at a nonzero stress (Young's modulus in uniaxial stress, the shear modulus
 -- in pure shear) [Pa] lies in (0, ∞); proved by UMST.Constants.SecondLawElastic.relaxation_modulus_pos
@@ -223,3 +224,12 @@ frictionalBondPrefactorNonneg-lower = (mkℚᵘ (+ 0) 0)
 open Constants.SecondLawPoroContinuum public using () renaming (reaction-rate-constant-nonneg to reactionRateConstantNonneg-theorem)
 reactionRateConstantNonneg-lower : ℚᵘ
 reactionRateConstantNonneg-lower = (mkℚᵘ (+ 0) 0)
+
+-- H_steel: the elastoplastic hardening modulus H of structural steel on the passive SecondLaw route [Pa] lies in
+-- [0, ∞); proved by UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw
+-- (passive_route.gsm_cartridge_passive_secondLaw: the passive cartridge law: a GSM cartridge (φ convex, φ ≥ 0, φ(0)
+-- = 0) under its passive energy balance Δψ + ṡ·φ′(ṡ) = 0 is a SecondLaw transition step, through
+-- passive_route.secondLaw_iff).
+open Convex.PassiveRoute public using () renaming (gsmCartridge-passive-secondLaw to steelHardeningModulusNonneg-theorem)
+steelHardeningModulusNonneg-lower : ℚᵘ
+steelHardeningModulusNonneg-lower = (mkℚᵘ (+ 0) 0)

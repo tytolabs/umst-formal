@@ -242,3 +242,27 @@ Definition logTwoEnclosureLower : Q := (Qmake 6931471803 10000000000).
 
 (* ln2_hi: upper end of the rational enclosure of ln 2 [1], cited (MathlibLogTwoBounds) *)
 Definition logTwoEnclosureUpper : Q := (Qmake 108304247 156250000).
+
+(* sigma_0_steel: structural steel Hall-Petch lattice friction stress [Pa], cited (Hall1951) *)
+Definition steelHallPetchFrictionStress : Q := (Qmake 70000000 1).
+Definition steelHallPetchFrictionStressUncertainty : Q := (Qmake 10000000 1).
+
+(* k_y_steel: structural steel Hall-Petch grain-size strengthening coefficient [Pa*m^(1/2)], cited (Petch1953) *)
+Definition steelHallPetchSlope : Q := (Qmake 600000 1).
+Definition steelHallPetchSlopeUncertainty : Q := (Qmake 50000 1).
+
+(* theta_0_over_mu_km: Kocks-Mecking Stage II athermal dislocation storage slope (Table 1) [1], cited (KocksMecking2003) *)
+Definition steelKocksMeckingStorage : Q := (Qmake 1 200).
+Definition steelKocksMeckingStorageUncertainty : Q := (Qmake 1 2000).
+
+(* k_2_km: Kocks-Mecking dynamic recovery coefficient (Table 1) [1], cited (KocksMecking2003) *)
+Definition steelKocksMeckingRecovery : Q := (Qmake 10 1).
+Definition steelKocksMeckingRecoveryUncertainty : Q := (Qmake 2 1).
+
+(* C_af_steel: Armstrong-Frederick kinematic hardening modulus of structural steel [Pa], cited (ArmstrongFrederick1966) *)
+Definition steelArmstrongFrederickModulus : Q := (Qmake 2000000000 1).
+Definition steelArmstrongFrederickModulusUncertainty : Q := (Qmake 200000000 1).
+
+(* gamma_af_steel: Armstrong-Frederick kinematic hardening recall coefficient [1], cited (ArmstrongFrederick1966) *)
+Definition steelArmstrongFrederickRecall : Q := (Qmake 10 1).
+Definition steelArmstrongFrederickRecallUncertainty : Q := (Qmake 2 1).

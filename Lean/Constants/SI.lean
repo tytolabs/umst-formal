@@ -300,4 +300,34 @@ def logTwoEnclosureLower : ℚ := (6931471803 : ℚ) / 10000000000
 /-- ln2_hi: upper end of the rational enclosure of ln 2 [1]; cited: Mathlib, Mathlib/Data/Complex/ExponentialBounds.lean at the revision umst-formal pins in Lean/lake-manifest.json. -/
 def logTwoEnclosureUpper : ℚ := (108304247 : ℚ) / 156250000
 
+/-- sigma_0_steel: structural steel Hall-Petch lattice friction stress [Pa]; cited: E. O. Hall, The Deformation and Ageing of Mild Steel. -/
+def steelHallPetchFrictionStress : ℚ := (70000000 : ℚ)
+/-- Standard uncertainty of sigma_0_steel (Hall1951). -/
+def steelHallPetchFrictionStressUncertainty : ℚ := (10000000 : ℚ)
+
+/-- k_y_steel: structural steel Hall-Petch grain-size strengthening coefficient [Pa*m^(1/2)]; cited: N. J. Petch, The Cleavage Strength of Polycrystals, J. Iron Steel Inst. 174 (1953) 25-28, eq. 1. -/
+def steelHallPetchSlope : ℚ := (600000 : ℚ)
+/-- Standard uncertainty of k_y_steel (Petch1953). -/
+def steelHallPetchSlopeUncertainty : ℚ := (50000 : ℚ)
+
+/-- theta_0_over_mu_km: Kocks-Mecking Stage II athermal dislocation storage slope (Table 1) [1]; cited: U. F. Kocks and H. Mecking, Physics and phenomenology of strain hardening. -/
+def steelKocksMeckingStorage : ℚ := (1 : ℚ) / 200
+/-- Standard uncertainty of theta_0_over_mu_km (KocksMecking2003). -/
+def steelKocksMeckingStorageUncertainty : ℚ := (1 : ℚ) / 2000
+
+/-- k_2_km: Kocks-Mecking dynamic recovery coefficient (Table 1) [1]; cited: U. F. Kocks and H. Mecking, Physics and phenomenology of strain hardening. -/
+def steelKocksMeckingRecovery : ℚ := (10 : ℚ)
+/-- Standard uncertainty of k_2_km (KocksMecking2003). -/
+def steelKocksMeckingRecoveryUncertainty : ℚ := (2 : ℚ)
+
+/-- C_af_steel: Armstrong-Frederick kinematic hardening modulus of structural steel [Pa]; cited: P. J. Armstrong and C. O. Frederick, A mathematical representation of the multiaxial Bauschinger effect, CEGB Report RD/B/N731 (1966), republished Mater. High Temp. 24 (2007) 1-26, DOI 10.3184/096034007X207589, Section 3 and Fig. 4. -/
+def steelArmstrongFrederickModulus : ℚ := (2000000000 : ℚ)
+/-- Standard uncertainty of C_af_steel (ArmstrongFrederick1966). -/
+def steelArmstrongFrederickModulusUncertainty : ℚ := (200000000 : ℚ)
+
+/-- gamma_af_steel: Armstrong-Frederick kinematic hardening recall coefficient [1]; cited: P. J. Armstrong and C. O. Frederick, A mathematical representation of the multiaxial Bauschinger effect, CEGB Report RD/B/N731 (1966), republished Mater. High Temp. 24 (2007) 1-26, DOI 10.3184/096034007X207589, Section 3 and Fig. 4. -/
+def steelArmstrongFrederickRecall : ℚ := (10 : ℚ)
+/-- Standard uncertainty of gamma_af_steel (ArmstrongFrederick1966). -/
+def steelArmstrongFrederickRecallUncertainty : ℚ := (2 : ℚ)
+
 end UMST.Constants.SI

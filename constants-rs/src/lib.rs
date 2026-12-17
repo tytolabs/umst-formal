@@ -198,6 +198,24 @@ pub const LOG_TWO_ENCLOSURE_LOWER: f64 = 0.6931471803;
 /// ln2_hi: upper end of the rational enclosure of ln 2 [1]; cited (MathlibLogTwoBounds).
 pub const LOG_TWO_ENCLOSURE_UPPER: f64 = 0.6931471808;
 
+/// sigma_0_steel: structural steel Hall-Petch lattice friction stress [Pa]; cited (Hall1951).
+pub const STEEL_HALL_PETCH_FRICTION_STRESS: f64 = 70000000.0;
+
+/// k_y_steel: structural steel Hall-Petch grain-size strengthening coefficient [Pa*m^(1/2)]; cited (Petch1953).
+pub const STEEL_HALL_PETCH_SLOPE: f64 = 600000.0;
+
+/// theta_0_over_mu_km: Kocks-Mecking Stage II athermal dislocation storage slope (Table 1) [1]; cited (KocksMecking2003).
+pub const STEEL_KOCKS_MECKING_STORAGE: f64 = 0.005;
+
+/// k_2_km: Kocks-Mecking dynamic recovery coefficient (Table 1) [1]; cited (KocksMecking2003).
+pub const STEEL_KOCKS_MECKING_RECOVERY: f64 = 10.0;
+
+/// C_af_steel: Armstrong-Frederick kinematic hardening modulus of structural steel [Pa]; cited (ArmstrongFrederick1966).
+pub const STEEL_ARMSTRONG_FREDERICK_MODULUS: f64 = 2000000000.0;
+
+/// gamma_af_steel: Armstrong-Frederick kinematic hardening recall coefficient [1]; cited (ArmstrongFrederick1966).
+pub const STEEL_ARMSTRONG_FREDERICK_RECALL: f64 = 10.0;
+
 /// The policy HYDRATION_HEAT_DEFAULT lies in its range [HYDRATION_HEAT_C2S, HYDRATION_HEAT_C3ATO_AFT], checked at compile time.
 const _: () = assert!(
     HYDRATION_HEAT_C2S <= HYDRATION_HEAT_DEFAULT
@@ -725,6 +743,66 @@ pub const ROWS: &[Row] = &[
         exact_num: "108304247",
         exact_den: "156250000",
         uncertainty: None,
+    },
+    Row {
+        id: "steelHallPetchFrictionStress",
+        symbol: "sigma_0_steel",
+        unit: "Pa",
+        kind: Kind::Cited,
+        value: STEEL_HALL_PETCH_FRICTION_STRESS,
+        exact_num: "70000000",
+        exact_den: "1",
+        uncertainty: Some(10000000.0),
+    },
+    Row {
+        id: "steelHallPetchSlope",
+        symbol: "k_y_steel",
+        unit: "Pa*m^(1/2)",
+        kind: Kind::Cited,
+        value: STEEL_HALL_PETCH_SLOPE,
+        exact_num: "600000",
+        exact_den: "1",
+        uncertainty: Some(50000.0),
+    },
+    Row {
+        id: "steelKocksMeckingStorage",
+        symbol: "theta_0_over_mu_km",
+        unit: "1",
+        kind: Kind::Cited,
+        value: STEEL_KOCKS_MECKING_STORAGE,
+        exact_num: "1",
+        exact_den: "200",
+        uncertainty: Some(0.0005),
+    },
+    Row {
+        id: "steelKocksMeckingRecovery",
+        symbol: "k_2_km",
+        unit: "1",
+        kind: Kind::Cited,
+        value: STEEL_KOCKS_MECKING_RECOVERY,
+        exact_num: "10",
+        exact_den: "1",
+        uncertainty: Some(2.0),
+    },
+    Row {
+        id: "steelArmstrongFrederickModulus",
+        symbol: "C_af_steel",
+        unit: "Pa",
+        kind: Kind::Cited,
+        value: STEEL_ARMSTRONG_FREDERICK_MODULUS,
+        exact_num: "2000000000",
+        exact_den: "1",
+        uncertainty: Some(200000000.0),
+    },
+    Row {
+        id: "steelArmstrongFrederickRecall",
+        symbol: "gamma_af_steel",
+        unit: "1",
+        kind: Kind::Cited,
+        value: STEEL_ARMSTRONG_FREDERICK_RECALL,
+        exact_num: "10",
+        exact_den: "1",
+        uncertainty: Some(2.0),
     },
 ];
 
@@ -1279,6 +1357,27 @@ pub const REACTION_RATE_CONSTANT_NONNEG_BOUND: Bound = Bound {
     languages: &["lean", "coq", "agda", "haskell"],
 };
 
+/// H_steel: the elastoplastic hardening modulus H of structural steel on the passive SecondLaw
+/// route [Pa] lies in [0, ∞); proved by UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw
+/// (passive_route.gsm_cartridge_passive_secondLaw: the passive cartridge law: a GSM cartridge (φ
+/// convex, φ ≥ 0, φ(0) = 0) under its passive energy balance Δψ + ṡ·φ′(ṡ) = 0 is a SecondLaw
+/// transition step, through passive_route.secondLaw_iff).
+pub const STEEL_HARDENING_MODULUS_NONNEG_BOUND: Bound = Bound {
+    id: "steelHardeningModulusNonneg",
+    symbol: "H_steel",
+    unit: Some("Pa"),
+    lower: Some(Endpoint {
+        at: 0.0,
+        exact_num: "0",
+        exact_den: "1",
+        strict: false,
+    }),
+    upper: None,
+    theorem: "UMST.ConvexPhiDissipation.gsmCartridge_passive_secondLaw",
+    parity: "passive_route.gsm_cartridge_passive_secondLaw",
+    languages: &["lean", "coq", "agda", "haskell"],
+};
+
 /// The table's vacuumPermittivity lies in its bound, checked at compile time.
 const _: () = assert!(PERMITTIVITY_NONNEG_BOUND.admits(VACUUM_PERMITTIVITY));
 
@@ -1317,6 +1416,7 @@ pub const BOUNDS: &[Bound] = &[
     PARABOLIC_RATE_CONSTANT_NONNEG_BOUND,
     FRICTIONAL_BOND_PREFACTOR_NONNEG_BOUND,
     REACTION_RATE_CONSTANT_NONNEG_BOUND,
+    STEEL_HARDENING_MODULUS_NONNEG_BOUND,
 ];
 
 #[cfg(test)]
