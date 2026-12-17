@@ -3751,7 +3751,7 @@
     },
     {
       "path": "FFU/Group.lean",
-      "content_sha256": "4a1ee7d654f80cfd9a5a8a0ceeeb640ccbef65ed58085e31c250dc1e55f342d4",
+      "content_sha256": "ec8d9167208fd24cdac7d85835b473e7f5ed5eea51a4ec524d198f2368bcf162",
       "declarations": {
         "structure": [
           "UnitGroup"
@@ -12600,5 +12600,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "5673b13687f0a9c6bd215e63b1575a6f6ca88227a9e8fa8ae595b803876c2c51"
+  "digest": "a0a451c0e27e006523b9b3f3b7ff534aa8dfecbce160de92c36d37f61b95ea67"
 }

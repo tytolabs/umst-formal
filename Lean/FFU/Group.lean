@@ -28,10 +28,19 @@ def groupAdmissible {S : Type} (g : UnitGroup S) : Prop :=
   ∀ u ∈ g.members, admissibleUnit u
 
 /-- **ffu.group_admissible_of_members**:
-    Joint admissibility of a group of units holds iff every member unit is admissible. -/
-theorem group_admissible_of_members {S : Type} (g : UnitGroup S) :
-    groupAdmissible g ↔ ∀ u ∈ g.members, admissibleUnit u :=
-  Iff.rfl
+    Gluing two frugal unit groups `g₁` and `g₂` is jointly admissible iff both
+    constituent groups are jointly admissible. -/
+theorem group_admissible_of_members {S : Type} (g₁ g₂ : UnitGroup S) :
+    groupAdmissible ⟨g₁.members ++ g₂.members⟩ ↔
+      groupAdmissible g₁ ∧ groupAdmissible g₂ := by
+  constructor
+  · intro h
+    exact ⟨fun u hu => h u (List.mem_append_left _ hu),
+           fun u hu => h u (List.mem_append_right _ hu)⟩
+  · rintro ⟨h₁, h₂⟩ u hu
+    rcases List.mem_append.mp hu with hu₁ | hu₂
+    · exact h₁ u hu₁
+    · exact h₂ u hu₂
 
 /-- **ffu.group_empty_member_inadmissible**:
     If any member unit of the group has an empty evidence return on a consumed spine,
