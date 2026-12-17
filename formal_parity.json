@@ -28103,6 +28103,168 @@
         "crate": "umst-algebra",
         "item": "discrete_cbf::discrete_cbf"
       }
+    },
+    {
+      "id": "sdf_export.zero_set_inclusion",
+      "lean": {
+        "name": "UMST.SdfExportLaws.zero_set_inclusion",
+        "file": "Lean/SdfExportLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "zero_set_inclusion",
+        "file": "Coq/SdfExportLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "zero-set-inclusion",
+        "file": "Agda/SdfExportLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "zeroSetInclusion",
+        "file": "Haskell/UMST/SdfExportLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "tolerance_ball::admit_over_tolerance_ball"
+      }
+    },
+    {
+      "id": "sdf_export.zero_set_hausdorff_bound",
+      "lean": {
+        "name": "UMST.SdfExportLaws.zero_set_hausdorff_bound",
+        "file": "Lean/SdfExportLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "zero_set_hausdorff_bound",
+        "file": "Coq/SdfExportLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "zero-set-hausdorff-bound",
+        "file": "Agda/SdfExportLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "zeroSetHausdorffBound",
+        "file": "Haskell/UMST/SdfExportLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "tolerance_ball::admit_over_tolerance_ball"
+      }
+    },
+    {
+      "id": "sdf_export.forgetful_zero_erasure",
+      "lean": {
+        "name": "UMST.SdfExportLaws.forgetful_zero_erasure",
+        "file": "Lean/SdfExportLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "forgetful_zero_erasure",
+        "file": "Coq/SdfExportLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "forgetful-zero-erasure",
+        "file": "Agda/SdfExportLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "forgetfulZeroErasure",
+        "file": "Haskell/UMST/SdfExportLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "tolerance_ball::admit_over_tolerance_ball"
+      }
+    },
+    {
+      "id": "sdf_export.omitted_bit_count_additive",
+      "lean": {
+        "name": "UMST.SdfExportLaws.omitted_bit_count_additive",
+        "file": "Lean/SdfExportLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "omitted_bit_count_additive",
+        "file": "Coq/SdfExportLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "omitted-bit-count-additive",
+        "file": "Agda/SdfExportLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "omittedBitCountAdditive",
+        "file": "Haskell/UMST/SdfExportLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "tolerance_ball::admit_over_tolerance_ball"
+      }
+    },
+    {
+      "id": "sdf_export.rational_grid_lcm_exact",
+      "lean": {
+        "name": "UMST.SdfExportLaws.rational_grid_lcm_exact",
+        "file": "Lean/SdfExportLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "rational_grid_lcm_exact",
+        "file": "Coq/SdfExportLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "rational-grid-lcm-exact",
+        "file": "Agda/SdfExportLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "rationalGridLcmExact",
+        "file": "Haskell/UMST/SdfExportLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "tolerance_ball::admit_over_tolerance_ball"
+      }
+    },
+    {
+      "id": "sdf_export.tolerance_enclosure_monotone",
+      "lean": {
+        "name": "UMST.SdfExportLaws.tolerance_enclosure_monotone",
+        "file": "Lean/SdfExportLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "tolerance_enclosure_monotone",
+        "file": "Coq/SdfExportLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "tolerance-enclosure-monotone",
+        "file": "Agda/SdfExportLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "toleranceEnclosureMonotone",
+        "file": "Haskell/UMST/SdfExportLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "tolerance_ball::admit_over_tolerance_ball"
+      }
     }
   ]
 }

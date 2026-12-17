@@ -1880,7 +1880,7 @@
     },
     {
       "path": "Constants/Bounds.lean",
-      "content_sha256": "54750af955e09d96961f7f3b05dbadd8793f6b557bac1598eb26cb0220900e65",
+      "content_sha256": "7f562c2a835589d8713cee6f63ac340f6f038aa56369cdfd2182d3f1eb5a99da",
       "declarations": {
         "def": [
           "elasticModulusPositive_lower",
@@ -1908,7 +1908,8 @@
           "nortonCoefficientNonneg_lower",
           "parabolicRateConstantNonneg_lower",
           "frictionalBondPrefactorNonneg_lower",
-          "reactionRateConstantNonneg_lower"
+          "reactionRateConstantNonneg_lower",
+          "steelHardeningModulusNonneg_lower"
         ],
         "theorem": [
           "permittivityNonneg_admits",
@@ -1924,7 +1925,8 @@
         "Constants.SecondLawElectromagnetic",
         "Constants.SecondLawPoroContinuum",
         "Constants.SecondLawSolidInelastic",
-        "ConvexPhiChannels"
+        "ConvexPhiChannels",
+        "ConvexPhiDissipation"
       ],
       "module": "Constants.Bounds"
     },
@@ -1994,7 +1996,7 @@
     },
     {
       "path": "Constants/SI.lean",
-      "content_sha256": "0b73de25ffd72a02dded25fdeb08fda9b2292b7a4185e1abe6bd6850b9c39bda",
+      "content_sha256": "129cc8586f41ecb36932d3bdd924a1bd2e6c12ea2afc8a87e3985b15dc9b231f",
       "declarations": {
         "def": [
           "caesiumHyperfineFrequency",
@@ -2051,7 +2053,19 @@
           "hydrationHeatC4AF",
           "hydrationHeatDefault",
           "logTwoEnclosureLower",
-          "logTwoEnclosureUpper"
+          "logTwoEnclosureUpper",
+          "steelHallPetchFrictionStress",
+          "steelHallPetchFrictionStressUncertainty",
+          "steelHallPetchSlope",
+          "steelHallPetchSlopeUncertainty",
+          "steelKocksMeckingStorage",
+          "steelKocksMeckingStorageUncertainty",
+          "steelKocksMeckingRecovery",
+          "steelKocksMeckingRecoveryUncertainty",
+          "steelArmstrongFrederickModulus",
+          "steelArmstrongFrederickModulusUncertainty",
+          "steelArmstrongFrederickRecall",
+          "steelArmstrongFrederickRecallUncertainty"
         ],
         "theorem": [
           "gasConstant_value",
@@ -5353,6 +5367,25 @@
         "Mathlib.Tactic"
       ],
       "module": "ScaleFunctor"
+    },
+    {
+      "path": "SdfExportLaws.lean",
+      "content_sha256": "97b8cebf8a31fd97f24f8292db4dc9835aafab1718d7bbec79507aa3a36a522d",
+      "declarations": {
+        "theorem": [
+          "zero_set_inclusion",
+          "zero_set_hausdorff_bound",
+          "forgetful_zero_erasure",
+          "omitted_bit_count_additive",
+          "rational_grid_lcm_exact",
+          "tolerance_enclosure_monotone"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "SdfExportLaws"
     },
     {
       "path": "SecondLawDrivenTransition.lean",
@@ -9154,7 +9187,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "ea9114ce9d254ca32f36c6aed72e289429d24ef5007084f03bf922c791f38eac",
+      "content_sha256": "5837925b935cc60ebb0354094601d6a613a01a48d7aecb59819ab5b56de34052",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -9822,6 +9855,11 @@
       "from": "Constants.Bounds",
       "import": "ConvexPhiChannels",
       "to_approx": "ConvexPhiChannels"
+    },
+    {
+      "from": "Constants.Bounds",
+      "import": "ConvexPhiDissipation",
+      "to_approx": "ConvexPhiDissipation"
     },
     {
       "from": "Constants.SI",
@@ -11150,6 +11188,16 @@
     },
     {
       "from": "ScaleFunctor",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "SdfExportLaws",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "SdfExportLaws",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
     },
@@ -12544,5 +12592,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "45dfeb4cbf3689cad787c974b127609e8716322c159273701e41d416269b9233"
+  "digest": "a8db21bf8459b7904986cdd09320ebe1201f5a62bf9995852ce4489014b003a6"
 }

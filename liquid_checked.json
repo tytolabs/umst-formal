@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T13:23:52Z",
-  "count": 100,
+  "checked_at_wall": "2026-12-17T14:21:15Z",
+  "count": 101,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -361,6 +361,12 @@
       "module": "UMST.ScaleFunctor",
       "result": "SAFE",
       "sha256": "7f4d5097d8f75f6a0af134d269aee9b7eccb74a51dcf0b7052b5863975ce1e70"
+    },
+    {
+      "file": "Haskell/UMST/SdfExportLaws.hs",
+      "module": "UMST.SdfExportLaws",
+      "result": "SAFE",
+      "sha256": "2fa28c03c7914bb86a9b153b207654dcf912dcbcd239e306a15a8eb38f58a6e3"
     },
     {
       "file": "Haskell/UMST/SecondLawDrivenTransition.hs",

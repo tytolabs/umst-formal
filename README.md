@@ -664,7 +664,8 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `instance_faithfulness` | 4 | 4 | 4 | 4 | 4 |
 | `material_term` | 6 | 6 | 6 | 6 | 6 |
 | `scale_functor` | 5 | 5 | 5 | 5 | 5 |
-| **all** | **1031** | **1031** | **1031** | **1031** | **1031** |
+| `sdf_export` | 6 | 6 | 6 | 6 | 6 |
+| **all** | **1037** | **1037** | **1037** | **1037** | **1037** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

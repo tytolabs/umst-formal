@@ -193,6 +193,7 @@ lean_lib «UMST» where
     `InstanceFaithfulness,
     `MaterialTerm,
     `ScaleFunctor,
+    `SdfExportLaws,
     `OverlapRelations,
     `ShapeAdmissibleRegion,
     `SupersessionDag]

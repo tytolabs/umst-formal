@@ -96,6 +96,7 @@ library
     UMST.InstanceFaithfulness
     MaterialTerm
     UMST.ScaleFunctor
+    UMST.SdfExportLaws
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -481,6 +482,7 @@ library liquid-twins
     UMST.InstanceFaithfulness
     MaterialTerm
     UMST.ScaleFunctor
+    UMST.SdfExportLaws
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

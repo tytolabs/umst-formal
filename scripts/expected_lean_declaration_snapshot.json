@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 160,
+  "lake_roots_count": 161,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -159,19 +159,20 @@
     "InstanceFaithfulness",
     "MaterialTerm",
     "ScaleFunctor",
+    "SdfExportLaws",
     "OverlapRelations",
     "ShapeAdmissibleRegion",
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1118,
+    "theorem": 1124,
     "lemma": 64,
-    "total": 1182
+    "total": 1188
   },
   "all_lean_glob": {
-    "theorem": 1984,
+    "theorem": 1990,
     "lemma": 62,
-    "total": 2046
+    "total": 2052
   },
   "per_root": {
     "Core.Scalar": {
@@ -796,6 +797,10 @@
     },
     "ScaleFunctor": {
       "theorem": 5,
+      "lemma": 0
+    },
+    "SdfExportLaws": {
+      "theorem": 6,
       "lemma": 0
     },
     "OverlapRelations": {

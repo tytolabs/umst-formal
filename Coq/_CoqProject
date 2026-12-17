@@ -157,3 +157,4 @@ GenericPair.v
 InstanceFaithfulness.v
 MaterialTerm.v
 ScaleFunctor.v
+SdfExportLaws.v
