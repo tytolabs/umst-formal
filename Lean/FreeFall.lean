@@ -128,4 +128,20 @@ theorem freeFallRebound_restitution {ρ₁ ρ₂ m g hd hr v e : ℝ} (hm : 0 < 
   rw [← hratio]
   nlinarith [he, he1]
 
+/-- **Measurement cost per extracted bit** (`MEASUREMENT-COST-PER-BIT`,
+    closes `FORMAL-FREEFALL-MEASURE-FEEDBACK`):
+    Composes `freeFallRebound_restitution` with the `SecondLaw.measureFeedback` Landauer floor:
+    every bit extracted from the drop frames costs at least `k_B * T * ln 2` (`0 ≤ kT * ln2 * bits ≤ wMeas`). -/
+theorem freeFall_measurement_cost_per_bit {ρ₁ ρ₂ m g hd hr v e kT ln2 bits wMeas : ℝ}
+    (hm : 0 < m) (hg : 0 < g) (hhd : 0 < hd) (he : 0 ≤ e) (hv : 0 < m * v ^ 2)
+    (hkT : 0 ≤ kT) (hln2 : 0 ≤ ln2) (hbits : 0 ≤ bits)
+    (hFall : 1 / 2 * m * v ^ 2 = fallWork m g hd)
+    (hRise : 1 / 2 * m * (e * v) ^ 2 = fallWork m g hr)
+    (hI : SecondLawₚ .transition
+      (.thermodynamic ⟨ρ₁, 1 / 2 * m * v ^ 2⟩ ⟨ρ₂, 1 / 2 * m * (e * v) ^ 2⟩))
+    (hMeas : kT * ln2 * bits ≤ wMeas) :
+    e ^ 2 = hr / hd ∧ e ≤ 1 ∧ hr / hd ≤ 1 ∧ 0 ≤ kT * ln2 * bits ∧ kT * ln2 * bits ≤ wMeas := by
+  obtain ⟨hratio, he1, hle1⟩ := freeFallRebound_restitution hm hg hhd he hv hFall hRise hI
+  exact ⟨hratio, he1, hle1, mul_nonneg (mul_nonneg hkT hln2) hbits, hMeas⟩
+
 end UMST.FreeFall

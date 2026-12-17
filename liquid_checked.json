@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T08:28:36Z",
-  "count": 89,
+  "checked_at_wall": "2026-12-17T09:00:24Z",
+  "count": 90,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -211,6 +211,12 @@
       "module": "UMST.FluidDissipation",
       "result": "SAFE",
       "sha256": "ed3e807fd1ecfa99387955afbc7cc05269038f247e4b1c28958353e4d37bd13e"
+    },
+    {
+      "file": "Haskell/UMST/FreeFallMeasureFeedback.hs",
+      "module": "UMST.FreeFallMeasureFeedback",
+      "result": "SAFE",
+      "sha256": "2c9d23d8e49c51b68708fafeee30bca75d4a527e3954829914e0fbd84468fa14"
     },
     {
       "file": "Haskell/UMST/KleisliSaga.hs",

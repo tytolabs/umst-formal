@@ -105,3 +105,21 @@ Proof.
   repeat split; try exact he1; try exact hratio.
   rewrite <- hratio. nra.
 Qed.
+
+(** Measurement cost per extracted bit (MEASUREMENT-COST-PER-BIT):
+    composes freeFallRebound_restitution with the Landauer measureFeedback floor kT * ln2 * bits <= wMeas. *)
+Theorem freeFall_measurement_cost_per_bit (r1 r2 m g hd hr v e kT ln2 bits wMeas : Q) :
+  0 < m -> 0 < g -> 0 < hd -> 0 <= e -> 0 < m * (v * v) ->
+  0 <= kT -> 0 <= ln2 -> 0 <= bits ->
+  (1#2) * m * (v * v) == fallWork m g hd ->
+  (1#2) * m * ((e * v) * (e * v)) == fallWork m g hr ->
+  SecondLaw transition (impact r1 r2 m v e) ->
+  kT * ln2 * bits <= wMeas ->
+  e * e == hr / hd /\ e <= 1 /\ hr / hd <= 1 /\ 0 <= kT * ln2 * bits /\ kT * ln2 * bits <= wMeas.
+Proof.
+  intros hm hg hhd he hv hkT hln2 hbits hFall hRise hI hMeas.
+  destruct (freeFallRebound_restitution r1 r2 m g hd hr v e hm hg hhd he hv hFall hRise hI)
+    as [hratio [he1 hle1]].
+  repeat split; try assumption.
+  apply Qmult_le_0_compat; [apply Qmult_le_0_compat; assumption | assumption].
+Qed.

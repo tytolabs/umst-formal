@@ -3956,7 +3956,7 @@
     },
     {
       "path": "FreeFall.lean",
-      "content_sha256": "7e49691aa4e7863dcdad1d22b2c24c33f6a4c9fc88ed9651bc2de11970c984c9",
+      "content_sha256": "c02a0527b4bbc92d56851d885ddfbf5b1e2fa870d26c47f39ee88a546049127e",
       "declarations": {
         "def": [
           "fallWork",
@@ -3969,7 +3969,8 @@
           "freeFall_gravity_lower_bound",
           "freeFallRebound_chain_oneInequality",
           "freeFallRebound_height_le",
-          "freeFallRebound_restitution"
+          "freeFallRebound_restitution",
+          "freeFall_measurement_cost_per_bit"
         ]
       },
       "import_lines": [
@@ -12247,5 +12248,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "b928081f63e3747cb5f3c06b1257d13b788cffe3122ee8ec13298a8cc350d4b1"
+  "digest": "9345c6b0894a0da9b1538ac19a12171648c6ffc9f4609fe0720d41cb276efaa5"
 }

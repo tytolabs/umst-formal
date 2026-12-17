@@ -26321,6 +26321,33 @@
         "crate": "umst-adk",
         "item": "learning_laws::stamp_chain_age_monotone"
       }
+    },
+    {
+      "id": "free_fall.measurement_cost_per_bit",
+      "lean": {
+        "name": "UMST.FreeFall.freeFall_measurement_cost_per_bit",
+        "file": "Lean/FreeFall.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "freeFall_measurement_cost_per_bit",
+        "file": "Coq/FreeFall.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "freeFall-measurement-cost-per-bit",
+        "file": "Agda/FreeFall.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "freeFallMeasurementCostPerBit",
+        "file": "Haskell/UMST/FreeFallMeasureFeedback.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "free_fall::measurement_cost_per_bit"
+      }
     }
   ]
 }

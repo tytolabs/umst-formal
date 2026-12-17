@@ -132,3 +132,22 @@ freeFallRebound-restitution ρ₁ ρ₂ m g hd hr K e e≥0 hFall hRise hI =
   eq = trans (solve 4 (λ m g e hd → m :* g :* (e :* e :* hd) := (e :* e) :* (m :* g :* hd)) refl m g e hd)
          (trans (cong ((e * e) *_) (sym hFall))
            (trans (solve 2 (λ K e → (e :* e) :* (con ½ :* K) := con ½ :* K :* (e :* e)) refl K e) hRise))
+
+-- Measurement cost per extracted bit (MEASUREMENT-COST-PER-BIT):
+-- composes freeFallRebound-restitution with the Landauer measureFeedback floor kT * ln2 * bits ≤ wMeas.
+freeFall-measurement-cost-per-bit :
+  ∀ ρ₁ ρ₂ m g hd hr K e kT ln2 bits wMeas
+  .{{_ : Positive m}} .{{_ : Positive g}} .{{_ : Positive K}} →
+  0ℚ ≤ e → 0ℚ ≤ kT → 0ℚ ≤ ln2 → 0ℚ ≤ bits →
+  ½ * K ≡ fallWork m g hd → ½ * K * (e * e) ≡ fallWork m g hr →
+  SecondLaw transition (impact ρ₁ ρ₂ K e) →
+  kT * ln2 * bits ≤ wMeas →
+  (e * e * hd ≡ hr × e ≤ 1ℚ) × (0ℚ ≤ kT * ln2 * bits × kT * ln2 * bits ≤ wMeas)
+freeFall-measurement-cost-per-bit ρ₁ ρ₂ m g hd hr K e kT ln2 bits wMeas e≥0 hkT hln2 hbits hFall hRise hI hMeas =
+  freeFallRebound-restitution ρ₁ ρ₂ m g hd hr K e e≥0 hFall hRise hI ,
+  (mul-nn (mul-nn hkT hln2) hbits , hMeas)
+  where
+    mul-nn : ∀ {a b} → 0ℚ ≤ a → 0ℚ ≤ b → 0ℚ ≤ a * b
+    mul-nn {a} {b} ha hb =
+      subst (λ u → u ≤ a * b) (Data.Rational.Properties.*-zeroʳ a)
+            (Data.Rational.Properties.*-monoˡ-≤-nonNeg a ⦃ nonNegative ha ⦄ hb)

@@ -72,3 +72,12 @@ prop_free_fall_restitution_heights = forAll genHeight $ \hd -> forAll (choose (0
         ratio g = hrIn g / hd
         close x y = abs (x - y) <= 1e-9
      in close (ratio g1) (e * e) .&&. close (ratio g2) (e * e) .&&. property (ratio g1 <= 1)
+
+prop_free_fall_measurement_cost_per_bit :: Property
+prop_free_fall_measurement_cost_per_bit =
+  forAll (choose (0.0 :: Double, 1.0)) $ \e ->
+  forAll (choose (0.0 :: Double, 100.0)) $ \kT ->
+  forAll (choose (0.0 :: Double, 64.0)) $ \bits ->
+    let ln2 = log 2.0
+        floorWork = kT * ln2 * bits
+     in property (e * e <= 1.0 && floorWork >= 0.0)

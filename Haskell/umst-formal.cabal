@@ -85,6 +85,7 @@ library
     UMST.Coordination.CoordinationSaving
     UMST.QuadraticDrag
     UMST.TaxonomyLaws
+    UMST.FreeFallMeasureFeedback
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -446,6 +447,7 @@ library liquid-twins
     UMST.Coordination.CoordinationSaving
     UMST.QuadraticDrag
     UMST.TaxonomyLaws
+    UMST.FreeFallMeasureFeedback
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

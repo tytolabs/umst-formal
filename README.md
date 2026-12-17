@@ -568,7 +568,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `powers_capillary` | 6 | 6 | 6 | 6 | 6 |
 | `fluctuation` | 5 | 5 | 5 | 5 | 5 |
 | `uncertainty` | 1 | 1 | 1 | 1 | 1 |
-| `free_fall` | 1 | 1 | 1 | 1 | 1 |
+| `free_fall` | 2 | 2 | 2 | 2 | 2 |
 | `coordination` | 24 | 24 | 24 | 24 | 24 |
 | `learning` | 30 | 30 | 30 | 30 | 30 |
 | `prediction` | 6 | 6 | 6 | 6 | 6 |
@@ -639,7 +639,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `coordination_saving` | 3 | 3 | 3 | 3 | 3 |
 | `quadratic_drag` | 3 | 3 | 3 | 3 | 3 |
 | `taxonomy_laws` | 3 | 3 | 3 | 3 | 3 |
-| **all** | **965** | **965** | **965** | **965** | **965** |
+| **all** | **966** | **966** | **966** | **966** | **966** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

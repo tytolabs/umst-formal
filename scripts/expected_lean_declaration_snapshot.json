@@ -155,14 +155,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1064,
+    "theorem": 1065,
     "lemma": 64,
-    "total": 1128
+    "total": 1129
   },
   "all_lean_glob": {
-    "theorem": 1930,
+    "theorem": 1931,
     "lemma": 62,
-    "total": 1992
+    "total": 1993
   },
   "per_root": {
     "Core.Scalar": {
@@ -310,7 +310,7 @@
       "lemma": 0
     },
     "FreeFall": {
-      "theorem": 4,
+      "theorem": 5,
       "lemma": 0
     },
     "Convex.PhiGrammar": {
