@@ -83,7 +83,7 @@ jobs:
         run: python3 scripts/lean_declaration_stats.py --verify-snapshot scripts/expected_lean_declaration_snapshot.json
 
       - name: Constants modules and README table match constants/constants.json
-        run: cargo run --locked -q -p constants-gen -- --check
+        run: cargo run --locked -q -p constants-gen -- --check --root .
 
       - name: Cartridge-anchor axiom baseline (Mathlib closure)
         run: bash scripts/check_print_axioms.sh

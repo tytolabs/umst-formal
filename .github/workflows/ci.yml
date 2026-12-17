@@ -195,7 +195,7 @@ jobs:
         run: python3 scripts/lean_declaration_stats.py --verify-snapshot scripts/expected_lean_declaration_snapshot.json
 
       - name: Constants modules and README table match constants/constants.json
-        run: cargo run --locked -q -p constants-gen -- --check
+        run: cargo run --locked -q -p constants-gen -- --check --root .
 
       - name: Constants generator tests (rendering equals the frozen oracle, bounds table refusals, evidence sum)
         run: cargo test --locked -p constants-gen
