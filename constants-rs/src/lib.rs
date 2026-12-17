@@ -216,6 +216,18 @@ pub const STEEL_ARMSTRONG_FREDERICK_MODULUS: f64 = 2000000000.0;
 /// gamma_af_steel: Armstrong-Frederick kinematic hardening recall coefficient [1]; cited (ArmstrongFrederick1966).
 pub const STEEL_ARMSTRONG_FREDERICK_RECALL: f64 = 10.0;
 
+/// phi_felt: nonwoven fibre felt reference porosity [1]; cited (VanWyk1946).
+pub const HANDLE_FELT_POROSITY: f64 = 0.82;
+
+/// mu_skin_tpu: thermoplastic polyurethane membrane skin initial shear modulus [Pa]; cited (QiBoyce2005).
+pub const HANDLE_SKIN_TPU_SHEAR_MODULUS: f64 = 12000000.0;
+
+/// mu_elastomer_nr: vulcanised natural rubber elastomer shear modulus [Pa]; cited (Treloar1944).
+pub const HANDLE_ELASTOMER_NR_SHEAR_MODULUS: f64 = 400000.0;
+
+/// E_fibre_carbon: structural carbon fibre axial Young modulus [Pa]; cited (Soden1998WWFEI).
+pub const HANDLE_CARBON_FIBRE_AXIAL_MODULUS: f64 = 230000000000.0;
+
 /// The policy HYDRATION_HEAT_DEFAULT lies in its range [HYDRATION_HEAT_C2S, HYDRATION_HEAT_C3ATO_AFT], checked at compile time.
 const _: () = assert!(
     HYDRATION_HEAT_C2S <= HYDRATION_HEAT_DEFAULT
@@ -803,6 +815,46 @@ pub const ROWS: &[Row] = &[
         exact_num: "10",
         exact_den: "1",
         uncertainty: Some(2.0),
+    },
+    Row {
+        id: "handleFeltPorosity",
+        symbol: "phi_felt",
+        unit: "1",
+        kind: Kind::Cited,
+        value: HANDLE_FELT_POROSITY,
+        exact_num: "41",
+        exact_den: "50",
+        uncertainty: Some(0.05),
+    },
+    Row {
+        id: "handleSkinTpuShearModulus",
+        symbol: "mu_skin_tpu",
+        unit: "Pa",
+        kind: Kind::Cited,
+        value: HANDLE_SKIN_TPU_SHEAR_MODULUS,
+        exact_num: "12000000",
+        exact_den: "1",
+        uncertainty: Some(1500000.0),
+    },
+    Row {
+        id: "handleElastomerNrShearModulus",
+        symbol: "mu_elastomer_nr",
+        unit: "Pa",
+        kind: Kind::Cited,
+        value: HANDLE_ELASTOMER_NR_SHEAR_MODULUS,
+        exact_num: "400000",
+        exact_den: "1",
+        uncertainty: Some(40000.0),
+    },
+    Row {
+        id: "handleCarbonFibreAxialModulus",
+        symbol: "E_fibre_carbon",
+        unit: "Pa",
+        kind: Kind::Cited,
+        value: HANDLE_CARBON_FIBRE_AXIAL_MODULUS,
+        exact_num: "230000000000",
+        exact_den: "1",
+        uncertainty: Some(5000000000.0),
     },
 ];
 

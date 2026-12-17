@@ -330,4 +330,24 @@ def steelArmstrongFrederickRecall : ℚ := (10 : ℚ)
 /-- Standard uncertainty of gamma_af_steel (ArmstrongFrederick1966). -/
 def steelArmstrongFrederickRecallUncertainty : ℚ := (2 : ℚ)
 
+/-- phi_felt: nonwoven fibre felt reference porosity [1]; cited: C. M. van Wyk, Note on the Compressibility of Wool, J. Textile Inst. Trans. 37(12) (1946) T285-T292, eq. 10, DOI 10.1080/19447024608659279. -/
+def handleFeltPorosity : ℚ := (41 : ℚ) / 50
+/-- Standard uncertainty of phi_felt (VanWyk1946). -/
+def handleFeltPorosityUncertainty : ℚ := (1 : ℚ) / 20
+
+/-- mu_skin_tpu: thermoplastic polyurethane membrane skin initial shear modulus [Pa]; cited: H. J. Qi and M. C. Boyce, Stress-strain behavior of thermoplastic polyurethanes, Mech. Mater. 37(8) (2005) 817-839, Table 1, DOI 10.1016/j.mechmat.2004.08.001. -/
+def handleSkinTpuShearModulus : ℚ := (12000000 : ℚ)
+/-- Standard uncertainty of mu_skin_tpu (QiBoyce2005). -/
+def handleSkinTpuShearModulusUncertainty : ℚ := (1500000 : ℚ)
+
+/-- mu_elastomer_nr: vulcanised natural rubber elastomer shear modulus [Pa]; cited: L. R. G. Treloar, Stress-strain data for vulcanised rubber under various types of deformation, Trans. Faraday Soc. 40 (1944) 59-70, Table 1, DOI 10.1039/TF9444000059. -/
+def handleElastomerNrShearModulus : ℚ := (400000 : ℚ)
+/-- Standard uncertainty of mu_elastomer_nr (Treloar1944). -/
+def handleElastomerNrShearModulusUncertainty : ℚ := (40000 : ℚ)
+
+/-- E_fibre_carbon: structural carbon fibre axial Young modulus [Pa]; cited: P. D. Soden, M. J. Hinton, and A. S. Kaddour, Lamina properties, lay-up configurations and loading conditions for a range of fibre-reinforced composite laminates, Compos. Sci. Technol. 58(7) (1998) 1011-1022, Table 1, DOI 10.1016/S0266-3538(98)00078-5. -/
+def handleCarbonFibreAxialModulus : ℚ := (230000000000 : ℚ)
+/-- Standard uncertainty of E_fibre_carbon (Soden1998WWFEI). -/
+def handleCarbonFibreAxialModulusUncertainty : ℚ := (5000000000 : ℚ)
+
 end UMST.Constants.SI

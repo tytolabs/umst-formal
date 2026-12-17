@@ -258,6 +258,30 @@ steelArmstrongFrederickRecall = 10 % 1
 steelArmstrongFrederickRecallUncertainty :: Rational
 steelArmstrongFrederickRecallUncertainty = 2 % 1
 
+-- | phi_felt: nonwoven fibre felt reference porosity [1], cited (VanWyk1946).
+handleFeltPorosity :: Rational
+handleFeltPorosity = 41 % 50
+handleFeltPorosityUncertainty :: Rational
+handleFeltPorosityUncertainty = 1 % 20
+
+-- | mu_skin_tpu: thermoplastic polyurethane membrane skin initial shear modulus [Pa], cited (QiBoyce2005).
+handleSkinTpuShearModulus :: Rational
+handleSkinTpuShearModulus = 12000000 % 1
+handleSkinTpuShearModulusUncertainty :: Rational
+handleSkinTpuShearModulusUncertainty = 1500000 % 1
+
+-- | mu_elastomer_nr: vulcanised natural rubber elastomer shear modulus [Pa], cited (Treloar1944).
+handleElastomerNrShearModulus :: Rational
+handleElastomerNrShearModulus = 400000 % 1
+handleElastomerNrShearModulusUncertainty :: Rational
+handleElastomerNrShearModulusUncertainty = 40000 % 1
+
+-- | E_fibre_carbon: structural carbon fibre axial Young modulus [Pa], cited (Soden1998WWFEI).
+handleCarbonFibreAxialModulus :: Rational
+handleCarbonFibreAxialModulus = 230000000000 % 1
+handleCarbonFibreAxialModulusUncertainty :: Rational
+handleCarbonFibreAxialModulusUncertainty = 5000000000 % 1
+
 -- | Each derived constant against its exact value, and each cross-check against its published value.
 derivations :: [(String, Bool)]
 derivations =

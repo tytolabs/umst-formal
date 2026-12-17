@@ -508,6 +508,10 @@ Landauer mass equivalent over them. To add a constant, add its row to the table,
 | k_2_km | Kocks-Mecking dynamic recovery coefficient (Table 1) | cited | 1 × 10¹ ± 2 | 1 | KocksMecking2003 | a definition (cited) |
 | C_af_steel | Armstrong-Frederick kinematic hardening modulus of structural steel | cited | 2 × 10⁹ ± 2 × 10⁸ | Pa | ArmstrongFrederick1966 | a definition (cited) |
 | gamma_af_steel | Armstrong-Frederick kinematic hardening recall coefficient | cited | 1 × 10¹ ± 2 | 1 | ArmstrongFrederick1966 | a definition (cited) |
+| phi_felt | nonwoven fibre felt reference porosity | cited | 8.2 × 10⁻¹ ± 5 × 10⁻² | 1 | VanWyk1946 | a definition (cited) |
+| mu_skin_tpu | thermoplastic polyurethane membrane skin initial shear modulus | cited | 1.2 × 10⁷ ± 1.5 × 10⁶ | Pa | QiBoyce2005 | a definition (cited) |
+| mu_elastomer_nr | vulcanised natural rubber elastomer shear modulus | cited | 4 × 10⁵ ± 4 × 10⁴ | Pa | Treloar1944 | a definition (cited) |
+| E_fibre_carbon | structural carbon fibre axial Young modulus | cited | 2.3 × 10¹¹ ± 5 × 10⁹ | Pa | Soden1998WWFEI | a definition (cited) |
 
 - ArmstrongFrederick1966: P. J. Armstrong and C. O. Frederick, A mathematical representation of the multiaxial Bauschinger effect, CEGB Report RD/B/N731 (1966), republished Mater. High Temp. 24 (2007) 1-26, DOI 10.3184/096034007X207589, Section 3 and Fig. 4: structural steel kinematic hardening modulus C_AF = 2000 +/- 200 MPa and dynamic recall coefficient gamma_AF = 10 +/- 2.
 - Bentz2009: D. P. Bentz, E. F. Irassar, B. E. Bucher and W. J. Weiss, Limestone Fillers Conserve Cement, Part 1: An analysis based on Powers' model, Concrete International, November 2009: Powers' model applied with the values assumed by Jensen and Hansen, in mass of water per mass of cement reacted (non-evaporable water 0.23, chemical shrinkage 0.064, gel water 0.19), and densities of water and cement assigned 1000 and 3150 kg/m^3.
@@ -520,8 +524,12 @@ Landauer mass equivalent over them. To add a constant, add its row to the table,
 - NGA2014: NGA.STND.0036_1.0.0_WGS84, Department of Defense World Geodetic System 1984, version 1.0.0 (8 July 2014), Table 3.1: the four defining parameters a, 1/f, GM and ω.
 - Petch1953: N. J. Petch, The Cleavage Strength of Polycrystals, J. Iron Steel Inst. 174 (1953) 25-28, eq. 1: polycrystalline mild/structural steel Hall-Petch grain-boundary strengthening coefficient k_y = 0.60 +/- 0.05 MPa*m^(1/2) (600000 +/- 50000 Pa*m^(1/2)).
 - Powers1958: T. C. Powers, Structure and Physical Properties of Hardened Portland Cement Paste, Journal of the American Ceramic Society (1958), doi:10.1111/j.1151-2916.1958.tb13494.x: compressive strength fc = A x^n of the gel-space ratio x, with A = 234 MPa and n = 3 for the cements and specimens examined.
+- QiBoyce2005: H. J. Qi and M. C. Boyce, Stress-strain behavior of thermoplastic polyurethanes, Mech. Mater. 37(8) (2005) 817-839, Table 1, DOI 10.1016/j.mechmat.2004.08.001: elastomeric polyurethane membrane skin initial shear modulus mu = 12.0 +/- 1.5 MPa.
 - SI2019: BIPM, The International System of Units (SI), 9th edition (2019), Table 1: the seven defining constants are exact by definition.
+- Soden1998WWFEI: P. D. Soden, M. J. Hinton, and A. S. Kaddour, Lamina properties, lay-up configurations and loading conditions for a range of fibre-reinforced composite laminates, Compos. Sci. Technol. 58(7) (1998) 1011-1022, Table 1, DOI 10.1016/S0266-3538(98)00078-5: structural carbon fibre axial Young modulus E_f1 = 230 +/- 5 GPa.
 - Taylor1997: H. F. W. Taylor, Cement Chemistry, Thomas Telford, London (1997), enthalpies of complete hydration of the clinker phases as tabulated by P. Stutzman, S. Leigh and K. Dolly, Statistical Modeling Cement Heat of Hydration (NIST), Table 1: C3S -517 ± 13, C2S -262, C3A -1144 (to AFm) and -1672 (to AFt), C4AF -418 kJ/kg; the heat released is the negative of the enthalpy.
+- Treloar1944: L. R. G. Treloar, Stress-strain data for vulcanised rubber under various types of deformation, Trans. Faraday Soc. 40 (1944) 59-70, Table 1, DOI 10.1039/TF9444000059: vulcanised natural rubber elastomer shear modulus mu = 0.40 +/- 0.04 MPa.
+- VanWyk1946: C. M. van Wyk, Note on the Compressibility of Wool, J. Textile Inst. Trans. 37(12) (1946) T285-T292, eq. 10, DOI 10.1080/19447024608659279: nonwoven fibre felt reference porosity phi = 0.82 +/- 0.05.
 - ρ_steel: uncertainty absent; follow-up: a measured or stated spread of the mass density for the steel grades a consumer uses, from a mill certificate, an EN 10025 grade table or a handbook table.
 - ρ_Al: uncertainty absent; follow-up: a stated spread of the mass density across the aluminium alloys a consumer uses, from a handbook or alloy data table.
 
@@ -543,10 +551,10 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 <!-- census:begin -->
 | Language | Files | Proved | Laws (over variables or hypotheses) | Closed computations | Open (sorry, admit, axiom, postulate) |
 |---|---:|---:|---:|---:|---:|
-| Lean | 229 | 1987 | 1673 | 314 | 0 |
-| Coq | 124 | 1166 | 1019 | 147 | 0 |
-| Agda | 127 | 1128 | 1059 | 69 | 0 |
-| Haskell | 163 | 431 checked | 431 | 0 | 0 |
+| Lean | 260 | 2136 | 1822 | 314 | 0 |
+| Coq | 157 | 1348 | 1200 | 148 | 0 |
+| Agda | 160 | 1280 | 1211 | 69 | 0 |
+| Haskell | 198 | 446 checked | 446 | 0 | 0 |
 <!-- census:end -->
 
 ### Parity

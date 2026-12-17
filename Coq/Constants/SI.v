@@ -266,3 +266,19 @@ Definition steelArmstrongFrederickModulusUncertainty : Q := (Qmake 200000000 1).
 (* gamma_af_steel: Armstrong-Frederick kinematic hardening recall coefficient [1], cited (ArmstrongFrederick1966) *)
 Definition steelArmstrongFrederickRecall : Q := (Qmake 10 1).
 Definition steelArmstrongFrederickRecallUncertainty : Q := (Qmake 2 1).
+
+(* phi_felt: nonwoven fibre felt reference porosity [1], cited (VanWyk1946) *)
+Definition handleFeltPorosity : Q := (Qmake 41 50).
+Definition handleFeltPorosityUncertainty : Q := (Qmake 1 20).
+
+(* mu_skin_tpu: thermoplastic polyurethane membrane skin initial shear modulus [Pa], cited (QiBoyce2005) *)
+Definition handleSkinTpuShearModulus : Q := (Qmake 12000000 1).
+Definition handleSkinTpuShearModulusUncertainty : Q := (Qmake 1500000 1).
+
+(* mu_elastomer_nr: vulcanised natural rubber elastomer shear modulus [Pa], cited (Treloar1944) *)
+Definition handleElastomerNrShearModulus : Q := (Qmake 400000 1).
+Definition handleElastomerNrShearModulusUncertainty : Q := (Qmake 40000 1).
+
+(* E_fibre_carbon: structural carbon fibre axial Young modulus [Pa], cited (Soden1998WWFEI) *)
+Definition handleCarbonFibreAxialModulus : Q := (Qmake 230000000000 1).
+Definition handleCarbonFibreAxialModulusUncertainty : Q := (Qmake 5000000000 1).

@@ -349,3 +349,27 @@ steelArmstrongFrederickRecall : ℚᵘ
 steelArmstrongFrederickRecall = (mkℚᵘ (+ 10) 0)
 steelArmstrongFrederickRecallUncertainty : ℚᵘ
 steelArmstrongFrederickRecallUncertainty = (mkℚᵘ (+ 2) 0)
+
+-- phi_felt: nonwoven fibre felt reference porosity [1], cited (VanWyk1946)
+handleFeltPorosity : ℚᵘ
+handleFeltPorosity = (mkℚᵘ (+ 41) 49)
+handleFeltPorosityUncertainty : ℚᵘ
+handleFeltPorosityUncertainty = (mkℚᵘ (+ 1) 19)
+
+-- mu_skin_tpu: thermoplastic polyurethane membrane skin initial shear modulus [Pa], cited (QiBoyce2005)
+handleSkinTpuShearModulus : ℚᵘ
+handleSkinTpuShearModulus = (mkℚᵘ (+ 12000000) 0)
+handleSkinTpuShearModulusUncertainty : ℚᵘ
+handleSkinTpuShearModulusUncertainty = (mkℚᵘ (+ 1500000) 0)
+
+-- mu_elastomer_nr: vulcanised natural rubber elastomer shear modulus [Pa], cited (Treloar1944)
+handleElastomerNrShearModulus : ℚᵘ
+handleElastomerNrShearModulus = (mkℚᵘ (+ 400000) 0)
+handleElastomerNrShearModulusUncertainty : ℚᵘ
+handleElastomerNrShearModulusUncertainty = (mkℚᵘ (+ 40000) 0)
+
+-- E_fibre_carbon: structural carbon fibre axial Young modulus [Pa], cited (Soden1998WWFEI)
+handleCarbonFibreAxialModulus : ℚᵘ
+handleCarbonFibreAxialModulus = (mkℚᵘ (+ 230000000000) 0)
+handleCarbonFibreAxialModulusUncertainty : ℚᵘ
+handleCarbonFibreAxialModulusUncertainty = (mkℚᵘ (+ 5000000000) 0)

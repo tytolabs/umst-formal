@@ -20,7 +20,11 @@
     "Hall1951": "E. O. Hall, The Deformation and Ageing of Mild Steel: III Discussion of Results, Proc. Phys. Soc. B 64 (1951) 747-753, eq. 1, DOI 10.1088/0370-1301/64/9/303: Hall-Petch yield stress sigma_y = sigma_0 + k_y d^(-1/2) for mild/structural steel, friction stress sigma_0 = 70 +/- 10 MPa",
     "Petch1953": "N. J. Petch, The Cleavage Strength of Polycrystals, J. Iron Steel Inst. 174 (1953) 25-28, eq. 1: polycrystalline mild/structural steel Hall-Petch grain-boundary strengthening coefficient k_y = 0.60 +/- 0.05 MPa*m^(1/2) (600000 +/- 50000 Pa*m^(1/2))",
     "KocksMecking2003": "U. F. Kocks and H. Mecking, Physics and phenomenology of strain hardening: the FCC case, Prog. Mater. Sci. 48 (2003) 171-273, DOI 10.1016/S0079-6425(02)00003-8, Table 1 and Section 3.2: dimensionless Stage II athermal dislocation storage slope theta_0/mu = 1/200 +/- 1/2000 and Voce dynamic recovery coefficient k_2 = 10 +/- 2",
-    "ArmstrongFrederick1966": "P. J. Armstrong and C. O. Frederick, A mathematical representation of the multiaxial Bauschinger effect, CEGB Report RD/B/N731 (1966), republished Mater. High Temp. 24 (2007) 1-26, DOI 10.3184/096034007X207589, Section 3 and Fig. 4: structural steel kinematic hardening modulus C_AF = 2000 +/- 200 MPa and dynamic recall coefficient gamma_AF = 10 +/- 2"
+    "ArmstrongFrederick1966": "P. J. Armstrong and C. O. Frederick, A mathematical representation of the multiaxial Bauschinger effect, CEGB Report RD/B/N731 (1966), republished Mater. High Temp. 24 (2007) 1-26, DOI 10.3184/096034007X207589, Section 3 and Fig. 4: structural steel kinematic hardening modulus C_AF = 2000 +/- 200 MPa and dynamic recall coefficient gamma_AF = 10 +/- 2",
+    "VanWyk1946": "C. M. van Wyk, Note on the Compressibility of Wool, J. Textile Inst. Trans. 37(12) (1946) T285-T292, eq. 10, DOI 10.1080/19447024608659279: nonwoven fibre felt reference porosity phi = 0.82 +/- 0.05",
+    "QiBoyce2005": "H. J. Qi and M. C. Boyce, Stress-strain behavior of thermoplastic polyurethanes, Mech. Mater. 37(8) (2005) 817-839, Table 1, DOI 10.1016/j.mechmat.2004.08.001: elastomeric polyurethane membrane skin initial shear modulus mu = 12.0 +/- 1.5 MPa",
+    "Treloar1944": "L. R. G. Treloar, Stress-strain data for vulcanised rubber under various types of deformation, Trans. Faraday Soc. 40 (1944) 59-70, Table 1, DOI 10.1039/TF9444000059: vulcanised natural rubber elastomer shear modulus mu = 0.40 +/- 0.04 MPa",
+    "Soden1998WWFEI": "P. D. Soden, M. J. Hinton, and A. S. Kaddour, Lamina properties, lay-up configurations and loading conditions for a range of fibre-reinforced composite laminates, Compos. Sci. Technol. 58(7) (1998) 1011-1022, Table 1, DOI 10.1016/S0266-3538(98)00078-5: structural carbon fibre axial Young modulus E_f1 = 230 +/- 5 GPa"
   },
   "constants": [
     {
@@ -680,6 +684,58 @@
       "num": "10",
       "den": "1",
       "uncertainty_num": "2",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "handleFeltPorosity",
+      "symbol": "phi_felt",
+      "name": "nonwoven fibre felt reference porosity",
+      "unit": "1",
+      "status": "cited",
+      "authority": "VanWyk1946",
+      "num": "82",
+      "den": "100",
+      "uncertainty_num": "5",
+      "uncertainty_den": "100",
+      "fibre": "both"
+    },
+    {
+      "id": "handleSkinTpuShearModulus",
+      "symbol": "mu_skin_tpu",
+      "name": "thermoplastic polyurethane membrane skin initial shear modulus",
+      "unit": "Pa",
+      "status": "cited",
+      "authority": "QiBoyce2005",
+      "num": "12000000",
+      "den": "1",
+      "uncertainty_num": "1500000",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "handleElastomerNrShearModulus",
+      "symbol": "mu_elastomer_nr",
+      "name": "vulcanised natural rubber elastomer shear modulus",
+      "unit": "Pa",
+      "status": "cited",
+      "authority": "Treloar1944",
+      "num": "400000",
+      "den": "1",
+      "uncertainty_num": "40000",
+      "uncertainty_den": "1",
+      "fibre": "both"
+    },
+    {
+      "id": "handleCarbonFibreAxialModulus",
+      "symbol": "E_fibre_carbon",
+      "name": "structural carbon fibre axial Young modulus",
+      "unit": "Pa",
+      "status": "cited",
+      "authority": "Soden1998WWFEI",
+      "num": "230000000000",
+      "den": "1",
+      "uncertainty_num": "5000000000",
       "uncertainty_den": "1",
       "fibre": "both"
     }
