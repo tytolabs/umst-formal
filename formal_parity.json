@@ -24620,6 +24620,519 @@
         "crate": "umst-design",
         "item": "pareto::lex_winner"
       }
+    },
+    {
+      "id": "thermal_shift.arm_viscosity_nonneg",
+      "lean": {
+        "name": "ThermalShift.shift_arm_viscosity_nonneg",
+        "file": "Lean/ThermalShift.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "shift_arm_viscosity_nonneg",
+        "file": "Coq/ThermalShift.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "shift-arm-viscosity-nonneg",
+        "file": "Agda/ThermalShift.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "shiftArmViscosityNonneg",
+        "file": "Haskell/ThermalShift.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::ShiftLaw"
+      }
+    },
+    {
+      "id": "thermal_shift.arm_viscosity_scales",
+      "lean": {
+        "name": "ThermalShift.shift_arm_viscosity_scales",
+        "file": "Lean/ThermalShift.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "shift_arm_viscosity_scales",
+        "file": "Coq/ThermalShift.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "shift-arm-viscosity-scales",
+        "file": "Agda/ThermalShift.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "shiftArmViscosityScales",
+        "file": "Haskell/ThermalShift.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::ShiftLaw"
+      }
+    },
+    {
+      "id": "thermal_shift.prony_dissipation_nonneg",
+      "lean": {
+        "name": "ThermalShift.shift_prony_dissipation_nonneg",
+        "file": "Lean/ThermalShift.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "shift_prony_dissipation_nonneg",
+        "file": "Coq/ThermalShift.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "shift-prony-dissipation-nonneg",
+        "file": "Agda/ThermalShift.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "shiftPronyDissipationNonneg",
+        "file": "Haskell/ThermalShift.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::ShiftLaw"
+      }
+    },
+    {
+      "id": "thermal_shift.nonpositive_refused",
+      "lean": {
+        "name": "ThermalShift.nonpositive_shift_refused",
+        "file": "Lean/ThermalShift.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "nonpositive_shift_refused",
+        "file": "Coq/ThermalShift.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "nonpositive-shift-refused",
+        "file": "Agda/ThermalShift.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "nonpositiveShiftRefused",
+        "file": "Haskell/ThermalShift.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-polymer",
+        "item": "viscoelastic::ShiftLaw"
+      }
+    },
+    {
+      "id": "open_cat.step_admissible_def",
+      "lean": {
+        "name": "UnfoldOpenSystemCategory.stepAdmissible",
+        "file": "Lean/UnfoldOpenSystemCategory.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "step_admissible",
+        "file": "Coq/UnfoldOpenSystemCategory.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "StepAdmissible",
+        "file": "Agda/UnfoldOpenSystemCategory.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "openIdAdmissible",
+        "file": "Haskell/UMST/UnfoldOpenSystemCategory.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "unfold::OpenStep"
+      }
+    },
+    {
+      "id": "open_cat.id_admissible",
+      "lean": {
+        "name": "UnfoldOpenSystemCategory.open_id_admissible",
+        "file": "Lean/UnfoldOpenSystemCategory.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "open_id_admissible",
+        "file": "Coq/UnfoldOpenSystemCategory.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "open-id-admissible",
+        "file": "Agda/UnfoldOpenSystemCategory.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "openIdAdmissible",
+        "file": "Haskell/UMST/UnfoldOpenSystemCategory.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "unfold::OpenStep"
+      }
+    },
+    {
+      "id": "open_cat.comp_admissible",
+      "lean": {
+        "name": "UnfoldOpenSystemCategory.open_comp_admissible",
+        "file": "Lean/UnfoldOpenSystemCategory.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "open_comp_admissible",
+        "file": "Coq/UnfoldOpenSystemCategory.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "open-comp-admissible",
+        "file": "Agda/UnfoldOpenSystemCategory.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "openCompAdmissible",
+        "file": "Haskell/UMST/UnfoldOpenSystemCategory.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "unfold::OpenStep"
+      }
+    },
+    {
+      "id": "open_cat.parallel_admissible",
+      "lean": {
+        "name": "UnfoldOpenSystemCategory.open_parallel_admissible",
+        "file": "Lean/UnfoldOpenSystemCategory.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "open_parallel_admissible",
+        "file": "Coq/UnfoldOpenSystemCategory.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "open-parallel-admissible",
+        "file": "Agda/UnfoldOpenSystemCategory.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "openParallelAdmissible",
+        "file": "Haskell/UMST/UnfoldOpenSystemCategory.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "unfold::OpenStep"
+      }
+    },
+    {
+      "id": "open_cat.dirac_interconnection_descent",
+      "lean": {
+        "name": "UnfoldOpenSystemCategory.dirac_interconnection_descent",
+        "file": "Lean/UnfoldOpenSystemCategory.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dirac_interconnection_descent",
+        "file": "Coq/UnfoldOpenSystemCategory.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dirac-interconnection-descent",
+        "file": "Agda/UnfoldOpenSystemCategory.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "diracInterconnectionDescent",
+        "file": "Haskell/UMST/UnfoldOpenSystemCategory.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "unfold::OpenStep"
+      }
+    },
+    {
+      "id": "open_cat.seq_assoc",
+      "lean": {
+        "name": "UnfoldOpenSystemCategory.open_seq_assoc",
+        "file": "Lean/UnfoldOpenSystemCategory.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "open_seq_assoc",
+        "file": "Coq/UnfoldOpenSystemCategory.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "open-seq-assoc",
+        "file": "Agda/UnfoldOpenSystemCategory.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "openSeqAssoc",
+        "file": "Haskell/UMST/UnfoldOpenSystemCategory.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "unfold::OpenStep"
+      }
+    },
+    {
+      "id": "gibbs_kl.identity",
+      "lean": {
+        "name": "UnfoldGibbsKl.gibbs_kl_identity",
+        "file": "Lean/UnfoldGibbsKl.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gibbs_kl_identity",
+        "file": "Coq/UnfoldGibbsKl.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gibbs-kl-identity",
+        "file": "Agda/UnfoldGibbsKl.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gibbsKlIdentity",
+        "file": "Haskell/UMST/UnfoldGibbsKl.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "exergy::bregman_kl"
+      }
+    },
+    {
+      "id": "gibbs_kl.nonneg_iff",
+      "lean": {
+        "name": "UnfoldGibbsKl.gibbs_kl_nonneg_iff",
+        "file": "Lean/UnfoldGibbsKl.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gibbs_kl_nonneg_iff",
+        "file": "Coq/UnfoldGibbsKl.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gibbs-kl-nonneg-iff",
+        "file": "Agda/UnfoldGibbsKl.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gibbsKlNonnegIff",
+        "file": "Haskell/UMST/UnfoldGibbsKl.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "exergy::bregman_kl"
+      }
+    },
+    {
+      "id": "gibbs_kl.channel_free_energy_descent",
+      "lean": {
+        "name": "UnfoldGibbsKl.gibbs_channel_free_energy_descent",
+        "file": "Lean/UnfoldGibbsKl.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "gibbs_channel_free_energy_descent",
+        "file": "Coq/UnfoldGibbsKl.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "gibbs-channel-free-energy-descent",
+        "file": "Agda/UnfoldGibbsKl.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gibbsChannelFreeEnergyDescent",
+        "file": "Haskell/UMST/UnfoldGibbsKl.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "exergy::bregman_kl"
+      }
+    },
+    {
+      "id": "gibbs_kl.non_gibbs_channel_refused",
+      "lean": {
+        "name": "UnfoldGibbsKl.non_gibbs_channel_refused",
+        "file": "Lean/UnfoldGibbsKl.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "non_gibbs_channel_refused",
+        "file": "Coq/UnfoldGibbsKl.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "non-gibbs-channel-refused",
+        "file": "Agda/UnfoldGibbsKl.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "nonGibbsChannelRefused",
+        "file": "Haskell/UMST/UnfoldGibbsKl.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "exergy::bregman_kl"
+      }
+    },
+    {
+      "id": "gibbs_kl.equilibrium_zero_kl",
+      "lean": {
+        "name": "UnfoldGibbsKl.equilibrium_zero_kl",
+        "file": "Lean/UnfoldGibbsKl.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "equilibrium_zero_kl",
+        "file": "Coq/UnfoldGibbsKl.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "equilibrium-zero-kl",
+        "file": "Agda/UnfoldGibbsKl.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "equilibriumZeroKl",
+        "file": "Haskell/UMST/UnfoldGibbsKl.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "exergy::bregman_kl"
+      }
+    },
+    {
+      "id": "infimal_proj.zero_and_nonneg",
+      "lean": {
+        "name": "AdaptiveFoldInfimalProjectionLaws.infimal_projection_zero",
+        "file": "Lean/AdaptiveFoldInfimalProjectionLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "infimal_projection_zero",
+        "file": "Coq/AdaptiveFoldInfimalProjectionLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "infimal-projection-zero",
+        "file": "Agda/AdaptiveFoldInfimalProjectionLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "infimalProjectionZero",
+        "file": "Haskell/UMST/AdaptiveFoldInfimalProjectionLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "fold::infimal_projection"
+      }
+    },
+    {
+      "id": "infimal_proj.convex",
+      "lean": {
+        "name": "AdaptiveFoldInfimalProjectionLaws.infimal_projection_convex",
+        "file": "Lean/AdaptiveFoldInfimalProjectionLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "infimal_projection_convex",
+        "file": "Coq/AdaptiveFoldInfimalProjectionLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "infimal-projection-convex",
+        "file": "Agda/AdaptiveFoldInfimalProjectionLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "infimalProjectionConvex",
+        "file": "Haskell/UMST/AdaptiveFoldInfimalProjectionLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "fold::infimal_projection"
+      }
+    },
+    {
+      "id": "infimal_proj.hanging_face_flux_sum",
+      "lean": {
+        "name": "AdaptiveFoldInfimalProjectionLaws.cochain_commutes_hanging_face_flux",
+        "file": "Lean/AdaptiveFoldInfimalProjectionLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "cochain_commutes_hanging_face_flux",
+        "file": "Coq/AdaptiveFoldInfimalProjectionLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "cochain-commutes-hanging-face-flux",
+        "file": "Agda/AdaptiveFoldInfimalProjectionLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "cochainCommutesHangingFaceFlux",
+        "file": "Haskell/UMST/AdaptiveFoldInfimalProjectionLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "fold::cochain_restriction"
+      }
+    },
+    {
+      "id": "infimal_proj.non_commuting_restriction_refused",
+      "lean": {
+        "name": "AdaptiveFoldInfimalProjectionLaws.non_commuting_restriction_refused",
+        "file": "Lean/AdaptiveFoldInfimalProjectionLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "non_commuting_restriction_refused",
+        "file": "Coq/AdaptiveFoldInfimalProjectionLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "non-commuting-restriction-refused",
+        "file": "Agda/AdaptiveFoldInfimalProjectionLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "nonCommutingRestrictionRefused",
+        "file": "Haskell/UMST/AdaptiveFoldInfimalProjectionLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "fold::cochain_restriction"
+      }
     }
   ]
 }

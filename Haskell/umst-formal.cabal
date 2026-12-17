@@ -67,6 +67,10 @@ library
     UMST.FFU.Group
     UMST.Pareto
     UMST.SelectionBounds
+    ThermalShift
+    UMST.UnfoldOpenSystemCategory
+    UMST.UnfoldGibbsKl
+    UMST.AdaptiveFoldInfimalProjectionLaws
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -410,6 +414,10 @@ library liquid-twins
     UMST.FFU.Group
     UMST.Pareto
     UMST.SelectionBounds
+    ThermalShift
+    UMST.UnfoldOpenSystemCategory
+    UMST.UnfoldGibbsKl
+    UMST.AdaptiveFoldInfimalProjectionLaws
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

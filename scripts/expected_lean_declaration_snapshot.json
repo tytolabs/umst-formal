@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 133,
+  "lake_roots_count": 137,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -130,6 +130,10 @@
     "DiscreteNoether",
     "Pareto",
     "SelectionBounds",
+    "ThermalShift",
+    "UnfoldOpenSystemCategory",
+    "UnfoldGibbsKl",
+    "AdaptiveFoldInfimalProjectionLaws",
     "KleisliSaga",
     "LaminateAbd",
     "OverlapRelations",
@@ -137,14 +141,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 995,
+    "theorem": 1013,
     "lemma": 62,
-    "total": 1057
+    "total": 1075
   },
   "all_lean_glob": {
-    "theorem": 1868,
+    "theorem": 1886,
     "lemma": 62,
-    "total": 1930
+    "total": 1948
   },
   "per_root": {
     "Core.Scalar": {
@@ -657,6 +661,22 @@
     },
     "SelectionBounds": {
       "theorem": 7,
+      "lemma": 0
+    },
+    "ThermalShift": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "UnfoldOpenSystemCategory": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "UnfoldGibbsKl": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "AdaptiveFoldInfimalProjectionLaws": {
+      "theorem": 4,
       "lemma": 0
     },
     "KleisliSaga": {

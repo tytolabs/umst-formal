@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T04:27:21Z",
-  "count": 71,
+  "checked_at_wall": "2026-12-17T05:21:37Z",
+  "count": 75,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -55,6 +55,18 @@
       "module": "ProxDissipationRate",
       "result": "SAFE",
       "sha256": "aa1fb0d6903f46b3211d225e701884a614f10b2f9c95258eb4f7836f57e0438a"
+    },
+    {
+      "file": "Haskell/ThermalShift.hs",
+      "module": "ThermalShift",
+      "result": "SAFE",
+      "sha256": "3022c87129a24942e12518515b164978ca245fb344b5601e69a04522948d8e13"
+    },
+    {
+      "file": "Haskell/UMST/AdaptiveFoldInfimalProjectionLaws.hs",
+      "module": "UMST.AdaptiveFoldInfimalProjectionLaws",
+      "result": "SAFE",
+      "sha256": "2b0ab6c48d9f2822a6e2a64754bdd280dec2913d393a838d9d8fc55717957742"
     },
     {
       "file": "Haskell/UMST/BoardNaturalIso.hs",
@@ -241,6 +253,18 @@
       "module": "UMST.SupersessionDag",
       "result": "SAFE",
       "sha256": "6542439c7c89d9532d84b59c3987a45af890f6135afee73bae555fd3a8398759"
+    },
+    {
+      "file": "Haskell/UMST/UnfoldGibbsKl.hs",
+      "module": "UMST.UnfoldGibbsKl",
+      "result": "SAFE",
+      "sha256": "fb510d7fab683b222c50a54cc24839ca03a2ee695a673e76343eebe6c66e1b1a"
+    },
+    {
+      "file": "Haskell/UMST/UnfoldOpenSystemCategory.hs",
+      "module": "UMST.UnfoldOpenSystemCategory",
+      "result": "SAFE",
+      "sha256": "ef125fc00246159f62236c0b3335af92bb50657c59b50709fe95bfbf863edf27"
     },
     {
       "file": "Haskell/UMST/UrgeAntichainIndependent.hs",

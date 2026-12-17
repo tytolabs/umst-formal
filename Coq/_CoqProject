@@ -129,3 +129,7 @@ DiscreteNoether.v
 FFU/Group.v
 Pareto.v
 SelectionBounds.v
+ThermalShift.v
+UnfoldOpenSystemCategory.v
+UnfoldGibbsKl.v
+AdaptiveFoldInfimalProjectionLaws.v

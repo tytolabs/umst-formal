@@ -621,7 +621,11 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `discrete_noether` | 6 | 6 | 6 | 6 | 6 |
 | `pareto` | 7 | 7 | 7 | 7 | 7 |
 | `selection` | 7 | 7 | 7 | 7 | 7 |
-| **all** | **902** | **902** | **902** | **902** | **902** |
+| `thermal_shift` | 4 | 4 | 4 | 4 | 4 |
+| `open_cat` | 6 | 6 | 6 | 6 | 6 |
+| `gibbs_kl` | 5 | 5 | 5 | 5 | 5 |
+| `infimal_proj` | 4 | 4 | 4 | 4 | 4 |
+| **all** | **921** | **921** | **921** | **921** | **921** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

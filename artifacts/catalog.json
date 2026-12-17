@@ -4,6 +4,22 @@
   "toolchain_hint": "Lean/lake-toolchain (+ mathlib pinned in lakefile.lean)",
   "modules": [
     {
+      "path": "AdaptiveFoldInfimalProjectionLaws.lean",
+      "content_sha256": "4a2e3e289e74479c2ad836c12b60288ab72a0b21231a64cded73dbf96b3a5f50",
+      "declarations": {
+        "theorem": [
+          "infimal_projection_zero",
+          "infimal_projection_convex",
+          "cochain_commutes_hanging_face_flux",
+          "non_commuting_restriction_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "AdaptiveFoldInfimalProjectionLaws"
+    },
+    {
       "path": "AdaptiveSeamLensLaws.lean",
       "content_sha256": "03c4ae3f971cf242cfa2a38513339d1d11f151357515a1d0b9d22311c52729c8",
       "declarations": {
@@ -5261,6 +5277,35 @@
       "module": "SupersessionDag"
     },
     {
+      "path": "ThermalShift.lean",
+      "content_sha256": "83d9e5a6463e9472cfc1835d074b9a93f8b1128df16e3c6b170a346864f24974",
+      "declarations": {
+        "structure": [
+          "PronyArm"
+        ],
+        "inductive": [
+          "ShiftResult"
+        ],
+        "def": [
+          "armViscosity",
+          "shiftArm",
+          "applyThermalShift",
+          "armDissipation",
+          "pronyDissipation"
+        ],
+        "theorem": [
+          "shift_arm_viscosity_nonneg",
+          "shift_arm_viscosity_scales",
+          "shift_prony_dissipation_nonneg",
+          "nonpositive_shift_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "ThermalShift"
+    },
+    {
       "path": "UMST/GateSoundnessBounds.lean",
       "content_sha256": "5b880977353411c23e1cff85f4e4ec1316aca1a2be87517b657d995620e326c9",
       "declarations": {
@@ -5304,6 +5349,26 @@
         "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
       ],
       "module": "UncertaintyRelation"
+    },
+    {
+      "path": "UnfoldGibbsKl.lean",
+      "content_sha256": "0e5cbd55e170c6f415b67142bf946359c2159b347904f0367162d9571ba2ad89",
+      "declarations": {
+        "def": [
+          "freeEnergy"
+        ],
+        "theorem": [
+          "gibbs_kl_identity",
+          "gibbs_kl_nonneg_iff",
+          "gibbs_channel_free_energy_descent",
+          "non_gibbs_channel_refused",
+          "equilibrium_zero_kl"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "UnfoldGibbsKl"
     },
     {
       "path": "UnfoldKleisli.lean",
@@ -5388,6 +5453,32 @@
         "UnfoldKleisli"
       ],
       "module": "UnfoldLaxDiscretisation"
+    },
+    {
+      "path": "UnfoldOpenSystemCategory.lean",
+      "content_sha256": "b306c22d88acc5c76b34728f5fc0206b26c61292676565e2aedb942514d92714",
+      "declarations": {
+        "structure": [
+          "OpenStep"
+        ],
+        "def": [
+          "stepAdmissible",
+          "idStep",
+          "seqComp",
+          "parComp"
+        ],
+        "theorem": [
+          "open_id_admissible",
+          "open_comp_admissible",
+          "open_parallel_admissible",
+          "dirac_interconnection_descent",
+          "open_seq_assoc"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "UnfoldOpenSystemCategory"
     },
     {
       "path": "UnfoldProxStepLaws.lean",
@@ -8632,7 +8723,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "94c4bea10ea447a91e76f808f7d2fc2ab4b79de5f7d6169d4b991390fe1afd01",
+      "content_sha256": "5c30acd4c21524f2b63e3ba2a7ac4d6675c4542e5a771f023121148e070e7fb9",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8671,6 +8762,11 @@
     }
   ],
   "module_graph_edges": [
+    {
+      "from": "AdaptiveFoldInfimalProjectionLaws",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
     {
       "from": "AdaptiveSeamLensLaws",
       "import": "Convex.PassiveRoute",
@@ -10567,6 +10663,11 @@
       "to_approx": "Mathlib.Tactic"
     },
     {
+      "from": "ThermalShift",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
       "from": "UMST.GateSoundnessBounds",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
@@ -10575,6 +10676,11 @@
       "from": "UncertaintyRelation",
       "import": "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
       "to_approx": "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+    },
+    {
+      "from": "UnfoldGibbsKl",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "UnfoldKleisli",
@@ -10590,6 +10696,11 @@
       "from": "UnfoldLaxDiscretisation",
       "import": "UnfoldKleisli",
       "to_approx": "UnfoldKleisli"
+    },
+    {
+      "from": "UnfoldOpenSystemCategory",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "UnfoldProxStepLaws",
@@ -11767,5 +11878,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "38e5c88374259a6a2b3e0435884601b4a2effa080f966f0ae53e3d302d52ba55"
+  "digest": "c04bd27fdd9f2958fedb75b13863bf3ca4e3f73fccb74b98e06ee770fcddf2ff"
 }
