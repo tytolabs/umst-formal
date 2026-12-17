@@ -1173,15 +1173,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "umst-layout-codegen"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror",
-]
-
-[[package]]
 name = "umst-manifold"
 version = "0.1.0"
 source = "git+https://github.com/tytolabs/umst-manifold.git?rev=ce9828ea5a8c3ced0a350da648a4c5f336fec0fb#ce9828ea5a8c3ced0a350da648a4c5f336fec0fb"
@@ -1214,7 +1205,6 @@ dependencies = [
  "sha3",
  "thiserror",
  "umst-constants",
- "umst-layout-codegen",
 ]
 
 [[package]]
