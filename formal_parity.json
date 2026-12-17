@@ -25049,8 +25049,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "crate": "umst-algebra",
-        "item": "fold::infimal_projection"
+        "crate": "umst-math",
+        "item": "adaptive_fold_blackbox_functor::PassiveSubdiagram"
       }
     },
     {
@@ -25076,8 +25076,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "crate": "umst-algebra",
-        "item": "fold::infimal_projection"
+        "crate": "umst-math",
+        "item": "adaptive_fold_blackbox_functor::PassiveSubdiagram"
       }
     },
     {
@@ -25103,8 +25103,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "crate": "umst-algebra",
-        "item": "fold::cochain_restriction"
+        "crate": "umst-math",
+        "item": "adaptive_fold_blackbox_functor::PassiveSubdiagram"
       }
     },
     {
@@ -25130,8 +25130,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "crate": "umst-algebra",
-        "item": "fold::cochain_restriction"
+        "crate": "umst-math",
+        "item": "adaptive_fold_blackbox_functor::PassiveSubdiagram"
       }
     },
     {
@@ -25158,7 +25158,7 @@
       },
       "consumer": {
         "crate": "umst-algebra",
-        "item": "adaptive_loop::law_e"
+        "item": "discrete_cbf::discrete_cbf"
       }
     },
     {
@@ -25185,7 +25185,7 @@
       },
       "consumer": {
         "crate": "umst-algebra",
-        "item": "adaptive_loop::law_g"
+        "item": "discrete_cbf::discrete_cbf"
       }
     },
     {
@@ -25212,7 +25212,7 @@
       },
       "consumer": {
         "crate": "umst-algebra",
-        "item": "adaptive_loop::law_h"
+        "item": "discrete_cbf::discrete_cbf"
       }
     },
     {
