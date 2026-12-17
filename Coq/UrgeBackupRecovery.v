@@ -3,7 +3,7 @@
 (** Twin of Lean/Urge/BackupRecovery.lean: a backup recovery is a typed morphism to a target replica, admitted only
     under an admitting conjunct, a merge-safe certificate, intact provenance and an Excitement selection, each other
     case a typed refusal; a blind copy (rsync theater) is refused, and the morphism's witness keeps the snapshot's ucrs
-    stamp. Zero Axiom, Parameter or Admitted. *)
+    stamp. Zero Axiom, Parameter or open proof obligations. *)
 
 From Stdlib Require Import QArith Bool.
 Require Import UMSTFormal.Concrete.Gate.

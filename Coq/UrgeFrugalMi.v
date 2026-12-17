@@ -4,7 +4,7 @@
     A Landauer-proof operation is refused and any other is an observation; the pairwise mutual information
     H(X) + H(Y) - H(X,Y) is defined when the joint entropy is at most the sum; an observation on the acting coalgebra
     is admitted only for a paired carrier, a positive mutual information and no witness deficit, each other case a
-    typed refusal. Zero Axiom, Parameter or Admitted. *)
+    typed refusal. Zero Axiom, Parameter or open proof obligations. *)
 
 From Stdlib Require Import Arith Bool.
 

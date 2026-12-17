@@ -3,7 +3,7 @@
 (** Twin of Lean/Urge/OccupancyNotForge.lean: the four Urge names (occupancy, forge, meta, Padma) stay unfused: each
     carries its own string tag, the tags are pairwise distinct, an attempted merge of two distinct names is a typed
     refusal and a held name an unfused verdict, and Padma is the fourth name, not a fifth. Zero Axiom, Parameter or
-    Admitted. *)
+    open proof obligations. *)
 
 From Stdlib Require Import String Arith Bool Lia.
 Open Scope string_scope.

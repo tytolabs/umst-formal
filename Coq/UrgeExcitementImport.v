@@ -3,7 +3,7 @@
 (** Twin of Lean/Urge/ExcitementImport.lean: Urge history recovery is the selection of Coq/Excitement.v, with no
     second argmin; recovery and its bare form agree with select, an empty successor list gives the residue
     noCandidates, and a recovered successor is an admissible step from the prior head. Zero Axiom, Parameter or
-    Admitted. *)
+    open proof obligations. *)
 
 From Stdlib Require Import QArith List.
 Import ListNotations.

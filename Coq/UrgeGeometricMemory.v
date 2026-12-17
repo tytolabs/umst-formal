@@ -2,7 +2,7 @@
 (* SPDX-License-Identifier: Apache-2.0 *)
 (** Twin of Lean/Urge/GeometricMemory.lean: a history object's identity is geometric when it is its SDF fingerprint
     and not a host id; a host id without a fingerprint is no geometric identity, and the payload-only fixture is
-    refused. Zero Axiom, Parameter or Admitted. *)
+    refused. Zero Axiom, Parameter or open proof obligations. *)
 
 (** A history object's identity claims: a host id and an SDF fingerprint. *)
 Record HistoryId : Type := mkHistoryId { hostId : Prop; sdfFingerprint : Prop }.

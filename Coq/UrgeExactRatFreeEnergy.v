@@ -3,7 +3,7 @@
 (** Twin of Lean/Urge/ExactRatFreeEnergy.lean: the executable joint free energy F and the candidate energy of
     selection are exact rationals, the global free energy of a candidate is its candidate energy, and the
     strict-improvement comparison and the argmin of selection read the same exact values. Over the selection of
-    Coq/Excitement.v; zero Axiom, Parameter or Admitted. *)
+    Coq/Excitement.v; zero Axiom, Parameter or open proof obligations. *)
 
 From Stdlib Require Import QArith.
 Require Import UMSTFormal.Concrete.Gate UMSTFormal.Excitement.

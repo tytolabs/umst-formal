@@ -454,8 +454,6 @@ engine-produces-state-identity :
   engine-produces-state M e p s ≡ s
 engine-produces-state-identity _ _ _ s = refl
 
-activation-no-postulate : ⊤
-activation-no-postulate = tt
 
 ------------------------------------------------------------------------
 -- 13. Sheaf-Theoretic Commentary (Extended)

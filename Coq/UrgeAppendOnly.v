@@ -3,7 +3,7 @@
 (** Twin of Lean/Urge/AppendOnly.lean: the append-only discipline of history: an admitted transition moves the head
     to a strictly later commit id, a silent rewrite is a move to an earlier or the same one, and a recovery that
     strictly extends its prior snapshot is no silent rewrite. Over the history records of Coq/UrgeAdmitKleisli.v; zero
-    Axiom, Parameter or Admitted. *)
+    Axiom, Parameter or open proof obligations. *)
 
 From Stdlib Require Import List Lia.
 Require Import UMSTFormal.UrgeAdmitKleisli.

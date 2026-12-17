@@ -3,7 +3,7 @@
 (** Twin of Lean/Urge/SdfCanonical.lean: a history action's behaviour is its canonical SDF bytes; byte-equal
     canonical SDFs are behaviour-equivalent; a history identity pair is admitted only when both actions are
     canonicalized, their SDFs equal and their content ids agree, each other case a typed refusal (an alias without
-    canonicalization, an invented equivalence, a mismatch). Zero Axiom, Parameter or Admitted. *)
+    canonicalization, an invented equivalence, a mismatch). Zero Axiom, Parameter or open proof obligations. *)
 
 From Stdlib Require Import String Bool Arith.
 Open Scope string_scope.

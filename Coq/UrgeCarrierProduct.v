@@ -4,7 +4,7 @@
     history snapshot, the ucrs stamp, the SDF/FRep digest, the exact rational algorithm slot and the invariant
     witness); its projections round-trip the constructor, a stamp extended along a transition keeps its ucrs
     sequence, and recovery on a carrier head is the selection of Coq/Excitement.v. Zero Axiom, Parameter or
-    Admitted. *)
+    open proof obligations. *)
 
 From Stdlib Require Import QArith List.
 Require Import UMSTFormal.Concrete.Gate UMSTFormal.Excitement UMSTFormal.UrgeAdmitKleisli.

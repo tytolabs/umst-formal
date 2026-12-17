@@ -4,7 +4,7 @@
     auxiliary channel and leaves the thermodynamic state unchanged; it preserves identity and composition, the gate
     projection is natural for it, and the gate check, its soundness and the admissibility it yields are invariant
     under it. Over Coq/PrimeSpectralGuidance.v and the gate of Coq/Concrete/Gate.v; zero Axiom, Parameter or
-    Admitted. *)
+    open proof obligations. *)
 
 Require Import UMSTFormal.Gate UMSTFormal.PrimeSpectralGuidance.
 

@@ -4,7 +4,7 @@
     is admitted only with a non-zero denominator (a zero denominator is a typed refusal), its witness keeps its exact
     value, attaching it to a carrier sets the carrier's exact-algorithm factor, and a history move is admissible when
     its gate, denominator and provenance conditions hold. Over Coq/UrgeCarrierProduct.v; zero Axiom, Parameter or
-    Admitted. *)
+    open proof obligations. *)
 
 From Stdlib Require Import QArith ZArith.
 Require Import UMSTFormal.Concrete.Gate UMSTFormal.UrgeAdmitKleisli UMSTFormal.UrgeCarrierProduct.
