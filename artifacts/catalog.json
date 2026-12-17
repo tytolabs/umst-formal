@@ -3070,6 +3070,33 @@
       "module": "Dignity"
     },
     {
+      "path": "DiscreteNoether.lean",
+      "content_sha256": "c7a9e7dbc11ecdcb7c9a3265d84721c7734371ffb56b55cb4f3e4c2e1553621d",
+      "declarations": {
+        "def": [
+          "discreteMomentum",
+          "quadHamiltonian",
+          "harmonicEnergy",
+          "harmonicMidpointStep",
+          "harmonicMidpointIter",
+          "harmonicEulerStep"
+        ],
+        "theorem": [
+          "discrete_noether_momentum_conserved",
+          "implicit_midpoint_conserves_quadratic",
+          "harmonic_midpoint_denom_pos",
+          "harmonic_midpoint_step_conserves_energy",
+          "harmonic_midpoint_n_steps_conserves_energy",
+          "explicit_euler_grows_harmonic_energy"
+        ]
+      },
+      "import_lines": [
+        "Generic.EntropyProduction",
+        "Mathlib.Tactic"
+      ],
+      "module": "DiscreteNoether"
+    },
+    {
       "path": "DualLedger.lean",
       "content_sha256": "49b128c088c6da2ed1bd7b17a69cc6fa8e3fd05066d9eaf330502e26d62cd84c",
       "declarations": {
@@ -3568,6 +3595,29 @@
         "Mathlib.Data.Prod.Lex"
       ],
       "module": "ExcitementProofs"
+    },
+    {
+      "path": "FFU/Group.lean",
+      "content_sha256": "4a1ee7d654f80cfd9a5a8a0ceeeb640ccbef65ed58085e31c250dc1e55f342d4",
+      "declarations": {
+        "structure": [
+          "UnitGroup"
+        ],
+        "def": [
+          "groupAdmissible"
+        ],
+        "theorem": [
+          "group_admissible_of_members",
+          "group_empty_member_inadmissible",
+          "group_coordination_saving_from_erase",
+          "group_coordination_saving_secondLaw"
+        ]
+      },
+      "import_lines": [
+        "Coordination.CooperationSaving",
+        "FFU.Unit"
+      ],
+      "module": "FFU.Group"
     },
     {
       "path": "FFU/Models.lean",
@@ -4137,7 +4187,7 @@
     },
     {
       "path": "LayeredShell.lean",
-      "content_sha256": "426cdd9d1c066ee571a4b42eabb0f1e163a26556bbbfb92f413cb48c50cab52e",
+      "content_sha256": "30ba899df0e9f84db53e688286ff330fc9d2fac17ffccf1a628c62bbf5a91cd7",
       "declarations": {
         "structure": [
           "ThicknessConvexLayer",
@@ -4660,6 +4710,36 @@
       "module": "OwnershipFlow"
     },
     {
+      "path": "Pareto.lean",
+      "content_sha256": "ead7b2f3705ea1c2a3785319ae1378a7d3701ff50dae9a463450289b932d1bb4",
+      "declarations": {
+        "abbrev": [
+          "Obj2"
+        ],
+        "def": [
+          "paretoDom",
+          "paretoDomBool",
+          "paretoFront",
+          "lexLe"
+        ],
+        "theorem": [
+          "mem_paretoFront_iff",
+          "paretoDom_irrefl_trans",
+          "paretoFront_antichain",
+          "filter_length_le_of_imp",
+          "filter_length_lt_of_imp",
+          "exists_front_dominating_aux",
+          "paretoFront_complete",
+          "paretoFront_perm",
+          "lexWinner_mem_paretoFront"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "Pareto"
+    },
+    {
       "path": "PredictionFeedback.lean",
       "content_sha256": "372a21e9cb2873f75618eff628a3114671835f024c3c4448a6f9765710379af7",
       "declarations": {
@@ -4899,6 +4979,36 @@
         "Mathlib.Tactic"
       ],
       "module": "RhoEstimator"
+    },
+    {
+      "path": "SelectionBounds.lean",
+      "content_sha256": "65162bf65f58609285413d9a3c24509538182e310f83f62829a4215702d12b5c",
+      "declarations": {
+        "lemma": [
+          "(zero"
+        ],
+        "theorem": [
+          "voigt_reuss_bracket",
+          "hs_denom_pos",
+          "hsEffective_mono",
+          "hsEffective_zero_eq_reuss",
+          "hsEffective_le_voigt",
+          "hashin_shtrikman_within_voigt_reuss",
+          "mori_tanaka_bounds",
+          "ashby_exact_order"
+        ],
+        "def": [
+          "hsEffective",
+          "hsLower",
+          "hsUpper",
+          "moriTanakaBulk"
+        ]
+      },
+      "import_lines": [
+        "HomogenisationBounds",
+        "Mathlib.Tactic"
+      ],
+      "module": "SelectionBounds"
     },
     {
       "path": "SelfHealingLaws.lean",
@@ -8522,7 +8632,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "d0bc8595dea65dc1c0d8bd266b141da0e990833830a9ab3621a3cb63a990915b",
+      "content_sha256": "94c4bea10ea447a91e76f808f7d2fc2ab4b79de5f7d6169d4b991390fe1afd01",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -9547,6 +9657,16 @@
       "to_approx": "Mathlib.Tactic"
     },
     {
+      "from": "DiscreteNoether",
+      "import": "Generic.EntropyProduction",
+      "to_approx": "Generic.EntropyProduction"
+    },
+    {
+      "from": "DiscreteNoether",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
       "from": "DualLedger",
       "import": "Mathlib.Data.Rat.Defs",
       "to_approx": "Mathlib.Data.Rat.Defs"
@@ -9775,6 +9895,16 @@
       "from": "ExcitementProofs",
       "import": "Mathlib.Data.Prod.Lex",
       "to_approx": "Mathlib.Data.Prod.Lex"
+    },
+    {
+      "from": "FFU.Group",
+      "import": "Coordination.CooperationSaving",
+      "to_approx": "Coordination.CooperationSaving"
+    },
+    {
+      "from": "FFU.Group",
+      "import": "FFU.Unit",
+      "to_approx": "FFU.Unit"
     },
     {
       "from": "FFU.Models",
@@ -10177,6 +10307,11 @@
       "to_approx": "Process"
     },
     {
+      "from": "Pareto",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
       "from": "PredictionFeedback",
       "import": "ClassicalDPI",
       "to_approx": "ClassicalDPI"
@@ -10303,6 +10438,16 @@
     },
     {
       "from": "RhoEstimator",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "SelectionBounds",
+      "import": "HomogenisationBounds",
+      "to_approx": "HomogenisationBounds"
+    },
+    {
+      "from": "SelectionBounds",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
     },
@@ -11622,5 +11767,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "9b3ab7c07cdd751812184fbdb942bc2ee4ff1d8f7aa9d85dd2f733fd11c5c27f"
+  "digest": "38e5c88374259a6a2b3e0435884601b4a2effa080f966f0ae53e3d302d52ba55"
 }

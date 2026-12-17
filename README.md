@@ -600,7 +600,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `persist_key` | 2 | 2 | 2 | 2 | 2 |
 | `origin` | 13 | 13 | 13 | 13 | 13 |
 | `unfold_lax` | 7 | 7 | 7 | 7 | 7 |
-| `ffu` | 9 | 9 | 9 | 9 | 9 |
+| `ffu` | 14 | 14 | 14 | 14 | 14 |
 | `prime_log` | 4 | 4 | 4 | 4 | 4 |
 | `real_bridge` | 6 | 6 | 6 | 6 | 6 |
 | `prime_spectral_guidance` | 8 | 8 | 8 | 8 | 8 |
@@ -618,7 +618,10 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `urge_closed_loop` | 15 | 15 | 15 | 15 | 15 |
 | `convex_phi_channels` | 7 | 7 | 7 | 7 | 7 |
 | `layered_shell` | 4 | 4 | 4 | 4 | 4 |
-| **all** | **877** | **877** | **877** | **877** | **877** |
+| `discrete_noether` | 6 | 6 | 6 | 6 | 6 |
+| `pareto` | 7 | 7 | 7 | 7 | 7 |
+| `selection` | 7 | 7 | 7 | 7 | 7 |
+| **all** | **902** | **902** | **902** | **902** | **902** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

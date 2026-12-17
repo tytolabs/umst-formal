@@ -23945,6 +23945,681 @@
         "crate": "umst-cartridge-continuum",
         "item": "membrane_psi::MembraneSkin"
       }
+    },
+    {
+      "id": "discrete_noether.momentum_conserved",
+      "lean": {
+        "name": "DiscreteNoether.discrete_noether_momentum_conserved",
+        "file": "Lean/DiscreteNoether.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "discrete_noether_momentum_conserved",
+        "file": "Coq/DiscreteNoether.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "discrete-noether-momentum-conserved",
+        "file": "Agda/DiscreteNoether.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "discreteNoetherMomentumConserved",
+        "file": "Haskell/UMST/DiscreteNoether.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_variational::discrete_momentum"
+      }
+    },
+    {
+      "id": "discrete_noether.implicit_midpoint_conserves_quadratic",
+      "lean": {
+        "name": "DiscreteNoether.implicit_midpoint_conserves_quadratic",
+        "file": "Lean/DiscreteNoether.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "implicit_midpoint_conserves_quadratic",
+        "file": "Coq/DiscreteNoether.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "implicit-midpoint-conserves-quadratic",
+        "file": "Agda/DiscreteNoether.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "implicitMidpointConservesQuadratic",
+        "file": "Haskell/UMST/DiscreteNoether.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_variational::implicit_midpoint_step"
+      }
+    },
+    {
+      "id": "discrete_noether.harmonic_midpoint_denom_pos",
+      "lean": {
+        "name": "DiscreteNoether.harmonic_midpoint_denom_pos",
+        "file": "Lean/DiscreteNoether.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "harmonic_midpoint_denom_pos",
+        "file": "Coq/DiscreteNoether.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "harmonicMidpointStep",
+        "file": "Agda/DiscreteNoether.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "harmonicMidpointDenomPos",
+        "file": "Haskell/UMST/DiscreteNoether.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_variational::harmonic_midpoint_step"
+      }
+    },
+    {
+      "id": "discrete_noether.harmonic_midpoint_step_conserves_energy",
+      "lean": {
+        "name": "DiscreteNoether.harmonic_midpoint_step_conserves_energy",
+        "file": "Lean/DiscreteNoether.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "harmonic_midpoint_step_conserves_energy",
+        "file": "Coq/DiscreteNoether.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "harmonic-midpoint-step-conserves-energy",
+        "file": "Agda/DiscreteNoether.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "harmonicMidpointStepConservesEnergy",
+        "file": "Haskell/UMST/DiscreteNoether.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_variational::harmonic_midpoint_step"
+      }
+    },
+    {
+      "id": "discrete_noether.harmonic_midpoint_n_steps_conserves_energy",
+      "lean": {
+        "name": "DiscreteNoether.harmonic_midpoint_n_steps_conserves_energy",
+        "file": "Lean/DiscreteNoether.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "harmonic_midpoint_n_steps_conserves_energy",
+        "file": "Coq/DiscreteNoether.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "harmonic-midpoint-n-steps-conserves-energy",
+        "file": "Agda/DiscreteNoether.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "harmonicMidpointNStepsConservesEnergy",
+        "file": "Haskell/UMST/DiscreteNoether.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_variational::harmonic_midpoint_trajectory"
+      }
+    },
+    {
+      "id": "discrete_noether.explicit_euler_grows_harmonic_energy",
+      "lean": {
+        "name": "DiscreteNoether.explicit_euler_grows_harmonic_energy",
+        "file": "Lean/DiscreteNoether.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "explicit_euler_grows_harmonic_energy",
+        "file": "Coq/DiscreteNoether.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "explicit-euler-grows-harmonic-energy",
+        "file": "Agda/DiscreteNoether.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "explicitEulerGrowsHarmonicEnergy",
+        "file": "Haskell/UMST/DiscreteNoether.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_variational::harmonic_euler_step"
+      }
+    },
+    {
+      "id": "ffu.group_admissible_of_members",
+      "lean": {
+        "name": "FFU.group_admissible_of_members",
+        "file": "Lean/FFU/Group.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "group_admissible_of_members",
+        "file": "Coq/FFU/Group.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "group-admissible-of-members",
+        "file": "Agda/FFU/Group.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "groupAdmissibleOfMembers",
+        "file": "Haskell/UMST/FFU/Group.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "cooperation::CooperationLedger"
+      }
+    },
+    {
+      "id": "ffu.group_empty_member_inadmissible",
+      "lean": {
+        "name": "FFU.group_empty_member_inadmissible",
+        "file": "Lean/FFU/Group.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "group_empty_member_inadmissible",
+        "file": "Coq/FFU/Group.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "group-empty-member-inadmissible",
+        "file": "Agda/FFU/Group.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "groupEmptyMemberInadmissible",
+        "file": "Haskell/UMST/FFU/Group.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "cooperation::CooperationLedger"
+      }
+    },
+    {
+      "id": "ffu.group_coordination_saving_from_erase",
+      "lean": {
+        "name": "FFU.group_coordination_saving_from_erase",
+        "file": "Lean/FFU/Group.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "group_coordination_saving_from_erase",
+        "file": "Coq/FFU/Group.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "group-coordination-saving-from-erase",
+        "file": "Agda/FFU/Group.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "groupCoordinationSavingFromErase",
+        "file": "Haskell/UMST/FFU/Group.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "cooperation::CooperationLedger"
+      }
+    },
+    {
+      "id": "ffu.group_coordination_saving_secondLaw",
+      "lean": {
+        "name": "FFU.group_coordination_saving_secondLaw",
+        "file": "Lean/FFU/Group.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "group_coordination_saving_secondLaw",
+        "file": "Coq/FFU/Group.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "group-coordination-saving-secondLaw",
+        "file": "Agda/FFU/Group.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "groupCoordinationSavingSecondLaw",
+        "file": "Haskell/UMST/FFU/Group.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "cooperation::CooperationLedger"
+      }
+    },
+    {
+      "id": "pareto.dom_irrefl_trans",
+      "lean": {
+        "name": "Pareto.paretoDom_irrefl_trans",
+        "file": "Lean/Pareto.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "pareto_dom_irrefl_trans",
+        "file": "Coq/Pareto.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "paretoDom-irrefl-trans",
+        "file": "Agda/Pareto.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "paretoDomIrreflTrans",
+        "file": "Haskell/UMST/Pareto.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "pareto::pareto_dominates"
+      }
+    },
+    {
+      "id": "pareto.front_antichain",
+      "lean": {
+        "name": "Pareto.paretoFront_antichain",
+        "file": "Lean/Pareto.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "pareto_front_antichain",
+        "file": "Coq/Pareto.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "paretoFront-antichain",
+        "file": "Agda/Pareto.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "paretoFrontAntichain",
+        "file": "Haskell/UMST/Pareto.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "pareto::pareto_front"
+      }
+    },
+    {
+      "id": "pareto.front_complete",
+      "lean": {
+        "name": "Pareto.paretoFront_complete",
+        "file": "Lean/Pareto.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "pareto_front_complete",
+        "file": "Coq/Pareto.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "paretoFront-complete",
+        "file": "Agda/Pareto.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "paretoFrontComplete",
+        "file": "Haskell/UMST/Pareto.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "pareto::pareto_front"
+      }
+    },
+    {
+      "id": "pareto.front_perm",
+      "lean": {
+        "name": "Pareto.paretoFront_perm",
+        "file": "Lean/Pareto.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "pareto_front_perm",
+        "file": "Coq/Pareto.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "paretoFront-perm",
+        "file": "Agda/Pareto.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "paretoFrontPerm",
+        "file": "Haskell/UMST/Pareto.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "pareto::pareto_front"
+      }
+    },
+    {
+      "id": "pareto.lex_winner_mem_front",
+      "lean": {
+        "name": "Pareto.lexWinner_mem_paretoFront",
+        "file": "Lean/Pareto.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lex_winner_mem_pareto_front",
+        "file": "Coq/Pareto.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lexWinner-mem-paretoFront",
+        "file": "Agda/Pareto.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lexWinnerMemParetoFront",
+        "file": "Haskell/UMST/Pareto.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "pareto::lex_winner"
+      }
+    },
+    {
+      "id": "selection.voigt_reuss_bracket",
+      "lean": {
+        "name": "SelectionBounds.voigt_reuss_bracket",
+        "file": "Lean/SelectionBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "voigt_reuss_bracket",
+        "file": "Coq/SelectionBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "voigt-reuss-bracket",
+        "file": "Agda/SelectionBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "voigtReussBracket",
+        "file": "Haskell/UMST/SelectionBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "homogenisation::voigt_reuss"
+      }
+    },
+    {
+      "id": "selection.hs_effective_mono",
+      "lean": {
+        "name": "SelectionBounds.hsEffective_mono",
+        "file": "Lean/SelectionBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hs_effective_mono",
+        "file": "Coq/SelectionBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hsEffective",
+        "file": "Agda/SelectionBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hsEffective",
+        "file": "Haskell/UMST/SelectionBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "homogenisation::hashin_shtrikman"
+      }
+    },
+    {
+      "id": "selection.hs_effective_zero_eq_reuss",
+      "lean": {
+        "name": "SelectionBounds.hsEffective_zero_eq_reuss",
+        "file": "Lean/SelectionBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hs_effective_zero_eq_reuss",
+        "file": "Coq/SelectionBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hsLower",
+        "file": "Agda/SelectionBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hsLower",
+        "file": "Haskell/UMST/SelectionBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "homogenisation::hashin_shtrikman"
+      }
+    },
+    {
+      "id": "selection.hs_effective_le_voigt",
+      "lean": {
+        "name": "SelectionBounds.hsEffective_le_voigt",
+        "file": "Lean/SelectionBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hs_effective_le_voigt",
+        "file": "Coq/SelectionBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hsUpper",
+        "file": "Agda/SelectionBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hsUpper",
+        "file": "Haskell/UMST/SelectionBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "homogenisation::hashin_shtrikman"
+      }
+    },
+    {
+      "id": "selection.hashin_shtrikman_within_voigt_reuss",
+      "lean": {
+        "name": "SelectionBounds.hashin_shtrikman_within_voigt_reuss",
+        "file": "Lean/SelectionBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hashin_shtrikman_within_voigt_reuss",
+        "file": "Coq/SelectionBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hashin-shtrikman-within-voigt-reuss",
+        "file": "Agda/SelectionBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hashinShtrikmanWithinVoigtReuss",
+        "file": "Haskell/UMST/SelectionBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "homogenisation::hashin_shtrikman"
+      }
+    },
+    {
+      "id": "selection.mori_tanaka_bounds",
+      "lean": {
+        "name": "SelectionBounds.mori_tanaka_bounds",
+        "file": "Lean/SelectionBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mori_tanaka_bounds",
+        "file": "Coq/SelectionBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mori-tanaka-bounds",
+        "file": "Agda/SelectionBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "moriTanakaBounds",
+        "file": "Haskell/UMST/SelectionBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "homogenisation::mori_tanaka"
+      }
+    },
+    {
+      "id": "selection.ashby_exact_order",
+      "lean": {
+        "name": "SelectionBounds.ashby_exact_order",
+        "file": "Lean/SelectionBounds.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "ashby_exact_order",
+        "file": "Coq/SelectionBounds.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "ashby-exact-order",
+        "file": "Agda/SelectionBounds.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "ashbyExactOrder",
+        "file": "Haskell/UMST/SelectionBounds.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "ashby::exact_order"
+      }
+    },
+    {
+      "id": "ffu.group_admissible",
+      "lean": {
+        "name": "FFU.groupAdmissible",
+        "file": "Lean/FFU/Group.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "group_admissible",
+        "file": "Coq/FFU/Group.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "groupAdmissible",
+        "file": "Agda/FFU/Group.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "groupAdmissibleOfMembers",
+        "file": "Haskell/UMST/FFU/Group.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "cooperation::CooperationLedger"
+      }
+    },
+    {
+      "id": "pareto.dom_def",
+      "lean": {
+        "name": "Pareto.paretoDom",
+        "file": "Lean/Pareto.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "pareto_dom",
+        "file": "Coq/Pareto.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "ParetoDom",
+        "file": "Agda/Pareto.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "paretoDomIrreflTrans",
+        "file": "Haskell/UMST/Pareto.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "pareto::pareto_dominates"
+      }
+    },
+    {
+      "id": "pareto.lex_le_def",
+      "lean": {
+        "name": "Pareto.lexLe",
+        "file": "Lean/Pareto.lean",
+        "twin_kind": "Spec"
+      },
+      "coq": {
+        "name": "lex_le",
+        "file": "Coq/Pareto.v",
+        "twin_kind": "Spec"
+      },
+      "agda": {
+        "name": "LexLe",
+        "file": "Agda/Pareto.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lexWinnerMemParetoFront",
+        "file": "Haskell/UMST/Pareto.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design",
+        "item": "pareto::lex_winner"
+      }
     }
   ]
 }

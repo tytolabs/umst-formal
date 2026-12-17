@@ -108,6 +108,7 @@ lean_lib «UMST» where
     `Origin,
     `FFU.Unit,
     `FFU.Models,
+    `FFU.Group,
     `EtaCog,
     -- The laws the learning-loop kernel of umst-adk relies on (FORMAL-LEARNING-LOOP-LAWS).
     `LearningLoopLaws,
@@ -160,6 +161,9 @@ lean_lib «UMST» where
     `Web, `Web.WebMat,
     `BoardNaturalIso,
     `HomogenisationBounds,
+    `DiscreteNoether,
+    `Pareto,
+    `SelectionBounds,
     `KleisliSaga,
     `LaminateAbd,
     `OverlapRelations,
@@ -245,4 +249,10 @@ lean_lib Experiments where
 @[default_target]
 lean_lib UMST.Coordination where
   globs := #[`Coordination.+]
+  srcDir := "."
+
+/-- FFU-L2-GROUP-LEAN: named build target for `lake build UMST.FFU.Group`. -/
+@[default_target]
+lean_lib UMST.FFU.Group where
+  roots := #[`FFU.Group]
   srcDir := "."

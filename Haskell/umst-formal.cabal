@@ -63,6 +63,10 @@ library
     UMST.UrgeClosedLoopWitness
     UMST.PhiChannelsQ
     UMST.LayeredShell
+    UMST.DiscreteNoether
+    UMST.FFU.Group
+    UMST.Pareto
+    UMST.SelectionBounds
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -402,6 +406,10 @@ library liquid-twins
     UMST.UrgeClosedLoopWitness
     UMST.PhiChannelsQ
     UMST.LayeredShell
+    UMST.DiscreteNoether
+    UMST.FFU.Group
+    UMST.Pareto
+    UMST.SelectionBounds
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

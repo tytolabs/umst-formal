@@ -125,3 +125,7 @@ UrgeOverlayAdmit.v
 UrgeClosedLoopWitness.v
 ConvexPhiChannels.v
 LayeredShell.v
+DiscreteNoether.v
+FFU/Group.v
+Pareto.v
+SelectionBounds.v

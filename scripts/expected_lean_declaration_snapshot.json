@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 129,
+  "lake_roots_count": 133,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -83,6 +83,7 @@
     "Origin",
     "FFU.Unit",
     "FFU.Models",
+    "FFU.Group",
     "EtaCog",
     "LearningLoopLaws",
     "SelfHealingLaws",
@@ -126,6 +127,9 @@
     "Web.WebMat",
     "BoardNaturalIso",
     "HomogenisationBounds",
+    "DiscreteNoether",
+    "Pareto",
+    "SelectionBounds",
     "KleisliSaga",
     "LaminateAbd",
     "OverlapRelations",
@@ -133,14 +137,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 973,
+    "theorem": 995,
     "lemma": 62,
-    "total": 1035
+    "total": 1057
   },
   "all_lean_glob": {
-    "theorem": 1846,
+    "theorem": 1868,
     "lemma": 62,
-    "total": 1908
+    "total": 1930
   },
   "per_root": {
     "Core.Scalar": {
@@ -467,6 +471,10 @@
       "theorem": 3,
       "lemma": 0
     },
+    "FFU.Group": {
+      "theorem": 4,
+      "lemma": 0
+    },
     "EtaCog": {
       "theorem": 8,
       "lemma": 1
@@ -637,6 +645,18 @@
     },
     "HomogenisationBounds": {
       "theorem": 6,
+      "lemma": 0
+    },
+    "DiscreteNoether": {
+      "theorem": 6,
+      "lemma": 0
+    },
+    "Pareto": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "SelectionBounds": {
+      "theorem": 7,
       "lemma": 0
     },
     "KleisliSaga": {

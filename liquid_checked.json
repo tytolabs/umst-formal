@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-16T11:35:21Z",
-  "count": 67,
+  "checked_at_wall": "2026-12-17T04:27:21Z",
+  "count": 71,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -117,6 +117,12 @@
       "sha256": "ff7d742b62422b1d540a51d0afc734c28aec85e67adb785e7819506cd9e867df"
     },
     {
+      "file": "Haskell/UMST/DiscreteNoether.hs",
+      "module": "UMST.DiscreteNoether",
+      "result": "SAFE",
+      "sha256": "277c3b4cd47518b04792d8abe721307eb7fdd3851903dd07bc6f96a985367f3c"
+    },
+    {
       "file": "Haskell/UMST/EvidenceFormMeet.hs",
       "module": "UMST.EvidenceFormMeet",
       "result": "SAFE",
@@ -127,6 +133,12 @@
       "module": "UMST.Excitement",
       "result": "SAFE",
       "sha256": "e3cbc2a59e0336d411da69ebcecc3a5b7c51a17fe12d570f764da12a5e5dc2fc"
+    },
+    {
+      "file": "Haskell/UMST/FFU/Group.hs",
+      "module": "UMST.FFU.Group",
+      "result": "SAFE",
+      "sha256": "6b16199686cb8322e3ad4b1101310587528217856035191c947fa14485b4f6f1"
     },
     {
       "file": "Haskell/UMST/FFU/Models.hs",
@@ -189,6 +201,12 @@
       "sha256": "5f80c9a4eb156c4fe6205672b64728871300d5c195ba4c18a80260d606d408ee"
     },
     {
+      "file": "Haskell/UMST/Pareto.hs",
+      "module": "UMST.Pareto",
+      "result": "SAFE",
+      "sha256": "41e11debb85dee6e189fefb3716ae972fe8cc1f133a33b19a15b378b11ad3513"
+    },
+    {
       "file": "Haskell/UMST/PhiChannelsQ.hs",
       "module": "UMST.PhiChannelsQ",
       "result": "SAFE",
@@ -205,6 +223,12 @@
       "module": "UMST.PrimeSpectralGuidance",
       "result": "SAFE",
       "sha256": "55f97409a72b172095c00552c47c60855e07ab80fcf102edd000c80f5ce4ea40"
+    },
+    {
+      "file": "Haskell/UMST/SelectionBounds.hs",
+      "module": "UMST.SelectionBounds",
+      "result": "SAFE",
+      "sha256": "d29f89c3cff76043ba379a5f531d69c16ced405e408c229c7d88aed6a3856649"
     },
     {
       "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
@@ -411,6 +435,6 @@
     "ghc": "9.10.1",
     "liquid-fixpoint": "0.9.6.3.2",
     "liquidhaskell": "0.9.10.1.2",
-    "z3": "Z3 version 5.3.2 - 64 bit - build hashcode b411c90217766c924e6ea3d0b51f452a89fd8fc2"
+    "z3": "Z3 version 5.3.2 - 64 bit"
   }
 }
