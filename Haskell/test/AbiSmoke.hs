@@ -27,5 +27,5 @@ main = do
               ++ show actual
               ++ " min_compatible="
               ++ show minC
-          pure $ actual >= minC && actual == (8 :: Word32)
+          pure $ actual >= minC && actual == (10 :: Word32) && minC == (10 :: Word32)
   if isSuccess r then exitSuccess else exitFailure
