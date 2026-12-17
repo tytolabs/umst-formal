@@ -26429,6 +26429,87 @@
         "crate": "umst-hal",
         "item": "storage_reclaim::second_law_monotone"
       }
+    },
+    {
+      "id": "fold_blackbox.preserves_passivity",
+      "lean": {
+        "name": "UMST.AdaptiveFoldBlackboxFunctor.blackbox_preserves_passivity",
+        "file": "Lean/AdaptiveFoldBlackboxFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "blackbox_preserves_passivity",
+        "file": "Coq/AdaptiveFoldBlackboxFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "blackbox-preserves-passivity",
+        "file": "Agda/AdaptiveFoldBlackboxFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "blackboxPreservesPassivity",
+        "file": "Haskell/UMST/AdaptiveFoldBlackboxFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "adaptive_fold_blackbox_functor::PassiveSubdiagram"
+      }
+    },
+    {
+      "id": "fold_blackbox.parallel_functor_law",
+      "lean": {
+        "name": "UMST.AdaptiveFoldBlackboxFunctor.blackbox_parallel_functor_law",
+        "file": "Lean/AdaptiveFoldBlackboxFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "blackbox_parallel_functor_law",
+        "file": "Coq/AdaptiveFoldBlackboxFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "blackbox-parallel-functor-law",
+        "file": "Agda/AdaptiveFoldBlackboxFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "blackboxParallelFunctorLaw",
+        "file": "Haskell/UMST/AdaptiveFoldBlackboxFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "adaptive_fold_blackbox_functor::BlackboxRelation"
+      }
+    },
+    {
+      "id": "fold_blackbox.series_functor_law",
+      "lean": {
+        "name": "UMST.AdaptiveFoldBlackboxFunctor.blackbox_series_functor_law",
+        "file": "Lean/AdaptiveFoldBlackboxFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "blackbox_series_functor_law",
+        "file": "Coq/AdaptiveFoldBlackboxFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "blackbox-series-functor-law",
+        "file": "Agda/AdaptiveFoldBlackboxFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "blackboxSeriesFunctorLaw",
+        "file": "Haskell/UMST/AdaptiveFoldBlackboxFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-math",
+        "item": "adaptive_fold_blackbox_functor::BlackboxRelation"
+      }
     }
   ]
 }

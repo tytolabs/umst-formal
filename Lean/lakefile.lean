@@ -183,6 +183,7 @@ lean_lib «UMST» where
     `QuadraticDrag,
     `TaxonomyLaws,
     `StorageReclaim,
+    `AdaptiveFoldBlackboxFunctor,
     `KleisliSaga,
     `LaminateAbd,
     `OverlapRelations,

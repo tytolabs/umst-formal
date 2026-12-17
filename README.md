@@ -640,7 +640,8 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `quadratic_drag` | 3 | 3 | 3 | 3 | 3 |
 | `taxonomy_laws` | 3 | 3 | 3 | 3 | 3 |
 | `storage_reclaim` | 3 | 3 | 3 | 3 | 3 |
-| **all** | **969** | **969** | **969** | **969** | **969** |
+| `fold_blackbox` | 3 | 3 | 3 | 3 | 3 |
+| **all** | **972** | **972** | **972** | **972** | **972** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

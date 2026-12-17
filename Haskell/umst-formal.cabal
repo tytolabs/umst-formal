@@ -87,6 +87,7 @@ library
     UMST.TaxonomyLaws
     UMST.FreeFallMeasureFeedback
     UMST.StorageReclaim
+    UMST.AdaptiveFoldBlackboxFunctor
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -450,6 +451,7 @@ library liquid-twins
     UMST.TaxonomyLaws
     UMST.FreeFallMeasureFeedback
     UMST.StorageReclaim
+    UMST.AdaptiveFoldBlackboxFunctor
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

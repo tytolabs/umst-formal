@@ -4,6 +4,26 @@
   "toolchain_hint": "Lean/lake-toolchain (+ mathlib pinned in lakefile.lean)",
   "modules": [
     {
+      "path": "AdaptiveFoldBlackboxFunctor.lean",
+      "content_sha256": "71809b887f747ad6a960a0f6877bab4f846f788e0a6796f38ccab7dacd495d12",
+      "declarations": {
+        "def": [
+          "blackboxPower"
+        ],
+        "theorem": [
+          "blackbox_preserves_passivity",
+          "blackbox_parallel_functor_law",
+          "blackbox_series_functor_law"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "module": "AdaptiveFoldBlackboxFunctor"
+    },
+    {
       "path": "AdaptiveFoldInfimalProjectionLaws.lean",
       "content_sha256": "4a2e3e289e74479c2ad836c12b60288ab72a0b21231a64cded73dbf96b3a5f50",
       "declarations": {
@@ -8988,7 +9008,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "1f560eb2e574db01b5896eb8fc62a7a2c0ba790983383f3c23a8f26e48d99c93",
+      "content_sha256": "038d0fed835e7696c3b9b59a1c3a266d0aac71ef2f28c43cccec68934f762084",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -9027,6 +9047,21 @@
     }
   ],
   "module_graph_edges": [
+    {
+      "from": "AdaptiveFoldBlackboxFunctor",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "AdaptiveFoldBlackboxFunctor",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
+      "from": "AdaptiveFoldBlackboxFunctor",
+      "import": "Mathlib.Tactic.Ring",
+      "to_approx": "Mathlib.Tactic.Ring"
+    },
     {
       "from": "AdaptiveFoldInfimalProjectionLaws",
       "import": "Mathlib.Tactic",
@@ -12293,5 +12328,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "db91adee4330060084d60e25aa63e5382e1298029eeb850463d3620e7b27dc83"
+  "digest": "6bf1bd441aef102e42c72986a3551175de4844beb1d4efb18121ad89026006d3"
 }
