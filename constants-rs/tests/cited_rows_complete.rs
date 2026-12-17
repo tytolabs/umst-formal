@@ -217,12 +217,18 @@ fn cited_rows_complete_and_steel_hardening_consts_exposed() {
             cited_count += 1;
         }
     }
-    assert!(cited_count >= 6, "expected >= 6 cited rows, got {cited_count}");
+    assert!(
+        cited_count >= 6,
+        "expected >= 6 cited rows, got {cited_count}"
+    );
 
     // Verify all 6 new steel hardening rows exist in ROWS as Kind::Cited with stated uncertainty
     // and match their generated pub const values.
     let expected: &[(&str, f64)] = &[
-        ("steelHallPetchFrictionStress", STEEL_HALL_PETCH_FRICTION_STRESS),
+        (
+            "steelHallPetchFrictionStress",
+            STEEL_HALL_PETCH_FRICTION_STRESS,
+        ),
         ("steelHallPetchSlope", STEEL_HALL_PETCH_SLOPE),
         ("steelKocksMeckingStorage", STEEL_KOCKS_MECKING_STORAGE),
         ("steelKocksMeckingRecovery", STEEL_KOCKS_MECKING_RECOVERY),
