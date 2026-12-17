@@ -13,6 +13,7 @@ module FreeFallProps
   ( prop_free_fall_gravity_bound
   , prop_free_fall_rebound_chain
   , prop_free_fall_restitution_heights
+  , prop_free_fall_measurement_cost_per_bit
   ) where
 
 import Test.QuickCheck

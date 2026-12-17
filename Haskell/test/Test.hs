@@ -1285,6 +1285,7 @@ main = do
   check r prop_free_fall_gravity_bound
   check r prop_free_fall_rebound_chain
   check r prop_free_fall_restitution_heights
+  check r prop_free_fall_measurement_cost_per_bit
   putStrLn "-- The Landauer factor fixed by the second law (Constants.SecondLawLandauerFactor)"
   check r prop_uniform_binary_entropy
   check r prop_landauer_factor_iff
