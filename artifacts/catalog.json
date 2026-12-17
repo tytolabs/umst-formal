@@ -1996,7 +1996,7 @@
     },
     {
       "path": "Constants/SI.lean",
-      "content_sha256": "129cc8586f41ecb36932d3bdd924a1bd2e6c12ea2afc8a87e3985b15dc9b231f",
+      "content_sha256": "d1288b851d0932caf68443e586d0662ce996c0fac05e9a8939b86a6ba8ce7322",
       "declarations": {
         "def": [
           "caesiumHyperfineFrequency",
@@ -2065,7 +2065,15 @@
           "steelArmstrongFrederickModulus",
           "steelArmstrongFrederickModulusUncertainty",
           "steelArmstrongFrederickRecall",
-          "steelArmstrongFrederickRecallUncertainty"
+          "steelArmstrongFrederickRecallUncertainty",
+          "handleFeltPorosity",
+          "handleFeltPorosityUncertainty",
+          "handleSkinTpuShearModulus",
+          "handleSkinTpuShearModulusUncertainty",
+          "handleElastomerNrShearModulus",
+          "handleElastomerNrShearModulusUncertainty",
+          "handleCarbonFibreAxialModulus",
+          "handleCarbonFibreAxialModulusUncertainty"
         ],
         "theorem": [
           "gasConstant_value",
@@ -12592,5 +12600,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "a8db21bf8459b7904986cdd09320ebe1201f5a62bf9995852ce4489014b003a6"
+  "digest": "5673b13687f0a9c6bd215e63b1575a6f6ca88227a9e8fa8ae595b803876c2c51"
 }
