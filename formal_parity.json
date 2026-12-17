@@ -25589,8 +25589,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "crate": "umst-algebra",
-        "item": "fluid::newtonian_dissipation"
+        "crate": "umst-manifold",
+        "item": "physics::solvers::fluid_flow::solve_poiseuille_sdf"
       }
     },
     {
@@ -25616,8 +25616,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "crate": "umst-algebra",
-        "item": "fluid::herschel_bulkley"
+        "crate": "umst-manifold",
+        "item": "physics::solvers::fluid_flow::solve_poiseuille_sdf"
       }
     },
     {
@@ -25643,8 +25643,8 @@
         "twin_kind": "LiquidChecked"
       },
       "consumer": {
-        "crate": "umst-algebra",
-        "item": "fluid::newtonian_dissipation"
+        "crate": "umst-manifold",
+        "item": "physics::solvers::fluid_flow::solve_poiseuille_sdf"
       }
     },
     {
