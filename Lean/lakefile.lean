@@ -186,6 +186,7 @@ lean_lib «UMST» where
     `AdaptiveFoldBlackboxFunctor,
     `KleisliSaga,
     `LaminateAbd,
+    `MarginMoves,
     `OverlapRelations,
     `ShapeAdmissibleRegion,
     `SupersessionDag]

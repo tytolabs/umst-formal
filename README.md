@@ -564,7 +564,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `passive_route` | 7 | 7 | 7 | 7 | 7 |
 | `convex_phi_grammar` | 6 | 6 | 6 | 6 | 6 |
 | `generic` | 3 | 3 | 3 | 3 | 3 |
-| `gsm_composition` | 8 | 8 | 8 | 8 | 8 |
+| `gsm_composition` | 9 | 9 | 9 | 9 | 9 |
 | `powers_capillary` | 6 | 6 | 6 | 6 | 6 |
 | `fluctuation` | 5 | 5 | 5 | 5 | 5 |
 | `uncertainty` | 1 | 1 | 1 | 1 | 1 |
@@ -642,7 +642,13 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `storage_reclaim` | 3 | 3 | 3 | 3 | 3 |
 | `fold_blackbox` | 3 | 3 | 3 | 3 | 3 |
 | `laminate_abd` | 12 | 12 | 12 | 12 | 12 |
-| **all** | **984** | **984** | **984** | **984** | **984** |
+| `margin` | 5 | 5 | 5 | 5 | 5 |
+| `architecture` | 1 | 1 | 1 | 1 | 1 |
+| `laminate` | 2 | 2 | 2 | 2 | 2 |
+| `contact` | 1 | 1 | 1 | 1 | 1 |
+| `sheaf` | 2 | 2 | 2 | 2 | 2 |
+| `lifecycle` | 2 | 2 | 2 | 2 | 2 |
+| **all** | **998** | **998** | **998** | **998** | **998** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

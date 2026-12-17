@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T11:48:42Z",
-  "count": 93,
+  "checked_at_wall": "2026-12-17T12:00:42Z",
+  "count": 94,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -259,6 +259,12 @@
       "module": "UMST.LoopHealing",
       "result": "SAFE",
       "sha256": "e4b906918461927eb988759032ffbd2b783e8bd3b92b2cf35b68469cdf203075"
+    },
+    {
+      "file": "Haskell/UMST/MarginMoves.hs",
+      "module": "UMST.MarginMoves",
+      "result": "SAFE",
+      "sha256": "40aa8e89c3dbdca064bbd3df2fdc2f78dd84d08bb6ffe15085e32712aa5fcc5b"
     },
     {
       "file": "Haskell/UMST/Memory/MergeSafe.hs",

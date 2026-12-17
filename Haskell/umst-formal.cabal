@@ -89,6 +89,7 @@ library
     UMST.StorageReclaim
     UMST.AdaptiveFoldBlackboxFunctor
     UMST.LaminateAbd
+    UMST.MarginMoves
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -235,6 +236,19 @@ test-suite sandwich-props
 
 -- Federated merge-safety predicate and typed refusals on random entries plus planted fault
 -- (FORMAL-MERGE-SAFE-PREDICATE-FOUR-LANGUAGES; proof authority is Lean, Coq, Agda and LiquidHaskell).
+-- Margin-driven design moves: all 14 laws on random exact rationals
+-- (FORMAL-MARGIN-MOVES-MONOTONE-AND-TERMINATING; proof authority is Lean, Coq, Agda and LiquidHaskell).
+test-suite margin-moves-props
+  type:             exitcode-stdio-1.0
+  main-is:          MarginMovesProps.hs
+  hs-source-dirs:   test
+  build-depends:
+    base       >= 4.18 && < 5,
+    QuickCheck >= 2.14 && < 2.16,
+    umst-formal
+  ghc-options:      -Wall -main-is MarginMovesProps
+  default-language: Haskell2010
+
 test-suite merge-safe-props
   type:             exitcode-stdio-1.0
   main-is:          MergeSafeProps.hs
@@ -454,6 +468,7 @@ library liquid-twins
     UMST.StorageReclaim
     UMST.AdaptiveFoldBlackboxFunctor
     UMST.LaminateAbd
+    UMST.MarginMoves
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

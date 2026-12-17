@@ -4505,6 +4505,37 @@
       "module": "LoopHealing"
     },
     {
+      "path": "MarginMoves.lean",
+      "content_sha256": "9454bd54e4c85b2f204e1e2dda6ce15a8a88b1e2629ff66658e7cb73ee08ded9",
+      "declarations": {
+        "def": [
+          "normMargin",
+          "restrict"
+        ],
+        "theorem": [
+          "strengthen_monotone",
+          "min_over_actions_monotone",
+          "design_barrier_invariant",
+          "lex_measure_decreases",
+          "subcombination_secondLaw",
+          "symmetric_B_zero",
+          "balanced_A16_zero",
+          "hertz_energy_convex",
+          "restrict_id",
+          "restrict_comp",
+          "coarsen_conservative",
+          "min_over_stages_monotone",
+          "handoff_chain_secondLaw",
+          "tolerance_ball_admissible"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "MarginMoves"
+    },
+    {
       "path": "MaterialClass.lean",
       "content_sha256": "c89deb9c28d595013ef99dbdd7884518ceb6cb2eba7737667604395b98a6691c",
       "declarations": {
@@ -9008,7 +9039,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "038d0fed835e7696c3b9b59a1c3a266d0aac71ef2f28c43cccec68934f762084",
+      "content_sha256": "a7f544d14068e9d3d7dc8e981f09151ca97b95569926eae9f2e6fd518cb45377",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -10646,6 +10677,16 @@
       "from": "LoopHealing",
       "import": "Mathlib.Tactic.Linarith",
       "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
+      "from": "MarginMoves",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "MarginMoves",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "MaterialClass",
@@ -12328,5 +12369,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "6bf1bd441aef102e42c72986a3551175de4844beb1d4efb18121ad89026006d3"
+  "digest": "7d2cbf511ab990a9845c48e3ffb965c28da0507b582fc7269325c62dc3737602"
 }

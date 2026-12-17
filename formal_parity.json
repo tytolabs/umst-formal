@@ -26834,6 +26834,384 @@
         "crate": "umst-cartridge-continuum",
         "item": "ply_psi::LaminatePsi"
       }
+    },
+    {
+      "id": "margin.strengthen_monotone",
+      "lean": {
+        "name": "UMST.MarginMoves.strengthen_monotone",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "strengthen_monotone",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "strengthen-monotone",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "strengthenMonotone",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::StrengthenMove"
+      }
+    },
+    {
+      "id": "margin.min_over_actions_monotone",
+      "lean": {
+        "name": "UMST.MarginMoves.min_over_actions_monotone",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "min_over_actions_monotone",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "min-over-actions-monotone",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "minOverActionsMonotone",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::StrengthenMove"
+      }
+    },
+    {
+      "id": "margin.design_barrier_invariant",
+      "lean": {
+        "name": "UMST.MarginMoves.design_barrier_invariant",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "design_barrier_invariant",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "design-barrier-invariant",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "designBarrierInvariant",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::cbf_project_step"
+      }
+    },
+    {
+      "id": "architecture.lex_measure_decreases",
+      "lean": {
+        "name": "UMST.MarginMoves.lex_measure_decreases",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "lex_measure_decreases",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "lex-measure-decreases",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "lexMeasureDecreases",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::LexMeasure"
+      }
+    },
+    {
+      "id": "gsm_composition.subcombination_secondLaw",
+      "lean": {
+        "name": "UMST.MarginMoves.subcombination_secondLaw",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "subcombination_secondLaw",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "subcombination-secondLaw",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "subcombinationSecondLaw",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::ArchitectureMove"
+      }
+    },
+    {
+      "id": "laminate.symmetric_B_zero",
+      "lean": {
+        "name": "UMST.MarginMoves.symmetric_B_zero",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "symmetric_B_zero",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "symmetric-B-zero",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "symmetricBZero",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::symmetric_b_within_bound"
+      }
+    },
+    {
+      "id": "laminate.balanced_A16_zero",
+      "lean": {
+        "name": "UMST.MarginMoves.balanced_A16_zero",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "balanced_A16_zero",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "balanced-A16-zero",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "balancedA16Zero",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::symmetric_b_within_bound"
+      }
+    },
+    {
+      "id": "contact.hertz_energy_convex",
+      "lean": {
+        "name": "UMST.MarginMoves.hertz_energy_convex",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hertz_energy_convex",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hertz-energy-convex",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hertzEnergyConvex",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::ArchitectureMove"
+      }
+    },
+    {
+      "id": "sheaf.restrict_id",
+      "lean": {
+        "name": "UMST.MarginMoves.restrict_id",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "restrict_id",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "restrict-id",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "restrictId",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::ArchitectureMove"
+      }
+    },
+    {
+      "id": "sheaf.restrict_comp",
+      "lean": {
+        "name": "UMST.MarginMoves.restrict_comp",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "restrict_comp",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "restrict-comp",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "restrictComp",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::ArchitectureMove"
+      }
+    },
+    {
+      "id": "margin.coarsen_conservative",
+      "lean": {
+        "name": "UMST.MarginMoves.coarsen_conservative",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "coarsen_conservative",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "coarsen-conservative",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coarsenConservative",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::StrengthenMove"
+      }
+    },
+    {
+      "id": "lifecycle.min_over_stages_monotone",
+      "lean": {
+        "name": "UMST.MarginMoves.min_over_stages_monotone",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "min_over_stages_monotone",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "min-over-stages-monotone",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "minOverStagesMonotone",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::run_architecture_loop"
+      }
+    },
+    {
+      "id": "lifecycle.handoff_chain_secondLaw",
+      "lean": {
+        "name": "UMST.MarginMoves.handoff_chain_secondLaw",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "handoff_chain_secondLaw",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "handoff-chain-secondLaw",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "handoffChainSecondLaw",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::run_architecture_loop"
+      }
+    },
+    {
+      "id": "margin.tolerance_ball_admissible",
+      "lean": {
+        "name": "UMST.MarginMoves.tolerance_ball_admissible",
+        "file": "Lean/MarginMoves.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "tolerance_ball_admissible",
+        "file": "Coq/MarginMoves.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "tolerance-ball-admissible",
+        "file": "Agda/MarginMoves.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "toleranceBallAdmissible",
+        "file": "Haskell/UMST/MarginMoves.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-design-instance",
+        "item": "architecture_moves::cbf_project_step"
+      }
     }
   ]
 }
