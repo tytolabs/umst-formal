@@ -26510,6 +26510,330 @@
         "crate": "umst-math",
         "item": "adaptive_fold_blackbox_functor::BlackboxRelation"
       }
+    },
+    {
+      "id": "laminate_abd.twiceB_pair_cancels",
+      "lean": {
+        "name": "UMST.LaminateAbd.twiceB_pair_cancels",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "twiceB_pair_cancels",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "twiceB-pair-cancels",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "twiceBPairCancels",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::symmetric_b_within_bound"
+      }
+    },
+    {
+      "id": "laminate_abd.abd_symmetric_B_zero",
+      "lean": {
+        "name": "UMST.LaminateAbd.abd_symmetric_B_zero",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "abd_symmetric_B_zero",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "abd-symmetric-B-zero",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "abdSymmetricBZero",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::symmetric_b_within_bound"
+      }
+    },
+    {
+      "id": "laminate_abd.abd_symmetric_odd_B_zero",
+      "lean": {
+        "name": "UMST.LaminateAbd.abd_symmetric_odd_B_zero",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "abd_symmetric_odd_B_zero",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "abd-symmetric-odd-B-zero",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "abdSymmetricOddBZero",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::symmetric_b_within_bound"
+      }
+    },
+    {
+      "id": "laminate_abd.twicePsi_zero",
+      "lean": {
+        "name": "UMST.LaminateAbd.twicePsi_zero",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "twicePsi_zero",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "twicePsi-zero",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "twicePsiZero",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::LaminatePsi"
+      }
+    },
+    {
+      "id": "laminate_abd.cross_symm",
+      "lean": {
+        "name": "UMST.LaminateAbd.cross_symm",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "cross_symm",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "cross-symm",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "crossSymm",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::AbdBlock"
+      }
+    },
+    {
+      "id": "laminate_abd.twicePsi_add",
+      "lean": {
+        "name": "UMST.LaminateAbd.twicePsi_add",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "twicePsi_add",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "twicePsi-add",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "twicePsiAdd",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::LaminatePsi"
+      }
+    },
+    {
+      "id": "laminate_abd.cross_smul",
+      "lean": {
+        "name": "UMST.LaminateAbd.cross_smul",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "cross_smul",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "cross-smul",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "crossSmul",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::AbdBlock"
+      }
+    },
+    {
+      "id": "laminate_abd.twicePsi_smul",
+      "lean": {
+        "name": "UMST.LaminateAbd.twicePsi_smul",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "twicePsi_smul",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "twicePsi-smul",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "twicePsiSmul",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::LaminatePsi"
+      }
+    },
+    {
+      "id": "laminate_abd.twicePsi_chord_gap",
+      "lean": {
+        "name": "UMST.LaminateAbd.twicePsi_chord_gap",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "twicePsi_chord_gap",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "twicePsi-chord-gap",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "twicePsiChordGap",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::LaminatePsi"
+      }
+    },
+    {
+      "id": "laminate_abd.abd_block_symm",
+      "lean": {
+        "name": "UMST.LaminateAbd.abd_block_symm",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "abd_block_symm",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "abd-block-symm",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "abdBlockSymm",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::AbdBlock"
+      }
+    },
+    {
+      "id": "laminate_abd.abd_chord_convex",
+      "lean": {
+        "name": "UMST.LaminateAbd.abd_chord_convex",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "abd_chord_convex",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "abd-chord-convex",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "abdChordConvex",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::LaminatePsi"
+      }
+    },
+    {
+      "id": "laminate_abd.laminate_psi_chord_convex",
+      "lean": {
+        "name": "UMST.LaminateAbd.laminate_psi_chord_convex",
+        "file": "Lean/LaminateAbd.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "laminate_psi_chord_convex",
+        "file": "Coq/LaminateAbd.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "laminate-psi-chord-convex",
+        "file": "Agda/LaminateAbd.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "laminatePsiChordConvex",
+        "file": "Haskell/UMST/LaminateAbd.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-continuum",
+        "item": "ply_psi::LaminatePsi"
+      }
     }
   ]
 }

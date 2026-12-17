@@ -88,6 +88,7 @@ library
     UMST.FreeFallMeasureFeedback
     UMST.StorageReclaim
     UMST.AdaptiveFoldBlackboxFunctor
+    UMST.LaminateAbd
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -452,6 +453,7 @@ library liquid-twins
     UMST.FreeFallMeasureFeedback
     UMST.StorageReclaim
     UMST.AdaptiveFoldBlackboxFunctor
+    UMST.LaminateAbd
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

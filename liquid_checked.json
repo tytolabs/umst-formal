@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T10:24:23Z",
-  "count": 92,
+  "checked_at_wall": "2026-12-17T11:48:42Z",
+  "count": 93,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -229,6 +229,12 @@
       "module": "UMST.KleisliSaga",
       "result": "SAFE",
       "sha256": "443b6f386a845f09ffb3ffe82dbb573ee9af3985986d0c34ccb9d7192d6a7ba4"
+    },
+    {
+      "file": "Haskell/UMST/LaminateAbd.hs",
+      "module": "UMST.LaminateAbd",
+      "result": "SAFE",
+      "sha256": "12e6755941438c3f88866191e6746ac3c91f5a8f61730dabce2a7e746b9d261e"
     },
     {
       "file": "Haskell/UMST/LandauerLaw.hs",
