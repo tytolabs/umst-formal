@@ -625,7 +625,11 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `open_cat` | 6 | 6 | 6 | 6 | 6 |
 | `gibbs_kl` | 5 | 5 | 5 | 5 | 5 |
 | `infimal_proj` | 4 | 4 | 4 | 4 | 4 |
-| **all** | **921** | **921** | **921** | **921** | **921** |
+| `adaptive_loop` | 3 | 3 | 3 | 3 | 3 |
+| `barrier_subcycle` | 4 | 4 | 4 | 4 | 4 |
+| `fatigue` | 3 | 3 | 3 | 3 | 3 |
+| `fibre_network_psi` | 3 | 3 | 3 | 3 | 3 |
+| **all** | **934** | **934** | **934** | **934** | **934** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

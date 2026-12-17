@@ -20,6 +20,22 @@
       "module": "AdaptiveFoldInfimalProjectionLaws"
     },
     {
+      "path": "AdaptiveLoopLaws.lean",
+      "content_sha256": "02eaddeeb25839314c3c90bd117abfb9f51f48c3cf4102096aa863c355845227",
+      "declarations": {
+        "theorem": [
+          "adaptive_loop_second_law",
+          "adaptive_gain_bounded",
+          "adaptive_contraction_n_steps"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic",
+        "UnfoldOpenSystemCategory"
+      ],
+      "module": "AdaptiveLoopLaws"
+    },
+    {
       "path": "AdaptiveSeamLensLaws.lean",
       "content_sha256": "03c4ae3f971cf242cfa2a38513339d1d11f151357515a1d0b9d22311c52729c8",
       "declarations": {
@@ -88,6 +104,22 @@
       },
       "import_lines": [],
       "module": "BacklogRatchet"
+    },
+    {
+      "path": "BarrierSubcycle.lean",
+      "content_sha256": "69dc357705caa37ad2b57444a89598321c77d34eba2422de1c05f7d6ee24c357",
+      "declarations": {
+        "theorem": [
+          "bernoulli_ineq_q",
+          "bernoulli_subcycle_floor",
+          "bernoulli_half_step_refusal",
+          "min_barrier_nonneg_iff"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "BarrierSubcycle"
     },
     {
       "path": "Behavior/SDFCanonical.lean",
@@ -3682,6 +3714,29 @@
       "module": "FFU.Unit"
     },
     {
+      "path": "Fatigue.lean",
+      "content_sha256": "a5e138a8f4d53fd9cba63aaa4d119f3cb382c57be970c2610311e68b18a70c7d",
+      "declarations": {
+        "inductive": [
+          "MinerVerdict"
+        ],
+        "def": [
+          "minerStep",
+          "minerVerdict",
+          "parisStep"
+        ],
+        "theorem": [
+          "miner_accumulation_monotone",
+          "miner_rupture_refused",
+          "paris_growth_monotone"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "Fatigue"
+    },
+    {
       "path": "FiberedActivation.lean",
       "content_sha256": "4af00884148df2c26e7604081d33072e087852e80d82a595fc41f88dd01cbad5",
       "declarations": {
@@ -3703,6 +3758,29 @@
         "Concrete.Activation"
       ],
       "module": "FiberedActivation"
+    },
+    {
+      "path": "FibreNetworkPsi.lean",
+      "content_sha256": "109d15f916f4a2614db5b7c24bfe1a1728980779abce98f12b51d1539e3d86e8",
+      "declarations": {
+        "inductive": [
+          "FibreEval"
+        ],
+        "def": [
+          "vanWykPsi",
+          "vanWykDpsi",
+          "evalVanWyk"
+        ],
+        "theorem": [
+          "van_wyk_psi_nonneg",
+          "van_wyk_psi_convex",
+          "van_wyk_outside_domain_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Tactic"
+      ],
+      "module": "FibreNetworkPsi"
     },
     {
       "path": "FluctuationTheorem.lean",
@@ -8723,7 +8801,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "5c30acd4c21524f2b63e3ba2a7ac4d6675c4542e5a771f023121148e070e7fb9",
+      "content_sha256": "ec41f00c1b75ec16e60c8e69b88c05c308c6870df1a5038a07612d97baf8fb78",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -8768,6 +8846,16 @@
       "to_approx": "Mathlib.Tactic"
     },
     {
+      "from": "AdaptiveLoopLaws",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "AdaptiveLoopLaws",
+      "import": "UnfoldOpenSystemCategory",
+      "to_approx": "UnfoldOpenSystemCategory"
+    },
+    {
       "from": "AdaptiveSeamLensLaws",
       "import": "Convex.PassiveRoute",
       "to_approx": "Convex.PassiveRoute"
@@ -8799,6 +8887,11 @@
     },
     {
       "from": "Adjoint",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "BarrierSubcycle",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
     },
@@ -10033,9 +10126,19 @@
       "to_approx": "Origin"
     },
     {
+      "from": "Fatigue",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
       "from": "FiberedActivation",
       "import": "Concrete.Activation",
       "to_approx": "Concrete.Activation"
+    },
+    {
+      "from": "FibreNetworkPsi",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "FluctuationTheorem",
@@ -11878,5 +11981,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "c04bd27fdd9f2958fedb75b13863bf3ca4e3f73fccb74b98e06ee770fcddf2ff"
+  "digest": "4da4e2c634282b4f82fd395f1a7c700e2abef56525bbde86c5f6884e2578b368"
 }

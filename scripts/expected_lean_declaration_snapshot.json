@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 137,
+  "lake_roots_count": 141,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -134,6 +134,10 @@
     "UnfoldOpenSystemCategory",
     "UnfoldGibbsKl",
     "AdaptiveFoldInfimalProjectionLaws",
+    "AdaptiveLoopLaws",
+    "BarrierSubcycle",
+    "Fatigue",
+    "FibreNetworkPsi",
     "KleisliSaga",
     "LaminateAbd",
     "OverlapRelations",
@@ -141,14 +145,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1013,
+    "theorem": 1026,
     "lemma": 62,
-    "total": 1075
+    "total": 1088
   },
   "all_lean_glob": {
-    "theorem": 1886,
+    "theorem": 1899,
     "lemma": 62,
-    "total": 1948
+    "total": 1961
   },
   "per_root": {
     "Core.Scalar": {
@@ -677,6 +681,22 @@
     },
     "AdaptiveFoldInfimalProjectionLaws": {
       "theorem": 4,
+      "lemma": 0
+    },
+    "AdaptiveLoopLaws": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "BarrierSubcycle": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "Fatigue": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "FibreNetworkPsi": {
+      "theorem": 3,
       "lemma": 0
     },
     "KleisliSaga": {

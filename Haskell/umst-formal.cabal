@@ -71,6 +71,10 @@ library
     UMST.UnfoldOpenSystemCategory
     UMST.UnfoldGibbsKl
     UMST.AdaptiveFoldInfimalProjectionLaws
+    UMST.AdaptiveLoopLaws
+    UMST.BarrierSubcycle
+    UMST.Fatigue
+    UMST.FibreNetworkPsi
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -418,6 +422,10 @@ library liquid-twins
     UMST.UnfoldOpenSystemCategory
     UMST.UnfoldGibbsKl
     UMST.AdaptiveFoldInfimalProjectionLaws
+    UMST.AdaptiveLoopLaws
+    UMST.BarrierSubcycle
+    UMST.Fatigue
+    UMST.FibreNetworkPsi
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

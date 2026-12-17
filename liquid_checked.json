@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T05:21:37Z",
-  "count": 75,
+  "checked_at_wall": "2026-12-17T06:44:42Z",
+  "count": 79,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -67,6 +67,18 @@
       "module": "UMST.AdaptiveFoldInfimalProjectionLaws",
       "result": "SAFE",
       "sha256": "2b0ab6c48d9f2822a6e2a64754bdd280dec2913d393a838d9d8fc55717957742"
+    },
+    {
+      "file": "Haskell/UMST/AdaptiveLoopLaws.hs",
+      "module": "UMST.AdaptiveLoopLaws",
+      "result": "SAFE",
+      "sha256": "97069dfc6e440fd303d7529c1f375f633b4283a2ca27cb3439deeab0a2611ca6"
+    },
+    {
+      "file": "Haskell/UMST/BarrierSubcycle.hs",
+      "module": "UMST.BarrierSubcycle",
+      "result": "SAFE",
+      "sha256": "d91eb40cd253a37155cb8f911f716077c4ea0e322c3971ef2d3c7187e9069350"
     },
     {
       "file": "Haskell/UMST/BoardNaturalIso.hs",
@@ -163,6 +175,18 @@
       "module": "UMST.FFU.Unit",
       "result": "SAFE",
       "sha256": "9d30d1c18f015cf8426e68ccd9eedacc3aa56a70b8ef243a481e03a5f8e39b42"
+    },
+    {
+      "file": "Haskell/UMST/Fatigue.hs",
+      "module": "UMST.Fatigue",
+      "result": "SAFE",
+      "sha256": "1c0578bd84b5efa810e35ba84feca450b7e08dedf829dfc0fda8b8d02f5363c5"
+    },
+    {
+      "file": "Haskell/UMST/FibreNetworkPsi.hs",
+      "module": "UMST.FibreNetworkPsi",
+      "result": "SAFE",
+      "sha256": "3cce4b305dbc3f899c72e6009946712ddff5b3d8ffa2e0014be373cb51541301"
     },
     {
       "file": "Haskell/UMST/KleisliSaga.hs",

@@ -133,3 +133,7 @@ ThermalShift.v
 UnfoldOpenSystemCategory.v
 UnfoldGibbsKl.v
 AdaptiveFoldInfimalProjectionLaws.v
+AdaptiveLoopLaws.v
+BarrierSubcycle.v
+Fatigue.v
+FibreNetworkPsi.v
