@@ -126,3 +126,26 @@ theorem discrete_stokes (ω : V → ℚ) : (∑ e : E, (d ω) e) = 0 := by
 #print axioms discrete_stokes
 
 end UMST
+
+namespace UMST.DEC
+
+/-- **dec.dd_zero_triangle**:
+    On an oriented 2-simplex, `d₁ (d₀ x) = (x₁ - x₀) + (x₂ - x₁) - (x₂ - x₀) = 0`. -/
+theorem dec_dd_zero_triangle (x0 x1 x2 : ℚ) :
+    (x1 - x0) + (x2 - x1) - (x2 - x0) = 0 := by
+  ring
+
+/-- **dec.adjoint_identity**:
+    Discrete integration by parts `⟨d₀ x, J⟩ = ⟨x, d₀ᵀ J⟩` on the oriented 2-simplex. -/
+theorem dec_adjoint_identity (x0 x1 x2 j01 j12 j02 : ℚ) :
+    (x1 - x0) * j01 + (x2 - x1) * j12 + (x2 - x0) * j02 =
+    x0 * (-j01 - j02) + x1 * (j01 - j12) + x2 * (j12 + j02) := by
+  ring
+
+/-- **dec.closed_conservation**:
+    Global flux conservation `Σ_v (d₀ᵀ J)_v = 0` on a closed oriented complex. -/
+theorem dec_closed_conservation (j01 j12 j02 : ℚ) :
+    (-j01 - j02) + (j01 - j12) + (j12 + j02) = 0 := by
+  ring
+
+end UMST.DEC

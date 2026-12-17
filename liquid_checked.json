@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T06:44:42Z",
-  "count": 79,
+  "checked_at_wall": "2026-12-17T07:44:49Z",
+  "count": 89,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -105,6 +105,12 @@
       "sha256": "918eab8412cb307bc3230b016127434efacf2fd8a2d71412065c698837f39693"
     },
     {
+      "file": "Haskell/UMST/Coordination/CoordinationSaving.hs",
+      "module": "UMST.Coordination.CoordinationSaving",
+      "result": "SAFE",
+      "sha256": "f29078c412c555c0048b5191f09b7c1018eb9f4b4bd2d7c5400da7d3de53b88a"
+    },
+    {
       "file": "Haskell/UMST/CoordinationContractLaws.hs",
       "module": "UMST.CoordinationContractLaws",
       "result": "SAFE",
@@ -139,6 +145,18 @@
       "module": "UMST.Crypto.SideChannel",
       "result": "SAFE",
       "sha256": "ff7d742b62422b1d540a51d0afc734c28aec85e67adb785e7819506cd9e867df"
+    },
+    {
+      "file": "Haskell/UMST/DEC.hs",
+      "module": "UMST.DEC",
+      "result": "SAFE",
+      "sha256": "780a5dafb6b4c2431f0106c39cab07562d41e86ab33f99548ec5de1a7eda8159"
+    },
+    {
+      "file": "Haskell/UMST/DevelopmentLyapunov.hs",
+      "module": "UMST.DevelopmentLyapunov",
+      "result": "SAFE",
+      "sha256": "f0f92b88935a7501649e9c97f6aa1760ddfe3280641c2e013a0897540b976eb9"
     },
     {
       "file": "Haskell/UMST/DiscreteNoether.hs",
@@ -189,6 +207,12 @@
       "sha256": "3cce4b305dbc3f899c72e6009946712ddff5b3d8ffa2e0014be373cb51541301"
     },
     {
+      "file": "Haskell/UMST/FluidDissipation.hs",
+      "module": "UMST.FluidDissipation",
+      "result": "SAFE",
+      "sha256": "ed3e807fd1ecfa99387955afbc7cc05269038f247e4b1c28958353e4d37bd13e"
+    },
+    {
       "file": "Haskell/UMST/KleisliSaga.hs",
       "module": "UMST.KleisliSaga",
       "result": "SAFE",
@@ -211,6 +235,12 @@
       "module": "UMST.LearningLoopLaws",
       "result": "SAFE",
       "sha256": "fcf092ce1d00ba9902f9e6c3076abfa82803c83c685876b0be48a1a157844d49"
+    },
+    {
+      "file": "Haskell/UMST/LoopHealing.hs",
+      "module": "UMST.LoopHealing",
+      "result": "SAFE",
+      "sha256": "e4b906918461927eb988759032ffbd2b783e8bd3b92b2cf35b68469cdf203075"
     },
     {
       "file": "Haskell/UMST/Memory/MergeSafe.hs",
@@ -261,10 +291,34 @@
       "sha256": "55f97409a72b172095c00552c47c60855e07ab80fcf102edd000c80f5ce4ea40"
     },
     {
+      "file": "Haskell/UMST/QuadraticDrag.hs",
+      "module": "UMST.QuadraticDrag",
+      "result": "SAFE",
+      "sha256": "2aa75d697a5cc4682bcc7855d29417ef69d6ee553e7ba372b1a31a5d144183f4"
+    },
+    {
+      "file": "Haskell/UMST/RefinementsImplySecondLaw.hs",
+      "module": "UMST.RefinementsImplySecondLaw",
+      "result": "SAFE",
+      "sha256": "5352c20f7af79c6b6a44bbb4483c891e0546f0c42727487611e49f49bc8b9856"
+    },
+    {
+      "file": "Haskell/UMST/SecondLawDrivenTransition.hs",
+      "module": "UMST.SecondLawDrivenTransition",
+      "result": "SAFE",
+      "sha256": "7dabbc02c6805cf1eda696ce86af49e1504b525e0828ccba6a23e5996a97fb83"
+    },
+    {
       "file": "Haskell/UMST/SelectionBounds.hs",
       "module": "UMST.SelectionBounds",
       "result": "SAFE",
       "sha256": "d29f89c3cff76043ba379a5f531d69c16ced405e408c229c7d88aed6a3856649"
+    },
+    {
+      "file": "Haskell/UMST/SeparationCost.hs",
+      "module": "UMST.SeparationCost",
+      "result": "SAFE",
+      "sha256": "7bde7dd1dc9c039a8957a0086d1db2b0376e941a0ea7c3673a67999e70229abe"
     },
     {
       "file": "Haskell/UMST/ShapeAdmissibleRegion.hs",
@@ -277,6 +331,12 @@
       "module": "UMST.SupersessionDag",
       "result": "SAFE",
       "sha256": "6542439c7c89d9532d84b59c3987a45af890f6135afee73bae555fd3a8398759"
+    },
+    {
+      "file": "Haskell/UMST/TaxonomyLaws.hs",
+      "module": "UMST.TaxonomyLaws",
+      "result": "SAFE",
+      "sha256": "3b4095cbe8b7f60ac86315f49a700548eb62fc149807602553fe9f48b1916525"
     },
     {
       "file": "Haskell/UMST/UnfoldGibbsKl.hs",

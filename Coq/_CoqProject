@@ -137,3 +137,13 @@ AdaptiveLoopLaws.v
 BarrierSubcycle.v
 Fatigue.v
 FibreNetworkPsi.v
+SecondLawDrivenTransition.v
+FluidDissipation.v
+SeparationCost.v
+DEC.v
+DevelopmentLyapunov.v
+LoopHealing.v
+RefinementsImplySecondLaw.v
+Coordination/CoordinationSaving.v
+QuadraticDrag.v
+TaxonomyLaws.v

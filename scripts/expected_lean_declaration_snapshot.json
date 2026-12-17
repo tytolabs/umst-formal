@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 141,
+  "lake_roots_count": 151,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -138,6 +138,16 @@
     "BarrierSubcycle",
     "Fatigue",
     "FibreNetworkPsi",
+    "SecondLawDrivenTransition",
+    "FluidDissipation",
+    "SeparationCost",
+    "DEC",
+    "DevelopmentLyapunov",
+    "LoopHealing",
+    "RefinementsImplySecondLaw",
+    "Coordination.CoordinationSaving",
+    "QuadraticDrag",
+    "TaxonomyLaws",
     "KleisliSaga",
     "LaminateAbd",
     "OverlapRelations",
@@ -145,14 +155,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1026,
-    "lemma": 62,
-    "total": 1088
+    "theorem": 1063,
+    "lemma": 64,
+    "total": 1127
   },
   "all_lean_glob": {
-    "theorem": 1899,
+    "theorem": 1929,
     "lemma": 62,
-    "total": 1961
+    "total": 1991
   },
   "per_root": {
     "Core.Scalar": {
@@ -588,7 +598,7 @@
       "lemma": 0
     },
     "DEC": {
-      "theorem": 4,
+      "theorem": 7,
       "lemma": 2
     },
     "Adjoint": {
@@ -696,6 +706,42 @@
       "lemma": 0
     },
     "FibreNetworkPsi": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "SecondLawDrivenTransition": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "FluidDissipation": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "SeparationCost": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "DevelopmentLyapunov": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "LoopHealing": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "RefinementsImplySecondLaw": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "Coordination.CoordinationSaving": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "QuadraticDrag": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "TaxonomyLaws": {
       "theorem": 3,
       "lemma": 0
     },

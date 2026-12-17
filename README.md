@@ -629,7 +629,17 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `barrier_subcycle` | 4 | 4 | 4 | 4 | 4 |
 | `fatigue` | 3 | 3 | 3 | 3 | 3 |
 | `fibre_network_psi` | 3 | 3 | 3 | 3 | 3 |
-| **all** | **934** | **934** | **934** | **934** | **934** |
+| `second_law_driven` | 3 | 3 | 3 | 3 | 3 |
+| `fluid_dissipation` | 3 | 3 | 3 | 3 | 3 |
+| `separation_cost` | 3 | 3 | 3 | 3 | 3 |
+| `dec` | 3 | 3 | 3 | 3 | 3 |
+| `dev_lyapunov` | 3 | 3 | 3 | 3 | 3 |
+| `loop_healing` | 3 | 3 | 3 | 3 | 3 |
+| `refinements_second_law` | 3 | 3 | 3 | 3 | 3 |
+| `coordination_saving` | 3 | 3 | 3 | 3 | 3 |
+| `quadratic_drag` | 3 | 3 | 3 | 3 | 3 |
+| `taxonomy_laws` | 3 | 3 | 3 | 3 | 3 |
+| **all** | **964** | **964** | **964** | **964** | **964** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

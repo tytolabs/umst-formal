@@ -75,6 +75,16 @@ library
     UMST.BarrierSubcycle
     UMST.Fatigue
     UMST.FibreNetworkPsi
+    UMST.SecondLawDrivenTransition
+    UMST.FluidDissipation
+    UMST.SeparationCost
+    UMST.DEC
+    UMST.DevelopmentLyapunov
+    UMST.LoopHealing
+    UMST.RefinementsImplySecondLaw
+    UMST.Coordination.CoordinationSaving
+    UMST.QuadraticDrag
+    UMST.TaxonomyLaws
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -426,6 +436,16 @@ library liquid-twins
     UMST.BarrierSubcycle
     UMST.Fatigue
     UMST.FibreNetworkPsi
+    UMST.SecondLawDrivenTransition
+    UMST.FluidDissipation
+    UMST.SeparationCost
+    UMST.DEC
+    UMST.DevelopmentLyapunov
+    UMST.LoopHealing
+    UMST.RefinementsImplySecondLaw
+    UMST.Coordination.CoordinationSaving
+    UMST.QuadraticDrag
+    UMST.TaxonomyLaws
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

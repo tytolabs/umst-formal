@@ -25484,6 +25484,816 @@
         "crate": "umst-algebra",
         "item": "fibre_network::van_wyk_domain_guard"
       }
+    },
+    {
+      "id": "second_law_driven.admissible_iff",
+      "lean": {
+        "name": "UMST.SecondLawDrivenTransition.driven_step_admissible",
+        "file": "Lean/SecondLawDrivenTransition.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "driven_step_admissible",
+        "file": "Coq/SecondLawDrivenTransition.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "driven-step-admissible",
+        "file": "Agda/SecondLawDrivenTransition.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "drivenStepAdmissible",
+        "file": "Haskell/UMST/SecondLawDrivenTransition.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "second_law::driven_transition"
+      }
+    },
+    {
+      "id": "second_law_driven.passive_specialization",
+      "lean": {
+        "name": "UMST.SecondLawDrivenTransition.driven_step_passive_specialization",
+        "file": "Lean/SecondLawDrivenTransition.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "driven_step_passive_specialization",
+        "file": "Coq/SecondLawDrivenTransition.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "driven-step-passive-specialization",
+        "file": "Agda/SecondLawDrivenTransition.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "drivenStepPassiveSpecialization",
+        "file": "Haskell/UMST/SecondLawDrivenTransition.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "second_law::driven_transition"
+      }
+    },
+    {
+      "id": "second_law_driven.violation_refused",
+      "lean": {
+        "name": "UMST.SecondLawDrivenTransition.driven_step_violation_refused",
+        "file": "Lean/SecondLawDrivenTransition.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "driven_step_violation_refused",
+        "file": "Coq/SecondLawDrivenTransition.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "driven-step-violation-refused",
+        "file": "Agda/SecondLawDrivenTransition.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "drivenStepViolationRefused",
+        "file": "Haskell/UMST/SecondLawDrivenTransition.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "second_law::driven_transition"
+      }
+    },
+    {
+      "id": "fluid_dissipation.newtonian_nonneg",
+      "lean": {
+        "name": "UMST.FluidDissipation.newtonian_phi_nonneg",
+        "file": "Lean/FluidDissipation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "newtonian_phi_nonneg",
+        "file": "Coq/FluidDissipation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "newtonian-phi-nonneg",
+        "file": "Agda/FluidDissipation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "newtonianPhiNonneg",
+        "file": "Haskell/UMST/FluidDissipation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "fluid::newtonian_dissipation"
+      }
+    },
+    {
+      "id": "fluid_dissipation.herschel_bulkley_nonneg",
+      "lean": {
+        "name": "UMST.FluidDissipation.herschel_bulkley_nonneg",
+        "file": "Lean/FluidDissipation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "herschel_bulkley_nonneg",
+        "file": "Coq/FluidDissipation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "herschel-bulkley-nonneg",
+        "file": "Agda/FluidDissipation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "herschelBulkleyNonneg",
+        "file": "Haskell/UMST/FluidDissipation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "fluid::herschel_bulkley"
+      }
+    },
+    {
+      "id": "fluid_dissipation.negative_viscosity_refused",
+      "lean": {
+        "name": "UMST.FluidDissipation.negative_viscosity_refused",
+        "file": "Lean/FluidDissipation.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "negative_viscosity_refused",
+        "file": "Coq/FluidDissipation.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "negative-viscosity-refused",
+        "file": "Agda/FluidDissipation.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "negativeViscosityRefused",
+        "file": "Haskell/UMST/FluidDissipation.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "fluid::newtonian_dissipation"
+      }
+    },
+    {
+      "id": "separation_cost.mixing_entropy_term_nonneg",
+      "lean": {
+        "name": "UMST.SeparationCost.mixing_entropy_term_nonneg",
+        "file": "Lean/SeparationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mixing_entropy_term_nonneg",
+        "file": "Coq/SeparationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mixing-entropy-term-nonneg",
+        "file": "Agda/SeparationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mixingEntropyTermNonneg",
+        "file": "Haskell/UMST/SeparationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "chem::separation_cost"
+      }
+    },
+    {
+      "id": "separation_cost.work_floor",
+      "lean": {
+        "name": "UMST.SeparationCost.separation_work_floor",
+        "file": "Lean/SeparationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "separation_work_floor",
+        "file": "Coq/SeparationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "separation-work-floor",
+        "file": "Agda/SeparationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "separationWorkFloor",
+        "file": "Haskell/UMST/SeparationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "chem::separation_cost"
+      }
+    },
+    {
+      "id": "separation_cost.underfunded_refused",
+      "lean": {
+        "name": "UMST.SeparationCost.underfunded_separation_refused",
+        "file": "Lean/SeparationCost.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "underfunded_separation_refused",
+        "file": "Coq/SeparationCost.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "underfunded-separation-refused",
+        "file": "Agda/SeparationCost.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "underfundedSeparationRefused",
+        "file": "Haskell/UMST/SeparationCost.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "chem::separation_cost"
+      }
+    },
+    {
+      "id": "dec.dd_zero_triangle",
+      "lean": {
+        "name": "UMST.DEC.dec_dd_zero_triangle",
+        "file": "Lean/DEC.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dec_dd_zero_triangle",
+        "file": "Coq/DEC.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dec-dd-zero-triangle",
+        "file": "Agda/DEC.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "decDdZeroTriangle",
+        "file": "Haskell/UMST/DEC.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-dec",
+        "item": "dec::coboundary_squared_zero"
+      }
+    },
+    {
+      "id": "dec.adjoint_identity",
+      "lean": {
+        "name": "UMST.DEC.dec_adjoint_identity",
+        "file": "Lean/DEC.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dec_adjoint_identity",
+        "file": "Coq/DEC.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dec-adjoint-identity",
+        "file": "Agda/DEC.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "decAdjointIdentity",
+        "file": "Haskell/UMST/DEC.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-dec",
+        "item": "dec::adjoint_identity"
+      }
+    },
+    {
+      "id": "dec.closed_conservation",
+      "lean": {
+        "name": "UMST.DEC.dec_closed_conservation",
+        "file": "Lean/DEC.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dec_closed_conservation",
+        "file": "Coq/DEC.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dec-closed-conservation",
+        "file": "Agda/DEC.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "decClosedConservation",
+        "file": "Haskell/UMST/DEC.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-dec",
+        "item": "dec::closed_conservation"
+      }
+    },
+    {
+      "id": "dev_lyapunov.nonneg",
+      "lean": {
+        "name": "UMST.DevelopmentLyapunov.dev_lyapunov_nonneg",
+        "file": "Lean/DevelopmentLyapunov.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dev_lyapunov_nonneg",
+        "file": "Coq/DevelopmentLyapunov.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dev-lyapunov-nonneg",
+        "file": "Agda/DevelopmentLyapunov.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "devLyapunovNonneg",
+        "file": "Haskell/UMST/DevelopmentLyapunov.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "lyapunov::dev_potential"
+      }
+    },
+    {
+      "id": "dev_lyapunov.step_nonincreasing",
+      "lean": {
+        "name": "UMST.DevelopmentLyapunov.dev_lyapunov_step_nonincreasing",
+        "file": "Lean/DevelopmentLyapunov.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dev_lyapunov_step_nonincreasing",
+        "file": "Coq/DevelopmentLyapunov.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dev-lyapunov-step-nonincreasing",
+        "file": "Agda/DevelopmentLyapunov.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "devLyapunovStepNonincreasing",
+        "file": "Haskell/UMST/DevelopmentLyapunov.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "lyapunov::dev_potential"
+      }
+    },
+    {
+      "id": "dev_lyapunov.regression_refused",
+      "lean": {
+        "name": "UMST.DevelopmentLyapunov.dev_lyapunov_regression_refused",
+        "file": "Lean/DevelopmentLyapunov.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "dev_lyapunov_regression_refused",
+        "file": "Coq/DevelopmentLyapunov.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "dev-lyapunov-regression-refused",
+        "file": "Agda/DevelopmentLyapunov.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "devLyapunovRegressionRefused",
+        "file": "Haskell/UMST/DevelopmentLyapunov.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "lyapunov::dev_potential"
+      }
+    },
+    {
+      "id": "loop_healing.preserves_admitted_history",
+      "lean": {
+        "name": "UMST.LoopHealing.heal_preserves_admitted_history",
+        "file": "Lean/LoopHealing.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "heal_preserves_admitted_history",
+        "file": "Coq/LoopHealing.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "heal-preserves-admitted-history",
+        "file": "Agda/LoopHealing.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "healPreservesAdmittedHistory",
+        "file": "Haskell/UMST/LoopHealing.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "supervision::heal_preserves"
+      }
+    },
+    {
+      "id": "loop_healing.compose_monotone",
+      "lean": {
+        "name": "UMST.LoopHealing.heal_compose_monotone",
+        "file": "Lean/LoopHealing.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "heal_compose_monotone",
+        "file": "Coq/LoopHealing.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "heal-compose-monotone",
+        "file": "Agda/LoopHealing.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "healComposeMonotone",
+        "file": "Haskell/UMST/LoopHealing.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "supervision::heal_preserves"
+      }
+    },
+    {
+      "id": "loop_healing.loss_refused",
+      "lean": {
+        "name": "UMST.LoopHealing.heal_loss_refused",
+        "file": "Lean/LoopHealing.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "heal_loss_refused",
+        "file": "Coq/LoopHealing.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "heal-loss-refused",
+        "file": "Agda/LoopHealing.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "healLossRefused",
+        "file": "Haskell/UMST/LoopHealing.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "supervision::heal_preserves"
+      }
+    },
+    {
+      "id": "refinements_second_law.generic_degeneracy",
+      "lean": {
+        "name": "UMST.RefinementsImplySecondLaw.generic_degeneracy_implies_second_law",
+        "file": "Lean/RefinementsImplySecondLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "generic_degeneracy_implies_second_law",
+        "file": "Coq/RefinementsImplySecondLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "generic-degeneracy-implies-second-law",
+        "file": "Agda/RefinementsImplySecondLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "genericDegeneracyImpliesSecondLaw",
+        "file": "Haskell/UMST/RefinementsImplySecondLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "second_law::refinements_guard"
+      }
+    },
+    {
+      "id": "refinements_second_law.f_alpha_one",
+      "lean": {
+        "name": "UMST.RefinementsImplySecondLaw.f_alpha_one_implies_second_law",
+        "file": "Lean/RefinementsImplySecondLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "f_alpha_one_implies_second_law",
+        "file": "Coq/RefinementsImplySecondLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "f-alpha-one-implies-second-law",
+        "file": "Agda/RefinementsImplySecondLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "fAlphaOneImpliesSecondLaw",
+        "file": "Haskell/UMST/RefinementsImplySecondLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "second_law::refinements_guard"
+      }
+    },
+    {
+      "id": "refinements_second_law.housekeeping_excess",
+      "lean": {
+        "name": "UMST.RefinementsImplySecondLaw.housekeeping_excess_implies_second_law",
+        "file": "Lean/RefinementsImplySecondLaw.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "housekeeping_excess_implies_second_law",
+        "file": "Coq/RefinementsImplySecondLaw.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "housekeeping-excess-implies-second-law",
+        "file": "Agda/RefinementsImplySecondLaw.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "housekeepingExcessImpliesSecondLaw",
+        "file": "Haskell/UMST/RefinementsImplySecondLaw.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "second_law::refinements_guard"
+      }
+    },
+    {
+      "id": "coordination_saving.glued_erasure_saves_mi",
+      "lean": {
+        "name": "UMST.Coordination.CoordinationSaving.glued_erasure_saves_mi",
+        "file": "Lean/Coordination/CoordinationSaving.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "glued_erasure_saves_mi",
+        "file": "Coq/Coordination/CoordinationSaving.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "glued-erasure-saves-mi",
+        "file": "Agda/Coordination/CoordinationSaving.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "gluedErasureSavesMi",
+        "file": "Haskell/UMST/Coordination/CoordinationSaving.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "coordination::saving"
+      }
+    },
+    {
+      "id": "coordination_saving.mi_bits_allowance_nonneg",
+      "lean": {
+        "name": "UMST.Coordination.CoordinationSaving.mi_bits_allowance_nonneg",
+        "file": "Lean/Coordination/CoordinationSaving.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mi_bits_allowance_nonneg",
+        "file": "Coq/Coordination/CoordinationSaving.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mi-bits-allowance-nonneg",
+        "file": "Agda/Coordination/CoordinationSaving.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "miBitsAllowanceNonneg",
+        "file": "Haskell/UMST/Coordination/CoordinationSaving.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "coordination::saving"
+      }
+    },
+    {
+      "id": "coordination_saving.calibration_humility_nonneg",
+      "lean": {
+        "name": "UMST.Coordination.CoordinationSaving.calibration_humility_nonneg",
+        "file": "Lean/Coordination/CoordinationSaving.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "calibration_humility_nonneg",
+        "file": "Coq/Coordination/CoordinationSaving.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "calibration-humility-nonneg",
+        "file": "Agda/Coordination/CoordinationSaving.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "calibrationHumilityNonneg",
+        "file": "Haskell/UMST/Coordination/CoordinationSaving.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "coordination::saving"
+      }
+    },
+    {
+      "id": "quadratic_drag.power_nonneg",
+      "lean": {
+        "name": "UMST.QuadraticDrag.quadratic_drag_power_nonneg",
+        "file": "Lean/QuadraticDrag.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "quadratic_drag_power_nonneg",
+        "file": "Coq/QuadraticDrag.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "quadratic-drag-power-nonneg",
+        "file": "Agda/QuadraticDrag.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "quadraticDragPowerNonneg",
+        "file": "Haskell/UMST/QuadraticDrag.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "flight::quadratic_drag"
+      }
+    },
+    {
+      "id": "quadratic_drag.flight_energy_nonincreasing",
+      "lean": {
+        "name": "UMST.QuadraticDrag.flight_energy_nonincreasing",
+        "file": "Lean/QuadraticDrag.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "flight_energy_nonincreasing",
+        "file": "Coq/QuadraticDrag.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "flight-energy-nonincreasing",
+        "file": "Agda/QuadraticDrag.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "flightEnergyNonincreasing",
+        "file": "Haskell/UMST/QuadraticDrag.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "flight::quadratic_drag"
+      }
+    },
+    {
+      "id": "quadratic_drag.negative_drag_refused",
+      "lean": {
+        "name": "UMST.QuadraticDrag.negative_drag_refused",
+        "file": "Lean/QuadraticDrag.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "negative_drag_refused",
+        "file": "Coq/QuadraticDrag.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "negative-drag-refused",
+        "file": "Agda/QuadraticDrag.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "negativeDragRefused",
+        "file": "Haskell/UMST/QuadraticDrag.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "flight::quadratic_drag"
+      }
+    },
+    {
+      "id": "taxonomy_laws.galois_diam_ball_iff",
+      "lean": {
+        "name": "UMST.TaxonomyLaws.galois_diam_ball_iff",
+        "file": "Lean/TaxonomyLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "galois_diam_ball_iff",
+        "file": "Coq/TaxonomyLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "galois-diam-ball-iff",
+        "file": "Agda/TaxonomyLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "galoisDiamBallIff",
+        "file": "Haskell/UMST/TaxonomyLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-taxon",
+        "item": "taxonomy::galois_holds"
+      }
+    },
+    {
+      "id": "taxonomy_laws.ultrametric_pointwise_max_triangle",
+      "lean": {
+        "name": "UMST.TaxonomyLaws.ultrametric_pointwise_max_triangle",
+        "file": "Lean/TaxonomyLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "ultrametric_pointwise_max_triangle",
+        "file": "Coq/TaxonomyLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "ultrametric-pointwise-max-triangle",
+        "file": "Agda/TaxonomyLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "ultrametricPointwiseMaxTriangle",
+        "file": "Haskell/UMST/TaxonomyLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-taxon",
+        "item": "taxonomy::max_pointwise"
+      }
+    },
+    {
+      "id": "taxonomy_laws.rank_fold_coarsening_monotone",
+      "lean": {
+        "name": "UMST.TaxonomyLaws.rank_fold_coarsening_monotone",
+        "file": "Lean/TaxonomyLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "rank_fold_coarsening_monotone",
+        "file": "Coq/TaxonomyLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "rank-fold-coarsening-monotone",
+        "file": "Agda/TaxonomyLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "rankFoldCoarseningMonotone",
+        "file": "Haskell/UMST/TaxonomyLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-taxon",
+        "item": "taxonomy::verify_nesting"
+      }
     }
   ]
 }

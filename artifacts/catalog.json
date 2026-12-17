@@ -2422,6 +2422,23 @@
       "module": "Coordination.CooperationSaving"
     },
     {
+      "path": "Coordination/CoordinationSaving.lean",
+      "content_sha256": "1c5e6807d5ee107b6c9b63c1b301c4aa9401fd41f12e03f5cba8d8601158a988",
+      "declarations": {
+        "theorem": [
+          "glued_erasure_saves_mi",
+          "mi_bits_allowance_nonneg",
+          "calibration_humility_nonneg"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "module": "Coordination.CoordinationSaving"
+    },
+    {
       "path": "CoordinationContract.lean",
       "content_sha256": "3599bee647b40256c27f2a73c703103f538b21e4ad86d8b097dfb8c6f032dbbe",
       "declarations": {
@@ -2995,7 +3012,7 @@
     },
     {
       "path": "DEC.lean",
-      "content_sha256": "c77e072353ad5c66990a8d65c75a6ce038c8f03c72809423817521fc42431a29",
+      "content_sha256": "113c34a08646be738d10d13437625d7fa85b8f04343465f77a1141b2bb15fbfe",
       "declarations": {
         "abbrev": [
           "V",
@@ -3019,7 +3036,10 @@
           "hodge_laplacian_symmetric",
           "laplacian_row_sum_zero",
           "boundary_squared_zero",
-          "discrete_stokes"
+          "discrete_stokes",
+          "dec_dd_zero_triangle",
+          "dec_adjoint_identity",
+          "dec_closed_conservation"
         ]
       },
       "import_lines": [
@@ -3074,6 +3094,25 @@
         "Compat.Gate"
       ],
       "module": "DIBKleisli"
+    },
+    {
+      "path": "DevelopmentLyapunov.lean",
+      "content_sha256": "d430fe487528b2d925a1fb51a76a1d1f72d76a28379cd1e925e47ce7cdb7dffa",
+      "declarations": {
+        "def": [
+          "devV"
+        ],
+        "theorem": [
+          "dev_lyapunov_nonneg",
+          "dev_lyapunov_step_nonincreasing",
+          "dev_lyapunov_regression_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "module": "DevelopmentLyapunov"
     },
     {
       "path": "Dignity.lean",
@@ -3837,6 +3876,27 @@
       "module": "FluctuationTheorem"
     },
     {
+      "path": "FluidDissipation.lean",
+      "content_sha256": "3e15170c0f8081f9cb9e42710f0aeed7116f76ed48ad5aa15ec2f6ee099c87b0",
+      "declarations": {
+        "def": [
+          "newtonianPhi",
+          "herschelBulkleyPhi"
+        ],
+        "theorem": [
+          "newtonian_phi_nonneg",
+          "herschel_bulkley_nonneg",
+          "negative_viscosity_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "module": "FluidDissipation"
+    },
+    {
       "path": "FormalFoundations.lean",
       "content_sha256": "129f7802674c4cf77d69e993d6ce617fee6647e5953d7c012647800060ab7f24",
       "declarations": {},
@@ -4405,6 +4465,22 @@
         "Mathlib.Tactic"
       ],
       "module": "LearningLoopLaws"
+    },
+    {
+      "path": "LoopHealing.lean",
+      "content_sha256": "5484e5f85aa6e46d6818f568ad1e82634983db9caef8c705caf6f02e297184bf",
+      "declarations": {
+        "theorem": [
+          "heal_preserves_admitted_history",
+          "heal_compose_monotone",
+          "heal_loss_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "module": "LoopHealing"
     },
     {
       "path": "MaterialClass.lean",
@@ -4976,6 +5052,26 @@
       "module": "Process"
     },
     {
+      "path": "QuadraticDrag.lean",
+      "content_sha256": "f9a6dbb2bdfa77b8028cbee3a7935ef975a34fe45e0975ccef4d552c44b0b3ec",
+      "declarations": {
+        "def": [
+          "dragPower"
+        ],
+        "theorem": [
+          "quadratic_drag_power_nonneg",
+          "flight_energy_nonincreasing",
+          "negative_drag_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "module": "QuadraticDrag"
+    },
+    {
       "path": "Real/Gate.lean",
       "content_sha256": "f9e08cb53177dab57e2025347e11462c547007fe1626ab7d6f2dda3f949674ce",
       "declarations": {
@@ -5004,6 +5100,22 @@
         "Core.State"
       ],
       "module": "Real.State"
+    },
+    {
+      "path": "RefinementsImplySecondLaw.lean",
+      "content_sha256": "7b5fe0c414c2cc69b1081d84c8b0f4b1aa4055a3ea3f492a610090fd7c14bda8",
+      "declarations": {
+        "theorem": [
+          "generic_degeneracy_implies_second_law",
+          "f_alpha_one_implies_second_law",
+          "housekeeping_excess_implies_second_law"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "module": "RefinementsImplySecondLaw"
     },
     {
       "path": "RegimeSoundness.lean",
@@ -5073,6 +5185,22 @@
         "Mathlib.Tactic"
       ],
       "module": "RhoEstimator"
+    },
+    {
+      "path": "SecondLawDrivenTransition.lean",
+      "content_sha256": "543e6119c0fc1c132ad3f2d2ff72df19e6cd3d1d812506d4e81b94a1cfd6e574",
+      "declarations": {
+        "theorem": [
+          "driven_step_admissible",
+          "driven_step_passive_specialization",
+          "driven_step_violation_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "module": "SecondLawDrivenTransition"
     },
     {
       "path": "SelectionBounds.lean",
@@ -5262,6 +5390,22 @@
       "module": "SeparationBound"
     },
     {
+      "path": "SeparationCost.lean",
+      "content_sha256": "8f7b378d33bd0962d844738fc60d2139b8b52282c8c736dbe70e3f70d10be4bd",
+      "declarations": {
+        "theorem": [
+          "mixing_entropy_term_nonneg",
+          "separation_work_floor",
+          "underfunded_separation_refused"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "module": "SeparationCost"
+    },
+    {
       "path": "ShapeAdmissibleRegion.lean",
       "content_sha256": "a69d919c7f8cb235d2c2eb60a5953d4e15e323a3c25a501a73e1904fd3a313b3",
       "declarations": {
@@ -5353,6 +5497,22 @@
         "Mathlib.Tactic"
       ],
       "module": "SupersessionDag"
+    },
+    {
+      "path": "TaxonomyLaws.lean",
+      "content_sha256": "7a542fd134b16c41188e7d1ce702a04792c5adf2203ccb86e680b429983c5d02",
+      "declarations": {
+        "theorem": [
+          "galois_diam_ball_iff",
+          "ultrametric_pointwise_max_triangle",
+          "rank_fold_coarsening_monotone"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "module": "TaxonomyLaws"
     },
     {
       "path": "ThermalShift.lean",
@@ -8801,7 +8961,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "ec41f00c1b75ec16e60c8e69b88c05c308c6870df1a5038a07612d97baf8fb78",
+      "content_sha256": "10c67e9bf732548d5fc88d9d72a753e5526ff77644cbac99ff9a2f94fa972792",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -9626,6 +9786,21 @@
       "to_approx": "UnfoldTermination"
     },
     {
+      "from": "Coordination.CoordinationSaving",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "Coordination.CoordinationSaving",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
+      "from": "Coordination.CoordinationSaving",
+      "import": "Mathlib.Tactic.Ring",
+      "to_approx": "Mathlib.Tactic.Ring"
+    },
+    {
       "from": "CoordinationContract",
       "import": "CoordinationCost",
       "to_approx": "CoordinationCost"
@@ -9824,6 +9999,16 @@
       "from": "DIBKleisli",
       "import": "Compat.Gate",
       "to_approx": "Compat.Gate"
+    },
+    {
+      "from": "DevelopmentLyapunov",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "DevelopmentLyapunov",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
     },
     {
       "from": "Dignity",
@@ -10151,6 +10336,21 @@
       "to_approx": "Process"
     },
     {
+      "from": "FluidDissipation",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "FluidDissipation",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
+      "from": "FluidDissipation",
+      "import": "Mathlib.Tactic.Ring",
+      "to_approx": "Mathlib.Tactic.Ring"
+    },
+    {
       "from": "FormalFoundations",
       "import": "Compat.Gate",
       "to_approx": "Compat.Gate"
@@ -10376,6 +10576,16 @@
       "to_approx": "Mathlib.Tactic"
     },
     {
+      "from": "LoopHealing",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "LoopHealing",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
       "from": "MaterialClass",
       "import": "Compat.Gate",
       "to_approx": "Compat.Gate"
@@ -10576,6 +10786,21 @@
       "to_approx": "Real.State"
     },
     {
+      "from": "QuadraticDrag",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "QuadraticDrag",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
+      "from": "QuadraticDrag",
+      "import": "Mathlib.Tactic.Ring",
+      "to_approx": "Mathlib.Tactic.Ring"
+    },
+    {
       "from": "Real.Gate",
       "import": "Core.Gate",
       "to_approx": "Core.Gate"
@@ -10589,6 +10814,16 @@
       "from": "Real.State",
       "import": "Core.State",
       "to_approx": "Core.State"
+    },
+    {
+      "from": "RefinementsImplySecondLaw",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "RefinementsImplySecondLaw",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
     },
     {
       "from": "RegimeSoundness",
@@ -10639,6 +10874,16 @@
       "from": "RhoEstimator",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "SecondLawDrivenTransition",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "SecondLawDrivenTransition",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
     },
     {
       "from": "SelectionBounds",
@@ -10746,6 +10991,16 @@
       "to_approx": "Mathlib.Tactic.Ring"
     },
     {
+      "from": "SeparationCost",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "SeparationCost",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
       "from": "ShapeAdmissibleRegion",
       "import": "Convex.PassiveRoute",
       "to_approx": "Convex.PassiveRoute"
@@ -10764,6 +11019,16 @@
       "from": "SupersessionDag",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "TaxonomyLaws",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "TaxonomyLaws",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
     },
     {
       "from": "ThermalShift",
@@ -11981,5 +12246,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "4da4e2c634282b4f82fd395f1a7c700e2abef56525bbde86c5f6884e2578b368"
+  "digest": "573dc2691884fd3f50493bb303873fccb53c6f9cfc018263777133a56ddd5b1b"
 }
