@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T12:00:42Z",
-  "count": 94,
+  "checked_at_wall": "2026-12-17T13:10:15Z",
+  "count": 96,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -183,6 +183,12 @@
       "sha256": "e3cbc2a59e0336d411da69ebcecc3a5b7c51a17fe12d570f764da12a5e5dc2fc"
     },
     {
+      "file": "Haskell/UMST/ExergyEnvironment.hs",
+      "module": "UMST.ExergyEnvironment",
+      "result": "SAFE",
+      "sha256": "d1c0b8772e1dbaaf0bb162e341b4e5038811245dfff3bef01d1ee65b1b3eafc9"
+    },
+    {
       "file": "Haskell/UMST/FFU/Group.hs",
       "module": "UMST.FFU.Group",
       "result": "SAFE",
@@ -217,6 +223,12 @@
       "module": "UMST.FluidDissipation",
       "result": "SAFE",
       "sha256": "ed3e807fd1ecfa99387955afbc7cc05269038f247e4b1c28958353e4d37bd13e"
+    },
+    {
+      "file": "Haskell/UMST/FreeEnergyFamily.hs",
+      "module": "UMST.FreeEnergyFamily",
+      "result": "SAFE",
+      "sha256": "b034d9917c5f0036ecc78c62b2d47905c24ca79d6f5c126678cd8654bfd617ae"
     },
     {
       "file": "Haskell/UMST/FreeFallMeasureFeedback.hs",

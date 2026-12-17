@@ -90,6 +90,8 @@ library
     UMST.AdaptiveFoldBlackboxFunctor
     UMST.LaminateAbd
     UMST.MarginMoves
+    UMST.ExergyEnvironment
+    UMST.FreeEnergyFamily
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -469,6 +471,8 @@ library liquid-twins
     UMST.AdaptiveFoldBlackboxFunctor
     UMST.LaminateAbd
     UMST.MarginMoves
+    UMST.ExergyEnvironment
+    UMST.FreeEnergyFamily
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 153,
+  "lake_roots_count": 156,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -152,19 +152,22 @@
     "AdaptiveFoldBlackboxFunctor",
     "KleisliSaga",
     "LaminateAbd",
+    "MarginMoves",
+    "ExergyEnvironment",
+    "FreeEnergyFamily",
     "OverlapRelations",
     "ShapeAdmissibleRegion",
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1071,
+    "theorem": 1098,
     "lemma": 64,
-    "total": 1135
+    "total": 1162
   },
   "all_lean_glob": {
-    "theorem": 1937,
+    "theorem": 1964,
     "lemma": 62,
-    "total": 1999
+    "total": 2026
   },
   "per_root": {
     "Core.Scalar": {
@@ -761,6 +764,18 @@
     },
     "LaminateAbd": {
       "theorem": 12,
+      "lemma": 0
+    },
+    "MarginMoves": {
+      "theorem": 14,
+      "lemma": 0
+    },
+    "ExergyEnvironment": {
+      "theorem": 7,
+      "lemma": 0
+    },
+    "FreeEnergyFamily": {
+      "theorem": 6,
       "lemma": 0
     },
     "OverlapRelations": {

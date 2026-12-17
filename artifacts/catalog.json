@@ -3704,6 +3704,30 @@
       "module": "ExcitementProofs"
     },
     {
+      "path": "ExergyEnvironment.lean",
+      "content_sha256": "ea06fad72af63c7c1c17a881faef1116a7779cefeb97953a3592a7d540af9bf0",
+      "declarations": {
+        "def": [
+          "exergy",
+          "netWork"
+        ],
+        "theorem": [
+          "nonneg_and_zero_at_eq",
+          "net_work_bound",
+          "additive_over_tensor",
+          "store_positive_metastable",
+          "composition_preserves_bound",
+          "environment_relative_shift",
+          "szilard_bit_bound"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "ExergyEnvironment"
+    },
+    {
       "path": "FFU/Group.lean",
       "content_sha256": "4a1ee7d654f80cfd9a5a8a0ceeeb640ccbef65ed58085e31c250dc1e55f342d4",
       "declarations": {
@@ -3928,6 +3952,25 @@
         "PrimeSpectralCategory"
       ],
       "module": "FormalFoundations"
+    },
+    {
+      "path": "FreeEnergyFamily.lean",
+      "content_sha256": "e4392cd44cd2ceef0310970eb41d4cade8ce571fa83565616592e707a47c7a91",
+      "declarations": {
+        "theorem": [
+          "ordering_min_one_max",
+          "monotone_under_thermal_op",
+          "additive_on_products",
+          "extractable_work_bound",
+          "formation_work_bound",
+          "iid_collapse_per_copy"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "FreeEnergyFamily"
     },
     {
       "path": "FreeEnergyLandscape.lean",
@@ -9039,7 +9082,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "a7f544d14068e9d3d7dc8e981f09151ca97b95569926eae9f2e6fd518cb45377",
+      "content_sha256": "efc2e447d0b76fb6440605d9892e4645ed30f5f7786b32bf42f1a9660af77d29",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -10364,6 +10407,16 @@
       "to_approx": "Mathlib.Data.Prod.Lex"
     },
     {
+      "from": "ExergyEnvironment",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "ExergyEnvironment",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
       "from": "FFU.Group",
       "import": "Coordination.CooperationSaving",
       "to_approx": "Coordination.CooperationSaving"
@@ -10467,6 +10520,16 @@
       "from": "FormalFoundations",
       "import": "PrimeSpectralCategory",
       "to_approx": "PrimeSpectralCategory"
+    },
+    {
+      "from": "FreeEnergyFamily",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "FreeEnergyFamily",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "FreeEnergyLandscape",
@@ -12369,5 +12432,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "7d2cbf511ab990a9845c48e3ffb965c28da0507b582fc7269325c62dc3737602"
+  "digest": "34d6ea66d8a4a908baf069390ed37dc535832e5faa3a35ac2f88a8d46e113f34"
 }

@@ -27212,6 +27212,357 @@
         "crate": "umst-design-instance",
         "item": "architecture_moves::cbf_project_step"
       }
+    },
+    {
+      "id": "exergy.nonneg_and_zero_at_eq",
+      "lean": {
+        "name": "UMST.ExergyEnvironment.nonneg_and_zero_at_eq",
+        "file": "Lean/ExergyEnvironment.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "nonneg_and_zero_at_eq",
+        "file": "Coq/ExergyEnvironment.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "nonneg-and-zero-at-eq",
+        "file": "Agda/ExergyEnvironment.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "nonnegAndZeroAtEq",
+        "file": "Haskell/UMST/ExergyEnvironment.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "exergy.net_work_bound",
+      "lean": {
+        "name": "UMST.ExergyEnvironment.net_work_bound",
+        "file": "Lean/ExergyEnvironment.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "net_work_bound",
+        "file": "Coq/ExergyEnvironment.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "net-work-bound",
+        "file": "Agda/ExergyEnvironment.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "netWorkBound",
+        "file": "Haskell/UMST/ExergyEnvironment.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "exergy.additive_over_tensor",
+      "lean": {
+        "name": "UMST.ExergyEnvironment.additive_over_tensor",
+        "file": "Lean/ExergyEnvironment.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "additive_over_tensor",
+        "file": "Coq/ExergyEnvironment.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "additive-over-tensor",
+        "file": "Agda/ExergyEnvironment.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "additiveOverTensor",
+        "file": "Haskell/UMST/ExergyEnvironment.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "exergy.store_positive_metastable",
+      "lean": {
+        "name": "UMST.ExergyEnvironment.store_positive_metastable",
+        "file": "Lean/ExergyEnvironment.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "store_positive_metastable",
+        "file": "Coq/ExergyEnvironment.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "store-positive-metastable",
+        "file": "Agda/ExergyEnvironment.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "storePositiveMetastable",
+        "file": "Haskell/UMST/ExergyEnvironment.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "exergy.composition_preserves_bound",
+      "lean": {
+        "name": "UMST.ExergyEnvironment.composition_preserves_bound",
+        "file": "Lean/ExergyEnvironment.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "composition_preserves_bound",
+        "file": "Coq/ExergyEnvironment.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "composition-preserves-bound",
+        "file": "Agda/ExergyEnvironment.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "compositionPreservesBound",
+        "file": "Haskell/UMST/ExergyEnvironment.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "exergy.environment_relative_shift",
+      "lean": {
+        "name": "UMST.ExergyEnvironment.environment_relative_shift",
+        "file": "Lean/ExergyEnvironment.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "environment_relative_shift",
+        "file": "Coq/ExergyEnvironment.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "environment-relative-shift",
+        "file": "Agda/ExergyEnvironment.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "environmentRelativeShift",
+        "file": "Haskell/UMST/ExergyEnvironment.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "exergy.szilard_bit_bound",
+      "lean": {
+        "name": "UMST.ExergyEnvironment.szilard_bit_bound",
+        "file": "Lean/ExergyEnvironment.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "szilard_bit_bound",
+        "file": "Coq/ExergyEnvironment.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "szilard-bit-bound",
+        "file": "Agda/ExergyEnvironment.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "szilardBitBound",
+        "file": "Haskell/UMST/ExergyEnvironment.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "free_energy_family.ordering_min_one_max",
+      "lean": {
+        "name": "UMST.FreeEnergyFamily.ordering_min_one_max",
+        "file": "Lean/FreeEnergyFamily.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "ordering_min_one_max",
+        "file": "Coq/FreeEnergyFamily.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "ordering-min-one-max",
+        "file": "Agda/FreeEnergyFamily.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "orderingMinOneMax",
+        "file": "Haskell/UMST/FreeEnergyFamily.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_cost_diagonal_bits"
+      }
+    },
+    {
+      "id": "free_energy_family.monotone_under_thermal_op",
+      "lean": {
+        "name": "UMST.FreeEnergyFamily.monotone_under_thermal_op",
+        "file": "Lean/FreeEnergyFamily.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "monotone_under_thermal_op",
+        "file": "Coq/FreeEnergyFamily.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "monotone-under-thermal-op",
+        "file": "Agda/FreeEnergyFamily.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "monotoneUnderThermalOp",
+        "file": "Haskell/UMST/FreeEnergyFamily.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_cost_diagonal_bits"
+      }
+    },
+    {
+      "id": "free_energy_family.additive_on_products",
+      "lean": {
+        "name": "UMST.FreeEnergyFamily.additive_on_products",
+        "file": "Lean/FreeEnergyFamily.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "additive_on_products",
+        "file": "Coq/FreeEnergyFamily.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "additive-on-products",
+        "file": "Agda/FreeEnergyFamily.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "additiveOnProducts",
+        "file": "Haskell/UMST/FreeEnergyFamily.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_cost_diagonal_bits"
+      }
+    },
+    {
+      "id": "free_energy_family.extractable_work_bound",
+      "lean": {
+        "name": "UMST.FreeEnergyFamily.extractable_work_bound",
+        "file": "Lean/FreeEnergyFamily.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "extractable_work_bound",
+        "file": "Coq/FreeEnergyFamily.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "extractable-work-bound",
+        "file": "Agda/FreeEnergyFamily.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "extractableWorkBound",
+        "file": "Haskell/UMST/FreeEnergyFamily.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_cost_diagonal_bits"
+      }
+    },
+    {
+      "id": "free_energy_family.formation_work_bound",
+      "lean": {
+        "name": "UMST.FreeEnergyFamily.formation_work_bound",
+        "file": "Lean/FreeEnergyFamily.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "formation_work_bound",
+        "file": "Coq/FreeEnergyFamily.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "formation-work-bound",
+        "file": "Agda/FreeEnergyFamily.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "formationWorkBound",
+        "file": "Haskell/UMST/FreeEnergyFamily.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_cost_diagonal_bits"
+      }
+    },
+    {
+      "id": "free_energy_family.iid_collapse_per_copy",
+      "lean": {
+        "name": "UMST.FreeEnergyFamily.iid_collapse_per_copy",
+        "file": "Lean/FreeEnergyFamily.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "iid_collapse_per_copy",
+        "file": "Coq/FreeEnergyFamily.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "iid-collapse-per-copy",
+        "file": "Agda/FreeEnergyFamily.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "iidCollapsePerCopy",
+        "file": "Haskell/UMST/FreeEnergyFamily.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_cost_diagonal_bits"
+      }
     }
   ]
 }

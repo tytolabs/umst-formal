@@ -151,3 +151,5 @@ StorageReclaim.v
 AdaptiveFoldBlackboxFunctor.v
 LaminateAbd.v
 MarginMoves.v
+ExergyEnvironment.v
+FreeEnergyFamily.v

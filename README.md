@@ -648,7 +648,9 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `contact` | 1 | 1 | 1 | 1 | 1 |
 | `sheaf` | 2 | 2 | 2 | 2 | 2 |
 | `lifecycle` | 2 | 2 | 2 | 2 | 2 |
-| **all** | **998** | **998** | **998** | **998** | **998** |
+| `exergy` | 7 | 7 | 7 | 7 | 7 |
+| `free_energy_family` | 6 | 6 | 6 | 6 | 6 |
+| **all** | **1011** | **1011** | **1011** | **1011** | **1011** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 

@@ -187,6 +187,8 @@ lean_lib «UMST» where
     `KleisliSaga,
     `LaminateAbd,
     `MarginMoves,
+    `ExergyEnvironment,
+    `FreeEnergyFamily,
     `OverlapRelations,
     `ShapeAdmissibleRegion,
     `SupersessionDag]
