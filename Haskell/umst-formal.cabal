@@ -92,6 +92,10 @@ library
     UMST.MarginMoves
     UMST.ExergyEnvironment
     UMST.FreeEnergyFamily
+    UMST.GenericPair
+    UMST.InstanceFaithfulness
+    MaterialTerm
+    UMST.ScaleFunctor
     UMST.Excitement
     UMST.OneInequality
     UMST.FreeEnergyLandscape
@@ -473,6 +477,10 @@ library liquid-twins
     UMST.MarginMoves
     UMST.ExergyEnvironment
     UMST.FreeEnergyFamily
+    UMST.GenericPair
+    UMST.InstanceFaithfulness
+    MaterialTerm
+    UMST.ScaleFunctor
     Core.PrimeLog
     Core.RealBridge
     UMST.KleisliSaga

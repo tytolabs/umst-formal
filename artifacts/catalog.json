@@ -4115,6 +4115,24 @@
       "module": "Generic.EntropyProduction"
     },
     {
+      "path": "GenericPair.lean",
+      "content_sha256": "9add0b395f5ef2153c53ad8ee01862b77f36b2b538e3dbe1270ca7fb2991b296",
+      "declarations": {
+        "theorem": [
+          "poisson_conserves_energy",
+          "friction_entropy_nondecreasing",
+          "degeneracy_energy_conserved",
+          "degeneracy_entropy_monotone",
+          "free_energy_lyapunov"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "GenericPair"
+    },
+    {
       "path": "HomogenisationBounds.lean",
       "content_sha256": "f6c8f7741b692ee34d6db0e909c5d3c46ae4878415fa030d5be268ed983dcc20",
       "declarations": {
@@ -4173,6 +4191,23 @@
         "Mathlib.Data.Fintype.BigOperators"
       ],
       "module": "InfoTheory"
+    },
+    {
+      "path": "InstanceFaithfulness.lean",
+      "content_sha256": "557f3b36715645d447e8e23d35c36f8ce1165ff7f62bf28d4c818460e3946d32",
+      "declarations": {
+        "theorem": [
+          "conditioning_non_increasing",
+          "divergence_nonneg",
+          "observation_bit_cost_floor",
+          "sequential_updates_monotone"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "InstanceFaithfulness"
     },
     {
       "path": "InterpretationFunctor.lean",
@@ -4590,6 +4625,25 @@
         "Compat.Gate"
       ],
       "module": "MaterialClass"
+    },
+    {
+      "path": "MaterialTerm.lean",
+      "content_sha256": "413f1a22cf52526a115ff36154cbe5eb9e67d93425599eaf34de905b3f2d4bb8",
+      "declarations": {
+        "theorem": [
+          "phase_admissible",
+          "mix_admissible",
+          "process_admissible",
+          "couple_admissible",
+          "open_admissible",
+          "absent_admissible"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "MaterialTerm"
     },
     {
       "path": "MeaningState.lean",
@@ -5281,6 +5335,24 @@
         "Mathlib.Tactic"
       ],
       "module": "RhoEstimator"
+    },
+    {
+      "path": "ScaleFunctor.lean",
+      "content_sha256": "1edc3c4c77233fa5344e091af2ca0e317793e719fac23cae5467dbe2321ef394",
+      "declarations": {
+        "theorem": [
+          "preserves_admissibility",
+          "energy_balance_up_to_dissipation",
+          "monoidal_additive",
+          "hill_bounds_sandwich",
+          "refinement_section_id"
+        ]
+      },
+      "import_lines": [
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic"
+      ],
+      "module": "ScaleFunctor"
     },
     {
       "path": "SecondLawDrivenTransition.lean",
@@ -9082,7 +9154,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "efc2e447d0b76fb6440605d9892e4645ed30f5f7786b32bf42f1a9660af77d29",
+      "content_sha256": "ea9114ce9d254ca32f36c6aed72e289429d24ef5007084f03bf922c791f38eac",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -10587,6 +10659,16 @@
       "to_approx": "Process"
     },
     {
+      "from": "GenericPair",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "GenericPair",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
       "from": "HomogenisationBounds",
       "import": "Convex.PassiveRoute",
       "to_approx": "Convex.PassiveRoute"
@@ -10620,6 +10702,16 @@
       "from": "InfoTheory",
       "import": "Mathlib.Data.Fintype.BigOperators",
       "to_approx": "Mathlib.Data.Fintype.BigOperators"
+    },
+    {
+      "from": "InstanceFaithfulness",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "InstanceFaithfulness",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "InterpretationFunctor",
@@ -10755,6 +10847,16 @@
       "from": "MaterialClass",
       "import": "Compat.Gate",
       "to_approx": "Compat.Gate"
+    },
+    {
+      "from": "MaterialTerm",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "MaterialTerm",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
     },
     {
       "from": "MeaningState",
@@ -11038,6 +11140,16 @@
     },
     {
       "from": "RhoEstimator",
+      "import": "Mathlib.Tactic",
+      "to_approx": "Mathlib.Tactic"
+    },
+    {
+      "from": "ScaleFunctor",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "ScaleFunctor",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
     },
@@ -12432,5 +12544,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "34d6ea66d8a4a908baf069390ed37dc535832e5faa3a35ac2f88a8d46e113f34"
+  "digest": "45dfeb4cbf3689cad787c974b127609e8716322c159273701e41d416269b9233"
 }

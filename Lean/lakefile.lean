@@ -189,6 +189,10 @@ lean_lib «UMST» where
     `MarginMoves,
     `ExergyEnvironment,
     `FreeEnergyFamily,
+    `GenericPair,
+    `InstanceFaithfulness,
+    `MaterialTerm,
+    `ScaleFunctor,
     `OverlapRelations,
     `ShapeAdmissibleRegion,
     `SupersessionDag]

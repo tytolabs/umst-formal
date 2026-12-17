@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T13:10:15Z",
-  "count": 96,
+  "checked_at_wall": "2026-12-17T13:23:52Z",
+  "count": 100,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -43,6 +43,12 @@
       "module": "LearningLoopBounds",
       "result": "SAFE",
       "sha256": "b1ed936cccd13d9c3f3c9efafb48c22ebcc298ed21f6a89534d71d175ac54262"
+    },
+    {
+      "file": "Haskell/MaterialTerm.hs",
+      "module": "MaterialTerm",
+      "result": "SAFE",
+      "sha256": "1e5f361980cc8de77349f288039808f2db6dbb1fc0992954bcc0c34ed1b94f19"
     },
     {
       "file": "Haskell/PredictionFeedback.hs",
@@ -237,6 +243,18 @@
       "sha256": "2c9d23d8e49c51b68708fafeee30bca75d4a527e3954829914e0fbd84468fa14"
     },
     {
+      "file": "Haskell/UMST/GenericPair.hs",
+      "module": "UMST.GenericPair",
+      "result": "SAFE",
+      "sha256": "41dde2c2017a7f00e86d1f90161925d6c08d8afe21bf1819d465b247fbbfdb74"
+    },
+    {
+      "file": "Haskell/UMST/InstanceFaithfulness.hs",
+      "module": "UMST.InstanceFaithfulness",
+      "result": "SAFE",
+      "sha256": "2858ff51e4d7ebec4cd64aab8c737beb51759a6d1cddf514ff76c28de1ead029"
+    },
+    {
       "file": "Haskell/UMST/KleisliSaga.hs",
       "module": "UMST.KleisliSaga",
       "result": "SAFE",
@@ -337,6 +355,12 @@
       "module": "UMST.RefinementsImplySecondLaw",
       "result": "SAFE",
       "sha256": "5352c20f7af79c6b6a44bbb4483c891e0546f0c42727487611e49f49bc8b9856"
+    },
+    {
+      "file": "Haskell/UMST/ScaleFunctor.hs",
+      "module": "UMST.ScaleFunctor",
+      "result": "SAFE",
+      "sha256": "7f4d5097d8f75f6a0af134d269aee9b7eccb74a51dcf0b7052b5863975ce1e70"
     },
     {
       "file": "Haskell/UMST/SecondLawDrivenTransition.hs",

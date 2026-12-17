@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 156,
+  "lake_roots_count": 160,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -155,19 +155,23 @@
     "MarginMoves",
     "ExergyEnvironment",
     "FreeEnergyFamily",
+    "GenericPair",
+    "InstanceFaithfulness",
+    "MaterialTerm",
+    "ScaleFunctor",
     "OverlapRelations",
     "ShapeAdmissibleRegion",
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1098,
+    "theorem": 1118,
     "lemma": 64,
-    "total": 1162
+    "total": 1182
   },
   "all_lean_glob": {
-    "theorem": 1964,
+    "theorem": 1984,
     "lemma": 62,
-    "total": 2026
+    "total": 2046
   },
   "per_root": {
     "Core.Scalar": {
@@ -776,6 +780,22 @@
     },
     "FreeEnergyFamily": {
       "theorem": 6,
+      "lemma": 0
+    },
+    "GenericPair": {
+      "theorem": 5,
+      "lemma": 0
+    },
+    "InstanceFaithfulness": {
+      "theorem": 4,
+      "lemma": 0
+    },
+    "MaterialTerm": {
+      "theorem": 6,
+      "lemma": 0
+    },
+    "ScaleFunctor": {
+      "theorem": 5,
       "lemma": 0
     },
     "OverlapRelations": {

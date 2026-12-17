@@ -153,3 +153,7 @@ LaminateAbd.v
 MarginMoves.v
 ExergyEnvironment.v
 FreeEnergyFamily.v
+GenericPair.v
+InstanceFaithfulness.v
+MaterialTerm.v
+ScaleFunctor.v

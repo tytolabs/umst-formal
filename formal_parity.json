@@ -27563,6 +27563,546 @@
         "crate": "umst-algebra",
         "item": "landauer::landauer_cost_diagonal_bits"
       }
+    },
+    {
+      "id": "generic_pair.poisson_conserves_energy",
+      "lean": {
+        "name": "UMST.GenericPair.poisson_conserves_energy",
+        "file": "Lean/GenericPair.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "poisson_conserves_energy",
+        "file": "Coq/GenericPair.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "poisson-conserves-energy",
+        "file": "Agda/GenericPair.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "poissonConservesEnergy",
+        "file": "Haskell/UMST/GenericPair.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "generic_pair.friction_entropy_nondecreasing",
+      "lean": {
+        "name": "UMST.GenericPair.friction_entropy_nondecreasing",
+        "file": "Lean/GenericPair.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "friction_entropy_nondecreasing",
+        "file": "Coq/GenericPair.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "friction-entropy-nondecreasing",
+        "file": "Agda/GenericPair.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "frictionEntropyNondecreasing",
+        "file": "Haskell/UMST/GenericPair.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "generic_pair.degeneracy_energy_conserved",
+      "lean": {
+        "name": "UMST.GenericPair.degeneracy_energy_conserved",
+        "file": "Lean/GenericPair.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "degeneracy_energy_conserved",
+        "file": "Coq/GenericPair.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "degeneracy-energy-conserved",
+        "file": "Agda/GenericPair.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "degeneracyEnergyConserved",
+        "file": "Haskell/UMST/GenericPair.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "generic_pair.degeneracy_entropy_monotone",
+      "lean": {
+        "name": "UMST.GenericPair.degeneracy_entropy_monotone",
+        "file": "Lean/GenericPair.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "degeneracy_entropy_monotone",
+        "file": "Coq/GenericPair.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "degeneracy-entropy-monotone",
+        "file": "Agda/GenericPair.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "degeneracyEntropyMonotone",
+        "file": "Haskell/UMST/GenericPair.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "generic_pair.free_energy_lyapunov",
+      "lean": {
+        "name": "UMST.GenericPair.free_energy_lyapunov",
+        "file": "Lean/GenericPair.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "free_energy_lyapunov",
+        "file": "Coq/GenericPair.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "free-energy-lyapunov",
+        "file": "Agda/GenericPair.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "freeEnergyLyapunov",
+        "file": "Haskell/UMST/GenericPair.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "instance_faithfulness.conditioning_non_increasing",
+      "lean": {
+        "name": "UMST.InstanceFaithfulness.conditioning_non_increasing",
+        "file": "Lean/InstanceFaithfulness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "conditioning_non_increasing",
+        "file": "Coq/InstanceFaithfulness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "conditioning-non-increasing",
+        "file": "Agda/InstanceFaithfulness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "conditioningNonIncreasing",
+        "file": "Haskell/UMST/InstanceFaithfulness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "instance_faithfulness.divergence_nonneg",
+      "lean": {
+        "name": "UMST.InstanceFaithfulness.divergence_nonneg",
+        "file": "Lean/InstanceFaithfulness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "divergence_nonneg",
+        "file": "Coq/InstanceFaithfulness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "divergence-nonneg",
+        "file": "Agda/InstanceFaithfulness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "divergenceNonneg",
+        "file": "Haskell/UMST/InstanceFaithfulness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "instance_faithfulness.observation_bit_cost_floor",
+      "lean": {
+        "name": "UMST.InstanceFaithfulness.observation_bit_cost_floor",
+        "file": "Lean/InstanceFaithfulness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "observation_bit_cost_floor",
+        "file": "Coq/InstanceFaithfulness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "observation-bit-cost-floor",
+        "file": "Agda/InstanceFaithfulness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "observationBitCostFloor",
+        "file": "Haskell/UMST/InstanceFaithfulness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "instance_faithfulness.sequential_updates_monotone",
+      "lean": {
+        "name": "UMST.InstanceFaithfulness.sequential_updates_monotone",
+        "file": "Lean/InstanceFaithfulness.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "sequential_updates_monotone",
+        "file": "Coq/InstanceFaithfulness.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "sequential-updates-monotone",
+        "file": "Agda/InstanceFaithfulness.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "sequentialUpdatesMonotone",
+        "file": "Haskell/UMST/InstanceFaithfulness.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "landauer::landauer_bit_energy_joules"
+      }
+    },
+    {
+      "id": "material_term.phase_admissible",
+      "lean": {
+        "name": "UMST.MaterialTerm.phase_admissible",
+        "file": "Lean/MaterialTerm.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "phase_admissible",
+        "file": "Coq/MaterialTerm.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "phase-admissible",
+        "file": "Agda/MaterialTerm.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "phaseAdmissible",
+        "file": "Haskell/MaterialTerm.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-api",
+        "item": "material_term::StateOfMatter"
+      }
+    },
+    {
+      "id": "material_term.mix_admissible",
+      "lean": {
+        "name": "UMST.MaterialTerm.mix_admissible",
+        "file": "Lean/MaterialTerm.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "mix_admissible",
+        "file": "Coq/MaterialTerm.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "mix-admissible",
+        "file": "Agda/MaterialTerm.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "mixAdmissible",
+        "file": "Haskell/MaterialTerm.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-api",
+        "item": "material_term::Constituent"
+      }
+    },
+    {
+      "id": "material_term.process_admissible",
+      "lean": {
+        "name": "UMST.MaterialTerm.process_admissible",
+        "file": "Lean/MaterialTerm.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "process_admissible",
+        "file": "Coq/MaterialTerm.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "process-admissible",
+        "file": "Agda/MaterialTerm.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "processAdmissible",
+        "file": "Haskell/MaterialTerm.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-api",
+        "item": "material_term::AtomKind"
+      }
+    },
+    {
+      "id": "material_term.couple_admissible",
+      "lean": {
+        "name": "UMST.MaterialTerm.couple_admissible",
+        "file": "Lean/MaterialTerm.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "couple_admissible",
+        "file": "Coq/MaterialTerm.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "couple-admissible",
+        "file": "Agda/MaterialTerm.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "coupleAdmissible",
+        "file": "Haskell/MaterialTerm.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-api",
+        "item": "material_term::FieldAtom"
+      }
+    },
+    {
+      "id": "material_term.open_admissible",
+      "lean": {
+        "name": "UMST.MaterialTerm.open_admissible",
+        "file": "Lean/MaterialTerm.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "open_admissible",
+        "file": "Coq/MaterialTerm.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "open-admissible",
+        "file": "Agda/MaterialTerm.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "openAdmissible",
+        "file": "Haskell/MaterialTerm.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-api",
+        "item": "material_term::Interface"
+      }
+    },
+    {
+      "id": "material_term.absent_admissible",
+      "lean": {
+        "name": "UMST.MaterialTerm.absent_admissible",
+        "file": "Lean/MaterialTerm.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "absent_admissible",
+        "file": "Coq/MaterialTerm.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "absent-admissible",
+        "file": "Agda/MaterialTerm.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "absentAdmissible",
+        "file": "Haskell/MaterialTerm.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-cartridge-api",
+        "item": "material_term::StateOfMatter"
+      }
+    },
+    {
+      "id": "scale_functor.preserves_admissibility",
+      "lean": {
+        "name": "UMST.ScaleFunctor.preserves_admissibility",
+        "file": "Lean/ScaleFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "preserves_admissibility",
+        "file": "Coq/ScaleFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "preserves-admissibility",
+        "file": "Agda/ScaleFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "preservesAdmissibility",
+        "file": "Haskell/UMST/ScaleFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "scale_functor.energy_balance_up_to_dissipation",
+      "lean": {
+        "name": "UMST.ScaleFunctor.energy_balance_up_to_dissipation",
+        "file": "Lean/ScaleFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "energy_balance_up_to_dissipation",
+        "file": "Coq/ScaleFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "energy-balance-up-to-dissipation",
+        "file": "Agda/ScaleFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "energyBalanceUpToDissipation",
+        "file": "Haskell/UMST/ScaleFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "scale_functor.monoidal_additive",
+      "lean": {
+        "name": "UMST.ScaleFunctor.monoidal_additive",
+        "file": "Lean/ScaleFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "monoidal_additive",
+        "file": "Coq/ScaleFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "monoidal-additive",
+        "file": "Agda/ScaleFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "monoidalAdditive",
+        "file": "Haskell/UMST/ScaleFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "scale_functor.hill_bounds_sandwich",
+      "lean": {
+        "name": "UMST.ScaleFunctor.hill_bounds_sandwich",
+        "file": "Lean/ScaleFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "hill_bounds_sandwich",
+        "file": "Coq/ScaleFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "hill-bounds-sandwich",
+        "file": "Agda/ScaleFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "hillBoundsSandwich",
+        "file": "Haskell/UMST/ScaleFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
+    },
+    {
+      "id": "scale_functor.refinement_section_id",
+      "lean": {
+        "name": "UMST.ScaleFunctor.refinement_section_id",
+        "file": "Lean/ScaleFunctor.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "refinement_section_id",
+        "file": "Coq/ScaleFunctor.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "refinement-section-id",
+        "file": "Agda/ScaleFunctor.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "refinementSectionId",
+        "file": "Haskell/UMST/ScaleFunctor.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-algebra",
+        "item": "discrete_cbf::discrete_cbf"
+      }
     }
   ]
 }
