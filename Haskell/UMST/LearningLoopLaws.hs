@@ -70,6 +70,8 @@ module UMST.LearningLoopLaws
   , allNotDom
   , paretoFrontPerm
   , paretoFrontExactPermInvariant
+  , stampChainAge
+  , stampChainAgeMonotone
   ) where
 
 import Data.Ratio (Ratio)
@@ -547,3 +549,18 @@ paretoFrontPerm _ _ _ _ = ()
 @-}
 paretoFrontExactPermInvariant :: [Int] -> [Int] -> [[Int]] -> [Int] -> ()
 paretoFrontExactPermInvariant _ _ _ x = dominatesIrrefl x
+
+{-@ reflect stampChainAge @-}
+{-@ stampChainAge :: [Nat] -> Nat @-}
+stampChainAge :: [Int] -> Int
+stampChainAge []       = 0
+stampChainAge (x : xs) = x + stampChainAge xs
+
+-- | 39. Twin of @stamp_chain_age_monotone@ (FRESHNESS-AND-CONTROL-LIMITS-METHOD-ROWS).
+{-@ stampChainAgeMonotone
+      :: xs:[Nat] -> ys:[Nat]
+      -> { stampChainAge xs <= stampChainAge (appendInt xs ys) }
+@-}
+stampChainAgeMonotone :: [Int] -> [Int] -> ()
+stampChainAgeMonotone []       ys = if stampChainAge ys >= 0 then () else ()
+stampChainAgeMonotone (_ : xs) ys = stampChainAgeMonotone xs ys

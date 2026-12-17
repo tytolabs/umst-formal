@@ -155,14 +155,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1063,
+    "theorem": 1064,
     "lemma": 64,
-    "total": 1127
+    "total": 1128
   },
   "all_lean_glob": {
-    "theorem": 1929,
+    "theorem": 1930,
     "lemma": 62,
-    "total": 1991
+    "total": 1992
   },
   "per_root": {
     "Core.Scalar": {
@@ -498,7 +498,7 @@
       "lemma": 1
     },
     "LearningLoopLaws": {
-      "theorem": 42,
+      "theorem": 43,
       "lemma": 0
     },
     "SelfHealingLaws": {

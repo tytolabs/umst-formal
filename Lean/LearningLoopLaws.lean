@@ -656,4 +656,11 @@ theorem pareto_front_exact_perm_invariant :
 
 end ParetoFront
 
+/-- **Freshness monotonicity** (`FRESHNESS-AND-CONTROL-LIMITS-METHOD-ROWS`):
+    The cumulative age of a stamp chain never decreases along an append (`xs.sum ≤ (xs ++ ys).sum`). -/
+theorem stamp_chain_age_monotone (xs ys : List ℕ) :
+    xs.sum ≤ (xs ++ ys).sum := by
+  rw [List.sum_append]
+  exact Nat.le_add_right _ _
+
 end UMST.LearningLoop

@@ -644,3 +644,15 @@ Proof.
     replace (eps / Rabs h0 * Rabs h0) with eps in HN by (field; lra).
     exact HN.
 Qed.
+
+Fixpoint stamp_chain_age (xs : list nat) : nat :=
+  match xs with
+  | nil => 0%nat
+  | x :: tl => (x + stamp_chain_age tl)%nat
+  end.
+
+Theorem stamp_chain_age_monotone (xs ys : list nat) :
+    (stamp_chain_age xs <= stamp_chain_age (xs ++ ys))%nat.
+Proof.
+  induction xs as [| x tl IH]; simpl; lia.
+Qed.

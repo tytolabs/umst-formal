@@ -4365,7 +4365,7 @@
     },
     {
       "path": "LearningLoopLaws.lean",
-      "content_sha256": "92b4a6548700a87829a42cc559f87eb1493a9d7d5eb076db899f0e68a8533ea6",
+      "content_sha256": "38258d00d2c3df5db60d77fa061b9e9acb8392e19b14f33374164069d2e56b21",
       "declarations": {
         "inductive": [
           "Level",
@@ -4449,7 +4449,8 @@
           "mem_paretoFront",
           "paretoFront_antichain",
           "paretoFront_perm",
-          "pareto_front_exact_perm_invariant"
+          "pareto_front_exact_perm_invariant",
+          "stamp_chain_age_monotone"
         ],
         "abbrev": [
           "Counts",
@@ -12246,5 +12247,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "573dc2691884fd3f50493bb303873fccb53c6f9cfc018263777133a56ddd5b1b"
+  "digest": "b928081f63e3747cb5f3c06b1257d13b788cffe3122ee8ec13298a8cc350d4b1"
 }

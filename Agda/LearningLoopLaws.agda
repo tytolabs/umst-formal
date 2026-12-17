@@ -965,3 +965,11 @@ module ParityCompletion where
       x ∈ BoardStatistics.ParetoFront.paretoFront xs)
   mem-paretoFront xs =
     BoardStatistics.ParetoFront.mem-paretoFront⁻ xs , BoardStatistics.ParetoFront.mem-paretoFront⁺ xs
+
+  stamp-chain-age : List ℕ → ℕ
+  stamp-chain-age []       = 0
+  stamp-chain-age (x ∷ xs) = x ℕ.+ stamp-chain-age xs
+
+  stamp-chain-age-monotone : ∀ (xs ys : List ℕ) → stamp-chain-age xs ℕ.≤ stamp-chain-age (xs ++ ys)
+  stamp-chain-age-monotone []       ys = ℕ.z≤n
+  stamp-chain-age-monotone (x ∷ xs) ys = ℕP.+-monoʳ-≤ x (stamp-chain-age-monotone xs ys)

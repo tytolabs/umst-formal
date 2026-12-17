@@ -26294,6 +26294,33 @@
         "crate": "umst-taxon",
         "item": "taxonomy::verify_nesting"
       }
+    },
+    {
+      "id": "learning_loop.stamp_chain_age_monotone",
+      "lean": {
+        "name": "UMST.LearningLoop.stamp_chain_age_monotone",
+        "file": "Lean/LearningLoopLaws.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "stamp_chain_age_monotone",
+        "file": "Coq/LearningLoopLaws.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "stamp-chain-age-monotone",
+        "file": "Agda/LearningLoopLaws.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "stampChainAgeMonotone",
+        "file": "Haskell/UMST/LearningLoopLaws.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-adk",
+        "item": "learning_laws::stamp_chain_age_monotone"
+      }
     }
   ]
 }

@@ -581,7 +581,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `prox` | 4 | 4 | 4 | 4 | 4 |
 | `adaptive` | 7 | 7 | 7 | 7 | 7 |
 | `termination` | 2 | 2 | 2 | 2 | 2 |
-| `learning_loop` | 13 | 13 | 13 | 13 | 13 |
+| `learning_loop` | 14 | 14 | 14 | 14 | 14 |
 | `gset_fold` | 4 | 4 | 4 | 4 | 4 |
 | `selfHealing` | 5 | 5 | 5 | 5 | 5 |
 | `gateSoundness` | 5 | 5 | 5 | 5 | 5 |
@@ -639,7 +639,7 @@ declaration, and `scripts/check_formal_parity.py` (CI) checks that every named d
 | `coordination_saving` | 3 | 3 | 3 | 3 | 3 |
 | `quadratic_drag` | 3 | 3 | 3 | 3 | 3 |
 | `taxonomy_laws` | 3 | 3 | 3 | 3 | 3 |
-| **all** | **964** | **964** | **964** | **964** | **964** |
+| **all** | **965** | **965** | **965** | **965** | **965** |
 
 0 entries are named absences, each with its reason in `formal_parity.json` (bound 0); `scripts/check_formal_parity.py` checks every named declaration exists.
 
