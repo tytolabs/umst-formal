@@ -5472,6 +5472,31 @@
       "module": "Solver.ProblemSize"
     },
     {
+      "path": "StorageReclaim.lean",
+      "content_sha256": "a0eaab22c45ff561f18db777d3ec2466ef1f668daadb577c514e1a0dd52d4ace",
+      "declarations": {
+        "structure": [
+          "StorageState"
+        ],
+        "def": [
+          "reclaimEphemeral",
+          "storageCbfBarrier"
+        ],
+        "theorem": [
+          "reclaim_preserves_live_work",
+          "reclaim_restores_cbf_barrier",
+          "reclaim_second_law_monotone"
+        ]
+      },
+      "import_lines": [
+        "BarrierSubcycle",
+        "LoopHealing",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "module": "StorageReclaim"
+    },
+    {
       "path": "SupersessionDag.lean",
       "content_sha256": "802dc4727be898d73f3f1e1b150ba1f248d4d8becf67943c1cceaa3d0085330d",
       "declarations": {
@@ -8963,7 +8988,7 @@
     },
     {
       "path": "lakefile.lean",
-      "content_sha256": "10c67e9bf732548d5fc88d9d72a753e5526ff77644cbac99ff9a2f94fa972792",
+      "content_sha256": "1f560eb2e574db01b5896eb8fc62a7a2c0ba790983383f3c23a8f26e48d99c93",
       "declarations": {},
       "import_lines": [
         "Lake"
@@ -11018,6 +11043,26 @@
       "to_approx": "Process"
     },
     {
+      "from": "StorageReclaim",
+      "import": "BarrierSubcycle",
+      "to_approx": "BarrierSubcycle"
+    },
+    {
+      "from": "StorageReclaim",
+      "import": "LoopHealing",
+      "to_approx": "LoopHealing"
+    },
+    {
+      "from": "StorageReclaim",
+      "import": "Mathlib.Data.Rat.Defs",
+      "to_approx": "Mathlib.Data.Rat.Defs"
+    },
+    {
+      "from": "StorageReclaim",
+      "import": "Mathlib.Tactic.Linarith",
+      "to_approx": "Mathlib.Tactic.Linarith"
+    },
+    {
       "from": "SupersessionDag",
       "import": "Mathlib.Tactic",
       "to_approx": "Mathlib.Tactic"
@@ -12248,5 +12293,5 @@
       "to_approx": "LandauerLaw"
     }
   ],
-  "digest": "9345c6b0894a0da9b1538ac19a12171648c6ffc9f4609fe0720d41cb276efaa5"
+  "digest": "db91adee4330060084d60e25aa63e5382e1298029eeb850463d3620e7b27dc83"
 }

@@ -26348,6 +26348,87 @@
         "crate": "umst-algebra",
         "item": "free_fall::measurement_cost_per_bit"
       }
+    },
+    {
+      "id": "storage_reclaim.preserves_live_work",
+      "lean": {
+        "name": "UMST.StorageReclaim.reclaim_preserves_live_work",
+        "file": "Lean/StorageReclaim.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "reclaim_preserves_live_work",
+        "file": "Coq/StorageReclaim.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "reclaim-preserves-live-work",
+        "file": "Agda/StorageReclaim.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "reclaimPreservesLiveWork",
+        "file": "Haskell/UMST/StorageReclaim.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-hal",
+        "item": "storage_reclaim::preserves_live_work"
+      }
+    },
+    {
+      "id": "storage_reclaim.restores_cbf_barrier",
+      "lean": {
+        "name": "UMST.StorageReclaim.reclaim_restores_cbf_barrier",
+        "file": "Lean/StorageReclaim.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "reclaim_restores_cbf_barrier",
+        "file": "Coq/StorageReclaim.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "reclaim-restores-cbf-barrier",
+        "file": "Agda/StorageReclaim.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "reclaimRestoresCbfBarrier",
+        "file": "Haskell/UMST/StorageReclaim.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-hal",
+        "item": "storage_reclaim::restores_cbf_barrier"
+      }
+    },
+    {
+      "id": "storage_reclaim.second_law_monotone",
+      "lean": {
+        "name": "UMST.StorageReclaim.reclaim_second_law_monotone",
+        "file": "Lean/StorageReclaim.lean",
+        "twin_kind": "Proved"
+      },
+      "coq": {
+        "name": "reclaim_second_law_monotone",
+        "file": "Coq/StorageReclaim.v",
+        "twin_kind": "Proved"
+      },
+      "agda": {
+        "name": "reclaim-second-law-monotone",
+        "file": "Agda/StorageReclaim.agda",
+        "twin_kind": "Proved"
+      },
+      "haskell": {
+        "name": "reclaimSecondLawMonotone",
+        "file": "Haskell/UMST/StorageReclaim.hs",
+        "twin_kind": "LiquidChecked"
+      },
+      "consumer": {
+        "crate": "umst-hal",
+        "item": "storage_reclaim::second_law_monotone"
+      }
     }
   ]
 }

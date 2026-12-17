@@ -182,6 +182,7 @@ lean_lib «UMST» where
     `Coordination.CoordinationSaving,
     `QuadraticDrag,
     `TaxonomyLaws,
+    `StorageReclaim,
     `KleisliSaga,
     `LaminateAbd,
     `OverlapRelations,

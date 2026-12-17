@@ -1,6 +1,6 @@
 {
   "repo": "umst-formal",
-  "lake_roots_count": 151,
+  "lake_roots_count": 152,
   "lake_roots": [
     "Core.Scalar",
     "Core.State",
@@ -148,6 +148,7 @@
     "Coordination.CoordinationSaving",
     "QuadraticDrag",
     "TaxonomyLaws",
+    "StorageReclaim",
     "KleisliSaga",
     "LaminateAbd",
     "OverlapRelations",
@@ -155,14 +156,14 @@
     "SupersessionDag"
   ],
   "roots_only": {
-    "theorem": 1065,
+    "theorem": 1068,
     "lemma": 64,
-    "total": 1129
+    "total": 1132
   },
   "all_lean_glob": {
-    "theorem": 1931,
+    "theorem": 1934,
     "lemma": 62,
-    "total": 1993
+    "total": 1996
   },
   "per_root": {
     "Core.Scalar": {
@@ -742,6 +743,10 @@
       "lemma": 0
     },
     "TaxonomyLaws": {
+      "theorem": 3,
+      "lemma": 0
+    },
+    "StorageReclaim": {
       "theorem": 3,
       "lemma": 0
     },

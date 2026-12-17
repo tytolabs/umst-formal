@@ -1,6 +1,6 @@
 {
-  "checked_at_wall": "2026-12-17T09:00:24Z",
-  "count": 90,
+  "checked_at_wall": "2026-12-17T09:58:14Z",
+  "count": 91,
   "entries": [
     {
       "file": "Haskell/AdaptiveSeamLensLaws.hs",
@@ -331,6 +331,12 @@
       "module": "UMST.ShapeAdmissibleRegion",
       "result": "SAFE",
       "sha256": "8427f86c5ca5d139c032360bc7c88a4dc295099a9b87c3e4c7ad09e7a49720cd"
+    },
+    {
+      "file": "Haskell/UMST/StorageReclaim.hs",
+      "module": "UMST.StorageReclaim",
+      "result": "SAFE",
+      "sha256": "75faa221fd64b5677761e3a77ea44e1d0d463f8aa0ea422d0f89baea88f33ee7"
     },
     {
       "file": "Haskell/UMST/SupersessionDag.hs",
